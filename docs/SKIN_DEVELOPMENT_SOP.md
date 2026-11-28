@@ -1,7 +1,7 @@
 # DroidAtlas Skin Development SOP
 
 **SOP ID:** DA-DESIGN-001  
-**Version:** 1.0 (working SOP; owner-approved November 28, 2026)  
+**Version:** 1.1 (workflow revision approved November 28, 2026)  
 **Status:** Approved working process; refine with experience.  
 **Owner:** DroidAtlas project owner  
 **Applies to:** All future full skins, event/seasonal themes, and visual refinements.  
@@ -11,7 +11,7 @@
 
 Make skin creation fast, repeatable, and easy to review. The assistant handles the analysis, implementation, packaging, documentation and release hygiene; the owner provides creative direction, reviews actual phone previews, and explicitly approves changes. Do not require the owner to write CSS, provide unnecessary technical details, or repeat settled preferences.
 
-**Working rhythm:** **Agree on direction → lock requirements → build preview → owner reviews → log decisions → group corrections → repeat → approve → production testing and release.**
+**Working rhythm:** **Phase 1 full-theme concept and approval → Phase 2a Rebirth refinement and approval → Phase 2b Fusion refinement and approval → Phase 2c Droidex refinement and approval → Phase 3 cohesion and final approval → production testing and release.**
 
 ## 2. Roles and responsibilities
 
@@ -91,17 +91,65 @@ For each user note, log:
 
 **Critical:** “Make note,” “don't change yet,” or similar means **do not implement** until the owner gives a go-ahead. Accumulate feedback across screenshots; do not force a new preview or version for each note. Briefly summarize the growing log without losing prior approvals.
 
-## 8. Iteration plan: five review gates
+## 8. Mandatory phase structure and section review gates
 
-| Pass | Assistant handles | Owner reviews |
-|---|---|---|
-| **1 — Structure & readability** | Border weights, navigation opacity, visual hierarchy, clean framing, card definition. | Clarity, ease of reading, balance and whether clean areas stay clean. |
-| **2 — Material realism** | Physical-surface details: believable glass, snow, enamel, metallic construction, frosted trim, engineered joints, subtle textures. | Realism, consistency and whether the theme feels more premium than a slide mockup. |
-| **3 — Lighting integration** | Distinct environment-specific fixtures, realistic placement, localized light spill and reflections. | Mood, restraint, uniqueness and whether lights feel built in. |
-| **4 — Depth & micro-detail** | Bevels, inner shadows, edge highlights, corner construction, typography hierarchy, microtexture and careful accent cleanup. | Finished quality without clutter or reduced usability. |
-| **5 — Cohesion & final approval** | Cross-section harmony, cleanup, acceptance comparisons, final preview and release-readiness summary. | Approval, last small changes, or another targeted iteration. |
+**Owner-approved November 28, 2026:** use a full-theme concept first, then work **one app section at a time** instead of repeatedly redesigning all three. The prior five-pass framework (structure, materials, lighting, depth, cohesion) is a *toolkit within each focused phase*, not five whole-app passes.
 
-**These passes are flexible**, not five mandatory separate deployments. Combine related work (e.g. Pass 1 with early Pass 2) when it reduces overhead. Reorder when screenshots reveal a higher-impact fix. Never advance an unapproved major direction as “final.”
+### Phase 1 — Whole-theme basic concept render
+
+1. Establish the overall atmosphere, palettes, material language, branding guardrails and the distinct identities of Rebirth, Fusion and Droidex.
+2. Build a **working whole-app phone preview** that makes the proposed skin recognizable, with functional theme switching.
+3. Review broad visual direction and capture feedback on all three tabs.
+4. Improve the full-theme concept only until the owner says the **overall concept is approved**.
+5. Record approved components and notes for section work; do **not** confuse Phase 1 approval with final-release approval.
+
+**Gate 1:** owner approves the whole-theme concept and authorizes section-focused refinement.
+
+### Phase 2 — Section-by-section realism and design refinement
+
+Use the same practical refinement tools for each section: **structure/readability → realistic materials → integrated lighting → depth/micro-detail**. Iterate on the current section until the owner explicitly approves its appearance. **Freeze approved sections** while refining the next one, apart from minor needed compatibility fixes disclosed for review.
+
+#### Phase 2a — RBP (Rebirth Planner)
+
+- Focus exclusively on Rebirth, its cards/requirements, navigation as relevant, background environment and distinct lighting.
+- Create a believable physical material and decoration strategy for this skin (e.g. frosted windows, outdoor greenery and strung lights in Christmas Command).
+- Preserve all data labels, badges, semantic variant colors, readability and functioning controls.
+- Iterate visually with standalone phone ZIP previews and feedback notes until Rebirth is **approved and locked**.
+
+**Gate 2a:** explicit Rebirth approval; proceed to 2b.
+
+#### Phase 2b — Fusion
+
+- Refine Fusion intro, recipe cards, ingredient chips and relevant background/lighting as one coherent environment.
+- Improve real-world material texture and structural realism (e.g. fabricated workshop panels and inset LEDs for Christmas Command), preserving accurate recipes and verification labels.
+- Do not silently change locked Rebirth or Default appearance.
+
+**Gate 2b:** explicit Fusion approval; proceed to 2c.
+
+#### Phase 2c — Droidex
+
+- Refine Droidex header, filters, collection cards and environmental detail.
+- Expect large scrolling lists: prioritize subtlety, clarity, readable historical acquisition indicators and low visual repetition.
+- Preserve original collection keys and exact variant semantics; do not change locked Rebirth or Fusion.
+
+**Gate 2c:** explicit Droidex approval; proceed to Phase 3.
+
+### Phase 3 — Whole-theme cohesion and final approval
+
+1. Review the three individually approved sections together in the same phone preview.
+2. Normalize any inconsistency in depth, quality, spacing, material fidelity, motion and navigation without unnecessarily reopening locked designs.
+3. Confirm unchanged DroidAtlas logo, unchanged original Default theme, usability, performance and visual consistency.
+4. Obtain explicit final skin design approval. Only then begin full pre-release regression testing and the separate production integration process in Section 11.
+
+**Gate 3:** explicit owner approval to prepare release.
+
+### Operating rules
+
+- At each gate, the assistant handles planning, build, packaging, changelog and feedback organization; the owner reviews the preview and approves or requests revisions.
+- If the owner says **note only**, capture feedback but do not change the preview until authorized.
+- Do not require a new branch, PR, app version or full regression run for every *visual review*; preserve one continuous approved workstream and reserve extensive production tests for integration. Still perform proportionate syntax/asset checks of each preview and report their limits.
+- Do not accidentally regress a locked section while advancing another. If a cross-cutting component must change, flag it clearly before requesting reapproval.
+- All stages preserve the brand/logo, Default, app data and user collection history.
 
 ## 9. Standard iteration handoff format
 
@@ -145,7 +193,7 @@ After each skin, note what created friction: unclear feedback, preview opening s
 
 ## 13. Christmas Command reference baseline
 
-**Approved November 28, 2026**, issue #11:
+**Approved November 28, 2026**, issue #11 (Phase 1 concept complete; Phase 2a active):
 - Rebirth = **Winter Wonderland**: convincing snow/ice, classic outdoor colored Christmas bulbs.
 - Fusion = **North Pole Workshop**: engineered fabrication panels and integrated modern LED lighting.
 - Droidex = **Christmas Collection Archive**: clean green/red gradient, stronger lower-card borders and restrained warm indoor string lights; avoid repetitive frost across the long roster.
@@ -155,3 +203,8 @@ After each skin, note what created friction: unclear feedback, preview opening s
 - Group notes until the owner says to implement, then produce phone preview and receive approval before production merge.
 
 This example defines the initial reference for the *method*, not a mandated Christmas aesthetic for future skins.
+
+## SOP revision history
+
+- **v1.0 — 2026-11-28:** First reusable skin development and review SOP; five flexible full-theme polish passes.
+- **v1.1 — 2026-11-28:** Owner explicitly replaced broad whole-app polish passes with **Phase 1 whole-theme concept → Phase 2a Rebirth → Phase 2b Fusion → Phase 2c Droidex → Phase 3 cohesion**, including explicit approval gates and section freeze rules.
