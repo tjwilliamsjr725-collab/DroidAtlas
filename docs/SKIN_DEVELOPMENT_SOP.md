@@ -1,7 +1,7 @@
 # DroidAtlas Skin Development SOP
 
 **SOP ID:** DA-DESIGN-001  
-**Version:** 1.1 (workflow revision approved November 28, 2026)  
+**Version:** 1.2 (workflow reliability revision approved November 28, 2026)  
 **Status:** Approved working process; refine with experience.  
 **Owner:** DroidAtlas project owner  
 **Applies to:** All future full skins, event/seasonal themes, and visual refinements.  
@@ -208,3 +208,20 @@ This example defines the initial reference for the *method*, not a mandated Chri
 
 - **v1.0 — 2026-11-28:** First reusable skin development and review SOP; five flexible full-theme polish passes.
 - **v1.1 — 2026-11-28:** Owner explicitly replaced broad whole-app polish passes with **Phase 1 whole-theme concept → Phase 2a Rebirth → Phase 2b Fusion → Phase 2c Droidex → Phase 3 cohesion**, including explicit approval gates and section freeze rules.
+
+## 14. Workflow reliability: stop, diagnose, restore
+
+**Owner directive, November 28, 2026:** If the most reliable or efficient established process breaks, **pause the affected work and troubleshoot the break before driving ahead with a less efficient or less reliable substitute**. Do not repeatedly ship guesses, uninspected previews, or unverified visual fixes just to maintain momentum.
+
+1. Identify the failed step and what evidence is missing (e.g. browser rendering, screenshots, animations, asset loading).
+2. Diagnose the root cause and test a fix with a small reproducible check.
+3. Restore the primary process or establish and validate an equivalent method **before** treating an output as review-ready. If blocked, explain the limitation and request a decision instead of silently downgrading quality.
+4. After restoration, repeat checks affected by the failure and inspect the *rendered* result, not merely HTML/CSS/JS syntax.
+5. For visual skin previews, render actual HTML at representative mobile width in Chromium (using DOM/source injection when local file URL navigation is administrator-blocked), inspect full screenshots for frame placement, overlays, logo integrity, text occlusion and overall fidelity, then package the phone ZIP. Verify animation/interaction separately where tooling allows and disclose unverified behavior.
+6. Keep a known-good baseline so a broken experiment can be reverted without damaging previously approved sections.
+7. Document a newly proven workaround for reuse, along with its limitations; don't mistake a rendered screenshot for an end-to-end production test.
+
+This reliability gate applies to future DroidAtlas themes, preview tooling, tests, and release workflows.
+
+
+- **v1.2 — 2026-11-28:** Stop and repair broken primary workflows before using inferior substitutes; require actual mobile browser rendering and inspection prior to delivering visual skin previews.
