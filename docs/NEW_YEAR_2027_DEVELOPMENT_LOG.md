@@ -60,3 +60,6 @@ Owner supplied a live Default production screenshot (Cycle 4 RB40, 15Qa, DRFT-R,
 
 ## Owner decisions — 2026-11-28 21:46–21:48 EST
 Owner approved Midnight_RB40_Artistic_Render.png as the Rebirth Planner artistic target at 21:46. At 21:48 owner approved the SOP v1.2 clarification requiring all three tab renders and overall consistency review before Phase 2a. Return to Phase 1b; no implementation changes made. Rebirth Planner reference remains approved and locked. Fusion artistic render authorized next, based directly on Default Fusion screenshot, followed by Droidex and consistency review. No production changes authorized.
+
+## Owner decision — 2026-11-28 21:52 EST
+First two Fusion artistic renders rejected. First invented recipe data/layout; second retained content but duplicated Rebirth environment and failed approved Fusion design direction. Revise from owner-supplied live Default Fusion screenshot (28 known recipes, ION Probe, Quad Sentry, LFT-3R); preserve layout, text, rarity and chips. Shared header/navigation cohesive with approved RBP; Fusion-specific precision celebration lab/midnight clockwork workshop, machined metal, clock at midnight and gears for title-card environment, one distinct candidate New Year's motif per recipe card. No implementation authorized. Rejected drafts are disposal candidates.
