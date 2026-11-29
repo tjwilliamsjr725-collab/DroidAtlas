@@ -214,7 +214,7 @@ const {chromium}=require('./playwright.cjs');
  await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1223);
  const baseStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
  for(const theme of ['default','christmas-command','midnight-celebration']){
-   await choose(theme);assert.deepEqual(await roster(),dxBaseline);assert.equal(await mouse.count(),112);
+   await choose(theme);assert.deepEqual(await roster(),dxBaseline);assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
    if(theme==='midnight-celebration')assert.notEqual(dxStyle,baseStyle);
    if(theme==='default')assert.equal(dxStyle,baseStyle);
