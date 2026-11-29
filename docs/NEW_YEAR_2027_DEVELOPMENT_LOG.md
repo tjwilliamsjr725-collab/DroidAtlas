@@ -36,3 +36,6 @@ Visual concept development authorized. Prepare static design references for Rebi
 
 ## Phase 1 visual alternatives — 2026-11-28 EST
 Three static triptych concept drafts A, B, C generated and saved in Library /Project VDAX/Development/Midnight Celebration/Phase 1/Concept_A.png, Concept_B.png, Concept_C.png (in presentation order). Drafts are artistic references only; generated droid names, resource counts, logos, controls and UI layout are illustrative and not authorized product changes. No code changes. Await owner visual selection and refinement; approved visual baseline will be archived before implementation. Rejected alternatives become disposal candidates at closeout.
+
+## Owner decision — 2026-11-28 21:24 EST
+Generic concept drafts A–C rejected as insufficiently app-grounded; approved artistic direction remains. Owner approved replacement mockups grounded in real default-theme layout and content. New permanent SOP rule: always start from current production default theme; never render a new theme based on another theme. Phase 1 only; no app implementation authorized. Drafts A–C are superseded disposal candidates.
