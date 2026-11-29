@@ -57,3 +57,6 @@ Phase 1b first best-case render not approved. Revision authorized, not Phase 2. 
 
 ## Phase 1b revised render — 2026-11-28 21:45 EST
 Owner supplied a live Default production screenshot (Cycle 4 RB40, 15Qa, DRFT-R, Kyber+, reported last need 40). Earlier generated revisions rejected internally for content/layout drift. New artistic render directly references this screenshot; retains visible game data and broad structure. Generated trim, skyline/fireworks, gold accents, glass and confetti are artistic proposals; exact logo, plaque appearance, controls, geometry and data must be preserved in implementation. Library: /Project VDAX/Development/Midnight Celebration/Phase 1/Default_Production_User_Reference_RB40.jpeg and Midnight_RB40_Artistic_Render.png. Await owner approval. No application changes.
+
+## Owner decisions — 2026-11-28 21:46–21:48 EST
+Owner approved Midnight_RB40_Artistic_Render.png as the Rebirth Planner artistic target at 21:46. At 21:48 owner approved the SOP v1.2 clarification requiring all three tab renders and overall consistency review before Phase 2a. Return to Phase 1b; no implementation changes made. Rebirth Planner reference remains approved and locked. Fusion artistic render authorized next, based directly on Default Fusion screenshot, followed by Droidex and consistency review. No production changes authorized.
