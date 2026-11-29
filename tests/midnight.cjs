@@ -9,6 +9,9 @@ const {chromium}=require('./playwright.cjs');
  const rootTheme=()=>page.locator('html').getAttribute('data-da-theme');
  assert.equal(await rootTheme(),'default');
  const choose=async(v)=>{await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(v);await page.locator('#closeInfo').click();};
+ const scope=process.env.DA_TEST_SCOPE||'full';
+ assert.ok(['full','droidex'].includes(scope),'Unknown validation scope');
+ if(scope==='full'){
  await choose('midnight-celebration');
  await page.locator('#rebirthTab').click();await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('40');
  assert.match(await page.locator('#answer').innerText(),/DRFT-R/);assert.match(await page.locator('#answer').innerText(),/15Qa/);assert.deepEqual(await page.locator('#answer .card .droid').allTextContents(),['1. DRFT-R','2. Cyclens','3. KX']);
@@ -208,6 +211,17 @@ const {chromium}=require('./playwright.cjs');
  await page.locator('#infoBtn').click();await page.locator('#da-info-tab-verification').click();
  await page.screenshot({path:path.join(root,'midnight-preview/transparency-info.png')});
  await page.locator('#closeInfo').click();
+ }else{
+   await page.locator('#droidexTab').click();
+   assert.equal(await page.locator('.dxCard').count(),112);
+   assert.equal(await page.locator('.dxVariant').count(),1223);
+   await page.locator('#dxSearch').fill('Mouse');
+   await page.locator('.dxVariant[data-droid="Mouse"][data-variant="Stellar"]').click();
+   await page.reload();await page.locator('#droidexTab').click();
+   await page.locator('#dxSearch').fill('Mouse');
+   assert.equal(await page.locator('.dxVariant.filled').count(),1);
+   console.log('Focused Droidex validation: Rebirth, Fusion and shared transparency regressions deferred to full gate.');
+ }
  // Phase 2c: isolated exhibit styling, original roster, controls and acquisition semantics.
  await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('');
  const mouse=page.locator('.dxCard').filter({has:page.locator('.dxVariant[data-droid="Mouse"]')});
@@ -303,6 +317,6 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
  await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
  await page.locator('#dxSearch').fill('');await page.evaluate(()=>window.scrollTo(0,0));
  console.log('Droidex exhibition isolation, 112 cards / 1223 variants, layout, filters, bulk operations and exact history passed.');
- assert.deepEqual(errors,[]);console.log('Shared transparency and regression checks passed.');
+ assert.deepEqual(errors,[]);console.log(scope==='full'?'Full regression checks passed.':'Focused Droidex regression checks passed; not a full approval-gate result.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

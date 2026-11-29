@@ -1,25 +1,54 @@
-name: Midnight Celebration Phase 2a preview
+name: DroidAtlas theme preview
 on:
   push:
     branches: [feature/new-year-theme-2027]
-    paths: ['themes/midnight-celebration/**', 'tools/build-midnight-preview.cjs', 'tests/midnight.cjs', '.github/workflows/midnight-preview.yml']
+    paths: ['index.html', 'src/**', 'themes/**', 'tools/**', 'tests/**', 'data/**', 'patches/**', 'package*.json', '.github/workflows/midnight-preview.yml']
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Validation scope (full required for approval gates)
+        type: choice
+        options: [full, droidex]
+        default: full
 permissions:
   contents: read
+concurrency:
+  group: theme-preview-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build-test:
     runs-on: ubuntu-latest
+    env:
+      DA_TEST_SCOPE: ${{ github.event_name == 'workflow_dispatch' && inputs.scope || (contains(github.event.head_commit.message, '[focus:droidex]') && 'droidex' || 'full') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Cache npm downloads
+        uses: actions/cache@v4
+        with:
+          path: ~/.npm
+          key: npm-${{ runner.os }}-node22-${{ hashFiles('package*.json') }}
+          restore-keys: npm-${{ runner.os }}-node22-
       - run: node tools/build-midnight-preview.cjs
-      - run: npm install
-      - run: npx playwright install --with-deps chrome
-      - run: node tests/midnight.cjs
+      - run: npm install --prefer-offline --no-audit --no-fund
+      - name: Reuse runner Chrome or install if unavailable
+        run: |
+          if command -v google-chrome >/dev/null 2>&1 && google-chrome --version; then
+            echo "Reusing runner Chrome"
+          else
+            npx playwright install --with-deps chrome
+          fi
+      - name: Run selected regression suite
+        run: |
+          echo "Validation scope: $DA_TEST_SCOPE"
+          node tests/midnight.cjs
+      - name: Record validation scope
+        run: |
+          printf 'commit=%s\nscope=%s\n' "$GITHUB_SHA" "$DA_TEST_SCOPE" > midnight-preview/validation-scope.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: midnight-phase-2a-preview
+          name: droidatlas-preview-${{ env.DA_TEST_SCOPE }}
           path: midnight-preview/
           if-no-files-found: error
