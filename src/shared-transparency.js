@@ -37,6 +37,7 @@
      const active=name===key,btn=by('da-info-tab-'+name);panel.hidden=!active;
      btn.setAttribute('aria-selected',String(active));btn.tabIndex=active?0:-1;
    }
+   const scroller=dlg.querySelector('.da-info-scroll');if(scroller)scroller.scrollTop=0;
    if(focus)by('da-info-tab-'+key).focus();
  }
  tabs.addEventListener('keydown',e=>{
@@ -112,7 +113,12 @@
  for(const [key,url] of Object.entries(data.sources||{})){if(knownLinks.has(url))continue;const a=el('a',sourceNames[key]||key);a.href=url;a.target='_blank';a.rel='noopener';sources.append(append(el('p'),a));}
  verify.append(sources);
  // Preserve old notes in source/history, not repeated on cards.
- const heading=el('h3','DroidAtlas Information');dlg.replaceChildren(heading,tabs,general,settings,verify,close);switchTab('general');
+ const heading=el('h3','DroidAtlas Information');heading.id='da-info-heading';dlg.setAttribute('aria-labelledby',heading.id);
+ const header=el('div',undefined,'da-info-header');
+ close.textContent='🙄';close.type='button';close.setAttribute('aria-label','Close information');close.title='Close information';
+ header.append(heading,close);
+ const body=el('div',undefined,'da-info-scroll');body.append(general,settings,verify);
+ dlg.replaceChildren(header,tabs,body);switchTab('general');
  function openData(section){
    syncSelected();switchTab('verification');if(!dlg.open)dlg.showModal();
    requestAnimationFrame(()=>{const target=by('da-verify-'+section);if(target)target.scrollIntoView({block:'start'});by('da-info-tab-verification').focus({preventScroll:true});});

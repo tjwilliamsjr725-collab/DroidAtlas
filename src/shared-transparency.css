@@ -23,7 +23,15 @@ button.da-verify-chip{cursor:pointer;min-height:24px}
 #info .da-verify-rows{max-height:230px;overflow:auto;overscroll-behavior:contain}
 #info .da-verify-row summary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
 #info .da-row-status{font-size:11px;color:var(--muted)}
-#info #closeInfo{margin-top:12px}
+/* Keep header and tabs visible, with only panel contents scrolling. */
+#info[open]{display:flex;flex-direction:column;overflow:hidden}
+#info .da-info-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:0 0 auto}
+#info .da-info-header h3{margin:0;min-width:0}
+#info .da-info-header #closeInfo{display:grid;place-items:center;flex:0 0 44px;width:44px;min-width:44px;height:44px;min-height:44px;max-width:44px;padding:0!important;margin:0!important;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:25px;line-height:1;cursor:pointer;box-shadow:none}
+#info .da-info-header #closeInfo:focus-visible{outline:2px solid #d7e9ff;outline-offset:2px}
+#info .da-info-tabs{flex:0 0 auto}
+#info .da-info-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-top:8px;flex:1 1 auto}
+
 #fusionView .fusionCount .da-verify-chip,#droidexView .dxSummary .da-verify-chip{padding:2px 6px;min-height:20px;font-size:11px;position:relative;z-index:3}
 #rebirthView .status .da-verify-chip{min-height:26px}
 button.da-verify-chip:focus-visible,#info .da-info-tab:focus-visible{outline:2px solid #d7e9ff;outline-offset:2px}
