@@ -18,12 +18,16 @@ let skyline='';for(let i=0;i<19;i++){let h=9+(i*17%31),x=i*16;skyline+='<rect x=
 const sky=wrap(300,96,burst(155,19,37,'#a388e8')+burst(245,22,42,'#e7bd66')+burst(91,12,25,'#719ce8')+skyline+'<path d="M0 94H300" stroke="#d4af37" stroke-width="1"/>');
 const bursts=wrap(170,120,burst(86,55,45,'#c5a25e')+burst(128,77,31,'#a17fd8'));
 const streamer=wrap(90,42,'<defs><linearGradient id="g"><stop stop-color="#7a4a12"/><stop offset=".45" stop-color="#fff0cb"/><stop offset=".7" stop-color="#c69539"/><stop offset="1" stop-color="#69400b"/></linearGradient></defs><path d="M7 34 Q21 4 36 25T65 15T84 4" stroke="url(#g)" stroke-width="5" fill="none"/><path d="M16 10l5 2-2 5-5-2zm36 22 4-2 2 4-4 2zm22-5 5-1 1 5-5 1z" fill="#d4af37"/>');
-let css=fs.readFileSync(path.join(dir,'phase-2a.css'),'utf8').replace('MIDNIGHT_SKY',url(sky)).replace('MIDNIGHT_BURSTS',url(bursts)).replace('MIDNIGHT_STREAMER',url(streamer));
+const clockwork=fs.readFileSync(path.join(dir,'fusion-clockwork.webp'));
+assert.equal(crypto.createHash('sha256').update(clockwork).digest('hex'),'2b384509075668c56fc3ecf1ae22caafc51e9ef7d30207c10f63acf3325d51b3','Approved render extract integrity');
+let css=fs.readFileSync(path.join(dir,'phase-2a.css'),'utf8').replace('MIDNIGHT_SKY',url(sky)).replace('MIDNIGHT_BURSTS',url(bursts)).replace('MIDNIGHT_STREAMER',url(streamer)).replace('MIDNIGHT_FUSION_CLOCKWORK','data:image/webp;base64,'+clockwork.toString('base64'));
 replace('</head>','<style id="da-midnight-phase-2a">\n'+css+'\n</style>\n</head>');
 replace('<option value="default">Default</option>','<option value="default">Default</option><option value="midnight-celebration">Midnight Celebration</option>');
 replace("if(id!=='christmas-command')id='default';","if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';");
 // Preview only: start in Midnight when no saved choice exists. Existing saved choice wins.
 replace("let saved='christmas-command';","let saved='midnight-celebration';");
+// Owner-approved shared Fusion copy exception; no recipe or script change.
+replace('<p>17 legacy recipes and 11 new community-reported recipes (game v1.40). Verify ingredients in-game before spending resources.</p>','');
 assert.deepEqual(core(app),core(input),'Production scripts and game data unchanged');
 assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchanged');
 const out=path.join(root,'midnight-preview');fs.mkdirSync(out,{recursive:true});
