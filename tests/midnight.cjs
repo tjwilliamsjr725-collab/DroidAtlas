@@ -71,13 +71,23 @@ const {chromium}=require('./playwright.cjs');
  const art=await intro.evaluate(e=>getComputedStyle(e,'::after').backgroundImage);
  assert.match(art,/data:image\/webp;base64,/,'approved clockwork extract missing');
  const withClock=(await intro.screenshot()).toString('base64');
- const hideClock=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro::after {background-size:24px 24px,24px 24px,24px 24px,24px 24px,calc(100% - 46px) 3px,calc(100% - 46px) 3px,3px calc(100% - 46px),3px calc(100% - 46px),calc(100% - 46px) 1px,calc(100% - 46px) 1px,1px calc(100% - 46px),1px calc(100% - 46px),100% 8px,100% 8px,0px 0px!important;}'});
+ const hideClock=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro::after {background-size:0px 0px!important;}'});
  const withoutClock=(await intro.screenshot()).toString('base64');await hideClock.evaluate(e=>e.remove());
  const clockPixels=await page.evaluate(async ({withClock,withoutClock})=>{
    async function pixels(s){const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);return x.getImageData(0,0,c.width,c.height).data;}
    const a=await pixels(withClock),b=await pixels(withoutClock);let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>45)n++;return n;
  },{withClock,withoutClock});
  assert.ok(clockPixels>300,'Clock artwork not visibly rendered: '+clockPixels);
+ const frameSource=await intro.evaluate(e=>getComputedStyle(e,'::after').borderImageSource);
+ assert.match(frameSource,/data:image\/webp;base64,/,'approved frame extract missing');
+ const withFrame=(await intro.screenshot()).toString('base64');
+ const hideFrame=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro::after {border-image-source:none!important;}'});
+ const withoutFrame=(await intro.screenshot()).toString('base64');await hideFrame.evaluate(e=>e.remove());
+ const framePixels=await page.evaluate(async ({withFrame,withoutFrame})=>{
+   async function pixels(s){const im=new Image();im.src='data:image/png;base64,'+s;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);return x.getImageData(0,0,c.width,c.height).data;}
+   const a=await pixels(withFrame),b=await pixels(withoutFrame);let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>45)n++;return n;
+ },{withFrame,withoutFrame});
+ assert.ok(framePixels>300,'Extracted frame not visibly rendered: '+framePixels);console.log('Fusion frame pixel check:',framePixels);
  await choose('default');assert.equal(await intro.innerText(),fusionText);const d=await intro.boundingBox();assert.ok(Math.abs(d.width-fusionSize.width)<2&&Math.abs(d.height-fusionSize.height)<2,'Fusion hero geometry drift');assert.deepEqual(await page.locator('#fusionView .fusionCard').allTextContents(),fusionCards);
  await choose('christmas-command');assert.equal(await intro.locator('p').count(),0);assert.equal(await intro.innerText(),fusionText);assert.deepEqual(await page.locator('#fusionView .fusionCard').allTextContents(),fusionCards);
  await choose('midnight-celebration');await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(root,'midnight-preview/fusion-hero.png')});await intro.screenshot({path:path.join(root,'midnight-preview/fusion-hero-detail.png')});
