@@ -11,3 +11,7 @@ html[data-da-theme="christmas-command"] #droidexView .da-dx-filter-select:focus-
 html[data-da-theme="midnight-celebration"] #droidexView .da-dx-filter-field{color:#f1e2c7}
 html[data-da-theme="midnight-celebration"] #droidexView .da-dx-filter-select{border-color:#b7945a;background:linear-gradient(160deg,#263751,#0b1528);color:#f1e2c7}
 html[data-da-theme="midnight-celebration"] #droidexView .da-dx-filter-select:focus-visible{outline-color:#ffe1a1}
+
+/* Keep the original card envelope; freed space is a blank art field, not removed height. */
+#droidexView .dxTools:has(.da-dx-filter-row){box-sizing:border-box;min-height:195px;align-content:start;justify-content:flex-start}
+html[data-da-theme="christmas-command"] #droidexView .dxTools:has(.da-dx-filter-row){min-height:202px}
