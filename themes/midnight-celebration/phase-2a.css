@@ -212,3 +212,11 @@ html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{
  background:none!important;opacity:1;pointer-events:none;z-index:0;
 }
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard>*{position:relative;z-index:1}
+
+/* Phase 2b iteration 6: one celebration image per recipe, fitted to actual free space. */
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{
+ background-image:var(--mc-recipe-art,none)!important;
+ background-size:var(--mc-recipe-w,0px) var(--mc-recipe-h,0px)!important;
+ background-position:var(--mc-recipe-x,0px) var(--mc-recipe-y,0px)!important;
+ background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important;
+}

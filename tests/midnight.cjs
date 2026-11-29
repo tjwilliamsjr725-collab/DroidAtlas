@@ -72,6 +72,32 @@ const {chromium}=require('./playwright.cjs');
  assert.equal(fusionCards.length,28);
  const cardGeometry=()=>cards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [r.width,r.height]}));
  const midnightCards=await cardGeometry();
+ await page.waitForFunction(()=>[...document.querySelectorAll('#fusionView .fusionCard')].every(c=>c.dataset.mcRecipeArt));
+ const checkFit=()=>cards.evaluateAll(es=>es.map((card,i)=>{
+ const r=card.getBoundingClientRect(),v=k=>parseFloat(card.style.getPropertyValue('--mc-recipe-'+k))||0;
+ const x=v('x'),y=v('y'),w=v('w'),h=v('h'),name=card.dataset.mcRecipeArt;
+ let collisions=0;
+ if(w&&h)for(const e of card.querySelectorAll('.fusionResult,.rarity,.fusionArrow,.fusionStatus,.ingredient')){
+ let rects=[e.getBoundingClientRect()];
+ if(e.matches('.fusionArrow,.fusionStatus')){const range=document.createRange();range.selectNodeContents(e);rects=[...range.getClientRects()];}
+ for(const b of rects){const extra=e.matches('.ingredient:not(:last-child)')?15:0;if(b.width&&b.height&&x<b.right-r.left+extra&&x+w>b.left-r.left&&y<b.bottom-r.top&&y+h>b.top-r.top)collisions++;}
+ }
+ return {name,w,h,x,y,width:r.width,height:r.height,collisions,expected:['popper','glasses','sparkler'][i%3]};
+ }));
+ const validateFit=async(width)=>{
+ await page.setViewportSize({width,height:852});await page.waitForTimeout(120);
+ const fit=await checkFit();assert.ok(fit.some(f=>f.name==='popper'),'Popper not visible at '+width);
+ assert.ok(fit.every(f=>!f.collisions&&(!f.w||(f.name===f.expected&&f.x>=0&&f.y>=0&&f.x+f.w<=f.width&&f.y+f.h<=f.height))),'Recipe art collision '+width+' '+JSON.stringify(fit.filter(f=>f.collisions)));
+ console.log('Recipe art fit',width,fit.map(f=>f.name+':'+f.w).join(','));
+ return fit;
+ };
+ await validateFit(360);await validateFit(430);const mobileFit=await validateFit(393);
+ assert.ok(mobileFit.some(f=>f.name==='glasses')&&mobileFit.some(f=>f.name==='sparkler'),'All three decorations visible at 393px');
+ const artCard=cards.nth(mobileFit.findIndex(f=>f.name==='popper'));
+ const withRecipeArt=(await artCard.screenshot()).toString('base64');
+ const hideRecipeArt=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{background-image:none!important;}'});
+ const withoutRecipeArt=(await artCard.screenshot()).toString('base64');await hideRecipeArt.evaluate(e=>e.remove());
+ assert.notEqual(withRecipeArt,withoutRecipeArt,'Recipe art did not change rendered pixels');
  const cardFrames=await cards.evaluateAll(es=>es.map(e=>getComputedStyle(e,'::after').borderImageSource));
  assert.ok(cardFrames.every(v=>v.startsWith('url("data:image/webp;base64,')),'All recipe frames must use extracted image');
  const art=await intro.evaluate(e=>getComputedStyle(e,'::after').backgroundImage);
@@ -107,7 +133,7 @@ const {chromium}=require('./playwright.cjs');
  const defaultCards=await cardGeometry();assert.equal(defaultCards.length,midnightCards.length);
  for(let i=0;i<defaultCards.length;i++)for(let j=0;j<2;j++)assert.ok(Math.abs(defaultCards[i][j]-midnightCards[i][j])<2,'Recipe geometry drift '+i);
  await choose('christmas-command');assert.equal(await intro.locator('p').count(),0);assert.equal(await intro.innerText(),fusionText);assert.deepEqual(await page.locator('#fusionView .fusionCard').allTextContents(),fusionCards);
- await choose('midnight-celebration');await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(root,'midnight-preview/fusion-hero.png')});await intro.screenshot({path:path.join(root,'midnight-preview/fusion-hero-detail.png')});
+ await choose('midnight-celebration');await page.waitForTimeout(120);await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(root,'midnight-preview/fusion-hero.png')});await intro.screenshot({path:path.join(root,'midnight-preview/fusion-hero-detail.png')});
  await cards.first().screenshot({path:path.join(root,'midnight-preview/fusion-recipe-detail.png')});
  console.log('Recipe frame pixel check:',recipeFramePixels);
  console.log('Fusion hero clock pixel check:',clockPixels);
