@@ -117,3 +117,6 @@ Owner requested actual browser screenshots inline for routine visual review and 
 
 ### Iteration 5 validation
 CI run 46221746490 succeeded (functional and fireworks pixel checks). Artifact 15293794006 downloaded; SHA256 verified 53fe62631f15b5ad128be1ae70e0918687dc12e2660c6d06d4c9647e0b2b1c62. Inspected actual RB40 screenshot: both fireworks sit higher and are more visible, with slight overlap behind the existing first badge and subtitle area. Original accepted frame and remaining UI unchanged. ZIP and screenshot archived in Phase 2a Library. Actual screenshot delivered inline for review; no owner approval inferred. Production unchanged.
+
+## Phase 2a iteration 6 — 2026-11-28 22:51 EST
+Owner agreed with comparison to locked RB40 artistic render and proposed fireworks trail-definition refinement. Source commit 5735421b29bbd440f685244a9c4741acd1c7ba11 replaces only the cycle fireworks SVG: finer longer curved individual trails, purple outer tips and gold inner trails for the primary burst, violet secondary burst, localized bright cores rather than broad blurred haze. Iteration 5 placement, accepted frame, ribbon, remaining UI and all functionality unchanged. CI run 46222238661 pending; deliver verified actual browser screenshot inline for review without intermediate approval. No production changes.
