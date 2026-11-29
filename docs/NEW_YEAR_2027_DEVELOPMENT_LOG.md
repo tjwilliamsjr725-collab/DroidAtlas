@@ -30,3 +30,6 @@ Phase 1 authorized under the existing documented disposal exception; supersedes 
 
 ## Owner decision — 2026-11-28 21:17 EST
 Refined Midnight Celebration artistic direction approved. Canonical concept: docs/MIDNIGHT_CELEBRATION_CONCEPT.md at 78ccf9f7618700b9949ff998ce5656b203620f1c. Phase 1 remains active. Next: visual concept mock directions for the three tabs and global effects. No implementation authorization; exact visuals pending approval.
+
+## Owner decision — 2026-11-28 21:18 EST
+Visual concept development authorized. Prepare static design references for Rebirth Planner, Fusion Recipes and Droidex using the approved concept baseline; global effects represented as static visual direction. References remain unapproved until owner review. No application implementation or production changes authorized.
