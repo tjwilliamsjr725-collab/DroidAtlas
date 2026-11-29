@@ -207,3 +207,6 @@ Source 6d3198cf9eaaadbe972695b165e4eadb9e03da24; CI 46230574982 test and upload 
 
 ## Shared transparency iteration 2 — 2026-11-29 EST
 Owner reviewed functional preview and described it as cleaner; reiterated distraction-free main views. Requested eye-roll emoji as humorous top-right Information close control. Scope: shared modal only; keep heading, tabs and accessible 44px close control fixed while panel contents scroll, preserve existing close handler, keyboard Escape, all verification data and settings. No Fusion layout change or theme asset edits. Commit/test/preview before shared checkpoint approval.
+
+## Shared transparency iteration 2 validation
+Source 3653f4b51d461ab3d4e4fc73ff62ec452499aab7; CI 46231261366 browser test and artifact upload steps passed, artifact 15297982253. Tests confirm fixed close control, accessible label and 44px touch target across all three themes. Preview ZIP downloaded and archived. Artifact service reports SHA256 d174d9072610d35213539645ef11bf9259572a8b159f32fadbc0bbf310403aa5; independent digest/visual inspection not performed in this checkpoint. No Fusion layout or production changes. Awaiting owner review.
