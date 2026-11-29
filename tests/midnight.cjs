@@ -30,6 +30,23 @@ const {chromium}=require('./playwright.cjs');
  await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await page.locator('.dxVariant.filled').count(),1);
  await page.locator('#rebirthTab').click();await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('40');
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow');
+
+ // Verify that the fireworks layer actually changes rendered pixels, not just computed CSS.
+ const hero=page.locator('#rebirthView .hero');
+ const layers=await hero.evaluate(e=>getComputedStyle(e,'::after').backgroundImage);
+ assert.match(layers,/data:image\/svg\+xml;base64,/,'fireworks asset missing from computed decoration');
+ const withFire=(await hero.screenshot()).toString('base64');
+ const override=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #rebirthView .hero::after {background-size:52px 29px,0px 0px!important;}'});
+ const withoutFire=(await hero.screenshot()).toString('base64');
+ await override.evaluate(e=>e.remove());
+ const difference=await page.evaluate(async ({withFire,withoutFire})=>{
+   async function pixels(b64){const im=new Image();im.src='data:image/png;base64,'+b64;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);return {data:ctx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};}
+   const a=await pixels(withFire),b=await pixels(withoutFire);let n=0,bright=0;
+   for(let y=10;y<a.h-10;y++)for(let x=Math.floor(a.w*.5);x<a.w-10;x++){const i=(y*a.w+x)*4;const d=Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]);if(d>35){n++;if(Math.max(a.data[i],a.data[i+1],a.data[i+2])>150)bright++;}}
+   return {n,bright};
+ },{withFire,withoutFire});
+ assert.ok(difference.n>150&&difference.bright>30,'fireworks not visibly rendered: '+JSON.stringify(difference));
+ console.log('Cycle card fireworks pixel check:',difference);
  await page.screenshot({path:path.join(root,'midnight-preview/rebirth-rb40.png'),fullPage:true});
  assert.deepEqual(errors,[]);console.log('Phase 2a browser checks passed.');
  }finally{await browser.close()}
