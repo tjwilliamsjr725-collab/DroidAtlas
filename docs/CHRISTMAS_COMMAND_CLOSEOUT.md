@@ -1,0 +1,55 @@
+# Christmas Command — Phase 6 closeout record
+
+2026-11-28 EST. Production merge c3d67fac94af048d5d17f37d9be485f06b047c2e; prior production rollback 210495249341d1e2d3f98b10fd37e4519e974609. Owner confirmed two independent users successfully tested live production. AAR and approved SOP/retention policy recorded on this branch.
+
+Approved archive: Library /Project VDAX/Approved Releases/Christmas Command/ (HTML, ZIP, approval record). Raw-byte retrieval succeeded during the audit. Preserve all production assets, tests, user data, visual references and evidence, including SnowCorner v8 and RC2 as regression evidence. No production or branch deletion authorized.
+
+## Disposal status: BLOCKED
+Owner explicitly approved the following 45 Library files (188,843,745 bytes) for disposal. All 45 deletion operations returned project_library_mutation_unsupported; no files were deleted. Re-inventory confirmed all 45 remain. No storage reclaimed. Closeout remains open pending manual disposal or explicitly approved exception. Do not use these superseded builds for development.
+
+## Approved disposal inventory
+- `/Project VDAX/DroidAtlas_Christmas_Command_APPROVAL(1).txt` (1262 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_APPROVAL.txt` (1262 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_APPROVED_2026-11-28.html` (8363537 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_APPROVED_2026-11-28.zip` (5825214 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Release_Candidate_3.zip` (5825214 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Release_Candidate.zip` (2183506 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_3_Final_Test.zip` (2184605 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2c_Droidex_Final.zip` (2186906 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2c_Gilded_Droidex_Preview.zip` (2184772 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2c_Droidex_Preview.zip` (2183573 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Final_Preview.zip` (2172781 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Lights_Fixed.zip` (2172074 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Preview.zip` (2123678 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Preview.html` (3392744 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Preview(1).html` (3392744 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Recipe_Cards_Preview.html` (3318855 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Title_NoLegacyRail_v18.zip` (6447463 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Title_Only_Tree_Lights_v17.zip` (6448135 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_ChalkSketch_v15.zip` (6448116 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Chalkboard_Fixes_v14.zip` (6531728 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_ChalkTray_v13.zip` (6498148 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Title_Bulbs_v12.zip` (6143406 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Title_Frame_v11.zip` (6143022 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Title_Chalkboard_v10.zip` (6090325 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Title_WoodFrame_v9.zip` (5758161 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Title_WoodFrame_v8.zip` (5756071 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Workshop_Decor_Placement_v7.zip` (5704596 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_North_Pole_Assembly_Bold_v6.zip` (5794625 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Workshop_Texture_v5_Visible.zip` (5704425 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Workshop_Texture_v4.zip` (5698002 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_HalfStripTrail_v3.zip` (5690307 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_LongSlowChase_v2.zip` (5689380 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2b_Fusion_Multicolor_Chase_v1.zip` (5689276 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_RBP_SnowCorner_v7.zip` (5685327 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_RBP_EaveGlow_v6.zip` (5667587 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_RBP_Frost_LightReflections_v5.zip` (5667044 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_RBP_Frost_FullGlass_v4.zip` (5666521 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_RBP_Frost_Real_Texture_v2.zip` (3609285 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_RBP_Frost_Approved_Preview.zip` (2810824 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phase_2a_RBP_Preview.zip` (2049862 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_PP2_Phone_Preview.zip` (1872348 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_PP1_Phone_Preview.zip` (1520713 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Review_v2.zip` (1518802 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phone_Preview.zip` (1513630 bytes)
+- `/Project VDAX/DroidAtlas_Christmas_Command_Phone_Preview_v1.zip` (1513889 bytes)
