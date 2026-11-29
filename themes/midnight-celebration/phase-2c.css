@@ -125,11 +125,11 @@ html[data-da-theme="midnight-celebration"] #droidexView .dxVariant:not(.filled):
   box-shadow:inset 0 1px 0 #b4c4d125,0 0 4px #b8d5f01e;
 }
 
-/* Phase 2c filter artwork: continuous high-rise suite behind the locked controls. */
+/* Phase 2c filter artwork: gala reception hall behind the locked controls. */
 html[data-da-theme="midnight-celebration"] #droidexView .dxTools:has(.da-dx-filter-row){
   background:
     linear-gradient(90deg,#08101dcc 0%,#08101d66 46%,#08101d12 64%,#08101d08 100%),
-    url("MIDNIGHT_DX_OFFICE") center center/cover no-repeat!important;
+    url("MIDNIGHT_DX_GALA") center center/cover no-repeat!important;
 }
 html[data-da-theme="midnight-celebration"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}
 html[data-da-theme="midnight-celebration"] #droidexView .dxTools #dxSearch{

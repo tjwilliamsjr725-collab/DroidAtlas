@@ -337,3 +337,7 @@ Owner requested full-card scene extending behind search, labels, dropdowns and M
 
 ## Continuous office scene focused validation — 2026-11-29 EST
 Source 6b4459e30a4d62fc93e0549f221af99145a3a977; focused CI 46312481990 job 141501821125 passed, artifact 15330257653, independently verified SHA256 aeec55df96423587f9c6f069ae1ae6111e6a8c781733fd20761ebaef2d980e3f. Actual 365x202 Midnight screenshot inspected: full continuous scene, skyline and fireworks visible through translucent search/dropdowns, readable labels and Missing only, no dashed placeholder. Geometry unchanged across all themes. Focused regression passed; full gate pending owner visual decision. Archive ZIP libfile_348b4efcc774819182303234c3d31ffa, screenshot libfile_569c8372bed08191aa45f2bd1959db02. No production changes.
+
+
+## Midnight gala reception refinement — 2026-11-29 EST
+Owner rejected high-rise office as not conveying gala and approved reception-hall mockup background only, explicitly directing all other cards remain alone. Approved mockup libfile_8f05093f32e081919e5a3732ae60158e; clean text-free recreated background libfile_1db8e52a5e6c8191b503d2cf98f439b4. 729x406 WebP SHA256 b1b41098c38e3fd4b211773cf1e956d831e1469f0f169d5f4d015bc7918f5687. Replace only Midnight filter background asset; retain existing translucency and layout; no changes to hero, droid cards, other themes or production. Previous office assets retained for rollback. Transfer libfile_04ba684f49dc8191ae52961d5ed4a77b for sanitation review. Focused validation and screenshot pending.
