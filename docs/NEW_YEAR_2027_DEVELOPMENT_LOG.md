@@ -132,3 +132,6 @@ CI run 46222732954 browser tests and independent fireworks/ball pixel checks pas
 
 ## Phase 2a iteration 8 — 2026-11-28 23:01 EST
 Owner requested dimensional depth and a post for countdown ball instead of unsupported floating sphere. Source commit 07d74c118a2c0094ba22d84a14d6ebcbdfe2bb29 replaces only countdown-ball art with projected spherical triangular facets, directional highlights and shading, metallic vertical drop pole and small base. Art canvas extended to 57 x 89 CSS px; same placement anchor. Iteration 6 fireworks, accepted frame, ribbon, data and UI unchanged. Test commit 306a06f998e9c8e73fe5e848a428d3a09c0c5ade preserves independent fireworks check at revised asset size. CI run 46222972107 pending. Deliver actual browser screenshot inline after validation; no further approval or production change.
+
+### Iteration 8 validation
+CI run 46222972107 passed functional and independent fireworks/ball pixel checks. Artifact 15294233558 downloaded and SHA256 verified ea865a3a9004476fec17bb9815c32d06b3b62a061a3370f90bf9e2a7d33b9de8. Actual RB40 screenshot inspected: dimensional faceted sphere and pole visibly render; lower pole/base hidden behind requirements badge. Frame, fireworks, ribbon and other UI unchanged. ZIP and screenshot archived; screenshot delivered inline for owner review. No production changes.
