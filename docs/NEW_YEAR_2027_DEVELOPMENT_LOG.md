@@ -1,0 +1,23 @@
+# DroidAtlas New Year 2027 — development log
+
+## Phase 0 — preparation
+Opened 2026-11-28 EST, owner authorized. 
+Development branch: feature/new-year-theme-2027
+Production baseline: c3d67fac94af048d5d17f37d9be485f06b047c2e (approved Christmas Command release)
+Previous rollback reference: 210495249341d1e2d3f98b10fd37e4519e974609
+Governing SOP: docs/THEME_DEVELOPMENT_SOP.md (approved v1.1; documentation branch source commit 4fee771f23c0cb939e64ed843d449977f234035e).
+Christmas closeout: owner-approved deferred manual disposal exception recorded in docs/CHRISTMAS_COMMAND_CLOSEOUT.md on docs/theme-sop-v1.1 at 6b6e93a43514d5601c0a5a295d8c849e3a95fa7e. Do not use any superseded Library previews as source. Approved release archive remains retained.
+
+## Requirements baseline
+- Add a separate New Year's 2027 theme; working name only, final name TBD.
+- Preserve existing themes, production game data, navigation, exact-variant historical acquisition tracking, storage keys and preferences.
+- Scope: Rebirth Planner, Fusion Recipes, Droidex, global environmental effects; no core changes unless separately approved.
+- Theme selection follows established app mechanism.
+- Commit every completed iteration before preview, preserve approved visual references, test against them and lock approved sections.
+- Reuse existing animation and asset infrastructure where suitable without altering existing theme behavior.
+- No public deployment without final owner approval and verified tests.
+- Follow retention and sanitation rules; explicit yes/no gates and documented deviations.
+- Palette, materials, motif, effects, visual identity and final theme name are not approved yet; Phase 1 concept work will establish them.
+
+## Status and handoff
+Phase 0 preparation complete pending owner approval to proceed to Phase 1. No theme implementation or production modifications. No approved New Year section references yet. On resume, verify branch HEAD and production baseline, read this log and SOP before proceeding. Next action: ask owner "Do you approve moving into Phase 1 — concept development?".
