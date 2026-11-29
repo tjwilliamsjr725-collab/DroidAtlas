@@ -1,0 +1,31 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const root=path.join(__dirname,'..'), dir=path.join(root,'themes/midnight-celebration');
+const input=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const hash=crypto.createHash('sha1').update('blob '+Buffer.byteLength(input)+'\0').update(input).digest('hex');
+assert.equal(hash,'bb19b9b6a0956e3c5410d96a171dc7ee99fd5984','Phase 2a must build from exact approved production source');
+const core=s=>[...s.matchAll(/<script(?: id="game-data" type="application\/json")?>[\s\S]*?<\/script>/g)].map(m=>m[0]);
+const seasonal=s=>[...s.matchAll(/<(style|script) id="da-(?!theme-engine|midnight)[^"]+"[^>]*>[\s\S]*?<\/\1>/g)].map(m=>m[0]);
+let app=input;
+function replace(old,next){assert.equal(app.split(old).length,2,'Unique anchor: '+old.slice(0,90));app=app.replace(old,()=>next)}
+const url=s=>'data:image/svg+xml;base64,'+Buffer.from(s).toString('base64');
+function burst(x,y,r,color){
+ let lines='';for(let j=0;j<32;j++){let a=j*Math.PI/16,len=r*(.68+.28*Math.sin(j*4.17)**2),near=len*.20;
+ lines+='<path d="M'+(x+near*Math.cos(a)).toFixed(1)+' '+(y+near*Math.sin(a)).toFixed(1)+' L'+(x+len*Math.cos(a)).toFixed(1)+' '+(y+len*Math.sin(a)).toFixed(1)+'" stroke="'+color+'" stroke-width="'+(j%5===0?1.3:.55)+'" opacity="'+(.45+.4*Math.sin(j*2.3)**2).toFixed(2)+'"/>';}
+ return lines+'<circle cx="'+x+'" cy="'+y+'" r="2" fill="#fff1cb"/>';
+}
+const wrap=(w,h,body)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+body+'</svg>';
+let skyline='';for(let i=0;i<19;i++){let h=9+(i*17%31),x=i*16;skyline+='<rect x="'+x+'" y="'+(94-h)+'" width="12" height="'+h+'" fill="#080e1a" stroke="#d4af37" stroke-width=".45"/>';for(let y=97-h;y<91;y+=6)skyline+='<path d="M'+(x+3)+' '+y+'h2m3 0h2" stroke="#f4ce75" opacity=".7"/>';}
+const sky=wrap(300,96,burst(155,19,37,'#a388e8')+burst(245,22,42,'#e7bd66')+burst(91,12,25,'#719ce8')+skyline+'<path d="M0 94H300" stroke="#d4af37" stroke-width="1"/>');
+const bursts=wrap(170,120,burst(86,55,45,'#c5a25e')+burst(128,77,31,'#a17fd8'));
+const streamer=wrap(90,42,'<defs><linearGradient id="g"><stop stop-color="#7a4a12"/><stop offset=".45" stop-color="#fff0cb"/><stop offset=".7" stop-color="#c69539"/><stop offset="1" stop-color="#69400b"/></linearGradient></defs><path d="M7 34 Q21 4 36 25T65 15T84 4" stroke="url(#g)" stroke-width="5" fill="none"/><path d="M16 10l5 2-2 5-5-2zm36 22 4-2 2 4-4 2zm22-5 5-1 1 5-5 1z" fill="#d4af37"/>');
+let css=fs.readFileSync(path.join(dir,'phase-2a.css'),'utf8').replace('MIDNIGHT_SKY',url(sky)).replace('MIDNIGHT_BURSTS',url(bursts)).replace('MIDNIGHT_STREAMER',url(streamer));
+replace('</head>','<style id="da-midnight-phase-2a">\n'+css+'\n</style>\n</head>');
+replace('<option value="default">Default</option>','<option value="default">Default</option><option value="midnight-celebration">Midnight Celebration</option>');
+replace("if(id!=='christmas-command')id='default';","if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';");
+// Preview only: start in Midnight when no saved choice exists. Existing saved choice wins.
+replace("let saved='christmas-command';","let saved='midnight-celebration';");
+assert.deepEqual(core(app),core(input),'Production scripts and game data unchanged');
+assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchanged');
+const out=path.join(root,'midnight-preview');fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(path.join(out,'index.html'),app);
+console.log('Phase 2a preview built: exact base, core and Christmas tags preserved.');

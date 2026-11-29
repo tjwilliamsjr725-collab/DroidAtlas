@@ -1,0 +1,25 @@
+name: Midnight Celebration Phase 2a preview
+on:
+  push:
+    branches: [feature/new-year-theme-2027]
+    paths: ['themes/midnight-celebration/**', 'tools/build-midnight-preview.cjs', 'tests/midnight.cjs', '.github/workflows/midnight-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/build-midnight-preview.cjs
+      - run: npm install
+      - run: npx playwright install --with-deps chrome
+      - run: node tests/midnight.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: midnight-phase-2a-preview
+          path: midnight-preview/
+          if-no-files-found: error
