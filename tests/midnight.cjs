@@ -249,6 +249,10 @@ const {chromium}=require('./playwright.cjs');
    assert.equal(await page.locator('.da-dx-legacy-filters:visible').count(),0);
 assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
+   const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e,'::after');return {image:c.backgroundImage,pointer:c.pointerEvents,border:c.borderStyle}});
+   if(theme==='midnight-celebration'){assert.match(filterArt.image,/data:image\/webp;base64,/,'Approved office artwork missing');assert.equal(filterArt.pointer,'none');assert.equal(filterArt.border,'none');}
+   else assert.doesNotMatch(filterArt.image,/data:image\/webp;base64,/,'Office art leaked into '+theme);
+
    if(theme==='midnight-celebration'){
       assert.notEqual(dxStyle,baseStyle);
       assert.equal((dxStyle.match(/data:image\/webp;base64,/g)||[]).length,2);

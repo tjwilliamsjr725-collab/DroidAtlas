@@ -38,6 +38,9 @@ for(const [name,sha] of Object.entries(dxHeroAssets)){
  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),sha,'Droidex hero artwork integrity '+name);
  droidexCss=droidexCss.replace('MIDNIGHT_DX_'+name.toUpperCase(),'data:image/webp;base64,'+bytes.toString('base64'));
 }
+const office=fs.readFileSync(path.join(dir,'droidex-filter-office.webp'));
+assert.equal(crypto.createHash('sha256').update(office).digest('hex'),'280a127579883d1435219173644895436e8b948b187d73e17517b34eca33f5e6','Droidex filter approved office artwork integrity');
+droidexCss=droidexCss.replace('MIDNIGHT_DX_OFFICE','data:image/webp;base64,'+office.toString('base64'));
 replace('</head>','<style id="da-midnight-phase-2c">\n'+droidexCss+'\n</style>\n</head>');
 replace('<option value="default">Default</option>','<option value="default">Default</option><option value="midnight-celebration">Midnight Celebration</option>');
 replace("if(id!=='christmas-command')id='default';","if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';");
