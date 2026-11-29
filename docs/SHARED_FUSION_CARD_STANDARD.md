@@ -1,6 +1,6 @@
 # Shared Fusion card standard — proposed v1.0
 
-Status: proposed for owner review, 2026-11-29 01:25 EST. Applies to Default, Christmas Command, Midnight Celebration and future themes. Based on functional shared Fusion layout iteration 1 (source 2c8931c9057443eefcd124f517bd08afde15fa94, archive libfile_436dce8cdf3c8191ab5a48b9d7bae225). Inspected archived index.html: 28 recipe cards, exactly three ingredients each; longest ingredient Senate Hovercam, longest result Quad Sentry. No layout implementation in this documentation checkpoint.
+Status: approved for implementation by owner, 2026-11-29 01:27 EST; final visual lock pending. Applies to Default, Christmas Command, Midnight Celebration and future themes. Based on functional shared Fusion layout iteration 1 (source 2c8931c9057443eefcd124f517bd08afde15fa94, archive libfile_436dce8cdf3c8191ab5a48b9d7bae225). Inspected archived index.html: 28 recipe cards, exactly three ingredients each; longest ingredient Senate Hovercam, longest result Quad Sentry. No layout implementation in this documentation checkpoint.
 
 ## Shared structure
 - Header: result name left, rarity badge right; reserve width for longest actual names and rarity. Remove repeated FUSION RECIPE subtitle. No repeated verification label; use locked aggregate indicator and Information tab.

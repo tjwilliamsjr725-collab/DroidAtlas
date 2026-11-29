@@ -13,5 +13,12 @@
    }
    row.classList.add('da-ingredient-row');
    row.setAttribute('role','group');row.setAttribute('aria-label','Combine these ingredients');
+   card.querySelector('.fusionArrow')?.remove();
+   const body=document.createElement('div');body.className='da-recipe-body';
+   const slot=document.createElement('div');slot.className='da-recipe-art';slot.setAttribute('aria-hidden','true');
+   const chalk=card.querySelector(':scope > .da-fusion-chalk');
+   if(chalk)slot.append(chalk);
+   row.before(body);body.append(row,slot);
+   card.classList.add('da-standard-recipe');
  }
 })();

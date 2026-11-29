@@ -71,7 +71,11 @@ const {chromium}=require('./playwright.cjs');
  const fusionCards=await cards.allTextContents();
  assert.equal(fusionCards.length,28);
  const ingredients=await cards.evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)));
- assert.ok(ingredients.every(row=>row.length>0));
+ assert.ok(ingredients.every(row=>row.length===3));
+ const baseline=await browser.newPage();await baseline.goto(pathToFileURL(path.join(root,'index.html')).href);
+ const recipeSnapshot=p=>p.locator('#fusionView .fusionCard').evaluateAll(es=>es.map(e=>[e.querySelector('.fusionResult').textContent,e.querySelector('.rarity').textContent,...[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)]));
+ assert.deepEqual(await recipeSnapshot(page),await recipeSnapshot(baseline),'Original recipe data/order preserved');await baseline.close();
+ assert.equal(await cards.locator('.fusionArrow').count(),0);
  const checkChips=async()=>{
    assert.deepEqual(await cards.evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.ingredient')].map(n=>n.textContent))),ingredients);
    const rows=await cards.evaluateAll(es=>es.map(e=>{
@@ -91,29 +95,29 @@ const {chromium}=require('./playwright.cjs');
  const cardGeometry=()=>cards.evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [r.width,r.height]}));
  const midnightCards=await cardGeometry();
  await page.waitForFunction(()=>[...document.querySelectorAll('#fusionView .fusionCard')].every(c=>c.dataset.mcRecipeArt));
- const checkFit=()=>cards.evaluateAll(es=>es.map((card,i)=>{
- const r=card.getBoundingClientRect(),v=k=>parseFloat(card.style.getPropertyValue('--mc-recipe-'+k))||0;
- const x=v('x'),y=v('y'),w=v('w'),h=v('h'),name=card.dataset.mcRecipeArt;
- let collisions=0;
- if(w&&h)for(const e of card.querySelectorAll('.fusionResult,.rarity,.fusionArrow,.fusionStatus,.ingredient')){
- let rects=[e.getBoundingClientRect()];
- if(e.matches('.fusionArrow,.fusionStatus')){const range=document.createRange();range.selectNodeContents(e);rects=[...range.getClientRects()];}
- for(const b of rects){const extra=0;if(b.width&&b.height&&x<b.right-r.left+extra&&x+w>b.left-r.left&&y<b.bottom-r.top&&y+h>b.top-r.top)collisions++;}
- }
- return {name,w,h,x,y,width:r.width,height:r.height,collisions,expected:['popper','glasses','sparkler'][i%3]};
+ const validateLayout=async(width,theme,uniform=true)=>{
+ await page.setViewportSize({width,height:852});await page.waitForTimeout(100);
+ const layout=await cards.evaluateAll(es=>es.map((card,i)=>{
+   const bounds=e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom}};
+   const r=bounds(card),header=bounds(card.querySelector('.fusionTop')),row=bounds(card.querySelector('.da-ingredient-row')),art=bounds(card.querySelector('.da-recipe-art'));
+   const chips=[...card.querySelectorAll('.ingredient')].map(e=>({r:bounds(e),overflow:e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1}));
+   const img=card.querySelector('.da-recipe-art img'),chalk=card.querySelector('.da-recipe-art .da-fusion-chalk');
+   return {r,header,row,art,chips,img:bounds(img),chalk:chalk?bounds(chalk):null,motif:img.dataset.motif,expected:['popper','glasses','sparkler'][i%3]};
  }));
- const validateFit=async(width)=>{
- await page.setViewportSize({width,height:852});await page.waitForTimeout(120);
- const fit=await checkFit();assert.ok(fit.some(f=>f.name==='popper'),'Popper not visible at '+width);
- assert.ok(fit.every(f=>!f.collisions&&(!f.w||(f.name===f.expected&&f.x>=0&&f.y>=0&&f.x+f.w<=f.width&&f.y+f.h<=f.height))),'Recipe art collision '+width+' '+JSON.stringify(fit.filter(f=>f.collisions)));
- console.log('Recipe art fit',width,fit.map(f=>f.name+':'+f.w).join(','));
- return fit;
+ assert.equal(layout.length,28);
+ assert.ok(layout.every(a=>a.chips.length===3&&a.chips.every(c=>!c.overflow&&c.r.right<=a.row.right+1&&c.r.x>=a.row.x-1)&&a.row.right<=a.art.x+1&&a.header.bottom<=a.row.y+1&&a.row.bottom<=a.r.bottom+1),'Shared content overflow '+theme+' '+width);
+ if(uniform)assert.ok(layout.every(a=>Math.abs(a.r.h-layout[0].r.h)<1),'Unequal heights '+theme+' '+width+' '+layout.map(a=>a.r.h));
+ assert.ok(layout.every(a=>a.chips.every(c=>Math.abs(c.r.w-a.row.w)<1)),'Unequal ingredient width');
+ if(theme==='midnight-celebration')assert.ok(layout.every(a=>a.motif===a.expected&&a.img.w>0&&a.img.h>0&&a.img.right<=a.art.right+1&&a.img.bottom<=a.art.bottom+1),'Midnight asset slot');
+ if(theme==='christmas-command')assert.ok(layout.every(a=>a.chalk&&a.chalk.w>0&&a.chalk.right<=a.art.right+1&&a.chalk.bottom<=a.art.bottom+1),'Christmas chalk slot');
+ if(theme==='default')assert.ok(layout.every(a=>a.img.w===0&&(!a.chalk||a.chalk.w===0)),'Default artwork isolation');
+ console.log('Standard recipe layout',theme,width,layout[0].r.h);
  };
- await validateFit(360);await validateFit(430);const mobileFit=await validateFit(393);
- assert.ok(mobileFit.some(f=>f.name==='glasses')&&mobileFit.some(f=>f.name==='sparkler'),'All three decorations visible at 393px');
- const artCard=cards.nth(mobileFit.findIndex(f=>f.name==='popper'));
+ for(const width of [320,360,393,430,1024])await validateLayout(width,'midnight-celebration');
+ await validateLayout(393,'midnight-celebration');
+ const artCard=cards.first();
  const withRecipeArt=(await artCard.screenshot()).toString('base64');
- const hideRecipeArt=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{background-image:none!important;}'});
+ const hideRecipeArt=await page.addStyleTag({content:'#fusionView .da-recipe-art img{visibility:hidden!important;}'});
  const withoutRecipeArt=(await artCard.screenshot()).toString('base64');await hideRecipeArt.evaluate(e=>e.remove());
  assert.notEqual(withRecipeArt,withoutRecipeArt,'Recipe art did not change rendered pixels');
  const cardFrames=await cards.evaluateAll(es=>es.map(e=>getComputedStyle(e,'::after').borderImageSource));
@@ -159,6 +163,11 @@ const {chromium}=require('./playwright.cjs');
  // Shared transparency exception: all three themes, live status navigation, sources and unknown values.
  for(const theme of ['default','christmas-command','midnight-celebration']){
    await choose(theme);await page.locator('#fusionTab').click();await checkChips();
+   for(const width of [320,360,393,430,1024])await validateLayout(width,theme);
+   await validateLayout(393,theme);
+   const large=await page.addStyleTag({content:'#fusionView .da-standard-recipe .ingredient{font-size:26px!important} #fusionView .da-standard-recipe .fusionResult{font-size:32px!important}'});
+   await validateLayout(393,theme,false);await large.evaluate(e=>e.remove());
+   await validateLayout(393,theme);
    await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(root,'midnight-preview/fusion-compact-'+theme+'.png')});
    assert.equal(await cards.locator('.fusionStatus').count(),0);
    await intro.locator('.da-verify-chip').click();assert.ok(await page.locator('#da-info-panel-verification').isVisible());
