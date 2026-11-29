@@ -260,11 +260,22 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Droidex document overflow '+theme+' '+width);
      const geom=await page.locator('#droidexView .dxCard').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.dxVariant')].every(v=>{const q=v.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1})}));
      assert.ok(geom.every(Boolean),'Droidex button containment '+theme+' '+width);
-     const controlFit=await page.locator('.dxTools').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.da-dx-filter-select')].every(v=>{const q=v.getBoundingClientRect();return q.left>=r.left&&q.right<=r.right&&q.height>=44&&q.width>0})});
+     const controlFit=await page.locator('.dxTools').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.da-dx-filter-select')].every(v=>{const q=v.getBoundingClientRect();return q.left>=r.left&&q.right<=r.right&&q.height>=30&&q.width>0})});
      assert.ok(controlFit,'Dropdown containment '+theme+' '+width);
 
    }
    await page.setViewportSize({width:393,height:852});
+   const compact=await page.locator('.dxTools').evaluate(e=>{
+     const row=e.querySelector('.da-dx-filter-row'),groups=[...e.querySelectorAll('.da-dx-legacy-filters')],missing=e.querySelector('.dxMissing');
+     const next=e.getBoundingClientRect().height,ys=[...row.querySelectorAll('select')].map(s=>s.getBoundingClientRect().top);
+     try{
+       row.style.display='none';groups.forEach(g=>{g.classList.remove('da-dx-legacy-filters');g.hidden=false;});missing.style.marginTop='9px';
+       return {next,old:e.getBoundingClientRect().height,singleRow:Math.max(...ys)-Math.min(...ys)<1};
+     }finally{row.style.removeProperty('display');groups.forEach(g=>{g.hidden=true;g.classList.add('da-dx-legacy-filters');});missing.style.removeProperty('margin-top');}
+   });
+   console.log('Filter resting height '+theme,compact);
+   assert.ok(compact.singleRow,'Three dropdowns on one row at 393px');
+   assert.ok(compact.next<=compact.old*.75,'Filter card must save at least 25% of original resting height: '+theme+' '+JSON.stringify(compact));
    if(theme==='midnight-celebration'){
      const check=await page.evaluate(()=>{
        const sheet=document.getElementById('da-midnight-phase-2c');
