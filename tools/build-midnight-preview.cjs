@@ -22,7 +22,7 @@ const clockwork=fs.readFileSync(path.join(dir,'fusion-clockwork.webp'));
 assert.equal(crypto.createHash('sha256').update(clockwork).digest('hex'),'2b384509075668c56fc3ecf1ae22caafc51e9ef7d30207c10f63acf3325d51b3','Approved render extract integrity');
 const fusionFrame=fs.readFileSync(path.join(dir,'fusion-hero-frame.webp'));
 assert.equal(crypto.createHash('sha256').update(fusionFrame).digest('hex'),'41769fd1f738595ec84c2822c90a1dbce35fd96a7fe246385571376d0a89e0ef','Approved Fusion frame extract integrity');
-let css=fs.readFileSync(path.join(dir,'phase-2a.css'),'utf8').replace('MIDNIGHT_SKY',url(sky)).replace('MIDNIGHT_BURSTS',url(bursts)).replace('MIDNIGHT_STREAMER',url(streamer)).replace('MIDNIGHT_FUSION_CLOCKWORK','data:image/webp;base64,'+clockwork.toString('base64')).replace('MIDNIGHT_FUSION_FRAME','data:image/webp;base64,'+fusionFrame.toString('base64'));
+let css=fs.readFileSync(path.join(dir,'phase-2a.css'),'utf8').replace('MIDNIGHT_SKY',url(sky)).replace('MIDNIGHT_BURSTS',url(bursts)).replace('MIDNIGHT_STREAMER',url(streamer)).replace('MIDNIGHT_FUSION_CLOCKWORK','data:image/webp;base64,'+clockwork.toString('base64')).replaceAll('MIDNIGHT_FUSION_FRAME','data:image/webp;base64,'+fusionFrame.toString('base64'));
 replace('</head>','<style id="da-midnight-phase-2a">\n'+css+'\n</style>\n</head>');
 replace('<option value="default">Default</option>','<option value="default">Default</option><option value="midnight-celebration">Midnight Celebration</option>');
 replace("if(id!=='christmas-command')id='default';","if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';");

@@ -197,3 +197,18 @@ html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro>*{position:r
 html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro .fusionTitle{color:#f5f8ff!important;text-shadow:0 2px 4px #000c}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro .fusionCount{color:#55c9ed!important;text-shadow:0 1px 3px #000c}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro p{color:#d5dfe9!important;text-shadow:0 1px 3px #000,0 0 5px #071323}
+
+/* Phase 2b iteration 5: recipe frame baseline only; Fusion hero and RBP locked. */
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid transparent!important;border-radius:0!important;
+ clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{
+ content:"";display:block!important;position:absolute;inset:-1px!important;width:auto!important;height:auto!important;
+ transform:none!important;border-radius:0!important;
+ border:24px solid transparent!important;
+ border-image:url("MIDNIGHT_FUSION_FRAME") 48 / 24px / 0 stretch!important;
+ background:none!important;opacity:1;pointer-events:none;z-index:0;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard>*{position:relative;z-index:1}
