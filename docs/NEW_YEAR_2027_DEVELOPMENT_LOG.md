@@ -108,3 +108,6 @@ CI run 46221084692 succeeded at 5cd5321cdf3d88bbc312a1084de164f6f06e9c2a. Artifa
 
 ## Phase 2a iteration 4 — 2026-11-28 22:40 EST
 Owner confirmed iteration 3 fireworks absent on mobile. Preserved accepted frame and all other styles. Source commit 85c52e90005509256f5c6a0bcc535e9547c970d0 moves the same fireworks artwork to the visible ribbon decoration pseudo-element using explicit background properties and base64 SVG; prior absence's exact cause is not confirmed. Test commit e724b2030f298b90e01812ac7218a244980f5c43 adds a pixel-difference assertion comparing the cycle card with and without fireworks, requiring visible bright changed pixels. Use only CI run 46221521283 (includes visual assertion), not earlier run 46221505607, for preview delivery. Pending validation. Production unchanged.
+
+### Iteration 4 validation
+CI run 46221521283 browser test (including new fireworks pixel-difference assertion) passed. Artifact 15294356175 downloaded and SHA256 verified 27edc6168d89b26666c1a9fabcf4842819571edf4d2d76f886a12acff10a2bcd. Actual RB40 screenshot inspected: gold-purple fireworks visibly render inside the right side of the cycle card, original accepted frame intact, labels unobstructed; lower portions of bursts are masked by badges. ZIP and screenshot archived in Phase 2a Library. Pending owner visual feedback; no other card or production changes.
