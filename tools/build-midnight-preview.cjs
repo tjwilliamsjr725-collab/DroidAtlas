@@ -41,8 +41,8 @@ for(const [name,sha] of Object.entries(dxHeroAssets)){
 replace('</head>','<style id="da-midnight-phase-2c">\n'+droidexCss+'\n</style>\n</head>');
 replace('<option value="default">Default</option>','<option value="default">Default</option><option value="midnight-celebration">Midnight Celebration</option>');
 replace("if(id!=='christmas-command')id='default';","if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';");
-// Preview only: start in Midnight when no saved choice exists. Existing saved choice wins.
-replace("let saved='christmas-command';","let saved='midnight-celebration';");
+// Shared filter review: start in Default when no saved choice exists. Existing saved choice wins.
+replace("let saved='christmas-command';","let saved='default';");
 // Owner-approved shared Fusion copy exception; no recipe or script change.
 replace('<p>17 legacy recipes and 11 new community-reported recipes (game v1.40). Verify ingredients in-game before spending resources.</p>','');
 // Owner confirmed all 28 recipes in-game. Update only the visible shared status markup.
@@ -60,6 +60,10 @@ const fusionJs=fs.readFileSync(path.join(root,'src/shared-fusion-layout.js'),'ut
 replace('</head>','<style id="shared-fusion-layout-css">\n'+fusionCss+'\n</style>\n</head>');
 replace('</body>','<script id="shared-fusion-layout-js">\n'+fusionJs+'\n</script>\n</body>');
 replace('</body>','<script id="da-midnight-recipe-art">'+recipeFitter+'</script>\n</body>');
+const dxFilterCss=fs.readFileSync(path.join(root,'src/shared-droidex-filter.css'),'utf8');
+const dxFilterJs=fs.readFileSync(path.join(root,'src/shared-droidex-filter.js'),'utf8');
+replace('</head>','<style id="shared-droidex-filter-css">\n'+dxFilterCss+'\n</style>\n</head>');
+replace('</body>','<script id="shared-droidex-filter-js">\n'+dxFilterJs+'\n</script>\n</body>');
 assert.deepEqual(core(app),core(input),'Production scripts and game data unchanged');
 assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchanged');
 const out=path.join(root,'midnight-preview');fs.mkdirSync(out,{recursive:true});

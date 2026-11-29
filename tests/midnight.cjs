@@ -7,8 +7,9 @@ const {chromium}=require('./playwright.cjs');
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'midnight-preview/index.html')).href);
  const rootTheme=()=>page.locator('html').getAttribute('data-da-theme');
- assert.equal(await rootTheme(),'midnight-celebration');
+ assert.equal(await rootTheme(),'default');
  const choose=async(v)=>{await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(v);await page.locator('#closeInfo').click();};
+ await choose('midnight-celebration');
  await page.locator('#rebirthTab').click();await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('40');
  assert.match(await page.locator('#answer').innerText(),/DRFT-R/);assert.match(await page.locator('#answer').innerText(),/15Qa/);assert.deepEqual(await page.locator('#answer .card .droid').allTextContents(),['1. DRFT-R','2. Cyclens','3. KX']);
  const snapshot=()=>page.locator('#rebirthView').innerText();
@@ -214,7 +215,25 @@ const {chromium}=require('./playwright.cjs');
  await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1223);
  const baseStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
  for(const theme of ['default','christmas-command','midnight-celebration']){
-   await choose(theme);assert.deepEqual(await roster(),dxBaseline);assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
+   await choose(theme);assert.deepEqual(await roster(),dxBaseline);
+   const filterOptions={class:['All','Worker','Astromech','Battle','Protocol'],rarity:['All','Common','Rare','Epic','Legendary','Mythic'],type:['All','Standard','Fusion','Iconic']};
+   for(const [key,values] of Object.entries(filterOptions)){
+     const control=page.getByLabel(key[0].toUpperCase()+key.slice(1),{exact:true});
+     assert.equal(await control.count(),1);
+     assert.deepEqual(await control.locator('option').evaluateAll(es=>es.map(o=>o.value)),values);
+     for(const value of values){
+       await control.selectOption(value);const actual=await roster();
+       await page.locator('#dx'+key[0].toUpperCase()+key.slice(1)+'Filters [data-'+key+'="All"]').evaluate(b=>b.click());
+       await page.locator('#dx'+key[0].toUpperCase()+key.slice(1)+'Filters [data-'+key+'="'+value+'"]').evaluate(b=>b.click());
+       assert.deepEqual(await roster(),actual,'Filter equivalence '+theme+' '+key+' '+value);
+       assert.equal(await control.inputValue(),value);
+     }
+     await control.selectOption('All');assert.deepEqual(await roster(),dxBaseline);
+   }
+   const keyboard=page.locator('#da-dx-class');await keyboard.focus();await keyboard.press('Home');await keyboard.press('ArrowDown');assert.equal(await keyboard.inputValue(),'Worker');await keyboard.selectOption('All');
+   await page.locator('#dxSearch').fill('no-match-zzzz-000');assert.equal(await page.locator('.dxEmpty').count(),1);await page.locator('#dxSearch').fill('');
+   assert.equal(await page.locator('.da-dx-legacy-filters:visible').count(),0);
+assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
    if(theme==='midnight-celebration'){
       assert.notEqual(dxStyle,baseStyle);
@@ -227,6 +246,9 @@ const {chromium}=require('./playwright.cjs');
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Droidex document overflow '+theme+' '+width);
      const geom=await page.locator('#droidexView .dxCard').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.dxVariant')].every(v=>{const q=v.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1})}));
      assert.ok(geom.every(Boolean),'Droidex button containment '+theme+' '+width);
+     const controlFit=await page.locator('.dxTools').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.da-dx-filter-select')].every(v=>{const q=v.getBoundingClientRect();return q.left>=r.left&&q.right<=r.right&&q.height>=44&&q.width>0})});
+     assert.ok(controlFit,'Dropdown containment '+theme+' '+width);
+
    }
    await page.setViewportSize({width:393,height:852});
    if(theme==='midnight-celebration'){
@@ -254,15 +276,20 @@ const {chromium}=require('./playwright.cjs');
    await page.locator('#dxSearch').fill('Mouse');assert.equal(await mouse.count(),1);assert.ok((await page.locator('.dxName').allTextContents()).every(n=>n.toLowerCase().includes('mouse')),'Substring search results');
    assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
    assert.ok(await mouse.locator('.dxVariant[data-variant="Stellar"]').evaluate(e=>e.classList.contains('filled')));
-   await page.locator('#dxClassFilters [data-class="Worker"]').click();assert.equal(await mouse.count(),1);
-   await page.locator('#dxRarityFilters [data-rarity="Common"]').click();assert.equal(await mouse.count(),1);
-   await page.locator('#dxTypeFilters [data-type="Standard"]').click();assert.equal(await mouse.count(),1);
+   await page.locator('#da-dx-class').selectOption('Worker');assert.equal(await mouse.count(),1);
+   await page.locator('#da-dx-rarity').selectOption('Common');assert.equal(await mouse.count(),1);
+   await page.locator('#da-dx-type').selectOption('Standard');assert.equal(await mouse.count(),1);
    await page.locator('#dxMissingOnly').check();assert.equal(await mouse.count(),1);
    await page.locator('#dxMissingOnly').uncheck();
-   await page.locator('#dxClassFilters [data-class="All"]').click();await page.locator('#dxRarityFilters [data-rarity="All"]').click();await page.locator('#dxTypeFilters [data-type="All"]').click();
+   await page.locator('#da-dx-class').selectOption('All');await page.locator('#da-dx-rarity').selectOption('All');await page.locator('#da-dx-type').selectOption('All');
    await page.locator('#dxSearch').fill('');
    await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(100);
    await page.screenshot({path:path.join(root,'midnight-preview/droidex-'+theme+'.png')});
+   await page.locator('.dxTools').screenshot({path:path.join(root,'midnight-preview/droidex-filter-'+theme+'.png')});
+   const largeFilter=await page.addStyleTag({content:'#droidexView .da-dx-filter-row{font-size:22px!important}'});
+   assert.ok(await page.locator('.dxTools').evaluate(e=>[...e.querySelectorAll('.da-dx-filter-select')].every(x=>x.getBoundingClientRect().right<=e.getBoundingClientRect().right)),'Large text filter containment');
+   await largeFilter.evaluate(e=>e.remove());
+
     if(theme==='midnight-celebration'){
       await page.locator('.dxIntro').screenshot({path:path.join(root,'midnight-preview/droidex-hero-detail.png')});
       await mouse.screenshot({path:path.join(root,'midnight-preview/droidex-glass-case-detail.png')});
