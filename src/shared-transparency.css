@@ -1,0 +1,29 @@
+/* Shared information & verification UI. All themes use the same layout. */
+#info{box-sizing:border-box;max-height:min(86vh,740px);overflow:auto;padding:16px}
+#info .da-info-tabs{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:5px;margin:12px 0 16px}
+#info .da-info-tab{font:inherit;font-size:12px;font-weight:800;padding:9px 3px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);min-height:44px;line-height:1.2}
+#info .da-info-tab[aria-selected="true"]{border-color:#6ca7dd;background:#233c58;color:#fff}
+#info .da-info-panel[hidden]{display:none!important}
+#info .da-info-panel h4{font-size:15px;margin:14px 0 6px;color:var(--text)}
+#info .da-info-panel p{margin:7px 0 11px;font-size:13px;line-height:1.5}
+#info .da-info-panel select{width:100%;margin:8px 0}
+#info .da-info-panel a{color:#92ceff;overflow-wrap:anywhere}
+#info .da-info-panel details{margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
+#info .da-info-panel summary{cursor:pointer;font-size:13px;font-weight:750}
+#info .da-info-panel li{font-size:13px;line-height:1.6}
+#info .da-verify-section{border-top:1px solid var(--line);margin:14px 0;padding-top:4px;scroll-margin:12px}
+#info .da-verify-legend{display:flex;flex-wrap:wrap;gap:5px}
+.da-verify-chip{font:inherit;font-size:11px;font-weight:800;line-height:1.2;padding:4px 7px;border:1px solid currentColor;border-radius:999px;background:#0a1622;color:#e6edf4;white-space:nowrap;vertical-align:middle}
+button.da-verify-chip{cursor:pointer;min-height:24px}
+.da-verify-chip.is-verified,.da-verify-callout.is-verified{color:#8cebb9;background:#112f25}
+.da-verify-chip.is-pending{color:#ffda88;background:#392a15}
+.da-verify-chip.is-unresolved,.da-verify-callout.is-unresolved{color:#ffca85;background:#462b17}
+.da-verify-callout{font-size:13px;font-weight:800;border-radius:8px;padding:9px;margin:8px 0}
+.da-verify-selected{font-size:13px;padding:9px;margin:10px 0;border:1px solid var(--line);border-radius:8px}
+#info .da-verify-rows{max-height:230px;overflow:auto;overscroll-behavior:contain}
+#info .da-verify-row summary{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+#info .da-row-status{font-size:11px;color:var(--muted)}
+#info #closeInfo{margin-top:12px}
+#fusionView .fusionCount .da-verify-chip,#droidexView .dxSummary .da-verify-chip{padding:2px 6px;min-height:20px;font-size:11px;position:relative;z-index:3}
+#rebirthView .status .da-verify-chip{min-height:26px}
+button.da-verify-chip:focus-visible,#info .da-info-tab:focus-visible{outline:2px solid #d7e9ff;outline-offset:2px}

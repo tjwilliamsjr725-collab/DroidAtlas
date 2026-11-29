@@ -40,7 +40,12 @@ replace('<p>17 legacy recipes and 11 new community-reported recipes (game v1.40)
 // Owner confirmed all 28 recipes in-game. Update only the visible shared status markup.
 const recipeStatus=/<div class="fusionStatus">(Verified · In Game \(legacy\)|Community reported · v1\.40)<\/div>/g;
 assert.equal([...app.matchAll(recipeStatus)].length,28,'Expected 28 original recipe statuses');
-app=app.replace(recipeStatus,'<div class="fusionStatus">In-game verified</div>');
+app=app.replace(recipeStatus,'');
+// Approved shared UX exception; add separate theme-independent assets, leave original data/scripts byte-identical.
+const sharedCss=fs.readFileSync(path.join(root,'src/shared-transparency.css'),'utf8');
+const sharedJs=fs.readFileSync(path.join(root,'src/shared-transparency.js'),'utf8');
+replace('</head>','<style id="shared-transparency-css">\n'+sharedCss+'\n</style>\n</head>');
+replace('</body>','<script id="shared-transparency-js">\n'+sharedJs+'\n</script>\n</body>');
 replace('</body>','<script id="da-midnight-recipe-art">'+recipeFitter+'</script>\n</body>');
 assert.deepEqual(core(app),core(input),'Production scripts and game data unchanged');
 assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchanged');
