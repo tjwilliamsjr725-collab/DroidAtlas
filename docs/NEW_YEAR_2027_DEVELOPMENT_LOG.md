@@ -126,3 +126,6 @@ CI run 46222238661 succeeded including fireworks pixel check. Artifact 152943932
 
 ## Phase 2a iteration 7 — 2026-11-28 22:57 EST
 Owner proposed and authorized adding a Times Square-like illuminated ball to the existing cycle card, retaining iteration 6 fireworks and accepted frame. Source commit b95045a001f4c6388aa7d30a963980621443e310 adds a small faceted gold/silver/violet crystal sphere as a separate foreground artwork layer behind functional text, with no layout or other style changes. Test commit 69dbf47637118d40f8a85e88b4c3c8d3c4a6dccc independently checks ball and fireworks rendered pixel changes. Use CI run 46222732954 including both checks. Actual screenshot for owner visual review after validation. No production changes or phase advancement.
+
+### Iteration 7 validation
+CI run 46222732954 browser tests and independent fireworks/ball pixel checks passed. Artifact 15294542894 downloaded, SHA256 verified c7132f97209d5421ad6903c2c7b2a712d66cb1f3fba1ed3e8d8710f32369291e. Actual RB40 screenshot inspected: crystal sphere is visibly rendered below the credit value in the right interior, partly overlapping secondary burst; text and badges remain readable. Sphere has a comparatively flat geometric facet treatment, pending owner visual feedback. ZIP and screenshot archived in Phase 2a Library. No production changes.
