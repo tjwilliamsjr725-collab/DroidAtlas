@@ -1,0 +1,4 @@
+/* Shared ingredient geometry; seasonal artwork, material and rarity styles remain separate. */
+#fusionView .fusionCard .da-ingredient-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;column-gap:2px!important;row-gap:3px!important}
+#fusionView .fusionCard .da-ingredient-row .ingredient{margin:0!important;flex:0 0 auto;max-width:100%;box-sizing:border-box}
+html[data-da-theme] #fusionView .fusionCard .da-ingredient-row .ingredient::after,#fusionView .fusionCard .da-ingredient-row .ingredient::after{content:none!important;display:none!important}

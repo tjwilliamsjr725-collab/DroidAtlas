@@ -70,6 +70,21 @@ const {chromium}=require('./playwright.cjs');
  const cards=page.locator('#fusionView .fusionCard');
  const fusionCards=await cards.allTextContents();
  assert.equal(fusionCards.length,28);
+ const ingredients=await cards.evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)));
+ assert.ok(ingredients.every(row=>row.length>0));
+ const checkChips=async()=>{
+   assert.deepEqual(await cards.evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.ingredient')].map(n=>n.textContent))),ingredients);
+   const rows=await cards.evaluateAll(es=>es.map(e=>{
+     const r=e.querySelector('.da-ingredient-row');
+     return {separators:[...r.childNodes].filter(n=>!n.matches?.('.ingredient')&&n.textContent.trim()==='+').length,
+       generated:[...r.querySelectorAll('.ingredient')].map(n=>getComputedStyle(n,'::after').content),
+       gap:getComputedStyle(r).columnGap,
+       rects:[...r.querySelectorAll('.ingredient')].map(n=>{const b=n.getBoundingClientRect();return {l:b.left,r:b.right,t:b.top,b:b.bottom}})};
+   }));
+   assert.ok(rows.every(r=>r.separators===0&&r.generated.every(v=>v==='none'||v==='normal')&&parseFloat(r.gap)<=3),'No visible plus separators and compact spacing');
+   for(const row of rows)for(let i=0;i<row.rects.length;i++)for(let j=i+1;j<row.rects.length;j++){const a=row.rects[i],b=row.rects[j];assert.ok(!(a.l<b.r-.5&&a.r>b.l+.5&&a.t<b.b-.5&&a.b>b.t+.5),'Ingredient bubbles overlap');}
+ };
+ await checkChips();
  assert.equal(await cards.locator('.fusionStatus').count(),0);
  assert.equal(await intro.locator('.da-verify-chip[data-verify-state="verified-ingame"]').count(),1);
  assert.ok(fusionCards.every(v=>!(/community reported|legacy/i.test(v))),'Stale status labels');
@@ -83,7 +98,7 @@ const {chromium}=require('./playwright.cjs');
  if(w&&h)for(const e of card.querySelectorAll('.fusionResult,.rarity,.fusionArrow,.fusionStatus,.ingredient')){
  let rects=[e.getBoundingClientRect()];
  if(e.matches('.fusionArrow,.fusionStatus')){const range=document.createRange();range.selectNodeContents(e);rects=[...range.getClientRects()];}
- for(const b of rects){const extra=e.matches('.ingredient:not(:last-child)')?15:0;if(b.width&&b.height&&x<b.right-r.left+extra&&x+w>b.left-r.left&&y<b.bottom-r.top&&y+h>b.top-r.top)collisions++;}
+ for(const b of rects){const extra=0;if(b.width&&b.height&&x<b.right-r.left+extra&&x+w>b.left-r.left&&y<b.bottom-r.top&&y+h>b.top-r.top)collisions++;}
  }
  return {name,w,h,x,y,width:r.width,height:r.height,collisions,expected:['popper','glasses','sparkler'][i%3]};
  }));
@@ -143,7 +158,8 @@ const {chromium}=require('./playwright.cjs');
  console.log('Fusion hero clock pixel check:',clockPixels);
  // Shared transparency exception: all three themes, live status navigation, sources and unknown values.
  for(const theme of ['default','christmas-command','midnight-celebration']){
-   await choose(theme);await page.locator('#fusionTab').click();
+   await choose(theme);await page.locator('#fusionTab').click();await checkChips();
+   await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:path.join(root,'midnight-preview/fusion-compact-'+theme+'.png')});
    assert.equal(await cards.locator('.fusionStatus').count(),0);
    await intro.locator('.da-verify-chip').click();assert.ok(await page.locator('#da-info-panel-verification').isVisible());
    assert.match(await page.locator('#da-verify-fusion').innerText(),/28 of 28 recipes verified in-game/);
