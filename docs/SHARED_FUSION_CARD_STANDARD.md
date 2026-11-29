@@ -1,6 +1,6 @@
-# Shared Fusion card standard — proposed v1.0
+# Shared Fusion card standard — approved v1.0
 
-Status: approved for implementation by owner, 2026-11-29 01:27 EST; final visual lock pending. Applies to Default, Christmas Command, Midnight Celebration and future themes. Based on functional shared Fusion layout iteration 1 (source 2c8931c9057443eefcd124f517bd08afde15fa94, archive libfile_436dce8cdf3c8191ab5a48b9d7bae225). Inspected archived index.html: 28 recipe cards, exactly three ingredients each; longest ingredient Senate Hovercam, longest result Quad Sentry. No layout implementation in this documentation checkpoint.
+Status: owner approved and locked 2026-11-29 01:36 EST. Applies to Default, Christmas Command, Midnight Celebration and future themes. Based on functional shared Fusion layout iteration 1 (source 2c8931c9057443eefcd124f517bd08afde15fa94, archive libfile_436dce8cdf3c8191ab5a48b9d7bae225). Inspected archived index.html: 28 recipe cards, exactly three ingredients each; longest ingredient Senate Hovercam, longest result Quad Sentry. Implemented and validated in shared Fusion layout iteration 2.
 
 ## Shared structure
 - Header: result name left, rarity badge right; reserve width for longest actual names and rarity. Remove repeated FUSION RECIPE subtitle. No repeated verification label; use locked aggregate indicator and Information tab.
@@ -18,3 +18,6 @@ Status: approved for implementation by owner, 2026-11-29 01:27 EST; final visual
 2. Implement and test shared structure using Default as layout baseline.
 3. Adapt Christmas and Midnight artwork using approved references, then verify all themes. Avoid modifying unrelated theme assets.
 4. Review functional package, lock shared layout only after explicit approval, return to Midnight Phase 2b for final theme-specific refinement. Phase 2c and 2d remain deferred.
+
+## Locked implementation reference
+Source 3a60808cf14125e9e6357bca3ffe70852dcf43da; CI 46233837123; artifact 15299012895; archived functional ZIP libfile_32f1a1cff0b081919d90f700881435b0. Approved visual references: Default libfile_d79c142f77a8819193ba68ab3ca0a057, Christmas libfile_5c28aa9391608191a34b5754533887d8, Midnight libfile_bad6eee61a8881918ff555b70ac1eec3. Actual common card height approximately 185px at 393px viewport, replacing illustrative 150px target; approved frame-safe padding and fixed art zone preserved. Retain accessibility fallback. Future theme artwork must conform to this shared layout, not drive new card geometry. Changes to locked structure require documented approval and cross-theme validation.
