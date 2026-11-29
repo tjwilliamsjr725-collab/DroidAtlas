@@ -39,3 +39,6 @@ Three static triptych concept drafts A, B, C generated and saved in Library /Pro
 
 ## Owner decision — 2026-11-28 21:24 EST
 Generic concept drafts A–C rejected as insufficiently app-grounded; approved artistic direction remains. Owner approved replacement mockups grounded in real default-theme layout and content. New permanent SOP rule: always start from current production default theme; never render a new theme based on another theme. Phase 1 only; no app implementation authorized. Drafts A–C are superseded disposal candidates.
+
+## Default-grounded visual reference — 2026-11-28 EST
+Rendered archived approved RC3 with Default explicitly selected and seasonal styling inactive; captured actual mobile UI at 393 CSS pixels. Applied temporary browser-only aesthetic overlay for static visual mockup (no saved app modifications). Default_Reference_Rebirth.png, Default_Reference_Fusion.png, Default_Reference_Droidex.png and Midnight_Default_Based_Concept.png saved in Library /Project VDAX/Development/Midnight Celebration/Phase 1/. The live production file was not separately downloaded for pixel comparison; reference is archived approved build. Exact layout and existing data retained; proposed colors, confetti and fireworks treatments are draft, animation not implemented. Next: owner review; no Phase 2 authorization.
