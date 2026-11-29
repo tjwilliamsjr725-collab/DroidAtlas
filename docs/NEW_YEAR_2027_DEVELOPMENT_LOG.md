@@ -135,3 +135,6 @@ Owner requested dimensional depth and a post for countdown ball instead of unsup
 
 ### Iteration 8 validation
 CI run 46222972107 passed functional and independent fireworks/ball pixel checks. Artifact 15294233558 downloaded and SHA256 verified ea865a3a9004476fec17bb9815c32d06b3b62a061a3370f90bf9e2a7d33b9de8. Actual RB40 screenshot inspected: dimensional faceted sphere and pole visibly render; lower pole/base hidden behind requirements badge. Frame, fireworks, ribbon and other UI unchanged. ZIP and screenshot archived; screenshot delivered inline for owner review. No production changes.
+
+## Phase 2a iteration 9 — 2026-11-28 23:05 EST
+Owner accepted iteration 8 countdown ball and requested cycle card corner framing/layering refinement against locked RB40 best-case reference. Source commit 9cfd7281c1e99d166ab8306111f65e49092fd785 changes only the hero ::before frame: separate beveled gold outer rails, dark recessed groove, thin inner rails, directional corner joints and localized edge highlights. Existing outer chamfer and card geometry preserved; fireworks, ball/pole, ribbon, labels, requirement cards and remaining interface unchanged. CI run 46223273040 pending; deliver actual screenshot after validation, archive package. No production changes.
