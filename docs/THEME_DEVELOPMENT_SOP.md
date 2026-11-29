@@ -1,6 +1,6 @@
 # DroidAtlas Theme Development SOP v1.2
 
-Status: Owner approved v1.2, 2026-11-28 21:37 EST; supersedes v1.1.
+Status: Owner approved v1.2, 2026-11-28 21:37 EST; supersedes v1.1. Phase 1b gate clarified by owner approval at 21:48 EST.
 Scope: All future theme development, beginning with New Year's.
 
 ## Governing rules
@@ -17,7 +17,7 @@ Scope: All future theme development, beginning with New Year's.
 ## Phase gates
 0. Preparation: branch from current main, record base commit, preserve existing themes, establish requirements and development log.
 1a. Theme identity: agree title, colors and basic vibe; obtain approval.
-1b. Concept rendering: create a best-case artistic rendering directly from the real current Default theme layout and content. Obtain approval of the rendering as the visual destination. Avoid unnecessary concept iterations; detailed refinement occurs in functional previews.
+1b. Concept rendering: create best-case artistic renderings for all three tabs (Rebirth Planner, Fusion Recipes and Droidex), each directly from its real current Default theme layout and content. Obtain explicit owner approval for each rendering and review overall visual consistency before beginning Phase 2a. Avoid unnecessary concept iterations; detailed refinement occurs in functional previews.
 2. Implementation: 2a Rebirth Planner — make a basic overlay matching the approved render, then refine in functional previews; 2b Fusion; 2c Droidex; 2d global effects. For each iteration: implement, commit, test, preview, owner approval and lock. Save visual references for approved sections.
 3. Integrated QA: compare each tab with its approved references; test animations, theme isolation, switching and preference persistence, game data, exact-variant historical acquisition tracking, navigation, mobile layout/performance and JS errors. Record results and limits; do not claim unperformed tests.
 4. Final inspection: remove development controls/testing labels, preserve all approved visuals. Present user-facing release candidate. Archive approved package, screenshots, checksum and approval record before deployment. Verify recoverability.
