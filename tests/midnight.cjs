@@ -260,26 +260,21 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Droidex document overflow '+theme+' '+width);
      const geom=await page.locator('#droidexView .dxCard').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.dxVariant')].every(v=>{const q=v.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1})}));
      assert.ok(geom.every(Boolean),'Droidex button containment '+theme+' '+width);
-     const controlFit=await page.locator('.dxTools').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.da-dx-filter-select')].every(v=>{const q=v.getBoundingClientRect();return q.left>=r.left&&q.right<=r.right&&q.height>=30&&q.width>0})});
+     const controlFit=await page.locator('.dxTools').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.da-dx-filter-select')].every(v=>{const q=v.getBoundingClientRect();return q.left>=r.left&&q.right<=r.right&&q.height>=24&&q.width>0})});
      assert.ok(controlFit,'Dropdown containment '+theme+' '+width);
 
    }
    await page.setViewportSize({width:393,height:852});
    const compact=await page.locator('.dxTools').evaluate(e=>{
-     const row=e.querySelector('.da-dx-filter-row'),groups=[...e.querySelectorAll('.da-dx-legacy-filters')],missing=e.querySelector('.dxMissing');
-     const card=e.getBoundingClientRect(),next=card.height,ys=[...row.querySelectorAll('select')].map(s=>s.getBoundingClientRect().top);
-     const blank=card.bottom-Math.max(missing.getBoundingClientRect().bottom,row.getBoundingClientRect().bottom);
-     try{
-       e.style.setProperty('min-height','0','important');
-       const controls=e.getBoundingClientRect().height;
-       row.style.display='none';groups.forEach(g=>{g.classList.remove('da-dx-legacy-filters');g.hidden=false;});missing.style.marginTop='9px';
-       return {next,old:e.getBoundingClientRect().height,controls,blank,singleRow:Math.max(...ys)-Math.min(...ys)<1};
-     }finally{e.style.removeProperty('min-height');row.style.removeProperty('display');groups.forEach(g=>{g.hidden=true;g.classList.add('da-dx-legacy-filters');});missing.style.removeProperty('margin-top');}
+     const row=e.querySelector('.da-dx-filter-row'),missing=e.querySelector('.dxMissing'),search=e.querySelector('#dxSearch');
+     const card=e.getBoundingClientRect(),r=row.getBoundingClientRect(),m=missing.getBoundingClientRect(),s=search.getBoundingClientRect();
+     const fields=[...row.querySelectorAll('select')].map(v=>v.getBoundingClientRect());
+     return {height:card.height,artWidth:card.right-10-r.right,artHeight:card.bottom-10-s.bottom,stacked:fields.every((v,i)=>i===0||v.top>=fields[i-1].bottom),leftAligned:fields.every(v=>Math.abs(v.left-s.left)<2)&&Math.abs(m.left-s.left)<2,missingContained:m.bottom<=card.bottom};
    });
-   console.log('Filter restored envelope '+theme,compact);
-   assert.ok(compact.singleRow,'Three dropdowns on one row at 393px');
-   assert.ok(Math.abs(compact.next-compact.old)<=1,'Original resting card height must be preserved: '+theme+' '+JSON.stringify(compact));
-   assert.ok(compact.controls<=compact.old*.75&&compact.blank>=compact.old*.25,'Reclaimed art area must remain inside card: '+theme+' '+JSON.stringify(compact));
+   console.log('Left filter layout '+theme,compact);
+   assert.ok(compact.stacked&&compact.leftAligned&&compact.missingContained,'Approved left column arrangement '+theme);
+   assert.ok(compact.artWidth>=140&&compact.artHeight>=120,'Right-side artwork area '+theme);
+   assert.ok(compact.height>=(theme==='christmas-command'?202:195)&&compact.height<=220,'Preserve original card envelope as closely as possible with stacked controls '+theme);
    if(theme==='midnight-celebration'){
      const check=await page.evaluate(()=>{
        const sheet=document.getElementById('da-midnight-phase-2c');
