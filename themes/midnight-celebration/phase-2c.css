@@ -70,3 +70,21 @@ html[data-da-theme="midnight-celebration"] #droidexView .dxVariant.filled:not([d
 html[data-da-theme="midnight-celebration"] #droidexView :is(button,input):focus-visible{
   outline:2px solid #ffe1a1;outline-offset:1px;
 }
+
+/* Phase 2c hero only — approved fireworks and exhibition artwork, live text unchanged. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxIntro{
+  isolation:isolate;overflow:hidden;
+  border-color:transparent!important;border-radius:7px!important;
+  background:linear-gradient(0deg,#081323d9 0%,#0813239c 22%,transparent 43%,transparent 66%,#081323a8 85%),
+    url("MIDNIGHT_DX_FIREWORKS") 66% 48% / 52% auto no-repeat,
+    url("MIDNIGHT_DX_CASE") right center / auto 100% no-repeat,
+    linear-gradient(110deg,#071321,#101f39 65%,#111426)!important;
+  box-shadow:0 5px 13px #0009!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxIntro::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  border:7px solid transparent;border-image:url("MIDNIGHT_DX_FRAME") 25 stretch;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxIntro :is(.dxKicker,.dxTitle,.dxSummary){
+  position:relative;z-index:1;text-shadow:0 1px 3px #000,0 0 5px #06101d,0 0 10px #06101d;
+}

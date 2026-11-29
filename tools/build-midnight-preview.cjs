@@ -31,7 +31,13 @@ const recipeAssets=Object.fromEntries(recipeAssetMeta.map(({name,sha,w,h})=>{
 const recipeFitter="(()=>{const kinds=['popper','glasses','sparkler','hat','bottle','marquee','mask','fireworks'],assets=ASSETS;document.querySelectorAll('#fusionView .da-standard-recipe').forEach((card,i)=>{const kind=kinds[i%kinds.length],slot=card.querySelector('.da-recipe-art');const img=document.createElement('img');img.src=assets[kind].uri;img.alt='';img.setAttribute('aria-hidden','true');img.dataset.motif=kind;slot.append(img);card.dataset.mcRecipeArt=kind;});})();".replace('ASSETS',JSON.stringify(recipeAssets));
 let css=fs.readFileSync(path.join(dir,'phase-2a.css'),'utf8').replace('MIDNIGHT_SKY',url(sky)).replace('MIDNIGHT_BURSTS',url(bursts)).replace('MIDNIGHT_STREAMER',url(streamer)).replace('MIDNIGHT_FUSION_CLOCKWORK','data:image/webp;base64,'+clockwork.toString('base64')).replaceAll('MIDNIGHT_FUSION_FRAME','data:image/webp;base64,'+fusionFrame.toString('base64'));
 replace('</head>','<style id="da-midnight-phase-2a">\n'+css+'\n</style>\n</head>');
-const droidexCss=fs.readFileSync(path.join(dir,'phase-2c.css'),'utf8');
+let droidexCss=fs.readFileSync(path.join(dir,'phase-2c.css'),'utf8');
+const dxHeroAssets={frame:'a9f1309cf0f89e6401dc1820b1aca5944d42f5b84313da982ead83b6af53f215',case:'0f97c9ca0bb85ba9f0c30b2b250e81f843766bba404a01f4e4d1de7dfb62cfe5',fireworks:'b940d50cbfceab3bf13c4e6f458221c1c4a771173ca67f392faf6365262ffce1'};
+for(const [name,sha] of Object.entries(dxHeroAssets)){
+ const bytes=fs.readFileSync(path.join(dir,'droidex-hero-'+name+'.webp'));
+ assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),sha,'Droidex hero artwork integrity '+name);
+ droidexCss=droidexCss.replace('MIDNIGHT_DX_'+name.toUpperCase(),'data:image/webp;base64,'+bytes.toString('base64'));
+}
 replace('</head>','<style id="da-midnight-phase-2c">\n'+droidexCss+'\n</style>\n</head>');
 replace('<option value="default">Default</option>','<option value="default">Default</option><option value="midnight-celebration">Midnight Celebration</option>');
 replace("if(id!=='christmas-command')id='default';","if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';");

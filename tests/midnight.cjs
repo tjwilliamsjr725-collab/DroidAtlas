@@ -216,7 +216,11 @@ const {chromium}=require('./playwright.cjs');
  for(const theme of ['default','christmas-command','midnight-celebration']){
    await choose(theme);assert.deepEqual(await roster(),dxBaseline);assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
-   if(theme==='midnight-celebration')assert.notEqual(dxStyle,baseStyle);
+   if(theme==='midnight-celebration'){
+      assert.notEqual(dxStyle,baseStyle);
+      assert.equal((dxStyle.match(/data:image\/webp;base64,/g)||[]).length,2);
+      assert.match(await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e,'::after').borderImageSource),/data:image\/webp;base64,/);
+    }
    if(theme==='default')assert.equal(dxStyle,baseStyle);
    for(const width of [320,360,393,430,1024]){
      await page.setViewportSize({width,height:852});await page.waitForTimeout(75);
@@ -237,6 +241,7 @@ const {chromium}=require('./playwright.cjs');
    await page.locator('#dxSearch').fill('');
    await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(100);
    await page.screenshot({path:path.join(root,'midnight-preview/droidex-'+theme+'.png')});
+    if(theme==='midnight-celebration')await page.locator('.dxIntro').screenshot({path:path.join(root,'midnight-preview/droidex-hero-detail.png')});
  }
  await page.locator('#dxSearch').fill('Mouse');await mouse.locator('.dxBulkBtn').click();assert.equal(await mouse.locator('.dxVariant:not(.filled)').count(),0);
  await page.locator('#dxMissingOnly').check();assert.equal(await mouse.count(),0);await page.locator('#dxMissingOnly').uncheck();
