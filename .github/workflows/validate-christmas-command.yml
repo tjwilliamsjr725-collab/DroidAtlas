@@ -1,0 +1,26 @@
+name: Validate and build Christmas Command RC3
+on:
+  push:
+    branches: [release/christmas-command-20261128]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npx playwright install --with-deps chrome
+      - run: npm run build
+      - run: npm test
+      - name: Commit validated production output
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html release/index.html service-worker.js release/service-worker.js
+          git diff --cached --quiet || git commit -m 'Build validated Christmas Command production release'
+          git push
