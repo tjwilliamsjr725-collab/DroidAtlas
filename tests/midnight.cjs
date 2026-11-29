@@ -36,7 +36,7 @@ const {chromium}=require('./playwright.cjs');
  const layers=await hero.evaluate(e=>getComputedStyle(e,'::after').backgroundImage);
  assert.match(layers,/data:image\/svg\+xml;base64,/,'fireworks asset missing from computed decoration');
  const withFire=(await hero.screenshot()).toString('base64');
- const override=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #rebirthView .hero::after {background-size:52px 29px,48px 48px,0px 0px!important;}'});
+ const override=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #rebirthView .hero::after {background-size:52px 29px,57px 89px,0px 0px!important;}'});
  const withoutFire=(await hero.screenshot()).toString('base64');
  await override.evaluate(e=>e.remove());
  const difference=await page.evaluate(async ({withFire,withoutFire})=>{
