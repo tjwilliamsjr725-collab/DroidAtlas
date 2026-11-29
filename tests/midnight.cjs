@@ -36,7 +36,7 @@ const {chromium}=require('./playwright.cjs');
  const layers=await hero.evaluate(e=>getComputedStyle(e,'::after').backgroundImage);
  assert.match(layers,/data:image\/svg\+xml;base64,/,'fireworks asset missing from computed decoration');
  const withFire=(await hero.screenshot()).toString('base64');
- const override=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #rebirthView .hero::after {background-size:52px 29px,0px 0px!important;}'});
+ const override=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #rebirthView .hero::after {background-size:52px 29px,48px 48px,0px 0px!important;}'});
  const withoutFire=(await hero.screenshot()).toString('base64');
  await override.evaluate(e=>e.remove());
  const difference=await page.evaluate(async ({withFire,withoutFire})=>{
@@ -47,6 +47,19 @@ const {chromium}=require('./playwright.cjs');
  },{withFire,withoutFire});
  assert.ok(difference.n>150&&difference.bright>30,'fireworks not visibly rendered: '+JSON.stringify(difference));
  console.log('Cycle card fireworks pixel check:',difference);
+ const withBall=(await hero.screenshot()).toString('base64');
+ const hideBall=await page.addStyleTag({content:'html[data-da-theme="midnight-celebration"] #rebirthView .hero::after {background-size:52px 29px,0px 0px,43% auto!important;}'});
+ const withoutBall=(await hero.screenshot()).toString('base64');
+ await hideBall.evaluate(e=>e.remove());
+ const ballPixels=await page.evaluate(async ({withBall,withoutBall})=>{
+   async function pixels(b64){const im=new Image();im.src='data:image/png;base64,'+b64;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);return {data:ctx.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height};}
+   const a=await pixels(withBall),b=await pixels(withoutBall);let n=0;
+   for(let y=40;y<Math.min(a.h-10,100);y++)for(let x=a.w-70;x<a.w-8;x++){const i=(y*a.w+x)*4;const d=Math.abs(a.data[i]-b.data[i])+Math.abs(a.data[i+1]-b.data[i+1])+Math.abs(a.data[i+2]-b.data[i+2]);if(d>50)n++;}
+   return n;
+ },{withBall,withoutBall});
+ assert.ok(ballPixels>200,'countdown ball not visibly rendered: '+ballPixels);
+ console.log('Countdown ball pixel check:',ballPixels);
+
  await page.screenshot({path:path.join(root,'midnight-preview/rebirth-rb40.png'),fullPage:true});
  assert.deepEqual(errors,[]);console.log('Phase 2a browser checks passed.');
  }finally{await browser.close()}
