@@ -1,3 +1,9 @@
+## Christmas Command — 2026-11-28
+
+- Approved RC3 seasonal theme: restored frost, gilded Droidex, chalkboard Fusion, animated lights and double snowfall.
+- Appearance setting persists; original data, acquisition keys and saved navigation remain unchanged.
+- New PWA cache revision; retained the current game data release 1.2.6.
+
 ## 1.2.6 — November 27, 2026
 
 - Verified Path 4 / RB39 in game: 8.000Qa credits (app value 8Qa) and Kyber Proto-Roller, B2-RP, Snow Mouse. Existing values matched, so updated verification labels only.
