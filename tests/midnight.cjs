@@ -10,7 +10,7 @@ const {chromium}=require('./playwright.cjs');
  assert.equal(await rootTheme(),'midnight-celebration');
  const choose=async(v)=>{await page.locator('#infoBtn').click();await page.locator('#da-theme-choice').selectOption(v);await page.locator('#closeInfo').click();};
  await page.locator('#rebirthTab').click();await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('40');
- assert.match(await page.locator('#answer').innerText(),/DRFT-R/);assert.match(await page.locator('#answer').innerText(),/15Qa/);assert.equal(await page.locator('#answer .card').count(),1);
+ assert.match(await page.locator('#answer').innerText(),/DRFT-R/);assert.match(await page.locator('#answer').innerText(),/15Qa/);assert.deepEqual(await page.locator('#answer .card .droid').allTextContents(),['1. DRFT-R','2. Cyclens','3. KX']);
  const snapshot=()=>page.locator('#rebirthView').innerText();
  const midnightText=await snapshot();
  const gold=await page.locator('#rebirthTab').evaluate(e=>getComputedStyle(e).backgroundImage);
