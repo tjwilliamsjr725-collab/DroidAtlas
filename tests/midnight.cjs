@@ -249,9 +249,10 @@ const {chromium}=require('./playwright.cjs');
    assert.equal(await page.locator('.da-dx-legacy-filters:visible').count(),0);
 assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
-   const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e,'::after');return {image:c.backgroundImage,pointer:c.pointerEvents,border:c.borderStyle}});
-   if(theme==='midnight-celebration'){assert.match(filterArt.image,/data:image\/webp;base64,/,'Approved office artwork missing');assert.equal(filterArt.pointer,'none');assert.equal(filterArt.border,'none');}
+   const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e);return {image:c.backgroundImage,after:getComputedStyle(e,'::after').content,search:getComputedStyle(e.querySelector('#dxSearch')).backgroundImage}});
+   if(theme==='midnight-celebration'){assert.match(filterArt.image,/data:image\/webp;base64,/,'Full office artwork missing from card background');assert.equal(filterArt.after,'none');assert.match(filterArt.search,/rgba\(/,'Search field must reveal background artwork');}
    else assert.doesNotMatch(filterArt.image,/data:image\/webp;base64,/,'Office art leaked into '+theme);
+
 
    if(theme==='midnight-celebration'){
       assert.notEqual(dxStyle,baseStyle);

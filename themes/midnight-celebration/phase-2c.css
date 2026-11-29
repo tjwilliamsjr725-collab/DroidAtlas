@@ -125,13 +125,21 @@ html[data-da-theme="midnight-celebration"] #droidexView .dxVariant:not(.filled):
   box-shadow:inset 0 1px 0 #b4c4d125,0 0 4px #b8d5f01e;
 }
 
-/* Phase 2c filter artwork: approved high-rise suite extract in the locked right-hand field. */
-html[data-da-theme="midnight-celebration"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
-  content:"";left:186px;right:2px;top:55px;bottom:2px;
-  border:0;border-radius:0 0 6px 0;
-  background:linear-gradient(90deg,#101b30 0%,#101b3000 14%),url("MIDNIGHT_DX_OFFICE") center center/cover no-repeat;
-  pointer-events:none;
+/* Phase 2c filter artwork: continuous high-rise suite behind the locked controls. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxTools:has(.da-dx-filter-row){
+  background:
+    linear-gradient(90deg,#08101dcc 0%,#08101d66 46%,#08101d12 64%,#08101d08 100%),
+    url("MIDNIGHT_DX_OFFICE") center center/cover no-repeat!important;
 }
-@media(max-width:300px){
- html[data-da-theme="midnight-celebration"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}
+html[data-da-theme="midnight-celebration"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}
+html[data-da-theme="midnight-celebration"] #droidexView .dxTools #dxSearch{
+  background:linear-gradient(180deg,#071321be,#0b1628b0)!important;
+  color:#f7f4ed!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxTools #dxSearch::placeholder{color:#b6c3d5;opacity:1}
+html[data-da-theme="midnight-celebration"] #droidexView .dxTools .da-dx-filter-select{
+  background:linear-gradient(160deg,#16263bc9,#07121cba)!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){
+  color:#fff4dc!important;text-shadow:0 1px 3px #000,0 0 5px #000;
 }
