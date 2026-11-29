@@ -114,3 +114,6 @@ CI run 46221521283 browser test (including new fireworks pixel-difference assert
 
 ## Phase 2a iteration 5 — 2026-11-28 22:44 EST
 Owner requested actual browser screenshots inline for routine visual review and authorized continuation. Compared iteration 4 RB40 browser capture against approved artistic reference. Refined fireworks placement only: width 46% to 43%, right inset 8px to 22px, top inset 23px to 12px to bring bursts closer to target composition and reduce masking by badges. Accepted frame, ribbon, other cards and functionality unchanged. Source commit 6966af52d778cb508c41f3b2a6c131aaf79686eb; CI run 46221746490 pending. Deliver actual screenshot inline after validation; provide HTML/ZIP on request, archive verified package. No approval inferred or production change.
+
+### Iteration 5 validation
+CI run 46221746490 succeeded (functional and fireworks pixel checks). Artifact 15293794006 downloaded; SHA256 verified 53fe62631f15b5ad128be1ae70e0918687dc12e2660c6d06d4c9647e0b2b1c62. Inspected actual RB40 screenshot: both fireworks sit higher and are more visible, with slight overlap behind the existing first badge and subtitle area. Original accepted frame and remaining UI unchanged. ZIP and screenshot archived in Phase 2a Library. Actual screenshot delivered inline for review; no owner approval inferred. Production unchanged.
