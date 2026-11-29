@@ -27,3 +27,6 @@ Phase 1 approval withheld. HOLD at Phase 0. Preparation remains complete. No con
 
 ## Owner decision — 2026-11-28 21:10 EST
 Phase 1 authorized under the existing documented disposal exception; supersedes Phase 0 hold. Manual disposal of 45 obsolete Library artifacts remains deferred and is not a prerequisite under this exception. Main verified unchanged from production baseline. Phase 1 ACTIVE: concept only. Next: establish proposed visual identity, palette, materials, motifs, effects and name; obtain owner approval before Phase 2 implementation. No application changes authorized yet.
+
+## Owner decision — 2026-11-28 21:17 EST
+Refined Midnight Celebration artistic direction approved. Canonical concept: docs/MIDNIGHT_CELEBRATION_CONCEPT.md at 78ccf9f7618700b9949ff998ce5656b203620f1c. Phase 1 remains active. Next: visual concept mock directions for the three tabs and global effects. No implementation authorization; exact visuals pending approval.
