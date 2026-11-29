@@ -125,3 +125,52 @@ html[data-da-theme="midnight-celebration"] #rebirthView .hero .status .badge.pen
   color:#fff0cb!important;
   box-shadow:inset 0 0 5px #e6ad3d4a,0 1px 4px #0008!important;
 }
+
+/* Phase 2a iteration 10 — requirement cards only; hero approved and locked. */
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card{
+  border:1px solid transparent!important;
+  border-radius:0!important;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+  isolation:isolate;
+  background:
+    repeating-linear-gradient(137deg,transparent 0 3px,#6a8db509 3px 4px,transparent 4px 7px),
+    linear-gradient(137deg,transparent 22%,#426a9a12 32%,#6083b319 34%,transparent 44%,#527dac0f 50%,transparent 57%),
+    linear-gradient(125deg,#142942 0%,#07182b 51%,#071122 100%)!important;
+  box-shadow:inset 0 0 15px #24456c44!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card::before{
+  /* Layered champagne-gold rails with separate chamfered corner joints. */
+  content:"";position:absolute;inset:-1px!important;width:auto!important;height:auto!important;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+  background-color:transparent!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(24%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%2024)%20scale(1%20-1)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(24%2024)%20scale(-1%20-1)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M5%2023L23%205M6%2018L18%206%22%20fill%3D%22none%22%20stroke%3D%22%23c58a3c%22%20stroke-width%3D%22.8%22%20opacity%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    linear-gradient(90deg,#a46a26 0%,#ffdb89 9%,#f9bc50 14%,#fff4cf 23%,#bd7b2b 33%,#e7ad52 46%,#fff8dc 51%,#e9b75d 58%,#9c621e 70%,#ffe7a1 85%,#bd7c2b 100%),linear-gradient(90deg,#a46a26 0%,#ffdb89 9%,#f9bc50 14%,#fff4cf 23%,#bd7b2b 33%,#e7ad52 46%,#fff8dc 51%,#e9b75d 58%,#9c621e 70%,#ffe7a1 85%,#bd7c2b 100%),linear-gradient(180deg,#f7d38b,#88501a 38%,#d99c45 72%,#ffdfa0),linear-gradient(180deg,#f7d38b,#88501a 38%,#d99c45 72%,#ffdfa0),
+    linear-gradient(90deg,#9a6324,#ffce70 25%,#fff3c5 50%,#eab24e 80%,#9a6324),
+    linear-gradient(90deg,#9a6324,#ffce70 25%,#fff3c5 50%,#eab24e 80%,#9a6324),
+    linear-gradient(180deg,#e8b85d,#9a642c,#e8b85d),
+    linear-gradient(180deg,#e8b85d,#9a642c,#e8b85d),
+    radial-gradient(ellipse at center,#fff0bbaa 0%,#fbc15955 22%,transparent 72%),
+    radial-gradient(ellipse at center,#fff0bbaa 0%,#fbc15955 22%,transparent 72%)!important;
+  background-size:17px 17px,17px 17px,17px 17px,17px 17px,
+    calc(100% - 32px) 2px,calc(100% - 32px) 2px,2px calc(100% - 32px),2px calc(100% - 32px),
+    calc(100% - 32px) 1px,calc(100% - 32px) 1px,1px calc(100% - 32px),1px calc(100% - 32px),
+    100% 6px,100% 6px!important;
+  background-position:left top,right top,left bottom,right bottom,
+    center top,center bottom,left center,right center,
+    center 3px,center calc(100% - 3px),3px center,calc(100% - 3px) center,
+    center top,center bottom!important;
+  background-repeat:no-repeat!important;
+  opacity:1;pointer-events:none;z-index:2;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card::after{
+  content:"";display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;
+  background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMTggNjQiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iLjI4IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjRiZCIvPjxzdG9wIG9mZnNldD0iLjE4IiBzdG9wLWNvbG9yPSIjZWViMDRjIi8+PHN0b3Agb2Zmc2V0PSIuMzkiIHN0b3AtY29sb3I9IiM4MTUwMTgiLz48c3RvcCBvZmZzZXQ9Ii41NyIgc3RvcC1jb2xvcj0iI2ZmY2U2YSIvPjxzdG9wIG9mZnNldD0iLjcyIiBzdG9wLWNvbG9yPSIjZmZmNmNkIi8+PHN0b3Agb2Zmc2V0PSIuODYiIHN0b3AtY29sb3I9IiNkMThhMjQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM3NjQ1MTUiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iaCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjAiPjxzdG9wIHN0b3AtY29sb3I9IiM4YzRlMTQiLz48c3RvcCBvZmZzZXQ9Ii4yOCIgc3RvcC1jb2xvcj0iI2ZmZDQ3OCIvPjxzdG9wIG9mZnNldD0iLjQ2IiBzdG9wLWNvbG9yPSIjZmZmOGNhIi8+PHN0b3Agb2Zmc2V0PSIuNjYiIHN0b3AtY29sb3I9IiNhZjY4MWQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmN2M1NjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwIDIpIj48cGF0aCBkPSJNMTAgNTMgQzE3IDQwIDIzIDQwIDMyIDUxIEM0NSA2OSA1NyA1NSA2MiAzOSBDNjcgMTkgODAgMTkgODcgMzEgQzkyIDQwIDEwMCA0MyAxMDkgMzMgTDExNCA0MSBDMTAyIDU1IDg5IDQ4IDgxIDM5IEM3NCAzMSA3MiAzOCA2OCA0NyBDNjAgNjggNDMgNzAgMjcgNTggQzIwIDUyIDE4IDUxIDE0IDU4WiIgZmlsbD0iIzAzMDgxMyIgb3BhY2l0eT0iLjY1Ii8+PHBhdGggZD0iTTEwIDUwIEMxNyAzNyAyMyAzNyAzMiA0OCBDNDUgNjYgNTcgNTIgNjIgMzYgQzY3IDE2IDgwIDE2IDg3IDI4IEM5MiAzNyAxMDAgNDAgMTA5IDMwIEwxMTQgMzggQzEwMiA1MiA4OSA0NSA4MSAzNiBDNzQgMjggNzIgMzUgNjggNDQgQzYwIDY1IDQzIDY3IDI3IDU1IEMyMCA0OSAxOCA0OCAxNCA1NVoiIGZpbGw9InVybCgjZykiLz48cGF0aCBkPSJNMTQgNTAgQzIwIDQzIDI0IDQ0IDMwIDUwIE02MSA0MCBDNjYgMjQgNzQgMTggODAgMjQgTTg5IDM0UTEwMiA0NSAxMTAgMzMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWFiMCIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxwYXRoIGQ9Ik05MSAxNyBRMTA5IDE5IDEwNyA3IEwxMTQgMSBRMTE5IDE4IDEwMyAyNloiIGZpbGw9InVybCgjaCkiLz48ZyBmaWxsPSJ1cmwoI2gpIj48cGF0aCBkPSJNMyA1NWw1LTMgMyA1LTUgM3pNNDYgMzBsNS00IDMgNS01IDR6TTg0IDhsNC0zIDMgNS00IDN6TTEwMSA1NWw1LTQgMyA1LTUgNHpNMTE2IDIzbDIgMy0zIDMtMi0zeiIvPjwvZz48L2c+PC9zdmc+") right 5px bottom 4px/92px 50px no-repeat!important;
+  opacity:1;pointer-events:none;z-index:0;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card>*{position:relative;z-index:1}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card .droid{color:#f4f7ff;text-shadow:0 1px 3px #0009}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card .variant{
+  background:linear-gradient(160deg,#566aab 0%,#303e79 38%,#1b274b 72%,#485a9f 100%)!important;
+  color:#edf2ff!important;
+  box-shadow:inset 0 0 0 1px #aab5fb,inset 0 1px 5px #e7eaff77,0 2px 5px #0008!important;
+}
