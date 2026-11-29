@@ -120,3 +120,6 @@ CI run 46221746490 succeeded (functional and fireworks pixel checks). Artifact 1
 
 ## Phase 2a iteration 6 — 2026-11-28 22:51 EST
 Owner agreed with comparison to locked RB40 artistic render and proposed fireworks trail-definition refinement. Source commit 5735421b29bbd440f685244a9c4741acd1c7ba11 replaces only the cycle fireworks SVG: finer longer curved individual trails, purple outer tips and gold inner trails for the primary burst, violet secondary burst, localized bright cores rather than broad blurred haze. Iteration 5 placement, accepted frame, ribbon, remaining UI and all functionality unchanged. CI run 46222238661 pending; deliver verified actual browser screenshot inline for review without intermediate approval. No production changes.
+
+### Iteration 6 validation
+CI run 46222238661 succeeded including fireworks pixel check. Artifact 15294393250 downloaded, SHA256 verified df9d595fe6ee404d59f1a413680d62a2c19c53edbc08ad928d8951d5553cc7f1. Actual RB40 screenshot inspected: individual purple and gold trails are clearly distinct and haze substantially reduced; trails still appear somewhat straighter and more subdued than the artistic target. Frame, placement and ribbon unchanged. ZIP and browser capture archived. Pending owner feedback; no production change.
