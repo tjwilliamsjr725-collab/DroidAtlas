@@ -252,6 +252,14 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
    const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e);return {image:c.backgroundImage,after:getComputedStyle(e,'::after').content,search:getComputedStyle(e.querySelector('#dxSearch')).backgroundImage}});
    if(theme==='midnight-celebration'){assert.match(filterArt.image,/data:image\/webp;base64,/,'Full gala artwork missing from card background');assert.equal(filterArt.after,'none');assert.match(filterArt.search,/rgba\(/,'Search field must reveal background artwork');}
    else assert.doesNotMatch(filterArt.image,/data:image\/webp;base64,/,'Gala art leaked into '+theme);
+   if(theme==='midnight-celebration'){
+     const galaUrl=filterArt.image.match(/url\("?(data:image\/webp;base64,[^")]+)"?\)/)[1];
+     const decoded=await page.evaluate(async src=>{const img=new Image();img.src=src;await img.decode();return [img.naturalWidth,img.naturalHeight]},galaUrl);
+     assert.ok(decoded[0]>0&&decoded[1]>0,'Gala artwork decodes in browser');
+     assert.ok(!dxStyle.includes(galaUrl),'Gala background must not replace locked hero');
+     assert.ok(await page.locator('.dxCard').evaluateAll((es,src)=>es.every(e=>!getComputedStyle(e).backgroundImage.includes(src)),galaUrl),'Gala background must not leak into individual cards');
+   }
+
 
 
    if(theme==='midnight-celebration'){
