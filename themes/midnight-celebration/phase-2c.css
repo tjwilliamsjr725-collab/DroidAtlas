@@ -88,3 +88,39 @@ html[data-da-theme="midnight-celebration"] #droidexView .dxIntro::after{
 html[data-da-theme="midnight-celebration"] #droidexView .dxIntro :is(.dxKicker,.dxTitle,.dxSummary){
   position:relative;z-index:1;text-shadow:0 1px 3px #000,0 0 5px #06101d,0 0 10px #06101d;
 }
+
+/* Phase 2c glass case refinement — variant geometry and colors locked for this pass. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard{
+  isolation:isolate;
+  border-color:#9aafb9!important;
+  background:
+    linear-gradient(180deg,#fff3cf 0px,#b8924c 1px,#5b482b 3px,#b3a28a 4px,#182639 5px,transparent 7px) top/100% 7px no-repeat,
+    linear-gradient(0deg,#fff2c9 0px,#b28b49 1px,#4b3a24 3px,#b4a084 4px,#152339 5px,transparent 7px) bottom/100% 7px no-repeat,
+    linear-gradient(90deg,#d9f0ff80 0px,#7a9bb630 1px,transparent 4px,transparent calc(100% - 4px),#b7d9f337 calc(100% - 2px),#e4f2ff77 100%),
+    radial-gradient(ellipse at 25% 10%,#f7d49b39,transparent 49%),
+    radial-gradient(ellipse at 79% 9%,#a0cbff36,transparent 50%),
+    radial-gradient(ellipse at 12% 70%,#b885ed26,transparent 48%),
+    radial-gradient(ellipse at 88% 80%,#387dd72a,transparent 47%),
+    linear-gradient(118deg,#b8d7ff14 0%,#b8d7ff09 24%,transparent 25% 69%,#b8d7ff0a 70%,transparent 86%),
+    linear-gradient(180deg,#23384c 0%,#142337 32%,#0d1a2a 80%,#1c2c40 100%)!important;
+  box-shadow:inset 0 0 0 1px #09131e,inset 0 0 12px #b6d8ed18,0 4px 10px #0009!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::before{
+  inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 0%,#fff4cebc 0%,#ffd58827 14%,transparent 33%),
+    radial-gradient(ellipse at 50% 0%,#eef8ffc0 0%,#c4e3ff22 14%,transparent 34%),
+    radial-gradient(ellipse at 82% 0%,#fff4cebc 0%,#ffd58827 14%,transparent 33%);
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::after{
+  inset:0;z-index:1;pointer-events:none;opacity:1;
+  background:
+    linear-gradient(90deg,transparent,#fff3d1a0 22%,#fff7e6 50%,#fff3d190 78%,transparent) center 3px/80% 1px no-repeat,
+    linear-gradient(90deg,transparent,#e9e5db94 22%,#fff2c9 50%,#e9e5db94 78%,transparent) center calc(100% - 3px)/80% 1px no-repeat,
+    linear-gradient(90deg,#e5f2ff9a,transparent) left center/1px calc(100% - 14px) no-repeat,
+    linear-gradient(90deg,transparent,#e5f2ff9a) right center/1px calc(100% - 14px) no-repeat;
+}
+/* Existing filled and Scourge effects are unchanged; a subdued reflection is not an acquisition indicator. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxVariant:not(.filled):not([data-variant="Scourge"]){
+  box-shadow:inset 0 1px 0 #b4c4d125,0 0 4px #b8d5f01e;
+}

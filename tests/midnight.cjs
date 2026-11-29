@@ -229,6 +229,28 @@ const {chromium}=require('./playwright.cjs');
      assert.ok(geom.every(Boolean),'Droidex button containment '+theme+' '+width);
    }
    await page.setViewportSize({width:393,height:852});
+   if(theme==='midnight-celebration'){
+     const check=await page.evaluate(()=>{
+       const sheet=document.getElementById('da-midnight-phase-2c');
+       const original=sheet.textContent;
+       const marker='/* Phase 2c glass case refinement';
+       if(!original.includes(marker))throw Error('Glass case CSS missing');
+       const snapshot=()=>[...document.querySelectorAll('#droidexView .dxVariant')].map(e=>{
+         const c=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.closest('.dxCard').getBoundingClientRect();
+         return {geometry:[r.x-p.x,r.y-p.y,r.width,r.height],style:[c.borderRadius,c.borderWidth,c.borderColor,c.backgroundImage,c.backgroundColor,c.color,c.fontSize,c.fontFamily,c.fontWeight,c.padding,c.margin],label:e.textContent,filled:e.classList.contains('filled'),scourge:e.dataset.variant==='Scourge',shadow:c.boxShadow};
+       });
+       const now=snapshot();
+       try{
+         sheet.textContent=original.slice(0,original.indexOf(marker));
+         const old=snapshot();
+         const stable=now.every((a,i)=>JSON.stringify({...a,shadow:null})===JSON.stringify({...old[i],shadow:null}));
+         const special=now.every((a,i)=>!(a.filled||a.scourge)||a.shadow===old[i].shadow);
+         const reflected=now.some((a,i)=>!a.filled&&!a.scourge&&a.shadow!==old[i].shadow);
+         return {stable,special,reflected,count:now.length};
+       }finally{sheet.textContent=original}
+     });
+     assert.deepEqual(check,{stable:true,special:true,reflected:true,count:1223},'Glass case must preserve all variant geometry, colors and special glows');
+   }
    await page.locator('#dxSearch').fill('Mouse');assert.equal(await mouse.count(),1);assert.ok((await page.locator('.dxName').allTextContents()).every(n=>n.toLowerCase().includes('mouse')),'Substring search results');
    assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
    assert.ok(await mouse.locator('.dxVariant[data-variant="Stellar"]').evaluate(e=>e.classList.contains('filled')));
@@ -241,7 +263,10 @@ const {chromium}=require('./playwright.cjs');
    await page.locator('#dxSearch').fill('');
    await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(100);
    await page.screenshot({path:path.join(root,'midnight-preview/droidex-'+theme+'.png')});
-    if(theme==='midnight-celebration')await page.locator('.dxIntro').screenshot({path:path.join(root,'midnight-preview/droidex-hero-detail.png')});
+    if(theme==='midnight-celebration'){
+      await page.locator('.dxIntro').screenshot({path:path.join(root,'midnight-preview/droidex-hero-detail.png')});
+      await mouse.screenshot({path:path.join(root,'midnight-preview/droidex-glass-case-detail.png')});
+    }
  }
  await page.locator('#dxSearch').fill('Mouse');await mouse.locator('.dxBulkBtn').click();assert.equal(await mouse.locator('.dxVariant:not(.filled)').count(),0);
  await page.locator('#dxMissingOnly').check();assert.equal(await mouse.count(),0);await page.locator('#dxMissingOnly').uncheck();
