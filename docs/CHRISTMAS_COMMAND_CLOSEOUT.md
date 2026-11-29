@@ -4,8 +4,8 @@
 
 Approved archive: Library /Project VDAX/Approved Releases/Christmas Command/ (HTML, ZIP, approval record). Raw-byte retrieval succeeded during the audit. Preserve all production assets, tests, user data, visual references and evidence, including SnowCorner v8 and RC2 as regression evidence. No production or branch deletion authorized.
 
-## Disposal status: BLOCKED
-Owner explicitly approved the following 45 Library files (188,843,745 bytes) for disposal. All 45 deletion operations returned project_library_mutation_unsupported; no files were deleted. Re-inventory confirmed all 45 remain. No storage reclaimed. Closeout remains open pending manual disposal or explicitly approved exception. Do not use these superseded builds for development.
+## Disposal status: DEFERRED — OWNER-APPROVED EXCEPTION
+Owner explicitly approved the following 45 Library files (188,843,745 bytes) for disposal. All 45 deletion operations returned project_library_mutation_unsupported; no files were deleted. Re-inventory confirmed all 45 remain. No storage reclaimed. Closeout is closed by explicit owner-approved exception (2026-11-28 21:03 EST). Manual disposal of only the 45 listed files is deferred until supported access or manual cleanup is available. Risk: obsolete artifacts remain and may cause confusion; mitigation: GitHub is authoritative, the approved archive is separately retained, and all listed files are barred from use as development baselines. No production or user data changes, no retest of the live app required for this documentation-only exception. Re-inventory and verify deletion when cleanup becomes possible. Do not use these superseded builds for development.
 
 ## Approved disposal inventory
 - `/Project VDAX/DroidAtlas_Christmas_Command_APPROVAL(1).txt` (1262 bytes)
