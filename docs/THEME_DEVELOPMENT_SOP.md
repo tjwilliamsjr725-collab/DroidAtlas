@@ -57,3 +57,6 @@ src/, data/, themes/, assets/, tests/, tools/, docs/, release/. This is a target
 
 ### Immediate application
 Conduct the approved Christmas Command sanitation audit before Phase 0 of New Year's. The audit is authorized; deletion requires separate owner approval of the disposal inventory.
+
+## Default-theme baseline rule (owner approved 2026-11-28 EST)
+All new theme visual concepts and implementations must start from the current production default theme, with every seasonal or alternative theme disabled. Never use an existing non-default theme as the visual or styling baseline for a new theme. Preserve actual app layout, controls, content and data; theme design is a skin, not a redesign. Reference approved shared infrastructure only where it does not inherit another theme's appearance.
