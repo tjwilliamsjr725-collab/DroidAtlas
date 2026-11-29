@@ -220,3 +220,32 @@ html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{
  background-position:var(--mc-recipe-x,0px) var(--mc-recipe-y,0px)!important;
  background-repeat:no-repeat!important;background-origin:border-box!important;background-clip:border-box!important;
 }
+
+/* Phase 2b iteration 7: final recipe-only material polish. Locked hero and RBP untouched. */
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard{
+ background:repeating-linear-gradient(135deg,#abc4de09 0px,#abc4de09 .65px,transparent 1px,transparent 3px),linear-gradient(137deg,transparent 12%,#426a9a15 29%,#789cc52b 38%,transparent 48%,#567ca623 70%,transparent 80%),linear-gradient(125deg,#142942 0%,#07182b 51%,#071122 100%)!important;
+ box-shadow:inset 0 0 20px #24456c66!important;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::before{background:none!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionResult{color:#f5f8ff!important;text-shadow:0 2px 3px #000b;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionArrow{color:#9ed4fa!important;text-shadow:0 1px 2px #000;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredients{color:#f8cf7e!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient{
+ background:linear-gradient(180deg,#26384a 0%,#101e2e 25%,#07121f 56%,#0d1b2c 86%,#17293d 100%)!important;
+ border-color:#8d9cac!important;border-radius:8px!important;color:#f5f8ff!important;
+ box-shadow:inset 0 1px 1px #f0f7ff80,inset 0 -1px 1px #d0dfff50,0 2px 4px #0008!important;
+ text-shadow:0 1px 2px #000;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient::before{background:#00c5ff!important;box-shadow:0 0 6px #00bfff!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient::after{color:#f8cf7e!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity{
+ background:linear-gradient(180deg,#526171 0%,#26384a 22%,#0b1421 58%,#293849 100%)!important;
+ border-color:#a0adbc!important;border-radius:999px!important;color:#f3f7ff!important;
+ box-shadow:inset 0 1px 1px #e9f4ff80,inset 0 -1px 1px #c3d0e24d,0 2px 3px #0008!important;
+ text-shadow:0 1px 2px #000;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-rare{background:linear-gradient(#416e9f,#112942 45%,#0b1b30 70%,#315b86)!important;border-color:#88bde9!important;color:#d0eaff!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-epic{background:linear-gradient(#8868b2,#3b285f 45%,#211632 70%,#674c94)!important;border-color:#c0a5ed!important;color:#f1e4ff!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-legendary{background:linear-gradient(#b88d43,#68471a 45%,#35200a 70%,#967033)!important;border-color:#f0c775!important;color:#fff0bd!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-mythic{background:linear-gradient(#b65a79,#60213d 45%,#351124 70%,#8c365a)!important;border-color:#f1a3c5!important;color:#ffe0ee!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionStatus{color:#86e4b8!important;text-shadow:0 1px 2px #000;}
