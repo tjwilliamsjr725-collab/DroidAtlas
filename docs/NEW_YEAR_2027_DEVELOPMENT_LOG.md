@@ -123,3 +123,6 @@ Owner agreed with comparison to locked RB40 artistic render and proposed firewor
 
 ### Iteration 6 validation
 CI run 46222238661 succeeded including fireworks pixel check. Artifact 15294393250 downloaded, SHA256 verified df9d595fe6ee404d59f1a413680d62a2c19c53edbc08ad928d8951d5553cc7f1. Actual RB40 screenshot inspected: individual purple and gold trails are clearly distinct and haze substantially reduced; trails still appear somewhat straighter and more subdued than the artistic target. Frame, placement and ribbon unchanged. ZIP and browser capture archived. Pending owner feedback; no production change.
+
+## Phase 2a iteration 7 — 2026-11-28 22:57 EST
+Owner proposed and authorized adding a Times Square-like illuminated ball to the existing cycle card, retaining iteration 6 fireworks and accepted frame. Source commit b95045a001f4c6388aa7d30a963980621443e310 adds a small faceted gold/silver/violet crystal sphere as a separate foreground artwork layer behind functional text, with no layout or other style changes. Test commit 69dbf47637118d40f8a85e88b4c3c8d3c4a6dccc independently checks ball and fireworks rendered pixel changes. Use CI run 46222732954 including both checks. Actual screenshot for owner visual review after validation. No production changes or phase advancement.
