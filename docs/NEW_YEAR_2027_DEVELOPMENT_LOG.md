@@ -138,3 +138,6 @@ CI run 46222972107 passed functional and independent fireworks/ball pixel checks
 
 ## Phase 2a iteration 9 — 2026-11-28 23:05 EST
 Owner accepted iteration 8 countdown ball and requested cycle card corner framing/layering refinement against locked RB40 best-case reference. Source commit 9cfd7281c1e99d166ab8306111f65e49092fd785 changes only the hero ::before frame: separate beveled gold outer rails, dark recessed groove, thin inner rails, directional corner joints and localized edge highlights. Existing outer chamfer and card geometry preserved; fireworks, ball/pole, ribbon, labels, requirement cards and remaining interface unchanged. CI run 46223273040 pending; deliver actual screenshot after validation, archive package. No production changes.
+
+### Iteration 9 validation
+CI run 46223273040 passed existing functional and decoration pixel checks. Artifact 15293919556 downloaded and SHA256 verified e5753eeddabad3341dd17532ed758fd6b5d41dfaeb825f401f47033560c7cbb1. Actual RB40 screenshot inspected: layered outer and inner rails and angular joints visibly render; slight corner/rail seams and comparatively subdued highlights remain relative to artistic target. Ball, fireworks and ribbon unchanged. ZIP and screenshot archived. Owner review pending; no production change.
