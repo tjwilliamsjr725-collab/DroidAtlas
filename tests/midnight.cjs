@@ -207,6 +207,44 @@ const {chromium}=require('./playwright.cjs');
  await page.locator('#infoBtn').click();await page.locator('#da-info-tab-verification').click();
  await page.screenshot({path:path.join(root,'midnight-preview/transparency-info.png')});
  await page.locator('#closeInfo').click();
+ // Phase 2c: isolated exhibit styling, original roster, controls and acquisition semantics.
+ await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('');
+ const roster=()=>page.locator('#droidexView .dxVariant').evaluateAll(es=>es.map(e=>[e.dataset.droid,e.dataset.variant,e.classList.contains('filled')]));
+ await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1223);
+ const baseStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
+ for(const theme of ['default','christmas-command','midnight-celebration']){
+   await choose(theme);assert.deepEqual(await roster(),dxBaseline);assert.equal(await page.locator('.dxCard').count(),112);
+   const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
+   if(theme==='midnight-celebration')assert.notEqual(dxStyle,baseStyle);
+   if(theme==='default')assert.equal(dxStyle,baseStyle);
+   for(const width of [320,360,393,430,1024]){
+     await page.setViewportSize({width,height:852});await page.waitForTimeout(75);
+     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Droidex document overflow '+theme+' '+width);
+     const geom=await page.locator('#droidexView .dxCard').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.dxVariant')].every(v=>{const q=v.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1})}));
+     assert.ok(geom.every(Boolean),'Droidex button containment '+theme+' '+width);
+   }
+   await page.setViewportSize({width:393,height:852});
+   await page.locator('#dxSearch').fill('Mouse');assert.equal(await page.locator('.dxCard').count(),1);
+   assert.equal(await page.locator('.dxVariant.filled').count(),1);
+   assert.ok(await page.locator('.dxVariant[data-variant="Stellar"]').evaluate(e=>e.classList.contains('filled')));
+   await page.locator('#dxClassFilters [data-class="Worker"]').click();assert.equal(await page.locator('.dxCard').count(),1);
+   await page.locator('#dxRarityFilters [data-rarity="Common"]').click();assert.equal(await page.locator('.dxCard').count(),1);
+   await page.locator('#dxTypeFilters [data-type="Standard"]').click();assert.equal(await page.locator('.dxCard').count(),1);
+   await page.locator('#dxMissingOnly').check();assert.equal(await page.locator('.dxCard').count(),1);
+   await page.locator('#dxMissingOnly').uncheck();
+   await page.locator('#dxClassFilters [data-class="All"]').click();await page.locator('#dxRarityFilters [data-rarity="All"]').click();await page.locator('#dxTypeFilters [data-type="All"]').click();
+   await page.locator('#dxSearch').fill('');
+   await page.evaluate(()=>window.scrollTo(0,0));await page.waitForTimeout(100);
+   await page.screenshot({path:path.join(root,'midnight-preview/droidex-'+theme+'.png')});
+ }
+ await page.locator('#dxSearch').fill('Mouse');await page.locator('.dxBulkBtn').click();assert.equal(await page.locator('.dxVariant:not(.filled)').count(),0);
+ await page.locator('#dxMissingOnly').check();assert.equal(await page.locator('.dxCard').count(),0);await page.locator('#dxMissingOnly').uncheck();
+ await page.locator('.dxBulkBtn').click();assert.equal(await page.locator('.dxVariant.filled').count(),0);
+ await page.locator('.dxVariant[data-variant="Stellar"]').click();
+ assert.equal(await page.locator('.dxVariant.filled').count(),1);
+ await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await page.locator('.dxVariant.filled').count(),1);
+ await page.locator('#dxSearch').fill('');await page.evaluate(()=>window.scrollTo(0,0));
+ console.log('Droidex exhibition isolation, 112 cards / 1223 variants, layout, filters, bulk operations and exact history passed.');
  assert.deepEqual(errors,[]);console.log('Shared transparency and regression checks passed.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,72 @@
+/* Midnight Celebration — Phase 2c, exhibition hall baseline.
+   Scoped to Droidex; no layout dimensions or application state changes. */
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden])){
+  background:
+    radial-gradient(ellipse at 12% 0%,#f8d38720,transparent 32%),
+    radial-gradient(ellipse at 88% 0%,#f8d38720,transparent 32%),
+    linear-gradient(90deg,transparent 4%,#ba914b20 4.2%,transparent 5%,transparent 95%,#ba914b20 95.8%,transparent 96%),
+    linear-gradient(90deg,#091421 0%,#101c30 35%,#241d39 50%,#101c30 65%,#091421 100%)!important;
+  background-size:auto!important;
+}
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden]))::before,
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden]))::after{content:none!important}
+html[data-da-theme="midnight-celebration"] #droidexView{
+  background:linear-gradient(90deg,transparent 10%,#b68e4628 10.2%,transparent 10.6%,transparent 89.4%,#b68e4628 89.8%,transparent 90%),
+    repeating-linear-gradient(0deg,transparent 0 64px,#b3c7e212 65px,transparent 66px 98px);
+}
+html[data-da-theme="midnight-celebration"] #droidexView :is(.dxIntro,.dxTools,.dxCard){
+  border-color:#bf9550!important;
+  border-radius:8px!important;
+  background:
+    linear-gradient(117deg,#b8d5f10c 0%,#9eb7d705 31%,transparent 32%,transparent 67%,#b8d5f10a 68%,transparent 82%),
+    radial-gradient(ellipse at 50% 0%,#a6c1f016,transparent 55%),
+    linear-gradient(160deg,#172841,#081323 55%,#101b30)!important;
+  box-shadow:inset 0 0 0 1px #8c693b88,inset 0 2px 0 #ffedba80,inset 0 -2px 0 #b68e4655,0 5px 13px #0009!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::before{
+  content:"";position:absolute;inset:0;width:auto;height:auto;pointer-events:none;
+  background:linear-gradient(90deg,#9d702d, #ffdf9a 50%,#9d702d) center top/44% 1px no-repeat,
+    linear-gradient(90deg,#9d702d,#fff0c2,#9d702d) center bottom/44% 1px no-repeat,
+    radial-gradient(ellipse at 50% 0%,#ffe7a51c,transparent 60%);
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::after{
+  content:"";position:absolute;inset:3px;pointer-events:none;
+  background:linear-gradient(135deg,#ffe2a8 0 3%,transparent 3% 97%,#ffe2a8 97%) left top/12px 12px no-repeat,
+    linear-gradient(225deg,#ffe2a8 0 3%,transparent 3% 97%,#ffe2a8 97%) right top/12px 12px no-repeat,
+    linear-gradient(45deg,#ffe2a8 0 3%,transparent 3% 97%,#ffe2a8 97%) left bottom/12px 12px no-repeat,
+    linear-gradient(315deg,#ffe2a8 0 3%,transparent 3% 97%,#ffe2a8 97%) right bottom/12px 12px no-repeat;
+  opacity:.75;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxKicker{color:#f3cd81!important}
+html[data-da-theme="midnight-celebration"] #droidexView .dxTitle,
+html[data-da-theme="midnight-celebration"] #droidexView .dxName{color:#fff8ea!important;text-shadow:0 1px 3px #0009}
+html[data-da-theme="midnight-celebration"] #droidexView .dxSummary{color:#75efca!important}
+html[data-da-theme="midnight-celebration"] #droidexView #dxSearch{
+  border-color:#a77c3b!important;background:linear-gradient(180deg,#061221,#132039)!important;
+  color:#f7f4ed!important;box-shadow:inset 0 1px 4px #0008;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxFilter:not(.active),
+html[data-da-theme="midnight-celebration"] #droidexView .dxBulkBtn:not(.complete){
+  border-color:#9b7b45!important;background:linear-gradient(160deg,#263751,#0b1528 68%)!important;
+  color:#f1e2c7!important;box-shadow:inset 0 1px 0 #d7b87542,0 1px 3px #0006;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxFilter.active{
+  box-shadow:inset 0 0 9px #2bd1a33b,0 0 7px #2bd1a31a;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxMissing{color:#e1d6c4!important}
+html[data-da-theme="midnight-celebration"] #droidexView .dxGroupTitle{
+  color:#f5d58f!important;border-left-color:#d6ad63!important;text-shadow:0 1px 3px #0009;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxPill{
+  border-color:#8195ad!important;background:linear-gradient(180deg,#23344b,#0b1525)!important;color:#d4e0ed!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxVariant:not(.filled):not([data-variant="Scourge"]){
+  border-color:#897044!important;background:linear-gradient(150deg,#1a2a40,#081321 70%)!important;
+  color:#c2cbd9!important;box-shadow:inset 0 1px 0 #b4c4d125;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxVariant.filled:not([data-variant="Scourge"]){
+  box-shadow:inset 0 0 12px #2bd1a33d,inset 0 1px 0 #8af2c94d;
+}
+html[data-da-theme="midnight-celebration"] #droidexView :is(button,input):focus-visible{
+  outline:2px solid #ffe1a1;outline-offset:1px;
+}
