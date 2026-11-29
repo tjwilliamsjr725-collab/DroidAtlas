@@ -111,3 +111,6 @@ Owner confirmed iteration 3 fireworks absent on mobile. Preserved accepted frame
 
 ### Iteration 4 validation
 CI run 46221521283 browser test (including new fireworks pixel-difference assertion) passed. Artifact 15294356175 downloaded and SHA256 verified 27edc6168d89b26666c1a9fabcf4842819571edf4d2d76f886a12acff10a2bcd. Actual RB40 screenshot inspected: gold-purple fireworks visibly render inside the right side of the cycle card, original accepted frame intact, labels unobstructed; lower portions of bursts are masked by badges. ZIP and screenshot archived in Phase 2a Library. Pending owner visual feedback; no other card or production changes.
+
+## Phase 2a iteration 5 — 2026-11-28 22:44 EST
+Owner requested actual browser screenshots inline for routine visual review and authorized continuation. Compared iteration 4 RB40 browser capture against approved artistic reference. Refined fireworks placement only: width 46% to 43%, right inset 8px to 22px, top inset 23px to 12px to bring bursts closer to target composition and reduce masking by badges. Accepted frame, ribbon, other cards and functionality unchanged. Source commit 6966af52d778cb508c41f3b2a6c131aaf79686eb; CI run 46221746490 pending. Deliver actual screenshot inline after validation; provide HTML/ZIP on request, archive verified package. No approval inferred or production change.
