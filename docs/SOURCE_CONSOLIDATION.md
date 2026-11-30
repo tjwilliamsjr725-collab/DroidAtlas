@@ -11,3 +11,6 @@ The earlier upgrade suite expected the old long-text verification badges. Curren
 
 ### Owner-approved disposal — November 30, 2026, 08:18 EST
 Owner reviewed the quarantine folder and authorized deletion. Full suite passed on the extracted tree (run 46426648874; validated commit a737ab60c1178f1d755efe98484cced8a9a2f17b), including both installed-app migrations, theme regressions, collection export, and 720 last-need results. Remove only the 65 tracked files under `review-before-deletion/`; retain the inventory in `docs/SOURCE_DISPOSAL_INVENTORY.json`, all active source and assets, migration fixtures, current production and Git history. Rollback for disposed paths: a737ab60c1178f1d755efe98484cced8a9a2f17b. A fresh CI run validates the deletion. No production merge is authorized by disposal alone.
+
+### Second audit
+See `docs/SOURCE_REAUDIT.md`. The post-disposal run passed. The bootstrap workflow has been replaced by read-only validation and new audit/storage safeguards. The second disposal inventory is pending owner review.

@@ -1,7 +1,7 @@
-name: DroidAtlas source consolidation
+name: DroidAtlas validation
 on:
   push:
-    branches: [maintenance/source-consolidation]
+    branches: [maintenance/source-consolidation, main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -9,10 +9,7 @@ permissions:
   contents: read
 jobs:
   validate:
-    if: github.event_name != 'pull_request' || github.head_ref == 'maintenance/source-consolidation'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     env:
       DA_TEST_SCOPE: full
       DA_CONSOLIDATION_GATE: ${{ (github.ref == 'refs/heads/maintenance/source-consolidation' || github.head_ref == 'maintenance/source-consolidation') && '1' || '0' }}
@@ -23,34 +20,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Extract canonical source on maintenance branch
-        run: |
-          if [ ! -f src/source-manifest.json ]; then
-            test "$GITHUB_EVENT_NAME" = push
-            test "$GITHUB_REF" = refs/heads/maintenance/source-consolidation
-            node tools/extract-approved-source.cjs
-          fi
-      - run: npm install --prefer-offline --no-audit --no-fund
+          cache: npm
+      - run: npm ci --prefer-offline --no-audit --no-fund
       - run: |
           if ! command -v google-chrome >/dev/null; then npx playwright install --with-deps chrome; fi
-      - name: Verify lossless extraction and stage review folder
-        run: |
-          npm run build
-          node tests/consolidated.cjs
-      - name: Commit lossless extraction to maintenance branch
-        if: github.event_name == 'push' && github.ref == 'refs/heads/maintenance/source-consolidation'
-        run: |
-          git config user.name 'DroidAtlas maintenance CI'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A
-          test -z "$(git diff --cached --name-only | grep -E '^(node_modules|midnight-preview)/' || true)"
-          git diff --cached --quiet && exit 0
-          git commit -m 'Extract editable production source and quarantine obsolete files (browser QA follows)'
-          git push origin HEAD:refs/heads/maintenance/source-consolidation
       - run: npm test
-      - name: Record validated commit and archive
+      - name: Verify checked-in generated production artifacts
+        run: git diff --exit-code -- index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/
+      - name: Record validated commit
         run: |
-          printf 'input_commit=%s\nvalidated_commit=%s\nscope=full\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" > midnight-preview/validation-scope.txt
+          printf 'validated_commit=%s\nscope=full\n' "$(git rev-parse HEAD)" > midnight-preview/validation-scope.txt
           sha256sum index.html release/index.html service-worker.js release/service-worker.js > midnight-preview/checksums.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -59,4 +38,5 @@ jobs:
             midnight-preview/
             release/
             docs/SOURCE_DISPOSAL_INVENTORY.json
+            docs/SOURCE_REAUDIT.md
           if-no-files-found: error

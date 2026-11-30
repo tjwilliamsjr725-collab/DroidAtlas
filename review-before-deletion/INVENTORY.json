@@ -1,0 +1,12 @@
+[
+  {
+    "path": "tools/extract-approved-source.cjs",
+    "reviewPath": "review-before-deletion/tools/extract-approved-source.cjs",
+    "reason": "One-time extraction tool. Extraction is complete; no current build input."
+  },
+  {
+    "path": "SIDE-PROJECT.md",
+    "reviewPath": "review-before-deletion/SIDE-PROJECT.md",
+    "reason": "Historical plan refers to superseded build-production tool, pre-theme architecture, and deferred packaging. Current SOP and backlog supersede its operational guidance."
+  }
+]

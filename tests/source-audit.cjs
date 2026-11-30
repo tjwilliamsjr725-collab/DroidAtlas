@@ -1,0 +1,26 @@
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
+process.chdir(path.join(__dirname,'..'));
+const read=p=>fs.readFileSync(p,'utf8'),hash=b=>crypto.createHash('sha256').update(b).digest('hex');
+const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.posix.join(p,e.name)):[path.posix.join(p,e.name)]);
+const manifest=JSON.parse(read('src/source-manifest.json')),blocks=manifest.blocks,assets=manifest.assets;
+const files=[...walk('src'),...walk('themes'),...walk('data'),...walk('assets')];
+const expected=new Set(['src/app.html','src/source-manifest.json','src/service-worker.js','assets/pwa/manifest.webmanifest','assets/pwa/icon-192.png','assets/pwa/icon-512.png','themes/default/README.md','themes/christmas-command/README.md','themes/midnight-celebration/README.md',...blocks.map(b=>b.path),...Object.values(assets).map(a=>a.path)]);
+assert.deepEqual(files.sort(),[...expected].sort(),'Unreferenced or missing source/asset file');
+assert.equal(new Set(blocks.map(b=>b.path)).size,blocks.length,'Duplicate source block paths');
+assert.equal(new Set(Object.values(assets).map(a=>a.path)).size,Object.keys(assets).length,'Duplicate asset paths');
+let shell=read('src/app.html');for(const b of blocks){assert.equal(shell.split(b.token).length,2,'Unused or duplicate source token '+b.token);shell=shell.replace(b.token,()=>read(b.path));}
+const found=new Set(shell.match(/@@DA_ASSET_[a-f0-9]{64}_[A-Za-z0-9+.-]+@@/g)||[]);
+assert.deepEqual([...found].sort(),Object.keys(assets).sort(),'Unused or missing embedded asset token');
+for(const [token,a] of Object.entries(assets)){const expectedHash=token.match(/[a-f0-9]{64}/)[0];assert.equal(hash(fs.readFileSync(a.path)),expectedHash,'Embedded asset corrupted '+a.path);}
+const data=JSON.parse(read('data/game-data.json')),core=read('src/core/43-core-script.js');
+const cards=[...shell.matchAll(/<section class="fusionCard">([\s\S]*?)<\/section>/g)].map(m=>({name:m[1].match(/class="fusionResult">([^<]+)</)[1],ingredients:[...m[1].matchAll(/class="ingredient">([^<]+)</g)].map(m=>m[1])}));
+const recipes=JSON.parse(core.match(/const DROIDEX_FUSION_RECIPES=(\{[^\n]+\});/)[1]);
+assert.equal(cards.length,28);assert.equal(Object.keys(recipes).length,28);assert.deepEqual(Object.fromEntries(cards.map(c=>[c.name,c.ingredients.join(' + ')])),recipes,'Duplicated recipe records must agree until canonicalized');
+assert.equal(data.roster.length,112);assert.equal(data.variants.length,13);assert.equal(Object.values(data.rebirths).flatMap(Object.values).length,240);
+for(const name of ['OPT-AR','AXI-POD'])assert.ok(core.includes(name),'Retain historical name alias');
+const old=JSON.parse(read('docs/SOURCE_DISPOSAL_INVENTORY.json'));for(const f of old.removedFiles)assert.ok(!fs.existsSync(f.path),'Previously disposed file returned: '+f.path);
+const fixtureTests=['tests/release.cjs','tests/midnight-release.cjs','tests/midnight.cjs'].map(read).join('\n');
+for(const f of walk('baseline'))assert.ok(fixtureTests.includes(f),'Unreferenced historical fixture: '+f);
+const report={sourceBlocks:blocks.length,embeddedAssets:found.size,unreferencedSourceAssets:0,previousDisposalPathsAbsent:old.removedFiles.length,verifiedFusionRecords:cards.length,rebirthRows:240,roster:112,variantTypes:13,compatibilityFixtures:walk('baseline'),runtimeCandidates:['Hidden filter buttons and legacy handlers are active bridge dependencies; refactor before removal.','Rebirth badge/note markup is produced then transformed; requires direct-render refactor.','Duplicate Fusion lookup is active; canonicalize rather than delete recipes.','Old animation names and theme overrides are not proof of unused CSS.'],protected:['Historical storage keys, alias mappings, backup and corrupt-state logic','Evidence fields, source citations, verified and unresolved data','Approved original artwork and migration fixtures']};
+fs.mkdirSync('midnight-preview',{recursive:true});fs.writeFileSync('midnight-preview/source-audit.json',JSON.stringify(report,null,2)+'\n');
+console.log('PASS: source/asset reference audit, embedded hashes, all 28 Fusion records agree, 65 previously disposed paths absent, migration fixtures referenced.');
