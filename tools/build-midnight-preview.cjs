@@ -1,6 +1,6 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.join(__dirname,'..'), dir=path.join(root,'themes/midnight-celebration');
-const input=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const input=fs.readFileSync(path.join(root,'baseline/pre-midnight-1.2.6.html'),'utf8');
 const hash=crypto.createHash('sha1').update('blob '+Buffer.byteLength(input)+'\0').update(input).digest('hex');
 assert.equal(hash,'bb19b9b6a0956e3c5410d96a171dc7ee99fd5984','Phase 2a must build from exact approved production source');
 const core=s=>[...s.matchAll(/<script(?: id="game-data" type="application\/json")?>[\s\S]*?<\/script>/g)].map(m=>m[0]);
@@ -92,4 +92,4 @@ assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchange
  console.log('Exact approved Phase 2c/2d HTML verified:',patch.target_sha256);
 const out=path.join(root,'midnight-preview');fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'index.html'),app);
-console.log('Phase 2a preview built: exact base, core and Christmas tags preserved.');
+console.log('Midnight preview built from pinned production baseline; approved bytes verified.');

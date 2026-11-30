@@ -76,7 +76,7 @@ const {chromium}=require('./playwright.cjs');
  assert.equal(fusionCards.length,28);
  const ingredients=await cards.evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)));
  assert.ok(ingredients.every(row=>row.length===3));
- const baseline=await browser.newPage();await baseline.goto(pathToFileURL(path.join(root,'index.html')).href);
+ const baseline=await browser.newPage();await baseline.goto(pathToFileURL(path.join(root,'baseline/pre-midnight-1.2.6.html')).href);
  const recipeSnapshot=p=>p.locator('#fusionView .fusionCard').evaluateAll(es=>es.map(e=>[e.querySelector('.fusionResult').textContent,e.querySelector('.rarity').textContent,...[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)]));
  assert.deepEqual(await recipeSnapshot(page),await recipeSnapshot(baseline),'Original recipe data/order preserved');await baseline.close();
  assert.equal(await cards.locator('.fusionArrow').count(),0);
