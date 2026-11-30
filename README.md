@@ -31,7 +31,7 @@ The isolated-browser suite checks all 240 rows and 720 plaques, independent last
 
 Install dependencies with `npm install`; the browser tests expect Chrome. `npm run build` assembles the standalone app from `src/app.html`, `src/source-manifest.json`, editable core/shared/theme modules, `data/game-data.json` and `assets/`. It generates root and `release/` app files and a local `midnight-preview/` test output. `npm test` runs build parity, theme/browser regressions, Christmas-to-current and original-1.2-to-current installed upgrade checks.
 
-The `baseline/` fixtures are retained for migration tests only. `review-before-deletion/` contains historical build files and assets awaiting owner disposal review; it is not a build input. See [source consolidation](docs/SOURCE_CONSOLIDATION.md) for scope and gates.
+The `baseline/` fixtures are retained for migration tests only. The owner-reviewed historical build files and assets were removed from the active maintenance tree on November 30, 2026; see `docs/SOURCE_DISPOSAL_INVENTORY.json` for the retained record. Original bytes remain recoverable from the pre-disposal Git commit. See [source consolidation](docs/SOURCE_CONSOLIDATION.md) for scope and gates.
 
 ## Verified in-game: Path 4 / RB36 (2026-11-26)
 

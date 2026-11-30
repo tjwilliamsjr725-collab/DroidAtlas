@@ -58,5 +58,5 @@ jobs:
           path: |
             midnight-preview/
             release/
-            review-before-deletion/INVENTORY.json
+            docs/SOURCE_DISPOSAL_INVENTORY.json
           if-no-files-found: error
