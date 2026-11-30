@@ -1,0 +1,2 @@
+
+document.getElementById('exportCollection').onclick=()=>{const backup={schemaVersion:1,exportedAt:new Date().toISOString(),collectionRaw:localStorage.getItem(DX_KEY),backupRaw:localStorage.getItem(DX_KEY+'-backup-1.2-data-update')};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));a.download='DroidAtlas-collection-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};

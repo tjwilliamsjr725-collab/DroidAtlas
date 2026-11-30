@@ -1,0 +1,31 @@
+
+/* Phase 2b: Fusion workshop chalkboards. Scoped exclusively to Christmas Command. */
+html[data-da-theme="christmas-command"] #fusionView {container-type:inline-size;}
+html[data-da-theme="christmas-command"] #fusionView :is(.fusionIntro,.fusionCard) {
+ position:relative!important; isolation:isolate; overflow:hidden!important; box-sizing:border-box;
+ border:0!important; border-radius:10px!important;
+ background-color:#0c2a3b!important;
+ background-image:var(--da-board-top),var(--da-board-bottom),url("@@DA_ASSET_c7fe7a61ed5565fe36a50b1e9a9151880f6b9f0df74cea5ee673a3aa0b66d2e1_webp@@"),url("@@DA_ASSET_50fa872ac358fae4b1493b3c63b9fd2844281d31f9aa6c96dcbc273bf5f5a034_webp@@"),radial-gradient(ellipse at 43% 22%,#153c50 0%,#0c2c3d 55%,#081f2e 100%)!important;
+ background-repeat:no-repeat!important;
+ background-position:top center,bottom center,left center,right center,center!important;
+ background-size:100% auto,100% auto,4.31% 100%,4.31% 100%,100% 100%!important;
+ box-shadow:0 5px 12px #0008!important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro {
+ --da-board-top:url("@@DA_ASSET_080da75ce4404305482e19fd3668abe2386937c95a4f3ee8f675329373833992_webp@@"); --da-board-bottom:url("@@DA_ASSET_d35dd8cb3c65232e2255ef5fed38a4fdd6edc04baeacbdc03ace01df6a5cdefc_webp@@");
+ padding:17cqw 6.8cqw 27cqw!important; min-height:70cqw;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionCard {
+ --da-board-top:url("@@DA_ASSET_05e630339be0d524939dbd595d92ba01b8fff101bdc79a18c70e31f7e139f3b9_webp@@"); --da-board-bottom:url("@@DA_ASSET_16cf0fae7e2e768aee8f36df913d80d321e31986e1504a95b288755ef1f96c53_webp@@");
+ padding:11cqw 6.8cqw 14cqw!important; min-height:43cqw;
+}
+html[data-da-theme="christmas-command"] #fusionView :is(.fusionIntro,.fusionCard)::before,html[data-da-theme="christmas-command"] #fusionView :is(.fusionIntro,.fusionCard)::after,html[data-da-theme="christmas-command"] #fusionView .da-pp2-led {display:none!important;content:none!important;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro .fusionTitle {color:#f4ce80!important; font-size:clamp(22px,6cqw,32px); letter-spacing:1px; text-shadow:0 2px 2px #0008;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro .fusionCount {color:#69beff!important;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro p {color:#c1dce7!important;line-height:1.5;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro > :not(.da-fusion-chalk),html[data-da-theme="christmas-command"] #fusionView .fusionCard > :not(.da-fusion-chalk) {position:relative;z-index:1;}
+html[data-da-theme="christmas-command"] #fusionView .da-fusion-chalk {display:block;position:absolute!important;pointer-events:none;right:9cqw;bottom:7cqw;width:11cqw;height:11cqw;z-index:1;opacity:.88;color:#edf3ef;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-fusion-chalk {right:12cqw;bottom:12cqw;width:15cqw;height:15cqw;}
+html[data-da-theme="christmas-command"] #fusionView .fusionStatus {max-width:73%;}
+html[data-da-theme="christmas-command"] #fusionView .fusionGrid {gap:13px;}
+html:not([data-da-theme="christmas-command"]) .da-fusion-chalk {display:none!important;}

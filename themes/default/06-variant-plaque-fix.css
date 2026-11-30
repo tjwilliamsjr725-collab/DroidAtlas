@@ -1,0 +1,10 @@
+
+/* Approved image embedded for offline testing; the number remains accessible live text. */
+.sellPlate.v-kyber{
+ min-width:76px;width:76px;height:38px;padding:0 14px;
+ background-image:url("@@DA_ASSET_1d8138b712ab2f6565caec73be3b44bdf83e6d2994af0d4bc8a6fc727e5a7072_png@@") !important;
+ background-size:108% 150% !important;
+ background-position:center !important;
+ background-color:transparent !important;
+ border-radius:0;box-shadow:none !important;filter:none;
+}

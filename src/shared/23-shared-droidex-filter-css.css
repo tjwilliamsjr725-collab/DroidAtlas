@@ -1,0 +1,24 @@
+
+/* Shared Droidex filter layout v1.2: structure separate from skins. */
+#droidexView .da-dx-legacy-filters{display:none!important}
+#droidexView .da-dx-filter-row{display:grid;grid-template-columns:minmax(0,1fr);width:170px;max-width:100%;gap:2px;margin-top:5px;font-size:10px}
+#droidexView .da-dx-filter-field{display:flex;flex-direction:column;gap:1px;min-width:0;color:#c3d1dd;font-weight:800;line-height:1.05}
+#droidexView .da-dx-filter-select{display:block;width:100%;min-width:0;min-height:24px;height:auto;box-sizing:border-box;border:1px solid #2bd1a3;border-radius:6px;background:#0b3b31;color:#eafff8;font:inherit;font-weight:800;padding:2px 5px;line-height:1.1;color-scheme:dark}
+#droidexView .da-dx-filter-select option{background:#0c1723;color:#eafff8}
+#droidexView .da-dx-filter-select:focus-visible{outline:2px solid #75efca;outline-offset:2px}
+#droidexView .dxMissing{margin-top:5px;min-height:0;width:170px;max-width:100%}
+html[data-da-theme="christmas-command"] #droidexView .da-dx-filter-field{color:#f6ead2}
+html[data-da-theme="christmas-command"] #droidexView .da-dx-filter-select:focus-visible{outline-color:#ffe1a1}
+html[data-da-theme="midnight-celebration"] #droidexView .da-dx-filter-field{color:#f1e2c7}
+html[data-da-theme="midnight-celebration"] #droidexView .da-dx-filter-select{border-color:#b7945a;background:linear-gradient(160deg,#263751,#0b1528);color:#f1e2c7}
+html[data-da-theme="midnight-celebration"] #droidexView .da-dx-filter-select:focus-visible{outline-color:#ffe1a1}
+
+/* Keep the original card envelope; freed space is a blank art field, not removed height. */
+#droidexView .dxTools:has(.da-dx-filter-row){box-sizing:border-box;min-height:195px;align-content:start;justify-content:flex-start}
+html[data-da-theme="christmas-command"] #droidexView .dxTools:has(.da-dx-filter-row){min-height:202px}
+
+/* Approved left control column; open right field for theme artwork. */
+#droidexView .dxTools:has(.da-dx-filter-row){position:relative}
+#droidexView .dxTools:has(.da-dx-filter-row)::after{content:"";position:absolute;left:192px;right:10px;top:56px;bottom:10px;border:1px dashed #9fb0c32e;border-radius:8px;background:linear-gradient(180deg,#ffffff08,#ffffff03);pointer-events:none}
+@media(max-width:300px){#droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}}
+

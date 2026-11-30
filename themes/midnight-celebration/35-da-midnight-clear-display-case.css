@@ -1,0 +1,19 @@
+
+/* Midnight display glass: transparent face, sharp edge reflections, no diffuse frost. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard{
+ background:
+ linear-gradient(180deg,#fff3cf 0px,#b8924c 1px,#5b482b 3px,#b3a28a 4px,#182639 5px,transparent 7px) top/100% 7px no-repeat,
+ linear-gradient(0deg,#fff2c9 0px,#b28b49 1px,#4b3a24 3px,#b4a084 4px,#152339 5px,transparent 7px) bottom/100% 7px no-repeat,
+ linear-gradient(90deg,#d9f0ff69 0px,#7a9bb620 1px,transparent 4px,transparent calc(100% - 4px),#b7d9f32a calc(100% - 2px),#e4f2ff69 100%),
+ linear-gradient(124deg,transparent 10%,#e4f4ff0b 10.2%,#e4f4ff0b 16%,transparent 16.3%,transparent 65%,#e4f4ff09 65.2%,#e4f4ff09 68%,transparent 68.3%),
+ linear-gradient(180deg,#0c182533,#07101d4d 35%,#07101d33 85%,#14243b44)!important;
+ background-color:transparent!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:inset 0 0 0 1px #09131e,inset 0 0 7px #b6d8ed10,0 4px 10px #0009!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::before{
+ background:
+ radial-gradient(ellipse at 18% 0%,#fff1c88c 0%,#ffd58825 10%,transparent 26%),
+ radial-gradient(ellipse at 50% 0%,#eef8ffa0 0%,#c4e3ff24 9%,transparent 25%),
+ radial-gradient(ellipse at 82% 0%,#fff1c88c 0%,#ffd58825 10%,transparent 26%);
+}

@@ -1,0 +1,173 @@
+
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle[data-kyber-pulse="0"]::before{animation:none!important;opacity:0!important;}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="1"]::before{color:#54ff7c;animation-name:daKyberCollected1;animation-duration:4s;}
+@keyframes daKyberCollected1{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="1"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="2"]::before{color:#459aff;animation-name:daKyberCollected2;animation-duration:4s;}
+@keyframes daKyberCollected2{
+0.000000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="2"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="3"]::before{color:#54ff7c;animation-name:daKyberCollected3;animation-duration:8s;}
+@keyframes daKyberCollected3{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="3"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="4"]::before{color:#bc62ff;animation-name:daKyberCollected4;animation-duration:4s;}
+@keyframes daKyberCollected4{
+0.000000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="4"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="5"]::before{color:#54ff7c;animation-name:daKyberCollected5;animation-duration:8s;}
+@keyframes daKyberCollected5{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="5"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="6"]::before{color:#459aff;animation-name:daKyberCollected6;animation-duration:8s;}
+@keyframes daKyberCollected6{
+0.000000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="6"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="7"]::before{color:#54ff7c;animation-name:daKyberCollected7;animation-duration:12s;}
+@keyframes daKyberCollected7{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+16.666667%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+33.332333%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+33.333333%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+66.665667%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+66.666667%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+83.333333%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="7"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="8"]::before{color:#ffe14c;animation-name:daKyberCollected8;animation-duration:4s;}
+@keyframes daKyberCollected8{
+0.000000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="8"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="9"]::before{color:#54ff7c;animation-name:daKyberCollected9;animation-duration:8s;}
+@keyframes daKyberCollected9{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="9"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="10"]::before{color:#459aff;animation-name:daKyberCollected10;animation-duration:8s;}
+@keyframes daKyberCollected10{
+0.000000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="10"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="11"]::before{color:#54ff7c;animation-name:daKyberCollected11;animation-duration:12s;}
+@keyframes daKyberCollected11{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+16.666667%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+33.332333%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+33.333333%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+66.665667%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+66.666667%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+83.333333%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="11"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="12"]::before{color:#bc62ff;animation-name:daKyberCollected12;animation-duration:8s;}
+@keyframes daKyberCollected12{
+0.000000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="12"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="13"]::before{color:#54ff7c;animation-name:daKyberCollected13;animation-duration:12s;}
+@keyframes daKyberCollected13{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+16.666667%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+33.332333%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+33.333333%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+66.665667%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+66.666667%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+83.333333%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="13"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="14"]::before{color:#459aff;animation-name:daKyberCollected14;animation-duration:12s;}
+@keyframes daKyberCollected14{
+0.000000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+16.666667%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+33.332333%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+33.333333%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+66.665667%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+66.666667%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+83.333333%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="14"]::before{animation:none!important;opacity:.55;}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="15"]::before{color:#54ff7c;animation-name:daKyberCollected15;animation-duration:16s;}
+@keyframes daKyberCollected15{
+0.000000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+12.500000%{color:#54ff7c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+24.999000%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+25.000000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+37.500000%{color:#459aff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+49.999000%{color:#459aff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+50.000000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+62.500000%{color:#bc62ff;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+74.999000%{color:#bc62ff;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+75.000000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+87.500000%{color:#ffe14c;opacity:.92;transform:translate(-50%,-50%) scale(1)}
+99.999000%{color:#ffe14c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+100%{color:#54ff7c;opacity:0;transform:translate(-50%,-50%) scale(.62)}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxKyberToggle.dxKyberEnergized[data-kyber-pulse="15"]::before{animation:none!important;opacity:.55;}}

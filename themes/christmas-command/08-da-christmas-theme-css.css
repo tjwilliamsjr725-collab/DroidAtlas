@@ -1,0 +1,409 @@
+
+/* CHRISTMAS COMMAND · owner's approved seasonal artwork-first skin.
+   All selectors are scoped; default design remains byte-for-byte unchanged. */
+html[data-da-theme="christmas-command"]{
+  --cmd-bg:#06130f;--cmd-panel:#102b24;--cmd-panel2:#173b30;
+  --cmd-edge:#a8874a;--cmd-text:#fcf5e7;--cmd-muted:#c4d5c9;
+  --cmd-orange:#a92638;--cmd-orange2:#e4b965;--cmd-blue:#26745e;
+  --cmd-blue2:#e1ba70;--cmd-green:#b1d5b0;--cmd-amber:#f0c36d;
+  --bg:#06170f;--panel:#123329;--panel2:#173c32;--line:#88754d;
+  --text:#fff6e8;--muted:#c4d7d0;--accent:#e7bd6a;
+}
+html[data-da-theme="christmas-command"] body{
+  color:#fff7ea !important;
+  background-image:
+    radial-gradient(circle at 16% 4%,rgba(250,217,141,.16),transparent 30%),
+    radial-gradient(circle at 92% 24%,rgba(179,31,56,.12),transparent 23%),
+    linear-gradient(180deg,rgba(3,16,12,.70),rgba(4,22,17,.84)),
+    url("@@DA_ASSET_4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6_svg+xml@@") !important;
+  background-repeat:no-repeat,no-repeat,no-repeat,repeat-y !important;
+  background-size:auto,auto,auto,100% auto !important;
+  background-color:#03110e !important;
+}
+html[data-da-theme="christmas-command"] .wrap{position:relative;isolation:isolate}
+/* Decorative light and pine garland sits ABOVE the header. The actual logo's DOM/image remains unchanged. */
+html[data-da-theme="christmas-command"] .commandHeader{
+  margin-top:30px !important;margin-bottom:13px !important;
+  border:2px solid #c5a45b !important;
+  border-radius:16px 16px 10px 10px !important;
+  background:linear-gradient(140deg,#133b2c 0%,#10271f 50%,#261a1a 100%) !important;
+  box-shadow:0 0 0 3px #16291e,0 0 0 4px #725d39,
+     inset 0 0 18px rgba(230,197,106,.1),0 12px 35px #0009 !important;
+  overflow:visible !important; position:relative;
+}
+html[data-da-theme="christmas-command"] .commandHeader::before{
+  content:"" !important;position:absolute;left:-4px;right:-4px;top:-46px;
+  width:auto;height:59px;bottom:auto;border:0;
+  background:url("@@DA_ASSET_a01693bdc6f24d38ec83a87ca7efb3d8999092214843e3e8d08409d8815c5f59_svg+xml@@") center top/100% 100% no-repeat !important;
+  pointer-events:none;z-index:2;
+}
+html[data-da-theme="christmas-command"] .commandHeader::after{
+  content:"" !important;position:absolute;inset:auto 8px -3px 8px;height:3px;
+  background:linear-gradient(90deg,#7d2031,#efd49a 28%,#c7ad6e 76%,#7d2031) !important;
+  pointer-events:none;
+}
+/* Brand logo itself is protected: no filters, masks, substitutions or logo pseudoelements. */
+html[data-da-theme="christmas-command"] .commandBrand,
+html[data-da-theme="christmas-command"] .commandInsigniaImage,
+html[data-da-theme="christmas-command"] .commandInsigniaImage img,
+html[data-da-theme="christmas-command"] .commandWordmark{filter:none !important;mix-blend-mode:normal !important;}
+/* This text is contextual header decoration, not a replacement for wordmark. */
+html[data-da-theme="christmas-command"] .commandSub{color:#dfd9bd !important}
+html[data-da-theme="christmas-command"] .commandMeta{color:#ffd783 !important}
+/* Distinct holiday enamel tab rail / garland stitching. */
+html[data-da-theme="christmas-command"] .tabs{
+ display:flex;gap:6px !important;padding:8px !important;border-radius:13px !important;
+ border:2px solid #c8a15a !important;
+ background:repeating-linear-gradient(45deg,#631b2b 0 8px,#f4ebd8 8px 11px,#184b36 11px 19px,#f4ebd8 19px 22px) !important;
+ box-shadow:0 10px 25px #0007,inset 0 0 0 2px #fff1c05c !important;
+}
+html[data-da-theme="christmas-command"] .tabs .tabBtn{
+ flex:1 1 0;min-width:0;padding:10px 5px !important;
+ border:1px solid #d5b26c !important;border-radius:8px !important;
+ background:linear-gradient(150deg,#123629,#0b261c) !important;
+ color:#fff5e7 !important;text-shadow:0 1px #0009;
+ box-shadow:inset 0 1px rgba(255,243,199,.28),0 2px 6px #0008 !important;
+ letter-spacing:.2px !important;font-size:10px !important;
+}
+html[data-da-theme="christmas-command"] .tabs .tabBtn.active{
+ border:2px solid #ffe1a0 !important;
+ background:linear-gradient(150deg,#bd3849,#761b2c 65%,#501721) !important;
+ color:#fff9e9 !important;
+ box-shadow:inset 0 0 15px #ffc87544,0 0 11px #f3c87c77 !important;
+}
+/* Hide redundant generic ornamental line, overlay our own corner engraving. */
+html[data-da-theme="christmas-command"] :is(.hero,.card,.fusionCard,.fusionIntro,.dxIntro,.dxTools,.dxCard){
+ position:relative;border:2px solid #bd9557 !important;
+ border-radius:12px !important;
+ background:
+   radial-gradient(circle at 93% 10%,rgba(255,215,153,.11),transparent 33%),
+   linear-gradient(140deg,rgba(23,66,49,.97),rgba(6,33,27,.98) 55%,rgba(26,43,32,.99)) !important;
+ box-shadow:inset 0 0 0 2px rgba(255,233,163,.08),inset 0 1px rgba(255,241,201,.17),0 9px 23px #0007 !important;
+}
+html[data-da-theme="christmas-command"] :is(.hero,.card,.fusionCard,.dxCard)::after{
+ content:"";position:absolute;right:0;bottom:0;width:63px;height:63px;
+ background:url("@@DA_ASSET_227569c14f0cc51527f0e52a22654cfdfe6be39ba563d2360e8ccf766eaf2a80_svg+xml@@") left top/contain no-repeat;transform:rotate(180deg);opacity:.68;
+ pointer-events:none;z-index:0;
+}
+html[data-da-theme="christmas-command"] :is(.hero,.card,.fusionCard,.dxCard)>*{position:relative;z-index:1}
+html[data-da-theme="christmas-command"] .hero{
+ background:
+  radial-gradient(circle at 95% 5%,rgba(249,230,183,.26),transparent 24%),
+  linear-gradient(130deg,#5b1628,#2c2624 42%,#123b2a) !important;
+ border:2px solid #e0bd78 !important;
+}
+html[data-da-theme="christmas-command"] :is(.hero,.card,.fusionCard,.dxCard)::before{
+ content:"";position:absolute;right:8px;top:6px;width:36px;height:36px;
+ background:url("@@DA_ASSET_144f76c65c3532cecee6f5baf4359de7afb3c006ac3d3807fd0c0eb5452b1062_svg+xml@@") center/contain no-repeat;opacity:.42;pointer-events:none;z-index:0;
+}
+html[data-da-theme="christmas-command"] .hero :is(h2,.credits){color:#fff1d2 !important;text-shadow:0 1px 4px #220d11}
+html[data-da-theme="christmas-command"] :is(.label,.dxKicker,.fusionTitle,.fusionGroup h2){
+ color:#f0ce8a !important;letter-spacing:1.2px !important;text-shadow:0 1px 2px #06150f;
+}
+html[data-da-theme="christmas-command"] :is(.fusionIntro,.dxIntro){
+ border-top:5px double #efd29c !important;
+ background:linear-gradient(155deg,#5e1d30,#123d2e 46%,#0e2e25) !important;
+}
+html[data-da-theme="christmas-command"] .fusionIntro::before{
+ content:"NORTH POLE · FABRICATION WORKSHOP" !important;display:block;
+ color:#ffe4ad !important;font-size:10px;font-weight:950;letter-spacing:1.4px;
+ border-bottom:1px solid #d2aa6b; margin:0 0 13px;padding:0 0 8px;
+}
+html[data-da-theme="christmas-command"] .dxIntro .dxKicker::before{content:"❄  ";color:#ffe6b0}
+html[data-da-theme="christmas-command"] .dxIntro .dxTitle{color:#fff5df !important}
+html[data-da-theme="christmas-command"] .dxIntro .dxSummary{color:#ffe3a9 !important}
+html[data-da-theme="christmas-command"] .fusionCard{border-left:5px solid #b73543 !important}
+html[data-da-theme="christmas-command"] .fusionArrow{color:#e7c98d !important}
+html[data-da-theme="christmas-command"] .ingredient{border-radius:7px !important;
+ border-color:#a37a53 !important;background:#163a2b !important;color:#f6ead2 !important}
+html[data-da-theme="christmas-command"] :is(#rebirthSelect,#dxSearch,.dxTools input[type=search],.dxTools select){
+ background:linear-gradient(#193e31,#092a21) !important;
+ border:2px solid #b7945a !important;border-radius:8px !important;
+ color:#fff8e8 !important;box-shadow:inset 0 2px 8px #0007 !important;
+}
+html[data-da-theme="christmas-command"] :is(.nav button,.cycle,.cycleBtn,.dxFilter,.dxBulkBtn,.close,.infoBtn){
+ border:1px solid #be9c65 !important;border-radius:8px !important;
+ background:linear-gradient(170deg,#24513b,#0b3024) !important;
+ color:#fdf1df !important;box-shadow:inset 0 1px #fff3ce42,0 4px 8px #0005 !important;
+}
+html[data-da-theme="christmas-command"] :is(.nav button,.cycle,.cycleBtn,.dxFilter,.dxBulkBtn,.close,.infoBtn):is(.active,.selected,[aria-pressed="true"]){
+ background:linear-gradient(160deg,#ae3040,#6f1d2d) !important;
+ border-color:#f0ca7b !important;color:#fffaf0 !important;
+ box-shadow:inset 0 0 10px #ffd59522,0 0 9px #e7ba704c !important;
+}
+html[data-da-theme="christmas-command"] .dxCard::before{background:linear-gradient(180deg,transparent,#d6b164,transparent) !important}
+html[data-da-theme="christmas-command"] .dxCardHead{border-bottom-color:#8a7652 !important}
+/* Semantic game states: DO NOT override .dxVariant, .sellPlate, rarity, verified badges. */
+html[data-da-theme="christmas-command"] footer{color:#bdbf9c !important;border-top:2px solid #a38754 !important}
+html[data-da-theme="christmas-command"] footer::before{color:#e9c078 !important}
+html[data-da-theme="christmas-command"] dialog{
+ border:2px solid #d5b774 !important;border-radius:15px !important;
+ background:linear-gradient(150deg,#173f2e,#0b241c 70%,#461a28) !important;
+ color:#fff1df !important;
+}
+@media(max-width:380px){html[data-da-theme="christmas-command"] .tabs .tabBtn{font-size:9px !important;padding:10px 3px !important}}
+@media(prefers-reduced-motion:reduce){html[data-da-theme="christmas-command"] *{animation:none !important;transition:none !important}}
+
+
+/* CHRISTMAS COMMAND REVIEW V2: owner-approved three-environment design.
+ * Logo untouched; Default theme unchanged.  All rules are Christmas-scoped.
+ */
+/* NAVIGATION: identical opaque enamel treatment for all three tabs, including active. */
+html[data-da-theme="christmas-command"] .tabs .tabBtn,
+html[data-da-theme="christmas-command"] .tabs #rebirthTab,
+html[data-da-theme="christmas-command"] .tabs #fusionTab,
+html[data-da-theme="christmas-command"] .tabs #droidexTab {
+  opacity:1 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+  background:#103829 !important;background-image:linear-gradient(180deg,#164a38,#082b22) !important;
+  border:2px solid #cfb477 !important;color:#fff8e9 !important;
+  box-shadow:inset 0 1px 0 #ffffff25,0 3px 8px #000a !important;
+}
+html[data-da-theme="christmas-command"] .tabs #rebirthTab.active,
+html[data-da-theme="christmas-command"] .tabs #fusionTab.active,
+html[data-da-theme="christmas-command"] .tabs #droidexTab.active{
+  background:#7d2230 !important;background-image:linear-gradient(180deg,#a22d3c,#5d1927) !important;
+  border:2px solid #ffdea0 !important;color:#fff8e9 !important;
+  box-shadow:inset 0 0 12px #ffe5af25,0 0 7px #ffe7b07a !important;
+}
+/* REBIRTH = OUTDOOR WINTER WONDERLAND: C9 lights, snow caps, crystalline frosted panels */
+html[data-da-theme="christmas-command"] #rebirthView{
+  position:relative;
+  background:linear-gradient(180deg,#0c273200,#102d3d18 25%,#0b233113 70%,transparent);
+}
+html[data-da-theme="christmas-command"] #rebirthView::before{
+  content:"";display:block;height:57px;margin:0 0 6px;
+  background:url("@@DA_ASSET_8f7088c3e085d63f6b464568e8a140fa3a52c11cb62b62be04b4a63898ac9489_svg+xml@@") center center/100% 57px no-repeat;
+  pointer-events:none;opacity:.98;
+}
+html[data-da-theme="christmas-command"] #rebirthView .label{
+  color:#e1f6f8 !important;text-shadow:0 1px 7px #b9eff052 !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .cycle{
+  background-image:linear-gradient(155deg,#335d65,#153945 68%,#112b37) !important;
+  border-color:#a9d7e0 !important;
+  box-shadow:inset 0 3px #d9f7ff45,0 5px 12px #0009 !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .cycle.active{
+  background-image:linear-gradient(160deg,#a02f3f,#5b2234) !important;
+  border-color:#f6d496 !important;
+}
+html[data-da-theme="christmas-command"] #rebirthSelect{
+  background-image:linear-gradient(180deg,#2a5360,#11323f) !important;
+  border-color:#addce2 !important;
+  box-shadow:inset 0 3px 0 #d4f6fc70,inset 0 0 15px #b7edf526 !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card){
+  overflow:hidden !important;
+  border-color:#a9dce3 !important;
+  background-image:radial-gradient(circle at 90% 0, #d2f6ff20,transparent 45%),
+    linear-gradient(135deg,#183f4c,#0b2535 66%,#0c3140) !important;
+  box-shadow:inset 0 0 0 2px #d9f7fb18,inset 0 6px 12px #d3f8ff13,0 6px 14px #000a !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .hero{
+  background-image:radial-gradient(circle at 85% 0,#d6f1ff30,transparent 36%),
+    linear-gradient(135deg,#60303c,#234453 54%,#0d3040) !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card)::before{
+  content:"" !important;position:absolute !important;inset:0 0 auto !important;
+  width:100% !important;height:24px !important;opacity:.8 !important;
+  background:url("@@DA_ASSET_a9fc25443bf882cddf1679d039df6d7f5af2f1d1dbc58167a074eafcb3a45aae_svg+xml@@") top/100% 24px no-repeat !important;
+  z-index:0 !important;pointer-events:none !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card)::after{
+  content:"" !important;position:absolute !important;right:-10px !important;bottom:-10px !important;
+  width:70px !important;height:70px !important;opacity:.36 !important;
+  background:radial-gradient(circle at 65% 65%,#c6f6ff40,transparent 57%),
+    url("@@DA_ASSET_a9fc25443bf882cddf1679d039df6d7f5af2f1d1dbc58167a074eafcb3a45aae_svg+xml@@") center/cover no-repeat !important;
+  transform:rotate(-25deg) !important;pointer-events:none !important;
+}
+html[data-da-theme="christmas-command"] #rebirthView :is(.card,.hero)>*{position:relative;z-index:1}
+html[data-da-theme="christmas-command"] #rebirthView .nav button{
+  border:2px solid #abdae1 !important;
+  background:linear-gradient(170deg,#255261,#102b3b) !important;
+  box-shadow:inset 0 4px 0 #e8fbff45,0 4px 10px #0008 !important;
+}
+/* FUSION = MODERN NORTH POLE FABRICATION LAB: colored LED strips in metal frame seams */
+html[data-da-theme="christmas-command"] #fusionView{position:relative;padding-top:8px;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro,
+html[data-da-theme="christmas-command"] #fusionView .fusionCard{
+  border:2px solid #568a9b !important;
+  border-left:4px solid #4aced0 !important;border-radius:8px !important;
+  background:linear-gradient(125deg,#102536 0%,#0a1b2b 63%,#102f36 100%) !important;
+  box-shadow:inset 0 0 0 1px #7adcff12,0 0 10px #70ccf116,0 8px 17px #0009 !important;
+  overflow:hidden !important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro{padding-top:31px !important;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro::before{
+  content:"NORTH POLE · FABRICATION WORKSHOP" !important;
+  color:#d6f5ff !important;border-bottom:1px solid #5ca6b8 !important;
+  margin-bottom:12px !important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro::after,
+html[data-da-theme="christmas-command"] #fusionView .fusionCard::after{
+  content:"" !important;position:absolute !important;left:6px !important;right:6px !important;
+  top:1px !important;width:auto !important;height:23px !important;
+  transform:none !important;opacity:.95 !important;
+  background:url("@@DA_ASSET_5c8fd34d80d26676af1a63e63185ad04dc2d1c824b63259e9864b902456e57f9_svg+xml@@") center top/100% 23px no-repeat !important;
+  pointer-events:none !important;z-index:0 !important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionCard{padding-top:28px !important;}
+html[data-da-theme="christmas-command"] #fusionView .fusionCard::before{
+  content:"" !important;position:absolute !important;right:8px !important;top:31px !important;
+  width:20px !important;height:20px !important;
+  background:radial-gradient(circle,#c8fff3 0 17%,#4ba6b6 18% 34%,transparent 40%) !important;
+  opacity:.8 !important;pointer-events:none !important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionCard>.fusionTop{position:relative;z-index:1}
+html[data-da-theme="christmas-command"] #fusionView .fusionArrow{color:#9fd9f1 !important}
+html[data-da-theme="christmas-command"] #fusionView .ingredient{
+  background:linear-gradient(#173d49,#0a202f) !important;
+  border:1px solid #4f91a4 !important;box-shadow:inset 0 1px #e8fdff24,0 0 7px #2a9fa116 !important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionGroup h2{color:#b8ebf5 !important}
+/* DROIDEX = COZY CHRISTMAS COLLECTION ARCHIVE: preserve approved clean green/red gradient.
+ * Warm indoor fairy lights only near section headers, NOT on every row/card. */
+html[data-da-theme="christmas-command"] #droidexView .dxIntro{
+  position:relative;overflow:hidden !important;padding-top:42px !important;
+  border-color:#c9b47c !important;
+  background:linear-gradient(150deg,#5b2031,#174a36 49%,#103328) !important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro::before{
+  content:"" !important;position:absolute !important;left:0 !important;right:0 !important;top:0 !important;
+  height:43px !important;width:100% !important;opacity:.98 !important;
+  background:url("@@DA_ASSET_3baa1bb4d985e318abc186ceb80185e3a6a44ca76ca556d3e6631ce0351ecc5b_svg+xml@@") center top/100% 43px no-repeat !important;
+  pointer-events:none !important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools{
+  border-color:#af9c67 !important;background:linear-gradient(150deg,#184a37,#113427 55%,#381e2c) !important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxCard{
+  border:1px solid #977d55 !important;border-radius:9px !important;
+  background:linear-gradient(130deg,#1b4637,#14372c 57%,#44212e) !important;
+  box-shadow:inset 0 1px #fff5db13,0 4px 12px #0007 !important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxCard::before,
+html[data-da-theme="christmas-command"] #droidexView .dxCard::after{display:none !important;}
+/* No decorations affect the permanent logo or the semantic acquisition/rarity markers. */
+@media (prefers-reduced-motion:reduce){html[data-da-theme="christmas-command"] *{animation:none !important;transition:none !important;}}
+
+
+/* CHRISTMAS COMMAND · POLISH PASS 1 · 2026-11-28
+   Surface construction / legibility only. Approved environment art stays intact.
+   Entire pass is explicitly scoped to Christmas Command. Default remains unchanged.
+*/
+/* Tactile, opaque holiday control buttons: keep the candy-cane rail fully visible. */
+html[data-da-theme="christmas-command"] .tabs{
+  box-shadow:0 12px 20px rgba(0,0,0,.58),inset 0 0 0 2px rgba(255,247,225,.30),inset 0 3px 5px rgba(33,11,15,.44) !important;
+}
+html[data-da-theme="christmas-command"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab){
+  opacity:1!important;
+  background-color:#102f26!important;
+  background-image:linear-gradient(170deg,#2e5b47 0%,#17402f 12%,#0d2c24 66%,#081a18 100%)!important;
+  border:2px solid #d4b77a!important;
+  box-shadow:inset 0 2px 1px rgba(255,250,226,.31),inset 0 -4px 4px rgba(0,0,0,.34),0 3px 0 rgba(18,34,27,.87),0 7px 10px rgba(0,0,0,.48)!important;
+  text-shadow:0 1px 1px #000!important;
+}
+html[data-da-theme="christmas-command"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab).active{
+  background-color:#792538!important;
+  background-image:linear-gradient(170deg,#c34c58 0%,#982d3e 24%,#681b2d 75%,#3d1421 100%)!important;
+  border-color:#f2d79d!important;
+  box-shadow:inset 0 2px 0 rgba(255,238,190,.44),inset 0 -3px 5px rgba(27,8,20,.55),0 3px 0 #32161b,0 5px 15px rgba(246,206,125,.23)!important;
+}
+/* Rebirth: layered ice-enamel frame, dark cold depths, and an ice-glass reflective plane.
+   Existing snow caps and C9 lights from v2 remain the scene's distinct decoration. */
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card){
+  border:2px solid #9fd3e3!important;
+  background-color:#112e3d!important;
+  background-image:
+    linear-gradient(105deg,rgba(255,255,255,.085) 0%,transparent 18%,transparent 70%,rgba(153,222,244,.07) 94%),
+    radial-gradient(ellipse at 16% -9%,rgba(218,250,255,.24),transparent 40%),
+    linear-gradient(164deg,#355d6a 0%,#1b4051 16%,#102d3d 49%,#0b2535 80%,#153d4b 100%)!important;
+  box-shadow:
+    0 0 0 1px rgba(26,52,64,.98),0 0 0 3px rgba(160,220,232,.10),
+    inset 0 0 0 1px rgba(234,254,255,.28),inset 0 5px 8px rgba(207,245,255,.095),
+    inset 0 -9px 16px rgba(0,12,26,.30),0 10px 19px rgba(0,0,0,.51)!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .hero{
+  background-image:
+    linear-gradient(110deg,rgba(255,246,228,.10),transparent 35%,rgba(172,226,242,.075)),
+    radial-gradient(ellipse at 86% 0%,rgba(207,247,255,.22),transparent 38%),
+    linear-gradient(125deg,#693843 0%,#3c414d 38%,#194354 72%,#0e2d3b 100%)!important;
+}
+html[data-da-theme="christmas-command"] #rebirthSelect{
+  border:2px solid #bcdee8!important;
+  background-color:#1b4456!important;
+  background-image:linear-gradient(180deg,#416e78 0%,#254d60 11%,#173849 76%,#0c2835)!important;
+  box-shadow:0 0 0 2px rgba(20,41,56,.85),inset 0 2px rgba(231,250,255,.48),inset 0 -5px 7px rgba(0,16,26,.35),0 5px 13px rgba(0,0,0,.40)!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .cycle{
+  border:2px solid #afdae1!important;
+  background-color:#1a404d!important;
+  background-image:linear-gradient(170deg,#4c7b82 0%,#285563 18%,#123240 73%,#0b2533 100%)!important;
+  box-shadow:inset 0 2px rgba(236,253,255,.53),inset 0 -4px 7px rgba(0,13,25,.43),0 4px 0 rgba(4,22,32,.75),0 8px 13px rgba(0,0,0,.45)!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .cycle.active{
+  border-color:#f4ddaf!important;
+  background-image:linear-gradient(165deg,#bd5362 0%,#8d2d46 26%,#5c243a 79%,#361b2c)!important;
+  box-shadow:inset 0 2px rgba(255,235,214,.35),inset 0 -4px 7px rgba(27,7,18,.50),0 4px 0 #3c2230,0 7px 13px rgba(0,0,0,.49)!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .nav button{
+  background-image:linear-gradient(171deg,#356a79,#19475b 34%,#102d3f 75%,#0a2533)!important;
+  border:2px solid #acd9e5!important;
+  box-shadow:inset 0 2px rgba(232,252,255,.33),inset 0 -4px 5px rgba(0,13,23,.36),0 5px 12px rgba(0,0,0,.40)!important;
+}
+/* Fusion: more believable fabrication bench, inset machined metal casing. Retain v2 LED rails. */
+html[data-da-theme="christmas-command"] #fusionView :is(.fusionIntro,.fusionCard){
+  border-top:2px solid #80bcc9!important;
+  border-right:2px solid #487783!important;
+  border-bottom:3px solid #315965!important;
+  border-left:5px solid #38b7b8!important;
+  background-color:#0d2534!important;
+  background-image:
+    linear-gradient(110deg,rgba(112,205,221,.10),transparent 21%,transparent 77%,rgba(57,131,152,.06)),
+    repeating-linear-gradient(0deg,rgba(139,207,217,.018) 0 1px,transparent 1px 6px),
+    linear-gradient(163deg,#193a4a 0%,#102c3b 17%,#091c2c 69%,#102b38 100%)!important;
+  box-shadow:0 0 0 2px rgba(7,23,34,.97),0 0 0 3px rgba(59,151,169,.18),inset 0 0 0 1px rgba(150,224,231,.16),inset 0 -7px 13px rgba(0,10,22,.38),0 11px 20px rgba(0,0,0,.52)!important;
+}
+html[data-da-theme="christmas-command"] #fusionView .ingredient{
+  border:1px solid #6ca8b4!important;
+  border-bottom:2px solid #326474!important;
+  background-image:linear-gradient(177deg,#275564 0%,#143949 20%,#0c2737 78%,#081d2b)!important;
+  box-shadow:inset 0 1px rgba(220,249,251,.29),inset 0 -3px 5px rgba(1,12,21,.38),0 2px 3px #0007,0 0 9px rgba(50,202,212,.10)!important;
+}
+html[data-da-theme="christmas-command"] #fusionView .fusionGroup h2{
+  border-left:4px solid #61c1c7!important;
+  padding-left:9px!important;
+  text-shadow:0 1px 5px rgba(97,200,223,.19)!important;
+}
+/* Droidex: substantial, double-rim gilded frame with deep shadow, but clean gradient.
+   No frost or repeated indoor bulb pattern on each individual collection card. */
+html[data-da-theme="christmas-command"] #droidexView .dxCard{
+  border:2px solid #c4a368!important;
+  border-radius:11px!important;
+  background-color:#143d2e!important;
+  background-image:
+    linear-gradient(112deg,rgba(246,217,157,.08),transparent 17%,transparent 72%,rgba(236,147,137,.065)),
+    radial-gradient(ellipse at 110% 120%,rgba(141,45,70,.29),transparent 55%),
+    linear-gradient(137deg,#234d3d 0%,#174234 29%,#12372d 61%,#492634 100%)!important;
+  box-shadow:
+    0 0 0 1px #17251e,0 0 0 3px rgba(182,139,80,.24),
+    inset 0 0 0 1px rgba(255,235,181,.32),inset 0 2px 0 rgba(255,244,208,.19),
+    inset 0 -6px 14px rgba(13,21,17,.22),0 8px 17px rgba(0,0,0,.56)!important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro,
+html[data-da-theme="christmas-command"] #droidexView .dxTools{
+  border:2px solid #c4a572!important;
+  box-shadow:0 0 0 1px #173323,0 0 0 3px rgba(191,145,88,.15),inset 0 0 0 1px rgba(255,234,182,.20),0 9px 19px rgba(0,0,0,.48)!important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxCardHead{
+  border-bottom:1px solid rgba(238,200,140,.32)!important;
+  padding-bottom:8px!important;margin-bottom:8px!important;
+}
+/* Preserve rarity and collected-state colors: no .dxVariant or .sellPlate overrides. */
+@media (max-width:360px){
+  html[data-da-theme="christmas-command"] .tabs .tabBtn{padding:9px 3px!important;}
+}
+@media (prefers-reduced-motion:reduce){
+  html[data-da-theme="christmas-command"] *{transition:none!important;animation:none!important;}
+}
+

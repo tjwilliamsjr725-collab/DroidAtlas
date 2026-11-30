@@ -1,0 +1,64 @@
+
+/* Tactical holographic blueprint background */
+body{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(circle at 50% -12%,rgba(57,169,255,.19),transparent 31%),
+    radial-gradient(circle at 92% 48%,rgba(255,122,24,.09),transparent 25%),
+    linear-gradient(rgba(139,162,183,.050) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,162,183,.050) 1px,transparent 1px),
+    #061019 !important;
+  background-size:auto,auto,24px 24px,24px 24px,auto !important;
+}
+body:before{
+  content:"";
+  position:fixed;
+  z-index:-2;
+  width:430px;
+  height:430px;
+  right:-190px;
+  top:20%;
+  border:1px solid rgba(57,169,255,.15);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 34px rgba(57,169,255,.040),
+    0 0 0 78px rgba(57,169,255,.028),
+    inset 0 0 40px rgba(57,169,255,.040);
+  background:
+    linear-gradient(90deg,transparent 49.7%,rgba(57,169,255,.095) 50%,transparent 50.3%),
+    linear-gradient(transparent 49.7%,rgba(57,169,255,.095) 50%,transparent 50.3%),
+    repeating-conic-gradient(from 0deg,rgba(57,169,255,.095) 0deg 1deg,transparent 1deg 15deg);
+  opacity:1;
+  pointer-events:none;
+}
+body:after{
+  content:"DROIDATLAS";
+  position:fixed;
+  z-index:-2;
+  left:-24px;
+  bottom:13%;
+  transform:rotate(-90deg);
+  transform-origin:left bottom;
+  color:rgba(139,162,183,.085);
+  font:900 52px/1 system-ui,sans-serif;
+  letter-spacing:.20em;
+  white-space:nowrap;
+  pointer-events:none;
+}
+#app:before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  left:0;
+  right:0;
+  top:118px;
+  height:190px;
+  pointer-events:none;
+  opacity:.72;
+  background:
+    linear-gradient(115deg,transparent 0 18%,rgba(57,169,255,.11) 18.2% 18.45%,transparent 18.7% 100%),
+    linear-gradient(65deg,transparent 0 73%,rgba(255,122,24,.09) 73.2% 73.45%,transparent 73.7% 100%),
+    repeating-linear-gradient(90deg,transparent 0 44px,rgba(139,162,183,.065) 44px 45px,transparent 45px 92px);
+  mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);
+}

@@ -1,0 +1,49 @@
+
+/* Approved photo frost plus bright, shallow outdoor Christmas-light reflections just above the window.
+   Colored reflected glints sit above the existing photographic frost, strongest near snow-covered edges. */
+/* Original crystalline frost photograph composited transparently: visible on ALL edges, no triangular patch, covering the ENTIRE Rebirth card. */
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card){
+  background-image:
+    /* Eave-mounted C9 lamps: luminous reflections hug the upper icy border. */
+    radial-gradient(ellipse 44px 14px at 8% 0%, rgba(255,197,135,.83) 0%, rgba(255,122,77,.48) 28%, rgba(255,89,81,.19) 58%, transparent 100%),
+    radial-gradient(ellipse 52px 17px at 26% 0%, rgba(255,244,191,.84) 0%, rgba(255,198,92,.51) 31%, rgba(255,179,86,.17) 63%, transparent 100%),
+    radial-gradient(ellipse 58px 20px at 48% 0%, rgba(170,255,188,.82) 0%, rgba(89,233,151,.51) 30%, rgba(38,208,136,.15) 62%, transparent 100%),
+    radial-gradient(ellipse 49px 18px at 71% 0%, rgba(180,223,255,.85) 0%, rgba(108,166,255,.51) 30%, rgba(78,144,255,.14) 63%, transparent 100%),
+    radial-gradient(ellipse 43px 17px at 93% 0%, rgba(255,178,193,.80) 0%, rgba(250,100,128,.48) 29%, rgba(225,66,108,.13) 63%, transparent 100%),
+    /* Small spill at upper frame: visible mostly on snow/ice, not the reading field. */
+    radial-gradient(ellipse 90px 30px at 15% 3%, rgba(255,109,93,.24) 0%, transparent 100%),
+    radial-gradient(ellipse 90px 30px at 49% 2%, rgba(92,233,153,.22) 0%, transparent 100%),
+    radial-gradient(ellipse 95px 31px at 84% 3%, rgba(114,177,255,.25) 0%, transparent 100%),
+    /* Very subtle reflections on snow near the lower-left sill. */
+    radial-gradient(ellipse 48px 16px at 5% 99%, rgba(255,157,129,.15) 0%, transparent 100%),
+    url("@@DA_ASSET_0e7de4e6668554e8233211abea6380bc493737be1ad0045c3e07249c759ce47f_png@@") , linear-gradient(115deg,#673d49 0%,#23485c 49%,#0c2d41 100%) !important;
+  background-size:100% 100% !important;
+  background-repeat:no-repeat !important;
+  background-position:center !important;
+  border:3px solid #a3d3e1 !important;
+  border-radius:18px !important;
+  box-shadow:inset 0 0 0 2px rgba(229,248,255,.64), inset 0 9px 12px rgba(6,18,32,.35),0 4px 10px rgba(0,0,0,.5) !important;
+  position:relative!important; isolation:isolate; overflow:hidden!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView .card{
+  background-image:
+    /* Eave-mounted C9 lamps: luminous reflections hug the upper icy border. */
+    radial-gradient(ellipse 44px 14px at 8% 0%, rgba(255,197,135,.83) 0%, rgba(255,122,77,.48) 28%, rgba(255,89,81,.19) 58%, transparent 100%),
+    radial-gradient(ellipse 52px 17px at 26% 0%, rgba(255,244,191,.84) 0%, rgba(255,198,92,.51) 31%, rgba(255,179,86,.17) 63%, transparent 100%),
+    radial-gradient(ellipse 58px 20px at 48% 0%, rgba(170,255,188,.82) 0%, rgba(89,233,151,.51) 30%, rgba(38,208,136,.15) 62%, transparent 100%),
+    radial-gradient(ellipse 49px 18px at 71% 0%, rgba(180,223,255,.85) 0%, rgba(108,166,255,.51) 30%, rgba(78,144,255,.14) 63%, transparent 100%),
+    radial-gradient(ellipse 43px 17px at 93% 0%, rgba(255,178,193,.80) 0%, rgba(250,100,128,.48) 29%, rgba(225,66,108,.13) 63%, transparent 100%),
+    /* Small spill at upper frame: visible mostly on snow/ice, not the reading field. */
+    radial-gradient(ellipse 90px 30px at 15% 3%, rgba(255,109,93,.24) 0%, transparent 100%),
+    radial-gradient(ellipse 90px 30px at 49% 2%, rgba(92,233,153,.22) 0%, transparent 100%),
+    radial-gradient(ellipse 95px 31px at 84% 3%, rgba(114,177,255,.25) 0%, transparent 100%),
+    /* Very subtle reflections on snow near the lower-left sill. */
+    radial-gradient(ellipse 48px 16px at 5% 99%, rgba(255,157,129,.15) 0%, transparent 100%),
+    url("@@DA_ASSET_0e7de4e6668554e8233211abea6380bc493737be1ad0045c3e07249c759ce47f_png@@") , linear-gradient(110deg,#24475d,#102e42 78%) !important;
+  border-bottom-width:3px!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card)::before,
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card)::after{
+  content:none!important;display:none!important;background:none!important;
+}
+html[data-da-theme="christmas-command"] #rebirthView :is(.hero,.card)>*{position:relative!important;z-index:2!important}

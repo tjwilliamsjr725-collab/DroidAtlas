@@ -1,0 +1,21 @@
+
+/* Phase 2d: fixed shared page background, no card or theme changes. */
+html[data-da-theme="midnight-celebration"]{background:#080810!important;}
+html[data-da-theme="midnight-celebration"] body,
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden])),
+html[data-da-theme="midnight-celebration"] body:has(#fusionView:not([hidden])),
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden])){
+ background:#080810 url("@@DA_ASSET_d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53_webp@@") center center / cover no-repeat fixed!important;
+}
+html[data-da-theme="midnight-celebration"] body::before,
+html[data-da-theme="midnight-celebration"] body::after,
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden]))::before,
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden]))::after,
+html[data-da-theme="midnight-celebration"] body:has(#fusionView:not([hidden]))::before,
+html[data-da-theme="midnight-celebration"] body:has(#fusionView:not([hidden]))::after,
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden]))::before,
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden]))::after{content:none!important;}
+html[data-da-theme="midnight-celebration"] .wrap,
+html[data-da-theme="midnight-celebration"] #rebirthView,
+html[data-da-theme="midnight-celebration"] #fusionView,
+html[data-da-theme="midnight-celebration"] #droidexView{background:transparent!important;}

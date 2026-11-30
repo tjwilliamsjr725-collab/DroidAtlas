@@ -1,0 +1,117 @@
+[
+  {
+    "path": "src",
+    "reviewPath": "review-before-deletion/src",
+    "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+  },
+  {
+    "path": "themes",
+    "reviewPath": "review-before-deletion/themes",
+    "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+  },
+  {
+    "path": "production-update",
+    "reviewPath": "review-before-deletion/production-update",
+    "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+  },
+  {
+    "path": "patches",
+    "reviewPath": "review-before-deletion/patches",
+    "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+  },
+  {
+    "path": "tools/apply-christmas.cjs",
+    "reviewPath": "review-before-deletion/tools/apply-christmas.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": "tools/build-crystal-test.cjs",
+    "reviewPath": "review-before-deletion/tools/build-crystal-test.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": "tools/build-midnight-preview.cjs",
+    "reviewPath": "review-before-deletion/tools/build-midnight-preview.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": "tools/build-production.cjs",
+    "reviewPath": "review-before-deletion/tools/build-production.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": "tools/build-release.cjs",
+    "reviewPath": "review-before-deletion/tools/build-release.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": "tools/stage-midnight-release.cjs",
+    "reviewPath": "review-before-deletion/tools/stage-midnight-release.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": "tools/validate-data.cjs",
+    "reviewPath": "review-before-deletion/tools/validate-data.cjs",
+    "reason": "Historical build or validator tied to superseded source."
+  },
+  {
+    "path": ".github/workflows/build-droidatlas-1.2.2.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/build-droidatlas-1.2.2.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": ".github/workflows/midnight-preview.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/midnight-preview.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": ".github/workflows/validate-christmas-command.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/validate-christmas-command.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": ".github/workflows/verify-path4-rb36.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb36.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": ".github/workflows/verify-path4-rb37.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb37.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": ".github/workflows/verify-path4-rb38.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb38.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": ".github/workflows/verify-path4-rb39.yml",
+    "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb39.yml",
+    "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+  },
+  {
+    "path": "tests/plaques.cjs",
+    "reviewPath": "review-before-deletion/tests/plaques.cjs",
+    "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+  },
+  {
+    "path": "tests/regression.cjs",
+    "reviewPath": "review-before-deletion/tests/regression.cjs",
+    "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+  },
+  {
+    "path": "tests/plaque-audit.json",
+    "reviewPath": "review-before-deletion/tests/plaque-audit.json",
+    "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+  },
+  {
+    "path": "tests/release-validation.json",
+    "reviewPath": "review-before-deletion/tests/release-validation.json",
+    "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+  },
+  {
+    "path": "artwork",
+    "reviewPath": "review-before-deletion/artwork",
+    "reason": "Concept artwork and source masters: not referenced by the consolidated build; retain for owner review; original art may be historically significant."
+  }
+]

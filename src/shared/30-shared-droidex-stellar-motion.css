@@ -1,0 +1,3 @@
+
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Stellar"]{position:relative;isolation:isolate;animation:none!important;}
+.dxStellarCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none;z-index:1;}

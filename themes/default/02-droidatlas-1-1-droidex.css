@@ -1,0 +1,5 @@
+
+.dxNameWrap{display:flex;align-items:baseline;gap:8px;min-width:0;flex:1}
+.dxFusionRecipe{font-size:9px;font-weight:800;letter-spacing:.15px;color:#76d9ce;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;opacity:.92}
+.dxTypeFusion.active{border-color:#45cfc0!important;color:#9af3e9!important;box-shadow:0 0 0 1px rgba(69,207,192,.2) inset}
+.dxTypeIconic.active{border-color:#e8c75d!important;color:#ffe69a!important;box-shadow:0 0 0 1px rgba(232,199,93,.18) inset}
