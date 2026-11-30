@@ -24,7 +24,7 @@ html[data-da-theme="christmas-command"] #droidexView .dxTools{background:linear-
 @media(max-width:340px){html[data-da-theme="christmas-command"] #droidexView .dxIntro{padding-right:67px!important}html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-pp2-candles{transform:scale(.8);transform-origin:top right}}
 @media(prefers-reduced-motion:reduce){html[data-da-theme="christmas-command"] #droidexView .da-dx-light{animation:none!important;opacity:.9}}
 
-/* Approved rooftop foreground: preserve the live card and let ambient snow show through the sky. */
+/* Approved extended rooftop: overscan the transparent edge bleed by 3px, with frame corners in front. */
 .da-dx-rooftop{display:none!important;}
-html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-dx-rooftop{display:block!important;position:absolute;pointer-events:none;right:5px;bottom:5px;width:78%;height:78%;z-index:0;background:url("@@DA_ASSET_03f8ec24f38dbdab015810a3cf82cf36f93c62dd0887b624e53f7bef8bb3e3e7_webp@@") right bottom/contain no-repeat;}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-dx-rooftop{display:block!important;position:absolute;pointer-events:none;right:-3px;bottom:-3px;width:78%;height:78%;z-index:0;background:url("@@DA_ASSET_3bb2a5f633cf570e9955d3d763222eaabaf433e50a3741871228f859cee41d0b_webp@@") right bottom/contain no-repeat;}
 html[data-da-theme="christmas-command"] #droidexView .dxIntro > :not(.da-dx-rooftop):not(.da-dx-garland){position:relative;z-index:2;}
