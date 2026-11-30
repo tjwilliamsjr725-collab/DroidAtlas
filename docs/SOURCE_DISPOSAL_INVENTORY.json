@@ -447,5 +447,40 @@
       "sha": "cb735c840e6b687292108571ea35c704fcb04ec8",
       "size": 4334
     }
-  ]
+  ],
+  "additionalDisposal": {
+    "approvedAt": "2026-11-30T13:27:31Z",
+    "approval": "Owner answered yes to additional disposal inventory",
+    "preDisposalCommit": "96aedb17928ff03f658abb1368ed993df418cfc0",
+    "groups": [
+      {
+        "path": "tools/extract-approved-source.cjs",
+        "reviewPath": "review-before-deletion/tools/extract-approved-source.cjs",
+        "reason": "One-time extraction tool. Extraction is complete; no current build input."
+      },
+      {
+        "path": "SIDE-PROJECT.md",
+        "reviewPath": "review-before-deletion/SIDE-PROJECT.md",
+        "reason": "Historical plan refers to superseded build-production tool, pre-theme architecture, and deferred packaging. Current SOP and backlog supersede its operational guidance."
+      }
+    ],
+    "removedFiles": [
+      {
+        "path": "review-before-deletion/INVENTORY.json",
+        "sha": "a6bc03dd9d585f7990ca37397e604731166c72fd",
+        "size": 513
+      },
+      {
+        "path": "review-before-deletion/SIDE-PROJECT.md",
+        "sha": "b3d2b453eaedf9e3ea7eef81c62f0e0d57b85912",
+        "size": 729
+      },
+      {
+        "path": "review-before-deletion/tools/extract-approved-source.cjs",
+        "sha": "1ac6851ba57fb9947b169cf1c4f684d07a244660",
+        "size": 5432
+      }
+    ],
+    "removedFileCount": 3
+  }
 }

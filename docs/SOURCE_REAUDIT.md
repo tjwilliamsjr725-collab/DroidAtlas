@@ -7,7 +7,7 @@ Post-disposal full CI run 46427287877 passed on 37ddf013a52f53ec7a87dbc32aab915c
 - `tools/extract-approved-source.cjs`: one-time bootstrap, no longer necessary. Removed from active workflow and quarantined.
 - `SIDE-PROJECT.md`: outdated operational guidance refers to an already removed build tool. Quarantined; do not lose any still-relevant future scope (Kyber skin and collection-transfer safeguards are preserved in the SOP/project backlog). 
 
-Both are in review-before-deletion; no automatic permanent disposal without owner approval of this additional inventory.
+Owner approved this additional disposal inventory on November 30, 2026, 08:27 EST. Both candidates and their temporary inventory were removed from the maintenance tree; original bytes remain recoverable in Git history. See docs/SOURCE_DISPOSAL_INVENTORY.json.
 
 ## Active runtime structures, not safe to delete blindly
 
