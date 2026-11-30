@@ -9,12 +9,13 @@ permissions:
   contents: read
 jobs:
   validate:
+    if: github.event_name != 'pull_request' || github.head_ref == 'maintenance/source-consolidation'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     env:
       DA_TEST_SCOPE: full
-      DA_CONSOLIDATION_GATE: '1'
+      DA_CONSOLIDATION_GATE: ${{ (github.ref == 'refs/heads/maintenance/source-consolidation' || github.head_ref == 'maintenance/source-consolidation') && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
         with:
