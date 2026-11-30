@@ -2,7 +2,7 @@
 /* Christmas Command — Phase 2c preview. Scoped to the collection archive only. */
 .da-dx-garland{display:none}
 html[data-da-theme="christmas-command"] #droidexView .dxIntro{
- background-image:radial-gradient(ellipse at 95% 32%,#b27b3333,transparent 32%),linear-gradient(145deg,#582334 0%,#193f30 49%,#103d2c 83%,#1e3f2e 100%)!important;
+ background-image:linear-gradient(145deg,rgba(88,35,52,.65) 0%,rgba(25,63,48,.48) 49%,rgba(16,61,44,.45) 83%,rgba(30,63,46,.52) 100%)!important;background-color:transparent!important;
  padding:47px 79px 16px 15px!important;
  min-height:189px;
  border:2px solid #d8bd82!important;
@@ -23,3 +23,8 @@ html[data-da-theme="christmas-command"] #droidexView .dxCard{
 html[data-da-theme="christmas-command"] #droidexView .dxTools{background:linear-gradient(145deg,#194832,#11372b 55%,#492431)!important;}
 @media(max-width:340px){html[data-da-theme="christmas-command"] #droidexView .dxIntro{padding-right:67px!important}html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-pp2-candles{transform:scale(.8);transform-origin:top right}}
 @media(prefers-reduced-motion:reduce){html[data-da-theme="christmas-command"] #droidexView .da-dx-light{animation:none!important;opacity:.9}}
+
+/* Approved rooftop foreground: preserve the live card and let ambient snow show through the sky. */
+.da-dx-rooftop{display:none!important;}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-dx-rooftop{display:block!important;position:absolute;pointer-events:none;right:5px;bottom:5px;width:78%;height:78%;z-index:0;background:url("@@DA_ASSET_03f8ec24f38dbdab015810a3cf82cf36f93c62dd0887b624e53f7bef8bb3e3e7_webp@@") right bottom/contain no-repeat;}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro > :not(.da-dx-rooftop):not(.da-dx-garland){position:relative;z-index:2;}

@@ -40,8 +40,5 @@ if(fusion)fusion.querySelectorAll('.fusionIntro,.fusionCard').forEach(node=>{
  const led=document.createElement('div');led.className='da-pp2-led';led.setAttribute('aria-hidden','true');node.prepend(led);
 });
 const intro=document.querySelector('#droidexView .dxIntro');
-if(intro){const holder=document.createElement('div');holder.className='da-pp2-candles';holder.setAttribute('aria-hidden','true');
- for(const x of ['one','two']){const flame=document.createElement('i');flame.className='da-pp2-flame '+x;holder.appendChild(flame);}
- intro.append(holder);
-}
+if(intro){const holder=document.createElement('div');holder.className='da-dx-rooftop';holder.setAttribute('aria-hidden','true');intro.append(holder);}
 })();
