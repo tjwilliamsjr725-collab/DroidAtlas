@@ -42,7 +42,8 @@ jobs:
         run: |
           git config user.name 'DroidAtlas maintenance CI'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A -- . ':!midnight-preview' ':!node_modules'
+          git add -A
+          test -z "$(git diff --cached --name-only | grep -E '^(node_modules|midnight-preview)/' || true)"
           git diff --cached --quiet && exit 0
           git commit -m 'Extract editable production source and quarantine obsolete files (browser QA follows)'
           git push origin HEAD:refs/heads/maintenance/source-consolidation
