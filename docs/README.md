@@ -10,6 +10,7 @@
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
 ## After Action Reviews and history
+- [Christmas Command refinement AAR](CHRISTMAS_REFINEMENT_AAR.md) — approved artwork, hosted preview workflow, full regression and release handoff.
 - [Midnight Celebration / consolidation AAR](MIDNIGHT_CELEBRATION_AAR.md) — detailed lessons and agreed improvements.
 - [Christmas Command AAR and SOP v1.2 history](https://github.com/tjwilliamsjr725-collab/DroidAtlas/blob/8917ec62bdb32062092bf0e08da7df54747ba065/docs/THEME_DEVELOPMENT_SOP.md#christmas-command-aar); [Christmas closeout](https://github.com/tjwilliamsjr725-collab/DroidAtlas/blob/6b6e93a43514d5601c0a5a295d8c849e3a95fa7e/docs/CHRISTMAS_COMMAND_CLOSEOUT.md).
 - [Midnight concept](MIDNIGHT_CELEBRATION_CONCEPT.md), [full development log](NEW_YEAR_2027_DEVELOPMENT_LOG.md), [re-audit](SOURCE_REAUDIT.md), [disposal inventory](SOURCE_DISPOSAL_INVENTORY.json) — historical records, not active phase gates. Use the relevant section only when needed.

@@ -25,6 +25,13 @@ html[data-da-theme="christmas-command"] #fusionView .fusionIntro .fusionCount {c
 html[data-da-theme="christmas-command"] #fusionView .fusionIntro p {color:#c1dce7!important;line-height:1.5;}
 html[data-da-theme="christmas-command"] #fusionView .fusionIntro > :not(.da-fusion-chalk),html[data-da-theme="christmas-command"] #fusionView .fusionCard > :not(.da-fusion-chalk) {position:relative;z-index:1;}
 html[data-da-theme="christmas-command"] #fusionView .da-fusion-chalk {display:block;position:absolute!important;pointer-events:none;right:9cqw;bottom:7cqw;width:11cqw;height:11cqw;z-index:1;opacity:.88;color:#edf3ef;}
-html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-fusion-chalk {right:12cqw;bottom:12cqw;width:15cqw;height:15cqw;}
+/* Approved Hero artwork, isolated from the recipe motif rotation. */
+#fusionView .da-fusion-hero-chalk {display:none!important;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-fusion-hero-chalk {display:block!important;position:absolute!important;pointer-events:none;z-index:0;opacity:.92;background-repeat:no-repeat;background-size:contain;background-position:center;}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-hero-cabin {right:5.8cqw;bottom:9.5cqw;width:54cqw;aspect-ratio:232/155;background-image:url("@@DA_ASSET_e4a3269b1f1810f65289ce29cb174db454556ee4b43a12186f4bf63bd1117f1c_webp@@");}
+html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-hero-todo {left:8.5cqw;bottom:12cqw;width:25cqw;aspect-ratio:92/82;background-image:url("@@DA_ASSET_fe5fa69f8387d6abaf516bbcefecd523f61167b72befc70b3dee6d380908e501_webp@@");}
 html[data-da-theme="christmas-command"] #fusionView .fusionGrid {gap:13px;}
 html:not([data-da-theme="christmas-command"]) .da-fusion-chalk {display:none!important;}
+
+/* Owner-approved white-chalk recipe motifs, one 80px square per sprite cell. */
+html[data-da-theme="christmas-command"] #fusionView .da-standard-recipe .da-recipe-art .da-fusion-chalk {aspect-ratio:1; background-image:url("@@DA_ASSET_5b287f219b9846675b7c452b979b5cd2219b04858f8ab9de5cd45577f3d3c095_png@@");background-size:800% 100%;background-repeat:no-repeat;background-position:var(--da-chalk-position) center;}

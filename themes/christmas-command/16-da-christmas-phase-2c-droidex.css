@@ -2,7 +2,7 @@
 /* Christmas Command — Phase 2c preview. Scoped to the collection archive only. */
 .da-dx-garland{display:none}
 html[data-da-theme="christmas-command"] #droidexView .dxIntro{
- background-image:radial-gradient(ellipse at 95% 32%,#b27b3333,transparent 32%),linear-gradient(145deg,#582334 0%,#193f30 49%,#103d2c 83%,#1e3f2e 100%)!important;
+ background-image:linear-gradient(145deg,rgba(88,35,52,.65) 0%,rgba(25,63,48,.48) 49%,rgba(16,61,44,.45) 83%,rgba(30,63,46,.52) 100%)!important;background-color:transparent!important;
  padding:47px 79px 16px 15px!important;
  min-height:189px;
  border:2px solid #d8bd82!important;
@@ -23,3 +23,22 @@ html[data-da-theme="christmas-command"] #droidexView .dxCard{
 html[data-da-theme="christmas-command"] #droidexView .dxTools{background:linear-gradient(145deg,#194832,#11372b 55%,#492431)!important;}
 @media(max-width:340px){html[data-da-theme="christmas-command"] #droidexView .dxIntro{padding-right:67px!important}html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-pp2-candles{transform:scale(.8);transform-origin:top right}}
 @media(prefers-reduced-motion:reduce){html[data-da-theme="christmas-command"] #droidexView .da-dx-light{animation:none!important;opacity:.9}}
+
+/* Approved extended rooftop: overscan the transparent edge bleed by 3px, with frame corners in front. */
+.da-dx-rooftop{display:none!important;}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro .da-dx-rooftop{display:block!important;position:absolute;pointer-events:none;right:-3px;bottom:-3px;width:78%;height:78%;z-index:0;background:url("@@DA_ASSET_3bb2a5f633cf570e9955d3d763222eaabaf433e50a3741871228f859cee41d0b_webp@@") right bottom/contain no-repeat;}
+html[data-da-theme="christmas-command"] #droidexView .dxIntro > :not(.da-dx-rooftop):not(.da-dx-garland){position:relative;z-index:2;}
+
+/* Approved hearth artwork with isolated, independently animated fire and lanterns. */
+.da-dx-hearth{display:none!important;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{--hearth-art:url("@@DA_ASSET_a5bacf9512fed506b38119b3908f327257ce4a2e31d3adce9be7a1f712791c1e_webp@@");display:block!important;position:absolute;right:7px;bottom:7px;width:min(calc(100% - 192px),186px);aspect-ratio:200/151;pointer-events:none;z-index:0;background:var(--hearth-art) center/100% 100% no-repeat;overflow:hidden;isolation:isolate;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools > :not(.da-dx-hearth){position:relative;z-index:1;}
+.da-dx-hearth-fire{position:absolute;inset:0;background:var(--hearth-art) center/100% 100% no-repeat;clip-path:polygon(51% 47%,62% 45%,68% 64%,67% 72%,49% 72%,50% 56%);transform-origin:57% 73%;animation:da-dx-fire-dance 1.37s ease-in-out infinite;}
+.da-dx-hearth-glow{position:absolute;width:22%;height:30%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,209,108,.5),rgba(255,152,42,.2) 38%,transparent 72%);mix-blend-mode:screen;animation:da-dx-lantern-glow var(--glow-time,2.8s) ease-in-out var(--glow-delay,0s) infinite alternate;}
+.da-dx-hearth-glow.firelight{left:57%;top:64%;width:40%;height:48%;--glow-time:1.1s;--glow-delay:-.4s;}
+.da-dx-hearth-glow.mantle-left{left:38.5%;top:21%;--glow-time:2.6s;}
+.da-dx-hearth-glow.mantle-right{left:81.4%;top:20%;--glow-time:3.1s;--glow-delay:-1.4s;}
+.da-dx-hearth-glow.floor-lantern{left:27%;top:77%;--glow-time:2.2s;--glow-delay:-.9s;}
+@keyframes da-dx-fire-dance{0%,100%{transform:scale(1,.94) skewX(-2deg);opacity:.58;filter:brightness(1.02)}25%{transform:scale(.96,1.07) skewX(3deg);opacity:.9;filter:brightness(1.18)}56%{transform:scale(1.04,.98) skewX(-3deg);opacity:.72;filter:brightness(1.08)}79%{transform:scale(.98,1.04) skewX(1deg);opacity:.95;filter:brightness(1.2)}}
+@keyframes da-dx-lantern-glow{0%{opacity:.22}35%{opacity:.58}67%{opacity:.34}100%{opacity:.76}}
+@media(prefers-reduced-motion:reduce){.da-dx-hearth-fire,.da-dx-hearth-glow{animation:none!important;opacity:.35;}}

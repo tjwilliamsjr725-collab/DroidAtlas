@@ -40,8 +40,7 @@ if(fusion)fusion.querySelectorAll('.fusionIntro,.fusionCard').forEach(node=>{
  const led=document.createElement('div');led.className='da-pp2-led';led.setAttribute('aria-hidden','true');node.prepend(led);
 });
 const intro=document.querySelector('#droidexView .dxIntro');
-if(intro){const holder=document.createElement('div');holder.className='da-pp2-candles';holder.setAttribute('aria-hidden','true');
- for(const x of ['one','two']){const flame=document.createElement('i');flame.className='da-pp2-flame '+x;holder.appendChild(flame);}
- intro.append(holder);
-}
+if(intro){const holder=document.createElement('div');holder.className='da-dx-rooftop';holder.setAttribute('aria-hidden','true');intro.append(holder);}
+const tools=document.querySelector('#droidexView .dxTools');
+if(tools){const hearth=document.createElement('div');hearth.className='da-dx-hearth';hearth.setAttribute('aria-hidden','true');const fire=document.createElement('span');fire.className='da-dx-hearth-fire';hearth.append(fire);for(const name of ['firelight','mantle-left','mantle-right','floor-lantern']){const glow=document.createElement('span');glow.className='da-dx-hearth-glow '+name;hearth.append(glow);}tools.append(hearth);}
 })();
