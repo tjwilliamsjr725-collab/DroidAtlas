@@ -1,0 +1,235 @@
+
+/* Midnight Celebration Phase 2a — shared chrome and Rebirth only.
+   No theme-wide variables or changes to the underlying app layout. */
+html[data-da-theme="midnight-celebration"] .commandHeader,
+html[data-da-theme="midnight-celebration"] .tabs,
+html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card,#rebirthSelect,.nav button) {
+  border-color:#c8a352!important;
+  background:linear-gradient(150deg,#14253f 0%,#071323 55%,#101426 100%)!important;
+  box-shadow:inset 0 0 0 1px #695126,inset 0 0 18px #34557925,0 3px 12px #0008!important;
+}
+html[data-da-theme="midnight-celebration"] .commandHeader {
+  background:linear-gradient(90deg,#071323 0%,#071323e8 48%,#07132355 100%),url("@@DA_ASSET_83f6f0145042d0f4f8504a05bd8521aaf33b68fba95c4f04916cb932fb27a229_svg+xml@@") right bottom/auto 100% no-repeat,#071323!important;
+  border-color:#e2bc65!important;
+}
+html[data-da-theme="midnight-celebration"] .commandHeader::after {
+  background:linear-gradient(90deg,#9c702a,#ffedbd 35%,#c99136 66%,#ffe9a6 85%,#9c702a)!important;
+  left:0;right:0;height:2px;
+}
+html[data-da-theme="midnight-celebration"] .commandWordmark span{color:#e9c475!important}
+html[data-da-theme="midnight-celebration"] .commandMeta{color:#fff0cb!important}
+html[data-da-theme="midnight-celebration"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab).active,
+html[data-da-theme="midnight-celebration"] #rebirthView #cycleButtons .cycle.active{
+  background:linear-gradient(180deg,#976016,#51300b 65%,#9a681e)!important;
+  border-color:#fce0a0!important;color:#fff9e8!important;
+  box-shadow:inset 0 0 10px #ffd36a66,0 0 8px #d7a33d55!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView {
+  background:radial-gradient(ellipse at 85% 8%,#22264b55,transparent 36%);
+}
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden])){
+  background:radial-gradient(ellipse at 50% 0%,#18304c66,transparent 42%),linear-gradient(#45679518 1px,transparent 1px),linear-gradient(90deg,#45679518 1px,transparent 1px),#071323!important;
+  background-size:auto,24px 24px,24px 24px,auto!important;
+}
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden]))::before,
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden]))::after {content:none!important}
+html[data-da-theme="midnight-celebration"] #rebirthView .label{
+  color:#fff0cb!important;
+  display:flex;align-items:center;gap:8px;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .label::after{
+  content:"";flex:1;height:1px;background:linear-gradient(90deg,#d4af37,#d4af3700);
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .cycle:not(.active){
+  color:#f7f4ed!important;border-color:#b99a5a!important;
+  background:linear-gradient(160deg,#172840,#081323)!important;
+  box-shadow:inset 0 0 0 1px #8f713b55,0 3px 8px #0007!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .credits{color:#ffda83!important;text-shadow:0 0 9px #bd792755}
+html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card){
+  position:relative;
+  background:linear-gradient(125deg,#152940 0%,#08172b 52%,#091325 100%)!important;
+  box-shadow:inset 0 0 0 1px #80602a,inset 0 1px 0 #fff0cb88,0 4px 14px #0008!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card)::before{
+  content:"";position:absolute;top:4px;left:4px;width:24px;height:17px;
+  background:linear-gradient(135deg,transparent 31%,#d9af5d 33% 38%,transparent 40%),linear-gradient(90deg,#e7c574,transparent);
+  background-size:100% 100%,100% 1px;background-repeat:no-repeat;pointer-events:none;opacity:.85;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card)::after{
+  content:"";position:absolute;right:4px;bottom:3px;width:55px;height:25px;
+  background:url("@@DA_ASSET_d817d71c85239b1571ef51b46487c687b8f9e422c3a6061833f551eed0d520f4_svg+xml@@") right bottom/contain no-repeat;
+  opacity:.68;pointer-events:none;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .hero{
+  background:linear-gradient(90deg,#071323 0%,#0a172be8 50%,#07132399 100%),url("@@DA_ASSET_9f31d953d62d1d698923e3f31c3c7497492b7717b45da7ba032e2888dde7bd35_svg+xml@@") right center/auto 95% no-repeat,#071323!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #rebirthSelect{color:#fff!important}
+html[data-da-theme="midnight-celebration"] #rebirthView :is(.cycle,#rebirthSelect,.nav button):focus-visible,
+html[data-da-theme="midnight-celebration"] .tabBtn:focus-visible{outline:2px solid #fff0cb;outline-offset:2px}
+
+/* Phase 2a iteration 2 — Rebirth cycle summary card ONLY. */
+html[data-da-theme="midnight-celebration"] #rebirthView .hero{
+  border:1px solid transparent!important;
+  border-radius:0!important;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  isolation:isolate;
+  background:linear-gradient(125deg,#152943 0%,#081628 47%,#071323 73%,#10172a 100%)!important;
+  box-shadow:inset 0 0 18px #24456c55!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .hero::before{
+  /* Layered champagne-gold rails with separate chamfered corner joints. */
+  content:"";position:absolute;inset:-1px!important;width:auto!important;height:auto!important;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+  background-color:transparent!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(24%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%2024)%20scale(1%20-1)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(24%2024)%20scale(-1%20-1)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M5%2023L23%205M6%2018L18%206%22%20fill%3D%22none%22%20stroke%3D%22%23c58a3c%22%20stroke-width%3D%22.8%22%20opacity%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    linear-gradient(90deg,#a46a26 0%,#ffdb89 9%,#f9bc50 14%,#fff4cf 23%,#bd7b2b 33%,#e7ad52 46%,#fff8dc 51%,#e9b75d 58%,#9c621e 70%,#ffe7a1 85%,#bd7c2b 100%),linear-gradient(90deg,#a46a26 0%,#ffdb89 9%,#f9bc50 14%,#fff4cf 23%,#bd7b2b 33%,#e7ad52 46%,#fff8dc 51%,#e9b75d 58%,#9c621e 70%,#ffe7a1 85%,#bd7c2b 100%),linear-gradient(180deg,#f7d38b,#88501a 38%,#d99c45 72%,#ffdfa0),linear-gradient(180deg,#f7d38b,#88501a 38%,#d99c45 72%,#ffdfa0),
+    linear-gradient(90deg,#9a6324,#ffce70 25%,#fff3c5 50%,#eab24e 80%,#9a6324),
+    linear-gradient(90deg,#9a6324,#ffce70 25%,#fff3c5 50%,#eab24e 80%,#9a6324),
+    linear-gradient(180deg,#e8b85d,#9a642c,#e8b85d),
+    linear-gradient(180deg,#e8b85d,#9a642c,#e8b85d),
+    radial-gradient(ellipse at center,#fff0bbaa 0%,#fbc15955 22%,transparent 72%),
+    radial-gradient(ellipse at center,#fff0bbaa 0%,#fbc15955 22%,transparent 72%)!important;
+  background-size:24px 24px,24px 24px,24px 24px,24px 24px,
+    calc(100% - 46px) 3px,calc(100% - 46px) 3px,3px calc(100% - 46px),3px calc(100% - 46px),
+    calc(100% - 46px) 1px,calc(100% - 46px) 1px,1px calc(100% - 46px),1px calc(100% - 46px),
+    100% 8px,100% 8px!important;
+  background-position:left top,right top,left bottom,right bottom,
+    center top,center bottom,left center,right center,
+    center 4px,center calc(100% - 4px),4px center,calc(100% - 4px) center,
+    center top,center bottom!important;
+  background-repeat:no-repeat!important;
+  opacity:1;pointer-events:none;z-index:2;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .hero::after{
+  content:"";display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;
+  background-color:transparent!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2050%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22r%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23784413%22%2F%3E%3Cstop%20offset%3D%22.28%22%20stop-color%3D%22%23ffc664%22%2F%3E%3Cstop%20offset%3D%22.48%22%20stop-color%3D%22%23fff3bc%22%2F%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23d88b24%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2370400e%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cpath%20d%3D%22M4%2045%20C19%2017%2028%2057%2042%2035%20S55%203%2067%2018%20S83%2018%2088%202%22%20stroke%3D%22%238c551a%22%20stroke-width%3D%228%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M4%2044%20C19%2016%2028%2056%2042%2034%20S55%202%2067%2017%20S83%2017%2088%201%22%20stroke%3D%22url(%23r)%22%20stroke-width%3D%226%22%20fill%3D%22none%22%2F%3E%3Cg%20fill%3D%22%23f3bf5a%22%3E%3Cpath%20d%3D%22M12%2017l4-3%202%205-4%202z%20M36%209l5%201-2%205-4-2z%20M78%2039l4-3%203%204-4%203z%20M90%2026l3%201-2%204-3-1z%20M28%2046l3-2%202%203-3%202z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("@@DA_ASSET_a4eccd7201e709df4ae46d827f86da789fa396a4e2d229d029943f337e172e4b_svg+xml@@"),url("@@DA_ASSET_4ca2d348b4138581c6757fd0a210277c82073dcdf248c7135bb46762679d6d77_svg+xml@@")!important;
+  background-size:52px 29px,57px 89px,43% auto!important;
+  background-position:calc(100% - 5px) calc(100% - 4px),calc(100% - 12px) 44px,calc(100% - 22px) 12px!important;
+  background-repeat:no-repeat,no-repeat,no-repeat!important;
+  opacity:.94;pointer-events:none;z-index:0;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .hero > *{position:relative;z-index:1}
+html[data-da-theme="midnight-celebration"] #rebirthView .hero h2{
+  color:#fff!important;text-shadow:0 2px 3px #0009;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView .hero .credits{
+  color:#ffdb81!important;text-shadow:0 1px 0 #875015,0 0 10px #e5a03970!important;
+}
+
+/* Phase 2a iteration 10 — requirement cards only; hero approved and locked. */
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card{
+  border:1px solid transparent!important;
+  border-radius:0!important;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+  isolation:isolate;
+  background:
+    repeating-linear-gradient(137deg,transparent 0 3px,#6a8db509 3px 4px,transparent 4px 7px),
+    linear-gradient(137deg,transparent 22%,#426a9a12 32%,#6083b319 34%,transparent 44%,#527dac0f 50%,transparent 57%),
+    linear-gradient(125deg,#142942 0%,#07182b 51%,#071122 100%)!important;
+  box-shadow:inset 0 0 15px #24456c44!important;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card::before{
+  /* Layered champagne-gold rails with separate chamfered corner joints. */
+  content:"";position:absolute;inset:-1px!important;width:auto!important;height:auto!important;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+  background-color:transparent!important;
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(24%200)%20scale(-1%201)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(0%2024)%20scale(1%20-1)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%221%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%236b3b10%22%2F%3E%3Cstop%20offset%3D%22.32%22%20stop-color%3D%22%23b97b24%22%2F%3E%3Cstop%20offset%3D%22.56%22%20stop-color%3D%22%23fff0a9%22%2F%3E%3Cstop%20offset%3D%22.76%22%20stop-color%3D%22%23ffcc66%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23a4641d%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(24%2024)%20scale(-1%20-1)%22%3E%3Cpath%20d%3D%22M0%2024V10L10%200H24V4H11.7L4%2011.7V24Z%22%20fill%3D%22url(%23m)%22%2F%3E%3Cpath%20d%3D%22M.5%2024V10.2L10.2%20.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23ffe4a0%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M3.1%2024V11.3L11.3%203.1H24%22%20fill%3D%22none%22%20stroke%3D%22%235d3513%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M4.5%2024V12L12%204.5H24%22%20fill%3D%22none%22%20stroke%3D%22%23fbc86b%22%20stroke-width%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M5%2023L23%205M6%2018L18%206%22%20fill%3D%22none%22%20stroke%3D%22%23c58a3c%22%20stroke-width%3D%22.8%22%20opacity%3D%22.85%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"),
+    linear-gradient(90deg,#a46a26 0%,#ffdb89 9%,#f9bc50 14%,#fff4cf 23%,#bd7b2b 33%,#e7ad52 46%,#fff8dc 51%,#e9b75d 58%,#9c621e 70%,#ffe7a1 85%,#bd7c2b 100%),linear-gradient(90deg,#a46a26 0%,#ffdb89 9%,#f9bc50 14%,#fff4cf 23%,#bd7b2b 33%,#e7ad52 46%,#fff8dc 51%,#e9b75d 58%,#9c621e 70%,#ffe7a1 85%,#bd7c2b 100%),linear-gradient(180deg,#f7d38b,#88501a 38%,#d99c45 72%,#ffdfa0),linear-gradient(180deg,#f7d38b,#88501a 38%,#d99c45 72%,#ffdfa0),
+    linear-gradient(90deg,#9a6324,#ffce70 25%,#fff3c5 50%,#eab24e 80%,#9a6324),
+    linear-gradient(90deg,#9a6324,#ffce70 25%,#fff3c5 50%,#eab24e 80%,#9a6324),
+    linear-gradient(180deg,#e8b85d,#9a642c,#e8b85d),
+    linear-gradient(180deg,#e8b85d,#9a642c,#e8b85d),
+    radial-gradient(ellipse at center,#fff0bbaa 0%,#fbc15955 22%,transparent 72%),
+    radial-gradient(ellipse at center,#fff0bbaa 0%,#fbc15955 22%,transparent 72%)!important;
+  background-size:17px 17px,17px 17px,17px 17px,17px 17px,
+    calc(100% - 32px) 2px,calc(100% - 32px) 2px,2px calc(100% - 32px),2px calc(100% - 32px),
+    calc(100% - 32px) 1px,calc(100% - 32px) 1px,1px calc(100% - 32px),1px calc(100% - 32px),
+    100% 6px,100% 6px!important;
+  background-position:left top,right top,left bottom,right bottom,
+    center top,center bottom,left center,right center,
+    center 3px,center calc(100% - 3px),3px center,calc(100% - 3px) center,
+    center top,center bottom!important;
+  background-repeat:no-repeat!important;
+  opacity:1;pointer-events:none;z-index:2;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card::after{
+  content:"";display:block!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;
+  background:url("@@DA_ASSET_1751f055027466a32cab7fc7d6af54136348befa23e35fbfa3a7cdde372f3ced_svg+xml@@") right 5px bottom 4px/92px 50px no-repeat!important;
+  opacity:1;pointer-events:none;z-index:0;
+}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card>*{position:relative;z-index:1}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card .droid{color:#f4f7ff;text-shadow:0 1px 3px #0009}
+html[data-da-theme="midnight-celebration"] #rebirthView #answer .card .variant{
+  background:linear-gradient(160deg,#566aab 0%,#303e79 38%,#1b274b 72%,#485a9f 100%)!important;
+  color:#edf2ff!important;
+  box-shadow:inset 0 0 0 1px #aab5fb,inset 0 1px 5px #e7eaff77,0 2px 5px #0008!important;
+}
+
+/* Phase 2b iteration 1 — Fusion hero only. Phase 2a is locked. */
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid transparent!important;border-radius:0!important;
+ clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+ background:repeating-linear-gradient(137deg,transparent 0 3px,#6a8db509 3px 4px,transparent 4px 7px),linear-gradient(137deg,transparent 22%,#426a9a12 32%,#6083b319 34%,transparent 44%,#527dac0f 50%,transparent 57%),linear-gradient(125deg,#142942 0%,#07182b 51%,#071122 100%)!important;
+ box-shadow:inset 0 0 18px #24456c55!important;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro::after{
+  /* Phase 2b iteration 4: nine-slice frame extracted from approved render. */
+  content:"";position:absolute;inset:-1px!important;width:auto!important;height:auto!important;
+  border:24px solid transparent!important;
+  border-image:url("@@DA_ASSET_41769fd1f738595ec84c2822c90a1dbce35fd96a7fe246385571376d0a89e0ef_webp@@") 48 / 24px / 0 stretch!important;
+  background:transparent url("@@DA_ASSET_2b384509075668c56fc3ecf1ae22caafc51e9ef7d30207c10f63acf3325d51b3_webp@@") right 6px center/49% auto no-repeat!important;
+  background-origin:border-box!important;background-clip:border-box!important;
+  opacity:1;pointer-events:none;z-index:0;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro::before{position:relative;z-index:1;color:#65c9ff!important;text-shadow:0 1px 3px #000}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro>*{position:relative;z-index:1}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro .fusionTitle{color:#f5f8ff!important;text-shadow:0 2px 4px #000c}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro .fusionCount{color:#55c9ed!important;text-shadow:0 1px 3px #000c}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionIntro p{color:#d5dfe9!important;text-shadow:0 1px 3px #000,0 0 5px #071323}
+
+/* Phase 2b iteration 5: recipe frame baseline only; Fusion hero and RBP locked. */
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid transparent!important;border-radius:0!important;
+ clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::after{
+ content:"";display:block!important;position:absolute;inset:-1px!important;width:auto!important;height:auto!important;
+ transform:none!important;border-radius:0!important;
+ border:24px solid transparent!important;
+ border-image:url("@@DA_ASSET_41769fd1f738595ec84c2822c90a1dbce35fd96a7fe246385571376d0a89e0ef_webp@@") 48 / 24px / 0 stretch!important;
+ background:none!important;opacity:1;pointer-events:none;z-index:0;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard>*{position:relative;z-index:1}
+
+/* Shared layout iteration 2: artwork now lives in the dedicated recipe slot; frame remains unchanged. */
+/* Phase 2b iteration 7: final recipe-only material polish. Locked hero and RBP untouched. */
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard{
+ background:repeating-linear-gradient(135deg,#abc4de09 0px,#abc4de09 .65px,transparent 1px,transparent 3px),linear-gradient(137deg,transparent 12%,#426a9a15 29%,#789cc52b 38%,transparent 48%,#567ca623 70%,transparent 80%),linear-gradient(125deg,#142942 0%,#07182b 51%,#071122 100%)!important;
+ box-shadow:inset 0 0 20px #24456c66!important;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::before{background:none!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionResult{color:#f5f8ff!important;text-shadow:0 2px 3px #000b;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredients{color:#f8cf7e!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient{
+ background:linear-gradient(180deg,#26384a 0%,#101e2e 25%,#07121f 56%,#0d1b2c 86%,#17293d 100%)!important;
+ border-color:#8d9cac!important;border-radius:8px!important;color:#f5f8ff!important;
+ box-shadow:inset 0 1px 1px #f0f7ff80,inset 0 -1px 1px #d0dfff50,0 2px 4px #0008!important;
+ text-shadow:0 1px 2px #000;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient::before{background:#00c5ff!important;box-shadow:0 0 6px #00bfff!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient::after{color:#f8cf7e!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity{
+ background:linear-gradient(180deg,#526171 0%,#26384a 22%,#0b1421 58%,#293849 100%)!important;
+ border-color:#a0adbc!important;border-radius:999px!important;color:#f3f7ff!important;
+ box-shadow:inset 0 1px 1px #e9f4ff80,inset 0 -1px 1px #c3d0e24d,0 2px 3px #0008!important;
+ text-shadow:0 1px 2px #000;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-rare{background:linear-gradient(#416e9f,#112942 45%,#0b1b30 70%,#315b86)!important;border-color:#88bde9!important;color:#d0eaff!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-epic{background:linear-gradient(#8868b2,#3b285f 45%,#211632 70%,#674c94)!important;border-color:#c0a5ed!important;color:#f1e4ff!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-legendary{background:linear-gradient(#b88d43,#68471a 45%,#35200a 70%,#967033)!important;border-color:#f0c775!important;color:#fff0bd!important;}
+html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-mythic{background:linear-gradient(#b65a79,#60213d 45%,#351124 70%,#8c365a)!important;border-color:#f1a3c5!important;color:#ffe0ee!important;}
+

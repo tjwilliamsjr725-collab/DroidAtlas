@@ -1,0 +1,3 @@
+
+#droidexView .dxVariant[data-variant="Scourge"]{color:#edcaf6;border-color:#a44ac4;background:linear-gradient(145deg,#351342,#13081f 72%);box-shadow:inset 0 0 9px rgba(199,65,215,.22),0 0 0 1px rgba(116,30,145,.14)}
+#droidexView .dxVariant[data-variant="Scourge"].filled{color:#fff2fd;border:1px solid #e58dfd;background:linear-gradient(135deg,#6e1d83,#361044 65%,#510f5a);box-shadow:inset 0 0 14px rgba(247,139,255,.38),0 0 9px rgba(193,57,207,.25)}

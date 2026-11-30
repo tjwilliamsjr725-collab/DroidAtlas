@@ -1,0 +1,11 @@
+
+/* Procedural satin gunmetal, high roughness, broad reflected display lights. */
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Default"]{
+ position:relative;isolation:isolate;overflow:hidden;color:transparent!important;text-shadow:none!important;
+ background:linear-gradient(170deg,#747e88,#3d4853 43%,#28313b 72%,#48535e)!important;
+ border-color:#737e89!important;box-shadow:inset 0 1px 1px #a0a9b044,inset 0 -1px 2px #0b111b99,0 1px 3px #0006!important;animation:none!important;
+}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Default"]::before{content:none!important;}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Default"]::after{content:''!important;position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 1px #d4dee52c,inset 0 -1px 2px #11182180;}
+.dxDefaultCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit;pointer-events:none;z-index:1;}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Default"]:focus-visible{outline:2px solid #c3d0de;outline-offset:2px;}

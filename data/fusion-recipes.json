@@ -1,0 +1,254 @@
+[
+  {
+    "name": "ION Probe",
+    "rarity": "Common",
+    "ingredients": [
+      "Mouse",
+      "Mouse",
+      "ID10"
+    ]
+  },
+  {
+    "name": "Quad Sentry",
+    "rarity": "Common",
+    "ingredients": [
+      "R5",
+      "R5",
+      "ID10"
+    ]
+  },
+  {
+    "name": "LFT-3R",
+    "rarity": "Common",
+    "ingredients": [
+      "Gonk",
+      "Imperial Probe",
+      "Imperial Probe"
+    ]
+  },
+  {
+    "name": "WHL-EX",
+    "rarity": "Rare",
+    "ingredients": [
+      "Mouse",
+      "Mouse",
+      "ARG"
+    ]
+  },
+  {
+    "name": "ZRO-TEC",
+    "rarity": "Rare",
+    "ingredients": [
+      "ID10",
+      "ID10",
+      "2BB"
+    ]
+  },
+  {
+    "name": "BTL-R",
+    "rarity": "Rare",
+    "ingredients": [
+      "B1 Battle",
+      "R9",
+      "BDX Explorer"
+    ]
+  },
+  {
+    "name": "N-UL",
+    "rarity": "Epic",
+    "ingredients": [
+      "B1 Heavy",
+      "Gunrunner",
+      "BB"
+    ]
+  },
+  {
+    "name": "SCRP-R",
+    "rarity": "Epic",
+    "ingredients": [
+      "Gonk",
+      "Groundmech",
+      "R6"
+    ]
+  },
+  {
+    "name": "ARM-CORE",
+    "rarity": "Epic",
+    "ingredients": [
+      "ARG",
+      "ARG",
+      "B2 Heavy"
+    ]
+  },
+  {
+    "name": "OPT-AR",
+    "rarity": "Epic",
+    "ingredients": [
+      "R2",
+      "R2",
+      "B2 Super"
+    ]
+  },
+  {
+    "name": "BI-Bit",
+    "rarity": "Epic",
+    "ingredients": [
+      "EGL",
+      "R9",
+      "R9"
+    ]
+  },
+  {
+    "name": "STRD-3",
+    "rarity": "Epic",
+    "ingredients": [
+      "MPH",
+      "Senate Hovercam",
+      "Senate Hovercam"
+    ]
+  },
+  {
+    "name": "RO-TOR",
+    "rarity": "Legendary",
+    "ingredients": [
+      "BB9",
+      "Pit",
+      "B1 Battle"
+    ]
+  },
+  {
+    "name": "FUS-3",
+    "rarity": "Legendary",
+    "ingredients": [
+      "R7",
+      "B-U4D",
+      "B-U4D"
+    ]
+  },
+  {
+    "name": "ORB-XL",
+    "rarity": "Legendary",
+    "ingredients": [
+      "CB",
+      "Gunrunner",
+      "B2-RP"
+    ]
+  },
+  {
+    "name": "QIK-BIT",
+    "rarity": "Legendary",
+    "ingredients": [
+      "Groundmech",
+      "Groundmech",
+      "BB9"
+    ]
+  },
+  {
+    "name": "HV-EE",
+    "rarity": "Legendary",
+    "ingredients": [
+      "JO9-4MN",
+      "BB9",
+      "BB9"
+    ]
+  },
+  {
+    "name": "TOR-Q",
+    "rarity": "Legendary",
+    "ingredients": [
+      "B2-RP",
+      "KT",
+      "KT"
+    ]
+  },
+  {
+    "name": "RIV-3T",
+    "rarity": "Mythic",
+    "ingredients": [
+      "KX",
+      "IG",
+      "RIC"
+    ]
+  },
+  {
+    "name": "LUG-G",
+    "rarity": "Mythic",
+    "ingredients": [
+      "Loadlifter",
+      "ID10",
+      "R5"
+    ]
+  },
+  {
+    "name": "X-ONK",
+    "rarity": "Mythic",
+    "ingredients": [
+      "KX",
+      "KX",
+      "Gonk"
+    ]
+  },
+  {
+    "name": "SRV-O",
+    "rarity": "Mythic",
+    "ingredients": [
+      "RIC-1200",
+      "B1 Heavy",
+      "B1 Heavy"
+    ]
+  },
+  {
+    "name": "AXI-POD",
+    "rarity": "Mythic",
+    "ingredients": [
+      "RIC",
+      "BDX Explorer",
+      "R7"
+    ]
+  },
+  {
+    "name": "LOW-MO",
+    "rarity": "Mythic",
+    "ingredients": [
+      "A-LT",
+      "A-LT",
+      "Loadlifter"
+    ]
+  },
+  {
+    "name": "AX-L",
+    "rarity": "Mythic",
+    "ingredients": [
+      "IG",
+      "IG",
+      "MPH"
+    ]
+  },
+  {
+    "name": "MO-TRO",
+    "rarity": "Mythic",
+    "ingredients": [
+      "ECG",
+      "A-LT",
+      "A-LT"
+    ]
+  },
+  {
+    "name": "KL-NK",
+    "rarity": "Mythic",
+    "ingredients": [
+      "RIC",
+      "PZ",
+      "PZ"
+    ]
+  },
+  {
+    "name": "SKM-MR",
+    "rarity": "Mythic",
+    "ingredients": [
+      "Snow Mouse",
+      "A-LT",
+      "A-LT"
+    ]
+  }
+]

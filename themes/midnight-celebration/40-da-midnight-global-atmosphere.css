@@ -1,0 +1,9 @@
+
+#da-midnight-fx{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+html[data-da-theme="midnight-celebration"] #da-midnight-fx{display:block}
+html[data-da-theme="midnight-celebration"] .wrap{position:relative;z-index:1}
+#da-midnight-fx canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#da-midnight-fx .da-confetti{position:absolute;z-index:1;top:0;left:var(--x);width:var(--w);height:var(--h);opacity:var(--o);background:var(--art) center/contain no-repeat;animation:daMidnightFall var(--t) linear var(--d) infinite;pointer-events:none}
+@keyframes daMidnightFall{0%{transform:translate3d(0,-110px,0) rotate(var(--r)) rotateY(0deg)}25%{transform:translate3d(var(--s),25lvh,0) rotate(calc(var(--r) + 105deg)) rotateY(150deg)}50%{transform:translate3d(calc(var(--s)*-.35),50lvh,0) rotate(calc(var(--r) + 210deg)) rotateY(310deg)}75%{transform:translate3d(var(--s),75lvh,0) rotate(calc(var(--r) + 315deg)) rotateY(490deg)}100%{transform:translate3d(calc(var(--s)*.4),calc(100lvh + 110px),0) rotate(calc(var(--r) + 420deg)) rotateY(720deg)}}
+#da-midnight-fx[data-paused="true"] .da-confetti{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){html[data-da-theme="midnight-celebration"] #da-midnight-fx{display:none}#da-midnight-fx .da-confetti{animation:none}}

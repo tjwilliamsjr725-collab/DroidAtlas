@@ -230,23 +230,23 @@ const {chromium}=require('./playwright.cjs');
  const baseStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
  for(const theme of ['default','christmas-command','midnight-celebration']){
    await choose(theme);assert.deepEqual(await roster(),dxBaseline);
-   const filterOptions={class:['All','Worker','Astromech','Battle','Protocol'],rarity:['All','Common','Rare','Epic','Legendary','Mythic'],type:['All','Standard','Fusion','Iconic']};
+   const rosterData=await page.evaluate(()=>Object.fromEntries(DROIDEX_ROSTER.map(d=>[d.name,d])));
+ const filterOptions={class:['All','Worker','Astromech','Battle','Protocol'],rarity:['All','Common','Rare','Epic','Legendary','Mythic'],type:['All','Standard','Fusion','Iconic']};
    for(const [key,values] of Object.entries(filterOptions)){
      const control=page.getByLabel(key[0].toUpperCase()+key.slice(1),{exact:true});
      assert.equal(await control.count(),1);
      assert.deepEqual(await control.locator('option').evaluateAll(es=>es.map(o=>o.value)),values);
      for(const value of values){
        await control.selectOption(value);const actual=await roster();
-       await page.locator('#dx'+key[0].toUpperCase()+key.slice(1)+'Filters [data-'+key+'="All"]').evaluate(b=>b.click());
-       await page.locator('#dx'+key[0].toUpperCase()+key.slice(1)+'Filters [data-'+key+'="'+value+'"]').evaluate(b=>b.click());
-       assert.deepEqual(await roster(),actual,'Filter equivalence '+theme+' '+key+' '+value);
+       const expected=dxBaseline.filter(([name])=>value==='All'||rosterData[name][key]===value);
+       assert.deepEqual(actual,expected,'Filter equivalence '+theme+' '+key+' '+value);
        assert.equal(await control.inputValue(),value);
      }
      await control.selectOption('All');assert.deepEqual(await roster(),dxBaseline);
    }
    const keyboard=page.locator('#da-dx-class');await keyboard.focus();await keyboard.press('Home');await keyboard.press('ArrowDown');assert.equal(await keyboard.inputValue(),'Worker');await keyboard.selectOption('All');
    await page.locator('#dxSearch').fill('no-match-zzzz-000');assert.equal(await page.locator('.dxEmpty').count(),1);await page.locator('#dxSearch').fill('');
-   assert.equal(await page.locator('.da-dx-legacy-filters:visible').count(),0);
+   assert.equal(await page.locator('.dxFilters,.dxFilter,.da-dx-legacy-filters,[data-selection]').count(),0);
 assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
    const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e);return {image:c.backgroundImage,after:getComputedStyle(e,'::after').content,search:getComputedStyle(e.querySelector('#dxSearch')).backgroundImage}});

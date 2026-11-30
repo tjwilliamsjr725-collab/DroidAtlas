@@ -1,0 +1,13 @@
+
+/* Independent static footing, anchored to the bottom of the live glass enclosure. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard{overflow:visible!important;}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::before{
+ inset:5px -3px -3px!important;
+ background:url("@@DA_ASSET_ba7ab4b13ee1aab443204f40c566b6d40a6a5d078e8195c603212448b3bcd2c0_webp@@") center bottom / 100% 12px no-repeat,
+ radial-gradient(ellipse at 18% 0%,#fff1c838 0%,#ffd58810 13%,transparent 30%),radial-gradient(ellipse at 50% 0%,#eef8ff64 0%,#c4e3ff18 11%,transparent 30%),radial-gradient(ellipse at 82% 0%,#fff1c838 0%,#ffd58810 13%,transparent 30%)!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::after{
+ inset:-1px -1px 6px!important;
+ border-width:10px 11px 5px!important;
+ border-image:url("@@DA_ASSET_984271c5ffb5b5fc110276bbe4c94743610e1a6022ada3d1c03befecb0d4ffd8_webp@@") 74 98 29 98 stretch!important;
+}

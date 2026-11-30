@@ -1,0 +1,14 @@
+
+/* Epic PBR analogue: pure conductor, gold linear RGB (1,.766,.336), roughness .2. */
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Gold"]{
+ position:relative;isolation:isolate;overflow:hidden;color:transparent!important;text-shadow:none!important;
+ background:linear-gradient(165deg,#ffedab,#bd821b 45%,#69400b 60%,#e9b950)!important;
+ border-color:#e9c46c!important;box-shadow:inset 0 1px 2px #fff9,0 1px 3px #0006!important;animation:none!important;
+}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Gold"]::before{content:none!important;}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Gold"]::after{content:''!important;position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 1px #fff5c7c0,inset 0 -1px 2px #4f290cb0;}
+.dxGoldCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit;pointer-events:none;z-index:1;}
+.dxGoldSheen{position:absolute;inset:-12% auto -12% -38%;width:30%;z-index:3;pointer-events:none;opacity:0;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#ffda7a44 24%,#fff4c9 50%,#ffdf9277 64%,transparent);mix-blend-mode:screen;animation:daDiamondSweep 15s linear -11.25s infinite;animation-play-state:paused;}
+.dxGoldVisible .dxGoldSheen{animation-play-state:running;}
+@media(prefers-reduced-motion:reduce){.dxGoldSheen{animation:none!important;opacity:0!important}}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Gold"]:focus-visible{outline:2px solid #fff0b0;outline-offset:2px;}

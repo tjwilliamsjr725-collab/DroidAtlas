@@ -1,0 +1,19 @@
+
+/* Owner-approved reference frame: scalable side rails, fixed-height top and footing. */
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard{
+ border-color:transparent!important;border-radius:0!important;
+ background:linear-gradient(124deg,transparent 10%,#dceaff0d 10.2%,#dceaff0d 16%,transparent 16.3%,transparent 65%,#e4f4ff09 65.2%,#e4f4ff09 68%,transparent 68.3%),linear-gradient(180deg,#0c182533,#07101d4d 35%,#07101d33 85%,#14243b44)!important;
+ background-clip:padding-box!important;
+ box-shadow:0 4px 10px #0006!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::before{
+ inset:5px 9px 9px!important;
+ background:radial-gradient(ellipse at 18% 0%,#fff1c838 0%,#ffd58810 13%,transparent 30%),radial-gradient(ellipse at 50% 0%,#eef8ff64 0%,#c4e3ff18 11%,transparent 30%),radial-gradient(ellipse at 82% 0%,#fff1c838 0%,#ffd58810 13%,transparent 30%)!important;
+}
+html[data-da-theme="midnight-celebration"] #droidexView .dxCard::after{
+ content:""!important;display:block!important;position:absolute!important;inset:-1px!important;width:auto!important;height:auto!important;
+ box-sizing:border-box!important;padding:0!important;margin:0!important;pointer-events:none!important;z-index:2!important;opacity:1!important;
+ background:none!important;border-radius:0!important;box-shadow:none!important;
+ border:9px solid transparent!important;border-width:10px 11px 12px!important;
+ border-image: url("@@DA_ASSET_6e6362a223e955af75a6377c4a0e0281f2cfac7cc8cf188061b716b83d4d2666_webp@@") 74 98 76 98 stretch!important;
+}

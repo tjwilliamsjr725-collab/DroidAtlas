@@ -1,0 +1,23 @@
+
+/* Shared collected-only cosmic materials. All visuals generated in code. */
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled:is([data-variant="Galactic"],[data-variant="Scourge"]){
+ position:relative;isolation:isolate;overflow:hidden;color:transparent!important;text-shadow:none!important;
+ background:radial-gradient(ellipse at 50% 65%,#b82eff 0%,#401399 30%,#160a43 75%)!important;
+ border-color:#e6a1ff!important;box-shadow:inset 0 0 4px #ed90ff,0 0 5px #ce39ff80!important;animation:none!important;
+}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Scourge"]{
+ background:radial-gradient(ellipse at 50% 65%,#4b146e 0%,#211039 40%,#090512 85%)!important;
+ border-color:#150c20!important;box-shadow:inset 0 0 4px #000,0 0 4px #7035b070,0 0 8px #47116e60!important;
+}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled:is([data-variant="Galactic"],[data-variant="Scourge"])::before{content:none!important;}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled:is([data-variant="Galactic"],[data-variant="Scourge"])::after{
+ content:''!important;position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(175deg,#fff3ff45 0%,#f8bbff19 9%,transparent 23%,transparent 80%,#bb46ff29 100%);
+ box-shadow:inset 0 0 0 1px #f4c0ff9c,inset 0 0 5px #d649ffb0;
+}
+/* Scourge: exact wet oil perimeter extracted from approved artwork. */
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Scourge"]::after{
+ background-image:url("@@DA_ASSET_8b47a2ca91b3e066b121ae5f0468bcee86670b1dfd037f98323f2ac40e2218c8_webp@@");background-size:100% 100%;background-position:center;background-repeat:no-repeat;box-shadow:none;
+}
+.dxCosmicCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;border-radius:inherit;}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled:is([data-variant="Galactic"],[data-variant="Scourge"]):focus-visible{outline:2px solid #fff;outline-offset:2px;}

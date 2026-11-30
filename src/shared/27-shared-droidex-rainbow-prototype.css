@@ -1,0 +1,14 @@
+
+/* Original browser material; UEFN-inspired gradient, panning and edge lighting. */
+@keyframes daRainbowFlow { from {background-position:0 0,0 0,0% 50%} to {background-position:0 0,0 0,100% 50%} }
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Rainbow"] {
+ position:relative; isolation:isolate; overflow:hidden; color:transparent!important; text-shadow:none!important;
+ border-color:#c9e9f0!important; background-color:#302a68!important;
+ background-image:linear-gradient(180deg,#ffffff78 0%,#ffffff25 10%,transparent 42%,#17103344 78%,#ffffff47 100%),radial-gradient(ellipse at 40% 30%,#ffffff24,transparent 65%),linear-gradient(105deg,#953eff 0%,#283cf4 8.33%,#00d9f7 16.66%,#20e65c 25%,#f8f04b 33.33%,#ff9028 41.66%,#ff2977 47.5%,#953eff 50%,#283cf4 58.33%,#00d9f7 66.66%,#20e65c 75%,#f8f04b 83.33%,#ff9028 91.66%,#ff2977 97.5%,#953eff 100%)!important;
+ background-size:100% 100%,100% 100%,200% 100%!important; background-repeat:no-repeat!important;
+ animation:daRainbowFlow 12s linear infinite!important;
+ box-shadow:inset 0 1px 2px #fffdf9,inset 0 -2px 4px #1d0c4444,0 0 5px #96d5fb66!important;
+}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Rainbow"]::before{content:''!important;position:absolute;inset:2px;pointer-events:none;border:1px solid #ffffff40;border-radius:3px;background:linear-gradient(165deg,#ffffff38 0%,#ffffff15 24%,transparent 26%);}
+html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Rainbow"]:focus-visible{outline:2px solid white;outline-offset:2px;}
+@media(prefers-reduced-motion:reduce){html[data-da-theme] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Rainbow"]{animation:none!important;background-position:0 0,0 0,25% 50%!important;}}

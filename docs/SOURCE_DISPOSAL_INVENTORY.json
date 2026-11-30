@@ -1,0 +1,486 @@
+{
+  "approvedAt": "2026-11-30T13:18:49Z",
+  "approval": "Owner reviewed folder contents and requested deletion",
+  "preDisposalCommit": "a737ab60c1178f1d755efe98484cced8a9a2f17b",
+  "validationRun": 46426648874,
+  "removedFileCount": 65,
+  "groups": [
+    {
+      "path": "src",
+      "reviewPath": "review-before-deletion/src",
+      "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+    },
+    {
+      "path": "themes",
+      "reviewPath": "review-before-deletion/themes",
+      "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+    },
+    {
+      "path": "production-update",
+      "reviewPath": "review-before-deletion/production-update",
+      "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+    },
+    {
+      "path": "patches",
+      "reviewPath": "review-before-deletion/patches",
+      "reason": "Superseded implementation or working data; retain original bytes pending disposal review."
+    },
+    {
+      "path": "tools/apply-christmas.cjs",
+      "reviewPath": "review-before-deletion/tools/apply-christmas.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": "tools/build-crystal-test.cjs",
+      "reviewPath": "review-before-deletion/tools/build-crystal-test.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": "tools/build-midnight-preview.cjs",
+      "reviewPath": "review-before-deletion/tools/build-midnight-preview.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": "tools/build-production.cjs",
+      "reviewPath": "review-before-deletion/tools/build-production.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": "tools/build-release.cjs",
+      "reviewPath": "review-before-deletion/tools/build-release.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": "tools/stage-midnight-release.cjs",
+      "reviewPath": "review-before-deletion/tools/stage-midnight-release.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": "tools/validate-data.cjs",
+      "reviewPath": "review-before-deletion/tools/validate-data.cjs",
+      "reason": "Historical build or validator tied to superseded source."
+    },
+    {
+      "path": ".github/workflows/build-droidatlas-1.2.2.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/build-droidatlas-1.2.2.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": ".github/workflows/midnight-preview.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/midnight-preview.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": ".github/workflows/validate-christmas-command.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/validate-christmas-command.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": ".github/workflows/verify-path4-rb36.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb36.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": ".github/workflows/verify-path4-rb37.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb37.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": ".github/workflows/verify-path4-rb38.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb38.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": ".github/workflows/verify-path4-rb39.yml",
+      "reviewPath": "review-before-deletion/.github/workflows/verify-path4-rb39.yml",
+      "reason": "Historical workflow; disabled to prevent obsolete builds overwriting current production."
+    },
+    {
+      "path": "tests/plaques.cjs",
+      "reviewPath": "review-before-deletion/tests/plaques.cjs",
+      "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+    },
+    {
+      "path": "tests/regression.cjs",
+      "reviewPath": "review-before-deletion/tests/regression.cjs",
+      "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+    },
+    {
+      "path": "tests/plaque-audit.json",
+      "reviewPath": "review-before-deletion/tests/plaque-audit.json",
+      "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+    },
+    {
+      "path": "tests/release-validation.json",
+      "reviewPath": "review-before-deletion/tests/release-validation.json",
+      "reason": "Historical validation tied to superseded candidate; retain as evidence and test-porting reference."
+    },
+    {
+      "path": "artwork",
+      "reviewPath": "review-before-deletion/artwork",
+      "reason": "Concept artwork and source masters: not referenced by the consolidated build; retain for owner review; original art may be historically significant."
+    }
+  ],
+  "removedFiles": [
+    {
+      "path": "review-before-deletion/.github/workflows/build-droidatlas-1.2.2.yml",
+      "sha": "838485f4d918fc690d0d4c6b5ac59eb6934b5113",
+      "size": 2200
+    },
+    {
+      "path": "review-before-deletion/.github/workflows/midnight-preview.yml",
+      "sha": "05ef8a725bf549d3bfc235fec69b5372e800f4cf",
+      "size": 3730
+    },
+    {
+      "path": "review-before-deletion/.github/workflows/validate-christmas-command.yml",
+      "sha": "c59eab5daa41cdaf3f8cbf364b7ac8bebb06316a",
+      "size": 886
+    },
+    {
+      "path": "review-before-deletion/.github/workflows/verify-path4-rb36.yml",
+      "sha": "745507af43b8140ae7cf2f225e5810759eca7449",
+      "size": 2641
+    },
+    {
+      "path": "review-before-deletion/.github/workflows/verify-path4-rb37.yml",
+      "sha": "442187b763063cff6681ce1be4bedbbc3c91428a",
+      "size": 2521
+    },
+    {
+      "path": "review-before-deletion/.github/workflows/verify-path4-rb38.yml",
+      "sha": "3976aa98d4779993ca91acfe4b2f755c4e565791",
+      "size": 2673
+    },
+    {
+      "path": "review-before-deletion/.github/workflows/verify-path4-rb39.yml",
+      "sha": "f4da34418413e47ec7d878e3a0437f7ba86f9e01",
+      "size": 2661
+    },
+    {
+      "path": "review-before-deletion/INVENTORY.json",
+      "sha": "fa4386c6aa20ea1949b975254c914461fe77e0d8",
+      "size": 5116
+    },
+    {
+      "path": "review-before-deletion/README.md",
+      "sha": "dfaf75c14d5af5ed5cca0b6d0e12b286bec65f1e",
+      "size": 382
+    },
+    {
+      "path": "review-before-deletion/artwork/kyber-plaques/README.md",
+      "sha": "87471f3dc600cfae147b6496be2f71e25445bc75",
+      "size": 3547
+    },
+    {
+      "path": "review-before-deletion/artwork/kyber-plaques/kyber-blue-concept-v1.png",
+      "sha": "3522fdb23f6080c2f2c57d29719d718419304371",
+      "size": 1207463
+    },
+    {
+      "path": "review-before-deletion/artwork/kyber-plaques/kyber-green-concept-v1.png",
+      "sha": "30c364b9f9942fdeec110d25e56840864dd0c404",
+      "size": 1309679
+    },
+    {
+      "path": "review-before-deletion/artwork/kyber-plaques/kyber-purple-concept-v1.png",
+      "sha": "8320dfe0199f98abc271b139f3f27ae8400333ad",
+      "size": 1256070
+    },
+    {
+      "path": "review-before-deletion/patches/apply_v140.py",
+      "sha": "96aa8325de42eda92a2e5e1032fc81b591c16456",
+      "size": 8459
+    },
+    {
+      "path": "review-before-deletion/production-update/DroidAtlas_1.2_Crystal_Test_v1.html",
+      "sha": "55b65580c59abb40b05c041f506b499edcab6faf",
+      "size": 2188533
+    },
+    {
+      "path": "review-before-deletion/production-update/DroidAtlas_1.2_Data_Update.html",
+      "sha": "a0561573e37114e0a2b650f834a806293beb53b8",
+      "size": 442242
+    },
+    {
+      "path": "review-before-deletion/production-update/README.md",
+      "sha": "cc8404c15bae6f2de87c7c7aa534bd3f78f29f01",
+      "size": 5845
+    },
+    {
+      "path": "review-before-deletion/production-update/game-data.json",
+      "sha": "36b85d8b78163a56c1930c44632c2d4144786c06",
+      "size": 133756
+    },
+    {
+      "path": "review-before-deletion/src/shared-droidex-filter.css",
+      "sha": "1e697901085bb074747c9eb13f9803af30bc4a42",
+      "size": 2310
+    },
+    {
+      "path": "review-before-deletion/src/shared-droidex-filter.js",
+      "sha": "07ab4fad6e3d49fa6c5446f0e92184510a4029cf",
+      "size": 1800
+    },
+    {
+      "path": "review-before-deletion/src/shared-fusion-layout.css",
+      "sha": "492f582cc7fada39f08a3ff92ad8633cbeacff47",
+      "size": 2690
+    },
+    {
+      "path": "review-before-deletion/src/shared-fusion-layout.js",
+      "sha": "58827c3347c4385d9d921fb77ae9a6cfaf151c98",
+      "size": 1204
+    },
+    {
+      "path": "review-before-deletion/src/shared-transparency.css",
+      "sha": "c531d5886f0904845d895992b6556d7f56f85777",
+      "size": 3528
+    },
+    {
+      "path": "review-before-deletion/src/shared-transparency.js",
+      "sha": "08d32e44a721d4f80d04939100dcb6d343290109",
+      "size": 13089
+    },
+    {
+      "path": "review-before-deletion/tests/plaque-audit.json",
+      "sha": "61da9f4082075f98e550d7a5b8f84854d7ac0d82",
+      "size": 620
+    },
+    {
+      "path": "review-before-deletion/tests/plaques.cjs",
+      "sha": "0ca93711f152448c0d62e399b91e763ebc49fdfc",
+      "size": 2905
+    },
+    {
+      "path": "review-before-deletion/tests/regression.cjs",
+      "sha": "bfb3387240f8d393766614aaee91483074cba3e2",
+      "size": 5955
+    },
+    {
+      "path": "review-before-deletion/tests/release-validation.json",
+      "sha": "097623e426a48b5df292077fa6a03e32793bd3e4",
+      "size": 346
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/README.md",
+      "sha": "e020865875cc81a06ca24c2b7855cd1dd88d498d",
+      "size": 368
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part01",
+      "sha": "cdda631621494d6203fba7d5e1ff3338716287eb",
+      "size": 750007
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part02",
+      "sha": "7c3c528e343a9933e9063fdb551be30707a8516e",
+      "size": 750002
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part03",
+      "sha": "5f5b891fca53a13255ba7f9b271f63e5dacac5ee",
+      "size": 750000
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part04",
+      "sha": "2e90e0e5202c54509c12e17f5813c5844788f68d",
+      "size": 750000
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part05",
+      "sha": "49b1464c02e7c5d71c3788b5f6ce32d4f3cf889e",
+      "size": 750000
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part06",
+      "sha": "8e987b9afa280b488cedd228c06a698ff1b75759",
+      "size": 750000
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part07",
+      "sha": "c18a1efd6cfaec218ccb66937ec6a2ea9ea52f4e",
+      "size": 750000
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part08",
+      "sha": "340ef3d0dcaed252d4b091b77667683a6424c613",
+      "size": 750002
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/approved-rc3.part09",
+      "sha": "bed510c68e3156774e780f13a921d78a47530322",
+      "size": 104031
+    },
+    {
+      "path": "review-before-deletion/themes/christmas-command/droidex-garland.svg",
+      "sha": "9537e0aa8432b3cb0da52ec91e31bfe60b6f65f7",
+      "size": 67103
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/approved-phase-2cd.deflate",
+      "sha": "4c053d5e41e402a9cd5e8de542d5417a8df430ef",
+      "size": 862959
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/droidex-filter-gala.webp",
+      "sha": "5969a971b205c47d815846ee4973a997c75ca61c",
+      "size": 67716
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/droidex-filter-office-full.webp",
+      "sha": "fbffa8b179467181394941b9cc301bda1dfa098e",
+      "size": 58286
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/droidex-filter-office.webp",
+      "sha": "270510306f461d45dd0b8b47d37a2060d1febc04",
+      "size": 10240
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/droidex-hero-case.webp",
+      "sha": "b335c98bee5f8cd551c93e876001c88da2236af5",
+      "size": 14008
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/droidex-hero-fireworks.webp",
+      "sha": "da544cd424f6cb9eca1a500a1cd2fe3dc248b474",
+      "size": 19094
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/droidex-hero-frame.webp",
+      "sha": "802a16e2e48fda5e72f2e1e158d1c848af2874ec",
+      "size": 6214
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-clockwork.webp",
+      "sha": "4bacabdd63f2915a6952ecbf71494a412856e325",
+      "size": 4860
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-hero-frame.webp",
+      "sha": "8dfe73546f7f251f75826267414d99ac138b935d",
+      "size": 4284
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-bottle.webp",
+      "sha": "5f53081280f7dc76f174fc64fef4a1499862cd82",
+      "size": 23580
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-fireworks.webp",
+      "sha": "780c84258eb10c4296b03476a5a10228f90c48ad",
+      "size": 42988
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-glasses.webp",
+      "sha": "e6b89857bed08738c5786ff823091ee740354d5c",
+      "size": 28404
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-hat.webp",
+      "sha": "adb32b4f9c4158cbeee53ad66719dce25c69ad08",
+      "size": 31112
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-marquee.webp",
+      "sha": "d115f044b8f6d1aceb28f5c4a0139880977dec11",
+      "size": 59732
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-mask.webp",
+      "sha": "660e036a0add755b8e1f900f1c6109fd83751029",
+      "size": 34526
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-popper.webp",
+      "sha": "368f8a3b1b78f729921d4957fcd71ff928f47a4f",
+      "size": 25606
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/fusion-recipe-sparkler.webp",
+      "sha": "ef1150f11daddd78b444e9d3fbfcb81d11f37b04",
+      "size": 22700
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/phase-2a.css",
+      "sha": "8f3ca7720127873033d3daf098b1f0480c6ec8c4",
+      "size": 129620
+    },
+    {
+      "path": "review-before-deletion/themes/midnight-celebration/phase-2c.css",
+      "sha": "5939a73c6e275e7f021193ac2393d6cbcbc980ef",
+      "size": 9225
+    },
+    {
+      "path": "review-before-deletion/tools/apply-christmas.cjs",
+      "sha": "bb23419ba175a5e0544ecf0032de070e4ba9d173",
+      "size": 2955
+    },
+    {
+      "path": "review-before-deletion/tools/build-crystal-test.cjs",
+      "sha": "54ac5042258d51ba6a5883d4c8c30b63214146e3",
+      "size": 1338
+    },
+    {
+      "path": "review-before-deletion/tools/build-midnight-preview.cjs",
+      "sha": "69ac8fb5034b45fe66a0d88b4cbb38a9cbcf8206",
+      "size": 10605
+    },
+    {
+      "path": "review-before-deletion/tools/build-production.cjs",
+      "sha": "6b6f5fb3f65d8436878c14a44430f164b07764d0",
+      "size": 7641
+    },
+    {
+      "path": "review-before-deletion/tools/build-release.cjs",
+      "sha": "53ec4000f9d565bd50d8b7c7b8330d8f99d19751",
+      "size": 1204
+    },
+    {
+      "path": "review-before-deletion/tools/stage-midnight-release.cjs",
+      "sha": "c224369596e85364aa770727b06862d56a7c7140",
+      "size": 982
+    },
+    {
+      "path": "review-before-deletion/tools/validate-data.cjs",
+      "sha": "cb735c840e6b687292108571ea35c704fcb04ec8",
+      "size": 4334
+    }
+  ],
+  "additionalDisposal": {
+    "approvedAt": "2026-11-30T13:27:31Z",
+    "approval": "Owner answered yes to additional disposal inventory",
+    "preDisposalCommit": "96aedb17928ff03f658abb1368ed993df418cfc0",
+    "groups": [
+      {
+        "path": "tools/extract-approved-source.cjs",
+        "reviewPath": "review-before-deletion/tools/extract-approved-source.cjs",
+        "reason": "One-time extraction tool. Extraction is complete; no current build input."
+      },
+      {
+        "path": "SIDE-PROJECT.md",
+        "reviewPath": "review-before-deletion/SIDE-PROJECT.md",
+        "reason": "Historical plan refers to superseded build-production tool, pre-theme architecture, and deferred packaging. Current SOP and backlog supersede its operational guidance."
+      }
+    ],
+    "removedFiles": [
+      {
+        "path": "review-before-deletion/INVENTORY.json",
+        "sha": "a6bc03dd9d585f7990ca37397e604731166c72fd",
+        "size": 513
+      },
+      {
+        "path": "review-before-deletion/SIDE-PROJECT.md",
+        "sha": "b3d2b453eaedf9e3ea7eef81c62f0e0d57b85912",
+        "size": 729
+      },
+      {
+        "path": "review-before-deletion/tools/extract-approved-source.cjs",
+        "sha": "1ac6851ba57fb9947b169cf1c4f684d07a244660",
+        "size": 5432
+      }
+    ],
+    "removedFileCount": 3
+  }
+}

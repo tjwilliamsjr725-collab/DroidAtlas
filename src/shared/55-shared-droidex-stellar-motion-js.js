@@ -1,0 +1,23 @@
+
+(()=>{'use strict';
+const W=440,H=152,TAU=Math.PI*2,SEL='#droidexView .dxVariant.filled[data-variant="Stellar"]';
+const cloud=new Image(),border=new Image();cloud.src='@@DA_ASSET_7254bdc27e4ef59dcfbd9e68bd825a38855363b960a885065f6c8a4856e6c258_webp@@';border.src='@@DA_ASSET_ca421c808c67f05c48618a71a1fd28682edb665508db138624441f9bb19d5dd7_webp@@';
+const motion=matchMedia('(prefers-reduced-motion: reduce)'),states=new Map(),visible=new Set();let raf=0,last=0,drawCount=0;
+const stars=[[115,51,13,1.2,1.3],[144,19,8,3.4,.9],[364,91,13,2.3,1.15],[319,38,4,4.1,1.6],[78,105,4,5.1,1.4],[276,22,3,2.1,.7],[389,49,4,0,1.1],[47,32,3,1.5,1.2],[175,61,3,3.9,.9],[332,111,3,2.8,1.4]];
+function star(c,x,y,r,alpha){c.save();c.globalAlpha=alpha;let g=c.createRadialGradient(x,y,0,x,y,r*1.6);g.addColorStop(0,'#fffce5');g.addColorStop(.2,'#ffe29fbb');g.addColorStop(.55,'#ffc03655');g.addColorStop(1,'#ff9d0000');c.fillStyle=g;c.fillRect(x-r*1.6,y-r*1.6,r*3.2,r*3.2);c.fillStyle='#fff8d9';c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x+1,y-1,x+r*.85,y);c.quadraticCurveTo(x+1,y+1,x,y+r);c.quadraticCurveTo(x-1,y+1,x-r*.85,y);c.quadraticCurveTo(x-1,y-1,x,y-r);c.fill();c.restore();}
+function paint(st){if(!cloud.complete||!cloud.naturalWidth||!border.complete||!border.naturalWidth)return;const c=st.ctx,t=st.t,p=st.phase;c.setTransform(st.canvas.width/W,0,0,st.canvas.height/H,0,0);c.clearRect(0,0,W,H);c.fillStyle='#552300';c.fillRect(0,0,W,H);c.save();c.beginPath();c.roundRect(12,6,416,140,17);c.clip();
+const dx=10*Math.sin(t*.115+p),dy=4*Math.cos(t*.09+p);c.drawImage(cloud,5+dx,1+dy,430,150);
+const cx=229,cy=86,ang=t*TAU/82;c.save();c.translate(cx,cy);c.rotate(ang);c.strokeStyle='#ffe59a';c.lineWidth=1.45;c.shadowColor='#ffad31';c.shadowBlur=4;
+for(const rad of [54,76,126,178]){c.globalAlpha=rad>100?.55:.93;c.beginPath();c.arc(0,0,rad,0,TAU);c.stroke();}
+c.globalAlpha=.85;c.setLineDash([1.8,5]);c.lineWidth=2.3;c.beginPath();c.arc(0,0,65,0,TAU);c.stroke();c.setLineDash([]);c.lineWidth=1.3;
+for(let i=0;i<12;i++){const a=i*TAU/12;c.globalAlpha=i%3===0?.94:.64;c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a)*260,Math.sin(a)*260);c.stroke();}
+c.globalAlpha=.72;c.beginPath();c.arc(-163,-20,15,0,TAU);c.moveTo(-184,-20);c.lineTo(-142,-20);c.moveTo(-163,-41);c.lineTo(-163,1);c.stroke();c.restore();
+for(const [x,y,r,ph,speed] of stars){let wave=.5+.5*Math.sin(t*speed+ph+p);star(c,x+1.5*Math.sin(t*.08+p),y+Math.cos(t*.07+p),r*(.82+.24*wave),.23+.77*Math.pow(wave,2));}
+star(c,cx,cy,23,.88+.12*Math.sin(t*.8+p));c.restore();c.drawImage(border,0,0,W,H);drawCount++;}
+function frame(ts){raf=0;if(document.hidden||motion.matches||!visible.size)return;if(ts-last>=50){last=ts;for(const e of visible){const st=states.get(e);if(!st||!e.isConnected||!e.getClientRects().length)continue;if(st.last!=null)st.t+=Math.min((ts-st.last)/1000,.1);st.last=ts;paint(st);}}schedule();}
+function schedule(){if(!raf&&!document.hidden&&!motion.matches&&visible.size)raf=requestAnimationFrame(frame);}
+const io=new IntersectionObserver(entries=>{for(const entry of entries){const st=states.get(entry.target);if(!st)continue;st.last=null;if(entry.isIntersecting){visible.add(entry.target);paint(st);}else visible.delete(entry.target);}schedule();});
+function sync(){for(const [e,st] of states){if(!e.isConnected||!e.matches(SEL)){io.unobserve(e);visible.delete(e);st.canvas.remove();states.delete(e);}}for(const e of document.querySelectorAll(SEL)){if(states.has(e))continue;const canvas=document.createElement('canvas');canvas.className='dxStellarCanvas';canvas.width=330;canvas.height=114;canvas.setAttribute('aria-hidden','true');e.append(canvas);const st={canvas,ctx:canvas.getContext('2d'),t:0,last:null,phase:Math.random()*TAU};states.set(e,st);paint(st);io.observe(e);}}
+let queued=false;new MutationObserver(records=>{if(!records.some(r=>r.type==='attributes'||[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&!n.classList.contains('dxStellarCanvas')&&!n.classList.contains('dxCosmicCanvas'))))return;if(!queued){queued=true;queueMicrotask(()=>{queued=false;sync();});}}).observe(document.getElementById('droidexView'),{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+function refresh(){if(raf){cancelAnimationFrame(raf);raf=0;}for(const e of visible){const st=states.get(e);if(st){st.last=null;paint(st);}}schedule();}cloud.onload=border.onload=refresh;motion.addEventListener('change',refresh);document.addEventListener('visibilitychange',refresh);sync();Object.defineProperty(window,'daStellarDiagnostics',{value:()=>({attached:states.size,visible:visible.size,drawCount,motion:!motion.matches})});
+})();

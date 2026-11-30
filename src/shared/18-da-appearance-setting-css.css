@@ -1,0 +1,5 @@
+
+.da-theme-setting{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0 14px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.da-theme-setting label{font-size:14px;font-weight:700;color:var(--text)}
+.da-theme-setting select{width:auto;max-width:68%;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font:inherit}
+html[data-da-theme="christmas-command"] .da-theme-setting select{border-color:#c5a45b;color:#fff6e8;background:#123329}

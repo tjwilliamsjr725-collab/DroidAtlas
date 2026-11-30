@@ -1,3 +1,8 @@
+## Midnight Celebration — November 30, 2026
+
+- Owner-approved New Year theme and shared component improvements, including Yellow Kyber, independent collection states, expanded cards, verification controls, animated materials and seasonal effects.
+- Full regression and installed Christmas-to-Midnight migration passed. PR #14 merged; owner passed live website review.
+
 ## Christmas Command — 2026-11-28
 
 - Approved RC3 seasonal theme: restored frost, gilded Droidex, chalkboard Fusion, animated lights and double snowfall.

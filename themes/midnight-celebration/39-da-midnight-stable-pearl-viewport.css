@@ -1,0 +1,7 @@
+
+/* Keep artwork on a single viewport layer, rather than fixed background attachment on a scrolling body. Large viewport height is stable when mobile browser chrome collapses. */
+html[data-da-theme="midnight-celebration"]::before{content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;background:#080810 url("@@DA_ASSET_d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53_webp@@") center center / cover no-repeat;}
+html[data-da-theme="midnight-celebration"] body,
+html[data-da-theme="midnight-celebration"] body:has(#rebirthView:not([hidden])),
+html[data-da-theme="midnight-celebration"] body:has(#fusionView:not([hidden])),
+html[data-da-theme="midnight-celebration"] body:has(#droidexView:not([hidden])){background:transparent!important;}

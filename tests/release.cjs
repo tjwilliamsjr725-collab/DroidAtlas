@@ -39,41 +39,45 @@ const server=http.createServer((req,res)=>{
  assert.match(await page.locator('.commandMeta').innerText(),/1.2.6/);
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY))),historic,'301 historical entries survive upgrade');
  assert.equal(await page.locator('#droidexView').isVisible(),true,'Active tab survives');
- assert.match(await page.locator('#dxCount').innerText(),/^301 \/ 1223$/);
+ assert.match(await page.locator('#dxCount').innerText(),/^301 \/ 1324$/);
  assert(await page.evaluate(async()=> (await caches.keys()).includes('unrelated-app-cache')),'Unrelated caches survive');
  assert(!(await page.evaluate(async()=>await caches.keys())).includes('droidatlas-1.2-cache-v1'));
  await page.locator('#rebirthTab').click();
  assert.equal(await page.locator('#rebirthSelect').inputValue(),'2');
  await page.locator('.cycle[data-cycle="4"]').click();
+ const verifyRow=async(level)=>{
+  const state=await page.evaluate(level=>{const d=JSON.parse(document.getElementById('game-data').textContent);const r=d.rebirths['4'][String(level)];return [r.creditsStatus,r.requirementsStatus];},level);
+  assert.deepEqual(state,['verified-ingame','verified-ingame']);
+  for(const label of ['Credits','Requirements']){
+   const chip=page.locator('#answer .da-verify-chip').filter({hasText:label});assert.equal(await chip.count(),1);assert.equal(await chip.getAttribute('data-verify-state'),'verified-ingame');assert.match(await chip.getAttribute('aria-label'),new RegExp(label+': Verified in-game'));assert.equal(await chip.isVisible(),true);
+  }
+ };
  await page.locator('#rebirthSelect').selectOption('36');
  const path4=await page.locator('#answer').innerText();
  assert.match(path4,/1\.19Qa/);
- assert.match(path4,/Credits · Verified in game/);
- assert.match(path4,/Requirements · Verified in game/);
+ for(const name of ['NAV-EX','Bal-Core','VECT-ARM'])assert.ok(path4.includes(name));
+ await verifyRow(36);
  await page.locator('#rebirthSelect').selectOption('37');
  const path437=await page.locator('#answer').innerText();
  assert.match(path437,/2[.]5Qa/);
  assert.match(path437,/SEN-TRI/);
  assert.match(path437,/Opti-Pod/);
  assert.match(path437,/Gunrunner/);
- assert.match(path437,/Credits · Verified in game/);
- assert.match(path437,/Requirements · Verified in game/);
+ await verifyRow(37);
  await page.locator('#rebirthSelect').selectOption('38');
  const path438=await page.locator('#answer').innerText();
  assert.match(path438,/4[.]5Qa/);
  assert.match(path438,/B1 Heavy/);
  assert.match(path438,/Groundmech/);
  assert.match(path438,/R7/);
- assert.match(path438,/Credits · Verified in game/);
- assert.match(path438,/Requirements · Verified in game/);
+ await verifyRow(38);
  await page.locator('#rebirthSelect').selectOption('39');
  const path439=await page.locator('#answer').innerText();
  assert.match(path439,/8Qa/);
  assert.match(path439,/Proto-Roller/);
  assert.match(path439,/B2-RP/);
  assert.match(path439,/Snow Mouse/);
- assert.match(path439,/Credits · Verified in game/);
- assert.match(path439,/Requirements · Verified in game/);
+ await verifyRow(39);
  const integrity=await page.evaluate(()=>{
   let n=0;const order=['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber'];
   for(let c=1;c<=6;c++)for(let rb=1;rb<=40;rb++)for(const req of DATA[c][rb].requirements){
@@ -93,7 +97,7 @@ const server=http.createServer((req,res)=>{
   cycle=1;rb=2;render();return {n,results};
  });
  assert.equal(integrity.n,720);assert.deepEqual(integrity.results,[]);
- await page.locator('#infoBtn').click();const download=page.waitForEvent('download');await page.locator('#exportCollection').click();
+ await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();const download=page.waitForEvent('download');await page.locator('#exportCollection').click();
  const file=await (await download).path();assert.deepEqual(JSON.parse(JSON.parse(fs.readFileSync(file,'utf8')).collectionRaw),historic);
  await page.locator('#closeInfo').click();
  await context.setOffline(true);await page.reload();assert.match(await page.locator('.commandMeta').innerText(),/1.2.6/);
@@ -103,7 +107,7 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>{localStorage.setItem('daCycle','bad');localStorage.setItem('daRb','NaN')});await page.reload();
  assert.match(await page.locator('#answer').innerText(),/Cycle 1 · RB 1/);
  assert.deepEqual(errors,[]);
- fs.writeFileSync(path.join(root,'tests/release-validation.json'),JSON.stringify({version:'1.2.6',passed:true,rows:240,lastNeedPositions:720,historicalEntriesPreserved:301,export:true,installedUpgrade:true,offline:true,unrelatedCachesPreserved:true,invalidNavigationRecovered:true,indexSha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'release/index.html'))).digest('hex')},null,2));
+ fs.writeFileSync(path.join(root,'midnight-preview/legacy-upgrade-validation.json'),JSON.stringify({version:'1.2.6',passed:true,rows:240,lastNeedPositions:720,historicalEntriesPreserved:301,export:true,installedUpgrade:true,offline:true,unrelatedCachesPreserved:true,invalidNavigationRecovered:true,indexSha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'release/index.html'))).digest('hex')},null,2));
  console.log('PASS: installed 1.2 → 1.2.6 upgrade, 301 exact history entries preserved, export, offline, 720 independently checked last-need results, invalid navigation recovery; no script errors.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

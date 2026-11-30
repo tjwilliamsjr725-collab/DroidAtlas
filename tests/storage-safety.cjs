@@ -1,0 +1,20 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url'),{chromium}=require('./playwright.cjs');
+(async()=>{const b=await chromium.launch({headless:true,channel:'chrome'});
+try{
+ const ctx=await b.newContext({viewport:{width:393,height:852}}),p=await ctx.newPage(),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));p.on('dialog',d=>d.accept());
+ await p.goto(pathToFileURL(path.resolve(__dirname,'../index.html')).href);
+ const original={'OPT-R||Gold':true,'AXL-POD||Blue':true,'Retired Droid||Legacy':true};
+ await p.evaluate(v=>{localStorage.setItem(DX_KEY,JSON.stringify(v));localStorage.removeItem(DX_KEY+'-backup-1.2-data-update')},original);
+ await p.reload();await p.locator('#droidexTab').click();
+ await p.locator('#dxSearch').fill('OPT-AR');assert.equal(await p.locator('.dxVariant[data-variant="Gold"]').getAttribute('aria-pressed'),'true');
+ await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]').click();
+ let saved=await p.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY)));assert.deepEqual(saved,{...original,'Mouse||Gold':true});
+ assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY+'-backup-1.2-data-update'))),original);
+ await p.evaluate(()=>localStorage.setItem(DX_KEY,'{broken'));await p.reload();await p.locator('#droidexTab').click();await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]').click();
+ assert.equal(await p.evaluate(()=>localStorage.getItem(DX_KEY)),'{broken','Corrupt saved collection must not be overwritten');
+ const plaques=await p.evaluate(()=>{let n=0,bad=[];for(cycle=1;cycle<=6;cycle++)for(rb=1;rb<=40;rb++){render();for(const el of document.querySelectorAll('#answer .sellPlate')){n++;if(getComputedStyle(el).backgroundImage==='none')bad.push([cycle,rb,el.className]);}}cycle=1;rb=1;render();return {n,bad};});
+ assert.equal(plaques.n,720);assert.deepEqual(plaques.bad,[]);assert.deepEqual(errors,[]);
+ fs.writeFileSync(path.resolve(__dirname,'../midnight-preview/storage-safety.json'),JSON.stringify({historicalAliases:true,unknownKeys:true,firstEditBackup:true,corruptSaveProtected:true,plaques:plaques.n},null,2));
+ console.log('PASS: historical alias, unknown keys, first-edit backup, corrupt-save protection and 720 plaque backgrounds.');
+}finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});
