@@ -86,9 +86,8 @@ assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchange
  const before=data(app),after=data(result.toString('utf8'));
  // Only the owner-verified Yellow variant may differ; no changes to roster or rebirth data.
  assert.deepEqual({...after,variants:before.variants},before);
- assert.deepEqual(after.variants.standard.filter(v=>v!=='Kyber Yellow'),before.variants.standard);
- assert.equal(after.variants.standard.filter(v=>v==='Kyber Yellow').length,1);
- assert.deepEqual(after.variants.iconic,before.variants.iconic);
+ assert.deepEqual(after.variants.filter(v=>v!=='Kyber Yellow'),before.variants);
+ assert.equal(after.variants.filter(v=>v==='Kyber Yellow').length,1);
  app=result.toString('utf8');
  console.log('Exact approved Phase 2c/2d HTML verified:',patch.target_sha256);
 const out=path.join(root,'midnight-preview');fs.mkdirSync(out,{recursive:true});
