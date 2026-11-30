@@ -26,6 +26,5 @@ html[data-da-theme="christmas-command"] #fusionView .fusionIntro p {color:#c1dce
 html[data-da-theme="christmas-command"] #fusionView .fusionIntro > :not(.da-fusion-chalk),html[data-da-theme="christmas-command"] #fusionView .fusionCard > :not(.da-fusion-chalk) {position:relative;z-index:1;}
 html[data-da-theme="christmas-command"] #fusionView .da-fusion-chalk {display:block;position:absolute!important;pointer-events:none;right:9cqw;bottom:7cqw;width:11cqw;height:11cqw;z-index:1;opacity:.88;color:#edf3ef;}
 html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-fusion-chalk {right:12cqw;bottom:12cqw;width:15cqw;height:15cqw;}
-html[data-da-theme="christmas-command"] #fusionView .fusionStatus {max-width:73%;}
 html[data-da-theme="christmas-command"] #fusionView .fusionGrid {gap:13px;}
 html:not([data-da-theme="christmas-command"]) .da-fusion-chalk {display:none!important;}

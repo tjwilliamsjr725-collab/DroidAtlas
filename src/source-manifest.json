@@ -308,22 +308,10 @@
       "id": "shared-transparency-js"
     },
     {
-      "token": "@@DA_BLOCK_51@@",
-      "path": "src/shared/51-shared-fusion-layout-js.js",
-      "tag": "script",
-      "id": "shared-fusion-layout-js"
-    },
-    {
       "token": "@@DA_BLOCK_52@@",
       "path": "themes/midnight-celebration/52-da-midnight-recipe-art.js",
       "tag": "script",
       "id": "da-midnight-recipe-art"
-    },
-    {
-      "token": "@@DA_BLOCK_53@@",
-      "path": "src/shared/53-shared-droidex-filter-js.js",
-      "tag": "script",
-      "id": "shared-droidex-filter-js"
     },
     {
       "token": "@@DA_BLOCK_54@@",
@@ -372,36 +360,6 @@
       "path": "src/shared/61-shared-droidex-kyber-selector-visibility.js",
       "tag": "script",
       "id": "shared-droidex-kyber-selector-visibility"
-    },
-    {
-      "token": "@@DA_BLOCK_62@@",
-      "path": "data/fusion/group-63.html",
-      "tag": "html",
-      "id": "fusion-recipes"
-    },
-    {
-      "token": "@@DA_BLOCK_63@@",
-      "path": "data/fusion/group-64.html",
-      "tag": "html",
-      "id": "fusion-recipes"
-    },
-    {
-      "token": "@@DA_BLOCK_64@@",
-      "path": "data/fusion/group-65.html",
-      "tag": "html",
-      "id": "fusion-recipes"
-    },
-    {
-      "token": "@@DA_BLOCK_65@@",
-      "path": "data/fusion/group-66.html",
-      "tag": "html",
-      "id": "fusion-recipes"
-    },
-    {
-      "token": "@@DA_BLOCK_66@@",
-      "path": "data/fusion/group-67.html",
-      "tag": "html",
-      "id": "fusion-recipes"
     }
   ],
   "assets": {

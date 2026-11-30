@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
  await p.reload();assert.equal(await p.locator('.dxVariant').count(),1324);
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('droidatlas-droidex-v1'))),before);
  assert.equal(await p.locator('html').getAttribute('data-da-theme'),'christmas-command');
- const keys=await p.evaluate(()=>caches.keys());assert.ok(keys.includes('unrelated-app-cache'));assert.ok(keys.includes('droidatlas-1.2.6-midnight-2027-v1'));assert.ok(!keys.includes('droidatlas-1.2.6-christmas-command-v1'));
+ const keys=await p.evaluate(()=>caches.keys());assert.ok(keys.includes('unrelated-app-cache'));assert.ok(keys.includes('droidatlas-1.2.6-consolidated-v1'));assert.ok(!keys.includes('droidatlas-1.2.6-christmas-command-v1'));
  await p.locator('#infoBtn').click();await p.locator('#da-info-tab-settings').click();await p.locator('#da-theme-choice').selectOption('midnight-celebration');await p.locator('#closeInfo').click();
  await p.locator('#droidexTab').click();await p.locator('#dxSearch').fill('Mouse');
  const mouse=p.locator('.dxCard').filter({has:p.locator('.dxVariant[data-droid="Mouse"]')});await mouse.locator('.dxKyberToggle').click();const yellow=mouse.locator('[data-variant="Kyber Yellow"]');assert.equal(await yellow.getAttribute('aria-pressed'),'false');await yellow.click();assert.equal(await yellow.getAttribute('aria-pressed'),'true');
@@ -29,7 +29,7 @@ const server=http.createServer((req,res)=>{
  await p.reload();assert.equal(await p.locator('html').getAttribute('data-da-theme'),'midnight-celebration');assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('droidatlas-droidex-v1'))),after);
  await ctx.setOffline(true);await p.reload();assert.equal(await p.locator('.dxVariant').count(),1324);assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('droidatlas-droidex-v1'))),after);
  await ctx.setOffline(false);assert.deepEqual(errors,[]);
- const digest=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'release/index.html'))).digest('hex');assert.equal(digest,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex'));if(process.env.DA_CONSOLIDATION_GATE==='1')assert.equal(digest,'bc5652cb3e6e2ec7dd8be3bcba1499b6dd6213958f8beb3a7c98bb75457f46e0');
- console.log('PASS: actual Christmas installed service worker upgrade, 301 seeded exact entries, independent Yellow, theme persistence, offline reload and unrelated cache preservation; approved release digest '+digest);
+ const digest=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'release/index.html'))).digest('hex');assert.equal(digest,crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'index.html'))).digest('hex'));
+ console.log('PASS: actual Christmas installed service worker upgrade, 301 seeded exact entries, independent Yellow, theme persistence, offline reload and unrelated cache preservation; candidate digest '+digest);
  }finally{await b.close();}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

@@ -8,21 +8,12 @@
  const append=(p,...nodes)=>{p.append(...nodes);return p;};
  const para=(p,text)=>p.append(el('p',text));
  const title=(p,text)=>p.append(el('h4',text));
- const status=s=>s==='verified-ingame'?'Verified in-game':s==='conflicting-community'?'Unresolved':'Pending verification';
- const symbol=s=>s==='verified-ingame'?'✓':s==='conflicting-community'?'!':'◷';
+ const status=verificationStatus,symbol=verificationSymbol,statusBtn=createVerificationButton;
  const selected=()=>({c:document.querySelector('.cycle.active')?.dataset.cycle||'1',r:by('rebirthSelect').value||'1'});
- const statusBtn=(label,state,section,compact=false)=>{
-   const full=label+': '+status(state);
-   const btn=el('button',symbol(state)+(compact?'':' '+label),'da-verify-chip '+(state==='verified-ingame'?'is-verified':state==='conflicting-community'?'is-unresolved':'is-pending'));
-   btn.type='button';btn.title=full+' — open Data & Verification';btn.setAttribute('aria-label',full+' — open Data & Verification');
-   btn.dataset.verifyState=state;btn.dataset.verifySection=section;
-   btn.addEventListener('click',()=>openData(section));return btn;
- };
  // Reuse the live settings and export controls, including their existing event handlers.
  const appearance=dlg.querySelector('.da-theme-setting'), exportButton=by('exportCollection'), close=by('closeInfo');
  const old=Array.from(dlg.querySelectorAll(':scope > p'));
  const sourceLinks=old.find(p=>p.querySelector('a'));
- const originalRoster=old.find(p=>p.textContent.startsWith('Roster additions'));
  const general=el('section'),settings=el('section'),verify=el('section');
  const panels={general,settings,verification:verify};
  const labels={general:'General',settings:'Settings',verification:'Data & Verification'};
@@ -127,17 +118,7 @@
  by('infoBtn').onclick=()=>{syncSelected();switchTab('general');dlg.showModal();};
  const fusionCount=document.querySelector('#fusionView .fusionCount');fusionCount.append(' ',statusBtn('All 28 recipes','verified-ingame','fusion',true));
  const dxSummary=document.querySelector('#droidexView .dxSummary');dxSummary.append(' ',statusBtn('Roster and variant eligibility','community-preview','droidex',true));
- document.querySelector('#droidexView .dxIntro > p')?.remove();
- const footer=document.querySelector('footer');if(footer)footer.textContent='DroidAtlas 1.2.6';
- function updateRebirth(){
-   const bar=answer.querySelector('.hero .status');if(!bar||bar.dataset.daCompact==='1')return;
-   const {c,r}=selected(),row=data.rebirths[c]?.[r];if(!row)return;
-   bar.dataset.daCompact='1';
-   bar.replaceChildren(statusBtn('Credits',row.creditsStatus,'rebirth'),statusBtn('Requirements',row.requirementsStatus,'rebirth'));
-   answer.querySelectorAll('.minimum').forEach(n=>n.remove());
-   answer.querySelector('.note')?.remove();
- }
- new MutationObserver(updateRebirth).observe(answer,{childList:true});updateRebirth();
+ document.addEventListener('click',event=>{const button=event.target.closest?.('button.da-verify-chip[data-verify-section]');if(button)openData(button.dataset.verifySection);});
  syncSelected();
 })();
 

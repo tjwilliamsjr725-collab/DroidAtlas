@@ -14,3 +14,5 @@ Owner reviewed the quarantine folder and authorized deletion. Full suite passed 
 
 ### Second audit
 See `docs/SOURCE_REAUDIT.md`. The post-disposal run passed. The bootstrap workflow has been replaced by read-only validation and new audit/storage safeguards. The owner approved the second disposal inventory at 08:27 EST on November 30, 2026; both candidates and temporary inventory were removed. See the permanent disposal record.
+
+Runtime refactor: direct filter/verification controls; canonical Fusion recipes; retire obsolete markup and targeted CSS. New cache namespace forces a safe upgrade. Compare candidate against accepted production commit e0f3d31. Final validation and release approval pending.

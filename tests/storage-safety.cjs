@@ -8,10 +8,10 @@ try{
  await p.evaluate(v=>{localStorage.setItem(DX_KEY,JSON.stringify(v));localStorage.removeItem(DX_KEY+'-backup-1.2-data-update')},original);
  await p.reload();await p.locator('#droidexTab').click();
  await p.locator('#dxSearch').fill('OPT-AR');assert.equal(await p.locator('.dxVariant[data-variant="Gold"]').getAttribute('aria-pressed'),'true');
- await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-variant="Gold"]').click();
+ await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]').click();
  let saved=await p.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY)));assert.deepEqual(saved,{...original,'Mouse||Gold':true});
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY+'-backup-1.2-data-update'))),original);
- await p.evaluate(()=>localStorage.setItem(DX_KEY,'{broken'));await p.reload();await p.locator('#droidexTab').click();await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-variant="Gold"]').click();
+ await p.evaluate(()=>localStorage.setItem(DX_KEY,'{broken'));await p.reload();await p.locator('#droidexTab').click();await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]').click();
  assert.equal(await p.evaluate(()=>localStorage.getItem(DX_KEY)),'{broken','Corrupt saved collection must not be overwritten');
  const plaques=await p.evaluate(()=>{let n=0,bad=[];for(cycle=1;cycle<=6;cycle++)for(rb=1;rb<=40;rb++){render();for(const el of document.querySelectorAll('#answer .sellPlate')){n++;if(getComputedStyle(el).backgroundImage==='none')bad.push([cycle,rb,el.className]);}}cycle=1;rb=1;render();return {n,bad};});
  assert.equal(plaques.n,720);assert.deepEqual(plaques.bad,[]);assert.deepEqual(errors,[]);

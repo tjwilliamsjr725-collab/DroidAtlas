@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(p,'utf8'),hash=b=>crypto.createHash('sha256').upda
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.posix.join(p,e.name)):[path.posix.join(p,e.name)]);
 const manifest=JSON.parse(read('src/source-manifest.json')),blocks=manifest.blocks,assets=manifest.assets;
 const files=[...walk('src'),...walk('themes'),...walk('data'),...walk('assets')];
-const expected=new Set(['src/app.html','src/source-manifest.json','src/service-worker.js','assets/pwa/manifest.webmanifest','assets/pwa/icon-192.png','assets/pwa/icon-512.png','themes/default/README.md','themes/christmas-command/README.md','themes/midnight-celebration/README.md',...blocks.map(b=>b.path),...Object.values(assets).map(a=>a.path)]);
+const expected=new Set(['data/fusion-recipes.json','src/app.html','src/source-manifest.json','src/service-worker.js','assets/pwa/manifest.webmanifest','assets/pwa/icon-192.png','assets/pwa/icon-512.png','themes/default/README.md','themes/christmas-command/README.md','themes/midnight-celebration/README.md',...blocks.map(b=>b.path),...Object.values(assets).map(a=>a.path)]);
 assert.deepEqual(files.sort(),[...expected].sort(),'Unreferenced or missing source/asset file');
 assert.equal(new Set(blocks.map(b=>b.path)).size,blocks.length,'Duplicate source block paths');
 assert.equal(new Set(Object.values(assets).map(a=>a.path)).size,Object.keys(assets).length,'Duplicate asset paths');
@@ -13,15 +13,17 @@ const found=new Set(shell.match(/@@DA_ASSET_[a-f0-9]{64}_[A-Za-z0-9+.-]+@@/g)||[
 assert.deepEqual([...found].sort(),Object.keys(assets).sort(),'Unused or missing embedded asset token');
 for(const [token,a] of Object.entries(assets)){const expectedHash=token.match(/[a-f0-9]{64}/)[0];assert.equal(hash(fs.readFileSync(a.path)),expectedHash,'Embedded asset corrupted '+a.path);}
 const data=JSON.parse(read('data/game-data.json')),core=read('src/core/43-core-script.js');
-const cards=[...shell.matchAll(/<section class="fusionCard">([\s\S]*?)<\/section>/g)].map(m=>({name:m[1].match(/class="fusionResult">([^<]+)</)[1],ingredients:[...m[1].matchAll(/class="ingredient">([^<]+)</g)].map(m=>m[1])}));
-const recipes=JSON.parse(core.match(/const DROIDEX_FUSION_RECIPES=(\{[^\n]+\});/)[1]);
-assert.equal(cards.length,28);assert.equal(Object.keys(recipes).length,28);assert.deepEqual(Object.fromEntries(cards.map(c=>[c.name,c.ingredients.join(' + ')])),recipes,'Duplicated recipe records must agree until canonicalized');
+const generated=read('index.html');
+const cards=[...generated.matchAll(/<section class="fusionCard da-standard-recipe">([\s\S]*?)<\/section>/g)].map(m=>({name:m[1].match(/class="fusionResult">([^<]+)</)[1],ingredients:[...m[1].matchAll(/class="ingredient">([^<]+)</g)].map(m=>m[1])}));
+const recipes=JSON.parse(read('data/fusion-recipes.json'));
+assert.equal(cards.length,28);assert.equal(recipes.length,28);assert.deepEqual(cards.map(c=>({name:c.name,ingredients:c.ingredients})),recipes.map(r=>({name:r.name,ingredients:r.ingredients})));assert.ok(core.includes('Object.fromEntries([...document.querySelectorAll'), 'Recipe lookup must derive from generated canonical markup');
+assert.doesNotMatch(generated, /class="dxFilters"|class="dxFilter(?: |")|class="fusionArrow"|class="minimum"|data-da-compact=|dataset\.daCompact|dataset\.selection/,'Retired runtime controls returned');
 assert.equal(data.roster.length,112);assert.equal(data.variants.length,13);assert.equal(Object.values(data.rebirths).flatMap(Object.values).length,240);
 for(const name of ['OPT-AR','AXI-POD'])assert.ok(core.includes(name),'Retain historical name alias');
 const old=JSON.parse(read('docs/SOURCE_DISPOSAL_INVENTORY.json'));const disposed=[...old.removedFiles,...(old.additionalDisposal?.removedFiles||[])];for(const f of disposed){if(!fs.existsSync(f.path))continue;const bytes=fs.readFileSync(f.path);const gitSha=crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');assert.notEqual(gitSha,f.sha,'Previously disposed file returned unchanged: '+f.path);}
 assert.ok(!fs.existsSync('tools/extract-approved-source.cjs')&&!fs.existsSync('SIDE-PROJECT.md'),'Obsolete bootstrap or side-project plan returned');
 const fixtureTests=['tests/release.cjs','tests/midnight-release.cjs','tests/midnight.cjs'].map(read).join('\n');
 for(const f of walk('baseline'))assert.ok(fixtureTests.includes(f),'Unreferenced historical fixture: '+f);
-const report={sourceBlocks:blocks.length,embeddedAssets:found.size,unreferencedSourceAssets:0,previousDisposalRecordsChecked:disposed.length,verifiedFusionRecords:cards.length,rebirthRows:240,roster:112,variantTypes:13,compatibilityFixtures:walk('baseline'),runtimeCandidates:['Hidden filter buttons and legacy handlers are active bridge dependencies; refactor before removal.','Rebirth badge/note markup is produced then transformed; requires direct-render refactor.','Duplicate Fusion lookup is active; canonicalize rather than delete recipes.','Old animation names and theme overrides are not proof of unused CSS.'],protected:['Historical storage keys, alias mappings, backup and corrupt-state logic','Evidence fields, source citations, verified and unresolved data','Approved original artwork and migration fixtures']};
+const report={sourceBlocks:blocks.length,embeddedAssets:found.size,unreferencedSourceAssets:0,previousDisposalRecordsChecked:disposed.length,verifiedFusionRecords:cards.length,rebirthRows:240,roster:112,variantTypes:13,compatibilityFixtures:walk('baseline'),runtimeRefactor:['Direct dropdown state','Direct Rebirth verification rendering','Canonical Fusion recipe data','Retired selectors removed'],protected:['Historical storage keys, alias mappings, backup and corrupt-state logic','Evidence fields, source citations, verified and unresolved data','Approved original artwork and migration fixtures']};
 fs.mkdirSync('midnight-preview',{recursive:true});fs.writeFileSync('midnight-preview/source-audit.json',JSON.stringify(report,null,2)+'\n');
-console.log('PASS: source/asset reference audit, embedded hashes, all 28 Fusion records agree, disposed file versions absent, migration fixtures referenced.');
+console.log('PASS: source/asset reference audit, embedded hashes, all 28 canonical Fusion records agree, disposed file versions absent, migration fixtures referenced.');

@@ -1,6 +1,5 @@
 
 /* Shared Droidex filter layout v1.2: structure separate from skins. */
-#droidexView .da-dx-legacy-filters{display:none!important}
 #droidexView .da-dx-filter-row{display:grid;grid-template-columns:minmax(0,1fr);width:170px;max-width:100%;gap:2px;margin-top:5px;font-size:10px}
 #droidexView .da-dx-filter-field{display:flex;flex-direction:column;gap:1px;min-width:0;color:#c3d1dd;font-weight:800;line-height:1.05}
 #droidexView .da-dx-filter-select{display:block;width:100%;min-width:0;min-height:24px;height:auto;box-sizing:border-box;border:1px solid #2bd1a3;border-radius:6px;background:#0b3b31;color:#eafff8;font:inherit;font-weight:800;padding:2px 5px;line-height:1.1;color-scheme:dark}

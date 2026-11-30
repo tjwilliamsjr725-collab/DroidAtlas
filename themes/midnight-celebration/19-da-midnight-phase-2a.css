@@ -3,7 +3,7 @@
    No theme-wide variables or changes to the underlying app layout. */
 html[data-da-theme="midnight-celebration"] .commandHeader,
 html[data-da-theme="midnight-celebration"] .tabs,
-html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card,#rebirthSelect,.note,.nav button) {
+html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card,#rebirthSelect,.nav button) {
   border-color:#c8a352!important;
   background:linear-gradient(150deg,#14253f 0%,#071323 55%,#101426 100%)!important;
   box-shadow:inset 0 0 0 1px #695126,inset 0 0 18px #34557925,0 3px 12px #0008!important;
@@ -64,9 +64,6 @@ html[data-da-theme="midnight-celebration"] #rebirthView :is(.hero,.card)::after{
 html[data-da-theme="midnight-celebration"] #rebirthView .hero{
   background:linear-gradient(90deg,#071323 0%,#0a172be8 50%,#07132399 100%),url("@@DA_ASSET_9f31d953d62d1d698923e3f31c3c7497492b7717b45da7ba032e2888dde7bd35_svg+xml@@") right center/auto 95% no-repeat,#071323!important;
 }
-html[data-da-theme="midnight-celebration"] #rebirthView .status .badge.pending{
-  background:#533810!important;border-color:#d4af37!important;color:#fff0cb!important;
-}
 html[data-da-theme="midnight-celebration"] #rebirthView #rebirthSelect{color:#fff!important}
 html[data-da-theme="midnight-celebration"] #rebirthView :is(.cycle,#rebirthSelect,.nav button):focus-visible,
 html[data-da-theme="midnight-celebration"] .tabBtn:focus-visible{outline:2px solid #fff0cb;outline-offset:2px}
@@ -119,12 +116,6 @@ html[data-da-theme="midnight-celebration"] #rebirthView .hero h2{
 }
 html[data-da-theme="midnight-celebration"] #rebirthView .hero .credits{
   color:#ffdb81!important;text-shadow:0 1px 0 #875015,0 0 10px #e5a03970!important;
-}
-html[data-da-theme="midnight-celebration"] #rebirthView .hero .status .badge.pending{
-  border-color:#f0c469!important;
-  background:linear-gradient(180deg,#6b471a,#2b1c0a 60%,#4d330f)!important;
-  color:#fff0cb!important;
-  box-shadow:inset 0 0 5px #e6ad3d4a,0 1px 4px #0008!important;
 }
 
 /* Phase 2a iteration 10 — requirement cards only; hero approved and locked. */
@@ -222,7 +213,6 @@ html[data-da-theme="midnight-celebration"] #fusionView .fusionCard{
 }
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard::before{background:none!important;}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionResult{color:#f5f8ff!important;text-shadow:0 2px 3px #000b;}
-html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionArrow{color:#9ed4fa!important;text-shadow:0 1px 2px #000;}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredients{color:#f8cf7e!important;}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .ingredient{
  background:linear-gradient(180deg,#26384a 0%,#101e2e 25%,#07121f 56%,#0d1b2c 86%,#17293d 100%)!important;
@@ -242,5 +232,4 @@ html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-rare{
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-epic{background:linear-gradient(#8868b2,#3b285f 45%,#211632 70%,#674c94)!important;border-color:#c0a5ed!important;color:#f1e4ff!important;}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-legendary{background:linear-gradient(#b88d43,#68471a 45%,#35200a 70%,#967033)!important;border-color:#f0c775!important;color:#fff0bd!important;}
 html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .rarity-mythic{background:linear-gradient(#b65a79,#60213d 45%,#351124 70%,#8c365a)!important;border-color:#f1a3c5!important;color:#ffe0ee!important;}
-html[data-da-theme="midnight-celebration"] #fusionView .fusionCard .fusionStatus{color:#86e4b8!important;text-shadow:0 1px 2px #000;}
 

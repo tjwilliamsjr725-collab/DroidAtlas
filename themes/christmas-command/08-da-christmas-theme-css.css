@@ -113,7 +113,6 @@ html[data-da-theme="christmas-command"] .dxIntro .dxKicker::before{content:"❄ 
 html[data-da-theme="christmas-command"] .dxIntro .dxTitle{color:#fff5df !important}
 html[data-da-theme="christmas-command"] .dxIntro .dxSummary{color:#ffe3a9 !important}
 html[data-da-theme="christmas-command"] .fusionCard{border-left:5px solid #b73543 !important}
-html[data-da-theme="christmas-command"] .fusionArrow{color:#e7c98d !important}
 html[data-da-theme="christmas-command"] .ingredient{border-radius:7px !important;
  border-color:#a37a53 !important;background:#163a2b !important;color:#f6ead2 !important}
 html[data-da-theme="christmas-command"] :is(#rebirthSelect,#dxSearch,.dxTools input[type=search],.dxTools select){
@@ -121,12 +120,12 @@ html[data-da-theme="christmas-command"] :is(#rebirthSelect,#dxSearch,.dxTools in
  border:2px solid #b7945a !important;border-radius:8px !important;
  color:#fff8e8 !important;box-shadow:inset 0 2px 8px #0007 !important;
 }
-html[data-da-theme="christmas-command"] :is(.nav button,.cycle,.cycleBtn,.dxFilter,.dxBulkBtn,.close,.infoBtn){
+html[data-da-theme="christmas-command"] :is(.nav button,.cycle,.cycleBtn,.dxBulkBtn,.close,.infoBtn){
  border:1px solid #be9c65 !important;border-radius:8px !important;
  background:linear-gradient(170deg,#24513b,#0b3024) !important;
  color:#fdf1df !important;box-shadow:inset 0 1px #fff3ce42,0 4px 8px #0005 !important;
 }
-html[data-da-theme="christmas-command"] :is(.nav button,.cycle,.cycleBtn,.dxFilter,.dxBulkBtn,.close,.infoBtn):is(.active,.selected,[aria-pressed="true"]){
+html[data-da-theme="christmas-command"] :is(.nav button,.cycle,.cycleBtn,.dxBulkBtn,.close,.infoBtn):is(.active,.selected,[aria-pressed="true"]){
  background:linear-gradient(160deg,#ae3040,#6f1d2d) !important;
  border-color:#f0ca7b !important;color:#fffaf0 !important;
  box-shadow:inset 0 0 10px #ffd59522,0 0 9px #e7ba704c !important;
@@ -254,7 +253,6 @@ html[data-da-theme="christmas-command"] #fusionView .fusionCard::before{
   opacity:.8 !important;pointer-events:none !important;
 }
 html[data-da-theme="christmas-command"] #fusionView .fusionCard>.fusionTop{position:relative;z-index:1}
-html[data-da-theme="christmas-command"] #fusionView .fusionArrow{color:#9fd9f1 !important}
 html[data-da-theme="christmas-command"] #fusionView .ingredient{
   background:linear-gradient(#173d49,#0a202f) !important;
   border:1px solid #4f91a4 !important;box-shadow:inset 0 1px #e8fdff24,0 0 7px #2a9fa116 !important;

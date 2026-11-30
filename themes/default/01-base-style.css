@@ -27,7 +27,6 @@ select{width:100%;height:56px;border-radius:14px;border:1px solid var(--line);ba
 .cardTop{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .droid{font-size:20px;font-weight:900;line-height:1.15}
 .variant{font-size:13px;font-weight:900;border-radius:999px;padding:6px 10px;background:#2b3857;color:#dce8ff;white-space:nowrap}
-.minimum{font-size:12px;color:var(--muted);margin-top:7px}
 .sell{margin-top:10px;display:flex;align-items:center;gap:9px;min-height:42px}
 .sellLabel{font-size:11px;font-weight:950;letter-spacing:.07em;color:#c8d3e2}
 .sell.now .sellLabel{color:#7df0ba}
@@ -101,10 +100,6 @@ text-shadow:0 1px 2px #3d2700;
 box-shadow:inset 0 0 0 2px #aa7308,inset 0 0 12px rgba(255,238,130,.32),0 0 10px rgba(255,199,26,.46)
 }
 .status{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
-.badge{font-size:11px;font-weight:850;padding:5px 8px;border-radius:999px}
-.ig{background:#12392d;color:#7df0ba;border:1px solid #1f6d52}
-.pending{background:#433013;color:#ffd97a;border:1px solid #7c5b23}
-.note{margin-top:14px;background:#101827;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted);line-height:1.45}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .nav button{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-weight:850;font-size:15px}
 .nav button:disabled{opacity:.35}
@@ -225,13 +220,6 @@ footer{margin-top:20px;color:#6f829d;text-align:center;font-size:11px}
 .rarity-epic{background:#38225a;color:#cf9aff;border:1px solid #7040a4}
 .rarity-legendary{background:#5b3d0d;color:#ffd778;border:1px solid #9b6c1b}
 .rarity-mythic{background:#5b1d34;color:#ff9fbd;border:1px solid #9e345a}
-.fusionArrow{
-  margin-top:10px;
-  color:#7387a2;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:1.1px;
-}
 .ingredients{
   display:flex;
   flex-wrap:wrap;
@@ -256,12 +244,6 @@ footer{margin-top:20px;color:#6f829d;text-align:center;font-size:11px}
   transform:translateY(-1px);
 }
 .ingredients .ingredient:not(:last-child){margin-right:8px}
-.fusionStatus{
-  margin-top:10px;
-  color:#ffd97a;
-  font-size:10px;
-  font-weight:850;
-}
 
 
 /* DROIDATLAS MOBILE ALPHA 0.5 — INDUSTRIAL COMMAND */
@@ -275,8 +257,8 @@ header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;ba
 .tabs{border:1px solid #24384f!important;background:#08111d!important;border-radius:13px!important;gap:6px!important;padding:4px!important}.tabBtn{position:relative;text-transform:uppercase;letter-spacing:.8px;font-size:11px!important;border:1px solid transparent!important}#rebirthTab.active{background:linear-gradient(180deg,#7e2b09,#4c1804)!important;border-color:var(--vdax-orange)!important;color:#fff!important;box-shadow:inset 0 0 14px rgba(255,122,26,.28),0 0 12px rgba(251,79,20,.18)!important}#fusionTab.active{background:linear-gradient(180deg,#113c6b,#0a2441)!important;border-color:var(--vdax-blue)!important;color:#fff!important;box-shadow:inset 0 0 14px rgba(93,176,255,.25),0 0 12px rgba(45,140,255,.16)!important}
 .da-statusbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}.da-statuscell{border:1px solid #22364e;background:#091321;border-radius:8px;padding:7px 8px;min-width:0}.da-statuslabel{font-size:8px;color:#667b95;text-transform:uppercase;letter-spacing:.8px;font-weight:850}.da-statusvalue{margin-top:2px;font-size:9px;color:#dce7f3;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.da-statuscell:nth-child(1) .da-statusvalue{color:#70e6a0}.da-statuscell:nth-child(2) .da-statusvalue{color:#ffd271}.da-statuscell:nth-child(3) .da-statusvalue{color:#69b7ff}
 #rebirthView .label{color:#9dafc5!important;text-transform:uppercase;letter-spacing:1.2px;font-size:10px!important}#rebirthView select,#rebirthView .selectWrap,#rebirthView .cycleBtn.active{border-color:var(--vdax-orange)!important}#rebirthView .cycleBtn.active{background:linear-gradient(180deg,#5f2007,#2d1003)!important;color:#fff!important;box-shadow:inset 0 0 12px rgba(251,79,20,.22),0 0 10px rgba(251,79,20,.12)}#rebirthView .summary,#rebirthView .requirementCard,#rebirthView .card{position:relative;border-color:#2c4057!important;background:linear-gradient(145deg,rgba(251,79,20,.035),transparent 24%),linear-gradient(180deg,#101b2b,#0c1624)!important}#rebirthView .summary::before,#rebirthView .requirementCard::before,#rebirthView .card::before{content:"";position:absolute;top:9px;left:9px;width:18px;height:1px;background:var(--vdax-orange);box-shadow:0 4px 0 rgba(251,79,20,.38);opacity:.85}#rebirthView .summaryValue,#rebirthView .credits,#rebirthView .bigValue{color:var(--vdax-orange-2)!important}
-#fusionView .fusionIntro{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(45,140,255,.12),transparent 32%),linear-gradient(180deg,#0e1b2b,#091522)!important;border-color:#205991!important}#fusionView .fusionIntro::before{content:"FUSION MODULE // ONLINE";display:block;margin-bottom:8px;color:var(--vdax-blue-2);font-size:9px;font-weight:950;letter-spacing:1.6px}#fusionView .fusionCount{color:var(--vdax-blue-2)!important}#fusionView .fusionGroup h2{color:var(--vdax-blue-2)!important;border-left:3px solid var(--vdax-blue);padding-left:8px}#fusionView .fusionCard{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(45,140,255,.045),transparent 28%),linear-gradient(180deg,#101c2c,#0b1624)!important;border-color:#274c72!important}#fusionView .fusionCard::after{content:"";position:absolute;right:-18px;top:-18px;width:48px;height:48px;border:1px solid rgba(45,140,255,.18);transform:rotate(45deg)}#fusionView .fusionArrow{color:#6da9df!important}#fusionView .ingredient{position:relative;background:#091421!important;border-color:#2c5f8f!important;box-shadow:inset 0 0 10px rgba(45,140,255,.035)}#fusionView .ingredient::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--vdax-blue);box-shadow:0 0 7px rgba(45,140,255,.7);vertical-align:middle}
-.good,.statusVerified,.verified{background:#0d3320!important;color:#72e79f!important;border-color:#1f7a45!important}.warn,.statusPending,.pending{background:#3b2607!important;color:#ffd06d!important;border-color:#8a5c11!important}footer{position:relative;margin-top:20px!important;padding:12px 8px 4px!important;border-top:1px solid #223449;color:#6f829a!important;font-size:9px!important;text-transform:uppercase;letter-spacing:.55px}footer::before{content:"VDAX // DROIDATLAS // DATA TERMINAL";display:block;color:#8ea4bd;margin-bottom:5px;letter-spacing:1.25px}
+#fusionView .fusionIntro{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(45,140,255,.12),transparent 32%),linear-gradient(180deg,#0e1b2b,#091522)!important;border-color:#205991!important}#fusionView .fusionIntro::before{content:"FUSION MODULE // ONLINE";display:block;margin-bottom:8px;color:var(--vdax-blue-2);font-size:9px;font-weight:950;letter-spacing:1.6px}#fusionView .fusionCount{color:var(--vdax-blue-2)!important}#fusionView .fusionGroup h2{color:var(--vdax-blue-2)!important;border-left:3px solid var(--vdax-blue);padding-left:8px}#fusionView .fusionCard{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(45,140,255,.045),transparent 28%),linear-gradient(180deg,#101c2c,#0b1624)!important;border-color:#274c72!important}#fusionView .fusionCard::after{content:"";position:absolute;right:-18px;top:-18px;width:48px;height:48px;border:1px solid rgba(45,140,255,.18);transform:rotate(45deg)}#fusionView .ingredient{position:relative;background:#091421!important;border-color:#2c5f8f!important;box-shadow:inset 0 0 10px rgba(45,140,255,.035)}#fusionView .ingredient::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--vdax-blue);box-shadow:0 0 7px rgba(45,140,255,.7);vertical-align:middle}
+.good,.statusVerified,.verified{background:#0d3320!important;color:#72e79f!important;border-color:#1f7a45!important}.warn,.statusPending{background:#3b2607!important;color:#ffd06d!important;border-color:#8a5c11!important}footer{position:relative;margin-top:20px!important;padding:12px 8px 4px!important;border-top:1px solid #223449;color:#6f829a!important;font-size:9px!important;text-transform:uppercase;letter-spacing:.55px}footer::before{content:"VDAX // DROIDATLAS // DATA TERMINAL";display:block;color:#8ea4bd;margin-bottom:5px;letter-spacing:1.25px}
 @media(max-width:560px){.da-brandmark{gap:10px}.da-insignia{width:38px;height:38px}.da-wordmark{font-size:19px}.da-submark{font-size:8px}}
 
 
@@ -509,10 +491,9 @@ body{
   background:var(--cmd-blue) !important;
   box-shadow:0 0 6px rgba(45,140,255,.8) !important;
 }
-#fusionView .fusionStatus{color:#f5c75d !important}
 
 /* LESS SOFT / LESS APP-LIKE */
-button,.badge,.rarity,.ingredient,.fusionCard,.summary,.requirementCard,.card{
+button,.rarity,.ingredient,.fusionCard,.summary,.requirementCard,.card{
   border-radius:6px;
 }
 .sellPlate{filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
@@ -599,7 +580,6 @@ footer::before{
 .dxIntro,.dxTools,.dxCard{position:relative;border:1px solid #28594f;border-radius:8px;background:linear-gradient(145deg,rgba(43,209,163,.055),transparent 28%),linear-gradient(180deg,#0c1723,#09131e)}
 .dxIntro{padding:15px;margin-bottom:10px}.dxKicker{font-size:9px;font-weight:950;letter-spacing:1.45px;color:#75efca}.dxTitle{font-size:24px;font-weight:1000;margin-top:4px}.dxSummary{color:#75efca;font-size:13px;font-weight:900;margin-top:3px}.dxIntro p{color:#8fa3bd;font-size:12px;line-height:1.45;margin:9px 0 0}
 .dxTools{padding:10px;margin-bottom:12px}#dxSearch{width:100%;box-sizing:border-box;border:1px solid #347667;border-radius:6px;background:#07121b;color:#f2f7f5;padding:11px 12px;font-size:14px;outline:none}
-.dxFilters{display:flex;gap:6px;overflow-x:auto;padding-top:8px;scrollbar-width:none}.dxFilters::-webkit-scrollbar{display:none}.dxFilter{flex:0 0 auto;border:1px solid #30485a;border-radius:5px;background:#09131e;color:#9fb0c3;padding:7px 9px;font-size:10px;font-weight:900}.dxFilter.active{border-color:#2bd1a3;color:#eafff8;background:#0b3b31}
 .dxMissing{display:flex;align-items:center;gap:7px;margin-top:9px;color:#c3d1dd;font-size:11px;font-weight:850}.dxMissing input{accent-color:#2bd1a3}.dxGroup{margin:15px 0 20px}.dxGroupTitle{color:#75efca;font-size:11px;font-weight:950;text-transform:uppercase;letter-spacing:1.2px;border-left:3px solid #2bd1a3;padding-left:8px;margin:0 0 8px 2px}
 .dxCard{padding:11px;margin-bottom:8px}.dxCardHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}.dxName{font-size:16px;font-weight:1000}.dxMeta{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.dxPill{border:1px solid #31475b;border-radius:999px;padding:3px 6px;color:#91a5b9;font-size:8px;font-weight:900;text-transform:uppercase}
 .dxVariants{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.dxVariant{min-height:38px;border:1px solid #304355;border-radius:5px;background:#08121c;color:#778ba0;font-size:9px;font-weight:950;padding:5px 3px;line-height:1.1}.dxVariant.filled{border-color:#2bd1a3;background:linear-gradient(180deg,#145343,#0b3028);color:#ecfff9;box-shadow:inset 0 0 10px rgba(43,209,163,.18)}.dxVariant.filled::before{content:"✓ ";color:#7dffd7}.dxEmpty{padding:22px 10px;text-align:center;color:#7f93a8;font-size:12px}@media(max-width:380px){.dxVariants{grid-template-columns:repeat(3,1fr)}}

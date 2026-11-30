@@ -24,8 +24,14 @@ select.onchange=()=>{rb=Number(select.value);localStorage.setItem('daRb',rb);ren
 prev.onclick=()=>{if(rb>1){rb--;localStorage.setItem('daRb',rb);render();}};
 next.onclick=()=>{if(rb<40){rb++;localStorage.setItem('daRb',rb);render();}};
 
-function badge(kind,label){
-  return `<span class="badge ${kind}">${label}</span>`;
+function verificationStatus(state){return state==='verified-ingame'?'Verified in-game':state==='conflicting-community'?'Unresolved':'Pending verification';}
+function verificationSymbol(state){return state==='verified-ingame'?'✓':state==='conflicting-community'?'!':'◷';}
+function createVerificationButton(label,state,section,compact=false){
+ const full=label+': '+verificationStatus(state)+' — open Data & Verification';
+ const btn=document.createElement('button');btn.textContent=verificationSymbol(state)+(compact?'':' '+label);
+ btn.className='da-verify-chip '+(state==='verified-ingame'?'is-verified':state==='conflicting-community'?'is-unresolved':'is-pending');
+ btn.type='button';btn.title=full;btn.setAttribute('aria-label',full);btn.dataset.verifyState=state;btn.dataset.verifySection=section;
+ return btn;
 }
 function variantClass(variant){
   return 'v-'+variant.toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -61,12 +67,10 @@ function render(){
         <div class="droid">${i+1}. ${r.droid}</div>
         <div class="variant">${r.variant}+</div>
       </div>
-      <div class="minimum">Minimum required variant · Scourge also satisfies all variants (FOAD v1.36)</div>
       <div class="sell ${sell.cls}" aria-label="Reported last need at Rebirth ${sell.last}; verify before selling; final required variant ${sell.variant}"><span class="sellLabel">${sell.label}</span><span class="sellPlate ${sell.variantClass}" title="${sell.variant} minimum at RB ${sell.last}">${sell.last}</span></div>
     </section>`;
   }).join('');
-  const creditBadge=row.creditsStatus==='verified-ingame'?badge('ig','Credits · Verified in game'):badge('pending',row.creditsStatus==='conflicting-community'?'Credits · Exact cost unresolved':'Credits · Community reported');
-  const reqBadge=row.requirementsStatus==='verified-ingame'?badge('ig','Requirements · Verified in game'):badge('pending','Requirements · Community reported; confirm in game');
+
   answer.innerHTML=`
     <section class="hero">
       <div class="heroTop">
@@ -77,11 +81,12 @@ function render(){
         <div class="credits">${row.credits}</div>
       </div>
       <div class="sub">Credits required</div>
-      <div class="status">${creditBadge}${reqBadge}</div>
+      <div class="status"></div>
     </section>
     <div class="req">${reqs}</div>
-    <div class="note">Reported last need covers this cycle only. Confirm the next requirement in game before selling; also consider fusion, income and Scourgedex turn-ins. Kyber activation requirements and costs need direct confirmation.</div>
+
   `;
+  answer.querySelector('.hero .status').append(createVerificationButton('Credits',row.creditsStatus,'rebirth'),createVerificationButton('Requirements',row.requirementsStatus,'rebirth'));
 }
 render();
 
@@ -111,7 +116,7 @@ const savedTab=localStorage.getItem('droidatlas-tab');
 if(savedTab==='fusion') showAppTab('fusion');
 
 const DROIDEX_ROSTER=GAME_DATA.roster;const DROIDEX_VARIANTS=GAME_DATA.variants;
-const DROIDEX_FUSION_RECIPES={"WHL-EX":"Mouse + Mouse + ARG","ZRO-TEC":"ID10 + ID10 + 2BB","BTL-R":"B1 Battle + R9 + BDX Explorer","N-UL":"B1 Heavy + Gunrunner + BB","SCRP-R":"Gonk + Groundmech + R6","ARM-CORE":"ARG + ARG + B2 Heavy","OPT-AR":"R2 + R2 + B2 Super","RO-TOR":"BB9 + Pit + B1 Battle","FUS-3":"R7 + B-U4D + B-U4D","ORB-XL":"CB + Gunrunner + B2-RP","QIK-BIT":"Groundmech + Groundmech + BB9","RIV-3T":"KX + IG + RIC","LUG-G":"Loadlifter + ID10 + R5","X-ONK":"KX + KX + Gonk","SRV-O":"RIC-1200 + B1 Heavy + B1 Heavy","AXI-POD":"RIC + BDX Explorer + R7","LOW-MO":"A-LT + A-LT + Loadlifter","ION Probe":"Mouse + Mouse + ID10","Quad Sentry":"R5 + R5 + ID10","LFT-3R":"Gonk + Imperial Probe + Imperial Probe","BI-Bit":"EGL + R9 + R9","STRD-3":"MPH + Senate Hovercam + Senate Hovercam","HV-EE":"JO9-4MN + BB9 + BB9","TOR-Q":"B2-RP + KT + KT","AX-L":"IG + IG + MPH","MO-TRO":"ECG + A-LT + A-LT","KL-NK":"RIC + PZ + PZ","SKM-MR":"Snow Mouse + A-LT + A-LT"};
+const DROIDEX_FUSION_RECIPES=Object.fromEntries([...document.querySelectorAll('#fusionView .fusionCard')].map(card=>[card.querySelector('.fusionResult').textContent,[...card.querySelectorAll('.ingredient')].map(n=>n.textContent).join(' + ')]));
 const droidexTab=document.getElementById('droidexTab'),droidexView=document.getElementById('droidexView'),dxList=document.getElementById('droidexList'),dxSearch=document.getElementById('dxSearch'),dxMissingOnly=document.getElementById('dxMissingOnly');
 const DX_KEY='droidatlas-droidex-v1';let dxState={},dxWritable=true;const dxRaw=localStorage.getItem(DX_KEY);try{dxState=JSON.parse(dxRaw||'{}');if(!dxState||Array.isArray(dxState)||typeof dxState!=='object')throw Error('Invalid collection')}catch(e){dxWritable=false;dxState={}}let dxClass='All',dxRarity='All',dxType='All';
 const dxKey=(n,v)=>({'OPT-AR':'OPT-R','AXI-POD':'AXL-POD'}[n]||n)+'||'+v;
@@ -163,9 +168,9 @@ function renderDroidex(){
  updateDxCount()
 }
 dxSearch.addEventListener('input',renderDroidex);dxMissingOnly.addEventListener('change',renderDroidex);
-document.querySelectorAll('#dxClassFilters .dxFilter').forEach(b=>b.onclick=()=>{dxClass=b.dataset.class;document.querySelectorAll('#dxClassFilters .dxFilter').forEach(x=>x.classList.toggle('active',x===b));renderDroidex()});
-document.querySelectorAll('#dxRarityFilters .dxFilter').forEach(b=>b.onclick=()=>{dxRarity=b.dataset.rarity;document.querySelectorAll('#dxRarityFilters .dxFilter').forEach(x=>x.classList.toggle('active',x===b));renderDroidex()});
-document.querySelectorAll('#dxTypeFilters .dxFilter').forEach(b=>b.onclick=()=>{dxType=b.dataset.type;document.querySelectorAll('#dxTypeFilters .dxFilter').forEach(x=>x.classList.toggle('active',x===b));renderDroidex()});
+document.getElementById('da-dx-class').addEventListener('change',e=>{dxClass=e.target.value;renderDroidex()});
+document.getElementById('da-dx-rarity').addEventListener('change',e=>{dxRarity=e.target.value;renderDroidex()});
+document.getElementById('da-dx-type').addEventListener('change',e=>{dxType=e.target.value;renderDroidex()});
 function showDroidexTab(){rebirthView.hidden=true;fusionView.hidden=true;droidexView.hidden=false;rebirthTab.classList.remove('active');fusionTab.classList.remove('active');droidexTab.classList.add('active');rebirthTab.setAttribute('aria-selected','false');fusionTab.setAttribute('aria-selected','false');droidexTab.setAttribute('aria-selected','true');localStorage.setItem('droidatlas-tab','droidex');renderDroidex();window.scrollTo({top:0,behavior:'smooth'})}
 droidexTab.onclick=showDroidexTab;
 const dxOldRebirth=rebirthTab.onclick;

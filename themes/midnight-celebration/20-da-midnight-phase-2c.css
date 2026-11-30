@@ -46,13 +46,9 @@ html[data-da-theme="midnight-celebration"] #droidexView #dxSearch{
   border-color:#a77c3b!important;background:linear-gradient(180deg,#061221,#132039)!important;
   color:#f7f4ed!important;box-shadow:inset 0 1px 4px #0008;
 }
-html[data-da-theme="midnight-celebration"] #droidexView .dxFilter:not(.active),
 html[data-da-theme="midnight-celebration"] #droidexView .dxBulkBtn:not(.complete){
   border-color:#9b7b45!important;background:linear-gradient(160deg,#263751,#0b1528 68%)!important;
   color:#f1e2c7!important;box-shadow:inset 0 1px 0 #d7b87542,0 1px 3px #0006;
-}
-html[data-da-theme="midnight-celebration"] #droidexView .dxFilter.active{
-  box-shadow:inset 0 0 9px #2bd1a33b,0 0 7px #2bd1a31a;
 }
 html[data-da-theme="midnight-celebration"] #droidexView .dxMissing{color:#e1d6c4!important}
 html[data-da-theme="midnight-celebration"] #droidexView .dxGroupTitle{

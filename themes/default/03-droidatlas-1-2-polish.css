@@ -89,13 +89,7 @@ header:after{
   color:#80e1bd;
   box-shadow:0 0 10px rgba(53,214,160,.10);
 }
-.dxFilter{
-  transition:transform .12s ease,box-shadow .15s ease,border-color .15s ease;
-}
-.dxFilter.active{
-  box-shadow:0 0 11px rgba(53,214,160,.10);
-}
-.tabBtn:active,.dxFilter:active,.dxBulkBtn:active{transform:translateY(1px)}
+.tabBtn:active,.dxBulkBtn:active{transform:translateY(1px)}
 @media (prefers-reduced-motion:reduce){
-  .tabBtn,.dxFilter,.dxBulkBtn{transition:none!important}
+  .tabBtn,.dxBulkBtn{transition:none!important}
 }

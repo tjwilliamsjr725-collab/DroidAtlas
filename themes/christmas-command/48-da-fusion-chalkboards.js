@@ -13,5 +13,5 @@
   santa:'<path d="M22 34Q30 8 56 10q19 0 26 19l-12-4-3 9M20 34q-5 0-5 6t5 7h49q6 0 6-7t-6-6Z"/><circle cx="84" cy="31" r="6"/><path d="M25 47v13q-9 5-6 15 1 6 10 8-1 9 10 10 5 10 11 3 7 6 12-3 11-1 10-10 9-2 10-8 3-10-6-15V47M35 55h1m27 0h1M50 55q-6 7 0 9 6-2 0-9M50 69q-8-8-17 2 8 5 17 0 9 5 17 0-9-10-17-2m-6 9q6 5 12 0"/>'
  };
  const add=(el,name)=>{const s=document.createElementNS(ns,'svg');s.setAttribute('class','da-fusion-chalk');s.setAttribute('viewBox','0 0 100 104');s.setAttribute('aria-hidden','true');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','2.6');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.dataset.motif=name;s.innerHTML=drawings[name];el.append(s);};
- add(view.querySelector('.fusionIntro'),'tree');const rotation=['snowman','stars','present','tree','gingerbread','wisemen','reindeer','santa'];view.querySelectorAll('.fusionCard').forEach((el,i)=>add(el,rotation[i%rotation.length]));
+ add(view.querySelector('.fusionIntro'),'tree');const rotation=['snowman','stars','present','tree','gingerbread','wisemen','reindeer','santa'];view.querySelectorAll('.fusionCard').forEach((el,i)=>add(el.querySelector('.da-recipe-art'),rotation[i%rotation.length]));
 })();
