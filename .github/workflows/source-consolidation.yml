@@ -32,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -61,7 +61,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -89,7 +89,7 @@ jobs:
         if: matrix.group != 'documentation'
         run: |
           printf 'validated_commit=%s\nscope=%s\ngroup=%s\n' "$(git rev-parse HEAD)" "$LEVEL" "$GROUP" > midnight-preview/validation-scope.txt
-          sha256sum index.html release/index.html service-worker.js release/service-worker.js > midnight-preview/checksums.txt
+          sha256sum index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/index.html release/service-worker.js release/manifest.webmanifest release/icon-192.png release/icon-512.png > midnight-preview/checksums.txt
       - name: Upload focused browser preview
         if: matrix.group == 'focused'
         uses: actions/upload-artifact@v4
@@ -173,6 +173,7 @@ jobs:
           STAGE_REQUESTED: ${{ needs.plan.outputs.stage }}
           LEVEL: ${{ needs.plan.outputs.level }}
         run: |
-          test "$PLAN" = success && test "$VALIDATE" = success
+          test "$PLAN" = success
+          test "$VALIDATE" = success
           if [ "$STAGE_REQUESTED" = true ]; then test "$STAGE" = success; fi
           echo "Passed validation scope: $LEVEL" >> "$GITHUB_STEP_SUMMARY"

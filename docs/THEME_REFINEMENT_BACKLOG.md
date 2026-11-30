@@ -19,6 +19,6 @@ Keep the approved common card geometry, readable controls and theme identity unl
 
 ## Shared / future development
 - Reusable component artwork templates: text-free artwork zones and theme-owned surface/material layers over shared live controls. Prototype only when useful; no mandatory template-building project.
-- Focused component CI and efficient functional preview delivery; evaluate actual time savings without weakening release checks.
+- Impact-based CI implemented; refine focused component/asset classification and preview delivery as real builds reveal opportunities. Measure time savings without weakening release checks.
 - Continue resolving game-data verification gaps from direct evidence; do not infer eligibility or costs.
 - App-store packaging and collection-transfer/recovery readiness later, when the owner chooses. Operational Day One is not declared.
