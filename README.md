@@ -1,4 +1,4 @@
-# DroidAtlas 1.2.1
+# DroidAtlas — game data 1.2.6
 
 Data update to the working production 1.2 app, preserving its layout and original artwork. The approved green crystal image replaces the missing Kyber plaque; rebirth numbers remain live text. Blue and purple crystal artwork is retained as optional assets, not automatically assigned to rebirth requirements.
 
@@ -29,11 +29,9 @@ The isolated-browser suite checks all 240 rows and 720 plaques, independent last
 
 ## Development
 
-Install the development dependency with `npm install`; the tests expect Chrome to be installed. `npm run build` regenerates the standalone review builds, `release/index.html` and the published root `index.html`. `npm test` runs the data and browser checks.
+Install dependencies with `npm install`; the browser tests expect Chrome. `npm run build` assembles the standalone app from `src/app.html`, `src/source-manifest.json`, editable core/shared/theme modules, `data/game-data.json` and `assets/`. It generates root and `release/` app files and a local `midnight-preview/` test output. `npm test` runs build parity, theme/browser regressions, Christmas-to-current and original-1.2-to-current installed upgrade checks.
 
-Maintained game data: `production-update/game-data.json`. Original production baseline: `baseline/github-production-1.2.html`. Crystal masters: `artwork/kyber-plaques/`. Validation reports: `research/final-data-validation.json`, `tests/plaque-audit.json`, and `tests/release-validation.json`.
-
-Theme extraction and further skin/PWA packaging work are separate side-project work, not prerequisites for keeping the tool current.
+The `baseline/` fixtures are retained for migration tests only. `review-before-deletion/` contains historical build files and assets awaiting owner disposal review; it is not a build input. See [source consolidation](docs/SOURCE_CONSOLIDATION.md) for scope and gates.
 
 ## Verified in-game: Path 4 / RB36 (2026-11-26)
 

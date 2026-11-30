@@ -40,4 +40,5 @@ for(const theme of ['default','christmas-command','midnight-celebration'])write(
 write(review+'/INVENTORY.json',JSON.stringify(inventory,null,2)+'\n');
 write(review+'/README.md','# Quarantine — owner review before disposal\n\nThese original tracked files were relocated, not destroyed. The active build must not reference this directory. Preserve historical evidence and reusable artwork unless the owner explicitly authorizes deletion. Original paths and reasons are listed in INVENTORY.json; Git history and the production rollback commit also remain intact.\n');
 const pkg=JSON.parse(fs.readFileSync('package.json'));pkg.scripts={build:'node tools/build-consolidated.cjs',test:'node tools/build-consolidated.cjs && node tests/consolidated.cjs && node tests/midnight.cjs && node tests/midnight-release.cjs && node tests/christmas.cjs && node tests/release.cjs','test:midnight':'npm test'};write('package.json',JSON.stringify(pkg,null,2)+'\n');
+write('.gitignore','node_modules/\nmidnight-preview/\n');
 console.log('Extracted',blocks.length,'ordered source blocks and',Object.keys(assetMap).length,'deduplicated asset tokens; quarantined',inventory.length,'paths.');

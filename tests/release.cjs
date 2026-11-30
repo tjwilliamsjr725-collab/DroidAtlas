@@ -45,35 +45,39 @@ const server=http.createServer((req,res)=>{
  await page.locator('#rebirthTab').click();
  assert.equal(await page.locator('#rebirthSelect').inputValue(),'2');
  await page.locator('.cycle[data-cycle="4"]').click();
+ const verifyRow=async(level)=>{
+  const state=await page.evaluate(level=>{const d=JSON.parse(document.getElementById('game-data').textContent);const r=d.rebirths['4'][String(level)];return [r.creditsStatus,r.requirementsStatus];},level);
+  assert.deepEqual(state,['verified-ingame','verified-ingame']);
+  for(const label of ['Credits','Requirements']){
+   const chip=page.locator('#answer .da-verify-chip').filter({hasText:label});assert.equal(await chip.count(),1);assert.equal(await chip.getAttribute('data-verify-state'),'verified-ingame');assert.match(await chip.getAttribute('aria-label'),new RegExp(label+': Verified in-game'));assert.equal(await chip.isVisible(),true);
+  }
+ };
  await page.locator('#rebirthSelect').selectOption('36');
  const path4=await page.locator('#answer').innerText();
  assert.match(path4,/1\.19Qa/);
- assert.match(path4,/Credits · Verified in game/);
- assert.match(path4,/Requirements · Verified in game/);
+ for(const name of ['NAV-EX','Bal-Core','VECT-ARM'])assert.ok(path4.includes(name));
+ await verifyRow(36);
  await page.locator('#rebirthSelect').selectOption('37');
  const path437=await page.locator('#answer').innerText();
  assert.match(path437,/2[.]5Qa/);
  assert.match(path437,/SEN-TRI/);
  assert.match(path437,/Opti-Pod/);
  assert.match(path437,/Gunrunner/);
- assert.match(path437,/Credits · Verified in game/);
- assert.match(path437,/Requirements · Verified in game/);
+ await verifyRow(37);
  await page.locator('#rebirthSelect').selectOption('38');
  const path438=await page.locator('#answer').innerText();
  assert.match(path438,/4[.]5Qa/);
  assert.match(path438,/B1 Heavy/);
  assert.match(path438,/Groundmech/);
  assert.match(path438,/R7/);
- assert.match(path438,/Credits · Verified in game/);
- assert.match(path438,/Requirements · Verified in game/);
+ await verifyRow(38);
  await page.locator('#rebirthSelect').selectOption('39');
  const path439=await page.locator('#answer').innerText();
  assert.match(path439,/8Qa/);
  assert.match(path439,/Proto-Roller/);
  assert.match(path439,/B2-RP/);
  assert.match(path439,/Snow Mouse/);
- assert.match(path439,/Credits · Verified in game/);
- assert.match(path439,/Requirements · Verified in game/);
+ await verifyRow(39);
  const integrity=await page.evaluate(()=>{
   let n=0;const order=['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber'];
   for(let c=1;c<=6;c++)for(let rb=1;rb<=40;rb++)for(const req of DATA[c][rb].requirements){
