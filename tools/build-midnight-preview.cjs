@@ -69,6 +69,28 @@ replace('</head>','<style id="shared-droidex-filter-css">\n'+dxFilterCss+'\n</st
 replace('</body>','<script id="shared-droidex-filter-js">\n'+dxFilterJs+'\n</script>\n</body>');
 assert.deepEqual(core(app),core(input),'Production scripts and game data unchanged');
 assert.deepEqual(seasonal(app),seasonal(input),'Existing Christmas tags unchanged');
+
+ // Reproduce the exact owner-approved integrated Phase 2c/2d implementation.
+ // Transitional byte-delta against the locked pre-refinement build; refuse any base drift.
+ const patch=JSON.parse(require('node:zlib').inflateSync(fs.readFileSync(path.join(dir,'approved-phase-2cd.deflate'))));
+ const sha256=b=>crypto.createHash('sha256').update(b).digest('hex');
+ const original=Buffer.from(app,'utf8');
+ assert.equal(sha256(original),patch.base_sha256,'Approved delta baseline mismatch');
+ let result=original;
+ for(const [start,end,encoded] of [...patch.ops].reverse()){
+   assert.ok(start>=0&&end>=start&&end<=original.length,'Invalid delta bounds');
+   result=Buffer.concat([result.subarray(0,start),Buffer.from(encoded,'base64'),result.subarray(end)]);
+ }
+ assert.equal(sha256(result),patch.target_sha256,'Exact approved HTML mismatch');
+ const data=s=>JSON.parse(s.match(/<script id="game-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
+ const before=data(app),after=data(result.toString('utf8'));
+ // Only the owner-verified Yellow variant may differ; no changes to roster or rebirth data.
+ assert.deepEqual({...after,variants:before.variants},before);
+ assert.deepEqual(after.variants.standard.filter(v=>v!=='Kyber Yellow'),before.variants.standard);
+ assert.equal(after.variants.standard.filter(v=>v==='Kyber Yellow').length,1);
+ assert.deepEqual(after.variants.iconic,before.variants.iconic);
+ app=result.toString('utf8');
+ console.log('Exact approved Phase 2c/2d HTML verified:',patch.target_sha256);
 const out=path.join(root,'midnight-preview');fs.mkdirSync(out,{recursive:true});
 fs.writeFileSync(path.join(out,'index.html'),app);
 console.log('Phase 2a preview built: exact base, core and Christmas tags preserved.');

@@ -29,7 +29,7 @@ const {chromium}=require('./playwright.cjs');
  await choose('midnight-celebration');assert.equal(await rootTheme(),'midnight-celebration');assert.equal(await page.locator('#da-pp2-snow').isVisible(),false);
  await page.reload();assert.equal(await rootTheme(),'midnight-celebration');
  await page.locator('#fusionTab').click();assert.equal(await page.locator('.fusionCard').count(),28);
- await page.locator('#droidexTab').click();assert.equal(await page.locator('.dxCard').count(),112);assert.equal(await page.locator('.dxVariant').count(),1223);
+ await page.locator('#droidexTab').click();assert.equal(await page.locator('.dxCard').count(),112);assert.equal(await page.locator('.dxVariant').count(),1324);
  await page.locator('#dxSearch').fill('Mouse');await page.locator('.dxVariant[data-droid="Mouse"][data-variant="Stellar"]').click();assert.equal(await page.locator('.dxVariant.filled').count(),1);
  await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await page.locator('.dxVariant.filled').count(),1);
  await page.locator('#rebirthTab').click();await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('40');
@@ -214,7 +214,7 @@ const {chromium}=require('./playwright.cjs');
  }else{
    await page.locator('#droidexTab').click();
    assert.equal(await page.locator('.dxCard').count(),112);
-   assert.equal(await page.locator('.dxVariant').count(),1223);
+   assert.equal(await page.locator('.dxVariant').count(),1324);
    await page.locator('#dxSearch').fill('Mouse');
    await page.locator('.dxVariant[data-droid="Mouse"][data-variant="Stellar"]').click();
    await page.reload();await page.locator('#droidexTab').click();
@@ -226,7 +226,7 @@ const {chromium}=require('./playwright.cjs');
  await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('');
  const mouse=page.locator('.dxCard').filter({has:page.locator('.dxVariant[data-droid="Mouse"]')});
  const roster=()=>page.locator('#droidexView .dxVariant').evaluateAll(es=>es.map(e=>[e.dataset.droid,e.dataset.variant,e.classList.contains('filled')]));
- await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1223);
+ await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1324);
  const baseStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
  for(const theme of ['default','christmas-command','midnight-celebration']){
    await choose(theme);assert.deepEqual(await roster(),dxBaseline);
@@ -271,7 +271,7 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
    for(const width of [320,360,393,430,1024]){
      await page.setViewportSize({width,height:852});await page.waitForTimeout(75);
      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Droidex document overflow '+theme+' '+width);
-     const geom=await page.locator('#droidexView .dxCard').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.dxVariant')].every(v=>{const q=v.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1})}));
+     const geom=await page.locator('#droidexView .dxCard').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.dxVariant')].filter(v=>v.getClientRects().length).every(v=>{const q=v.getBoundingClientRect();return q.width>0&&q.left>=r.left-1&&q.right<=r.right+1&&q.top>=r.top-1&&q.bottom<=r.bottom+1})}));
      assert.ok(geom.every(Boolean),'Droidex button containment '+theme+' '+width);
      const controlFit=await page.locator('.dxTools').evaluate(e=>{const r=e.getBoundingClientRect();return [...e.querySelectorAll('.da-dx-filter-select')].every(v=>{const q=v.getBoundingClientRect();return q.left>=r.left&&q.right<=r.right&&q.height>=24&&q.width>0})});
      assert.ok(controlFit,'Dropdown containment '+theme+' '+width);
@@ -289,26 +289,16 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
    assert.ok(compact.artWidth>=140&&compact.artHeight>=120,'Right-side artwork area '+theme);
    assert.ok(compact.height>=(theme==='christmas-command'?202:195)&&compact.height<=220,'Preserve original card envelope as closely as possible with stacked controls '+theme);
    if(theme==='midnight-celebration'){
-     const check=await page.evaluate(()=>{
-       const sheet=document.getElementById('da-midnight-phase-2c');
-       const original=sheet.textContent;
-       const marker='/* Phase 2c glass case refinement';
-       if(!original.includes(marker))throw Error('Glass case CSS missing');
-       const snapshot=()=>[...document.querySelectorAll('#droidexView .dxVariant')].map(e=>{
-         const c=getComputedStyle(e),r=e.getBoundingClientRect(),p=e.closest('.dxCard').getBoundingClientRect();
-         return {geometry:[r.x-p.x,r.y-p.y,r.width,r.height],style:[c.borderRadius,c.borderWidth,c.borderColor,c.backgroundImage,c.backgroundColor,c.color,c.fontSize,c.fontFamily,c.fontWeight,c.padding,c.margin],label:e.textContent,filled:e.classList.contains('filled'),scourge:e.dataset.variant==='Scourge',shadow:c.boxShadow};
-       });
-       const now=snapshot();
-       try{
-         sheet.textContent=original.slice(0,original.indexOf(marker));
-         const old=snapshot();
-         const stable=now.every((a,i)=>JSON.stringify({...a,shadow:null})===JSON.stringify({...old[i],shadow:null}));
-         const special=now.every((a,i)=>!(a.filled||a.scourge)||a.shadow===old[i].shadow);
-         const reflected=now.some((a,i)=>!a.filled&&!a.scourge&&a.shadow!==old[i].shadow);
-         return {stable,special,reflected,count:now.length};
-       }finally{sheet.textContent=original}
-     });
-     assert.deepEqual(check,{stable:true,special:true,reflected:true,count:1223},'Glass case must preserve all variant geometry, colors and special glows');
+     // The owner-approved display case supersedes the earlier glass overlay.
+     const card=mouse;await card.scrollIntoViewIfNeeded();
+     const toggle=card.locator('.dxKyberToggle'), panel=card.locator('.dxKyberPanel');
+     const closed=await card.boundingBox();assert.equal(await panel.isVisible(),false);
+     await toggle.click();assert.ok(await panel.isVisible());
+     const opened=await card.boundingBox();assert.ok(opened.height>closed.height&&Math.abs(opened.width-closed.width)<1);
+     await toggle.click();assert.equal(await panel.isVisible(),false);
+     assert.ok(Math.abs((await card.boundingBox()).height-closed.height)<1);
+     assert.equal(await card.locator('.dxVariant').count(),13);
+
    }
    await page.locator('#dxSearch').fill('Mouse');assert.equal(await mouse.count(),1);assert.ok((await page.locator('.dxName').allTextContents()).every(n=>n.toLowerCase().includes('mouse')),'Substring search results');
    assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
@@ -339,7 +329,42 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
  assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
  await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
  await page.locator('#dxSearch').fill('');await page.evaluate(()=>window.scrollTo(0,0));
- console.log('Droidex exhibition isolation, 112 cards / 1223 variants, layout, filters, bulk operations and exact history passed.');
+ console.log('Droidex exhibition isolation, 112 cards / 1324 variants, layout, filters, bulk operations and exact history passed.');
+
+ // Final integrated Kyber/atmosphere checks; use real browser storage and actual controls.
+ await choose('midnight-celebration');await page.locator('#dxSearch').fill('Mouse');
+ const kt=mouse.locator('.dxKyberToggle'), kp=mouse.locator('.dxKyberPanel');
+ await kt.click();assert.ok(await kp.isVisible());
+ const colors=['Green','Blue','Purple','Yellow'],rgb=['rgb(84, 255, 124)','rgb(69, 154, 255)','rgb(188, 98, 255)','rgb(255, 225, 76)'];
+ let prev=0;
+ for(let j=0;j<16;j++){
+   const mask=j^(j>>1);
+   if(j){const i=Math.log2(prev^mask);await mouse.locator('[data-variant="Kyber '+colors[i]+'"]').click();}
+   assert.equal(await kt.getAttribute('data-kyber-pulse'),String(mask));assert.ok(await kp.isVisible());
+   for(let k=0,slot=0;k<4;k++)if(mask&(1<<k)){
+     const q=await kt.evaluate((e,time)=>{const a=e.getAnimations({subtree:true}).find(a=>a.animationName?.startsWith('daKyberCollected'));a.pause();a.currentTime=time;const s=getComputedStyle(e,'::before');return [s.color,+s.opacity,parseFloat(s.width),parseFloat(s.height)];},2000+4000*slot++);
+     assert.equal(q[0],rgb[k]);assert.ok(q[1]>.8&&q[2]<=30&&q[3]<=22);
+   }prev=mask;
+ }
+ await mouse.locator('[data-variant="Kyber Yellow"]').click();
+ await mouse.locator('[data-variant="Kyber Inactive"]').click();assert.equal(await kt.getAttribute('data-kyber-pulse'),'0');
+ await mouse.locator('[data-variant="Kyber Green"]').click();await mouse.locator('[data-variant="Kyber Purple"]').click();
+ assert.equal(await kt.getAttribute('data-kyber-pulse'),'5');await kt.click();
+ await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');
+ assert.equal(await kt.getAttribute('data-kyber-pulse'),'5');
+ await kt.scrollIntoViewIfNeeded();await page.screenshot({path:path.join(root,'midnight-preview/kyber-final.png')});
+ const layer=page.locator('#da-midnight-fx');
+ assert.equal(await layer.locator('.da-confetti').count(),14);
+ await page.waitForFunction(()=>window.daMidnightAtmosphereDiagnostics().starts.every(n=>n>0),null,{timeout:35000});
+ assert.equal(await page.evaluate(()=>daMidnightAtmosphereDiagnostics().confetti),43);
+ await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!daMidnightAtmosphereDiagnostics().active);
+ assert.equal(await kt.evaluate(e=>getComputedStyle(e,'::before').animationName),'none');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ for(const theme of ['default','christmas-command','midnight-celebration']){
+   await choose(theme);await page.waitForFunction(t=>daMidnightAtmosphereDiagnostics().active===(t==='midnight-celebration'),theme);
+   assert.equal(await kt.getAttribute('data-kyber-pulse'),'5');
+ }
+ console.log('Integrated Kyber masks, actual storage reload, four fireworks, foil count and theme isolation passed.');
  assert.deepEqual(errors,[]);console.log(scope==='full'?'Full regression checks passed.':'Focused Droidex regression checks passed; not a full approval-gate result.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
