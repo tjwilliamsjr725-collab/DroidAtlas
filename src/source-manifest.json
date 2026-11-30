@@ -874,6 +874,10 @@
     "@@DA_ASSET_fe5fa69f8387d6abaf516bbcefecd523f61167b72befc70b3dee6d380908e501_webp@@": {
       "path": "assets/embedded/fe5fa69f8387d6abaf516bbcefecd523f61167b72befc70b3dee6d380908e501.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_5b287f219b9846675b7c452b979b5cd2219b04858f8ab9de5cd45577f3d3c095_png@@": {
+      "path": "assets/embedded/5b287f219b9846675b7c452b979b5cd2219b04858f8ab9de5cd45577f3d3c095.png",
+      "mime": "image/png"
     }
   }
 }

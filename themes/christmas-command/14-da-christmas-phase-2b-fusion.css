@@ -32,3 +32,6 @@ html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-hero-cabin 
 html[data-da-theme="christmas-command"] #fusionView .fusionIntro .da-hero-todo {left:8.5cqw;bottom:12cqw;width:25cqw;aspect-ratio:92/82;background-image:url("@@DA_ASSET_fe5fa69f8387d6abaf516bbcefecd523f61167b72befc70b3dee6d380908e501_webp@@");}
 html[data-da-theme="christmas-command"] #fusionView .fusionGrid {gap:13px;}
 html:not([data-da-theme="christmas-command"]) .da-fusion-chalk {display:none!important;}
+
+/* Owner-approved white-chalk recipe motifs, one 80px square per sprite cell. */
+html[data-da-theme="christmas-command"] #fusionView .da-standard-recipe .da-recipe-art .da-fusion-chalk {aspect-ratio:1; background-image:url("@@DA_ASSET_5b287f219b9846675b7c452b979b5cd2219b04858f8ab9de5cd45577f3d3c095_png@@");background-size:800% 100%;background-repeat:no-repeat;background-position:var(--da-chalk-position) center;}
