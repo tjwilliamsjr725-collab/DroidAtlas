@@ -1,3 +1,10 @@
+## Christmas Command refinement — November 30, 2026 (approved release candidate)
+
+- Added the approved Fusion Hero cabin and checklist; replaced all eight recipe motifs with white chalk artwork in the established rotation.
+- Added the transparent illuminated rooftop with Santa and reindeer; extended cabin wall and edges after hosted visual review.
+- Added the animated Search Card hearth, mantle droid and three lantern glows, with reduced-motion support.
+- Retained game data, exact acquisition history, shared card geometry and other themes. Full candidate validation passed; production artifact staging remains required.
+
 ## Source consolidation — November 30, 2026
 
 - Replaced transitional build chain with editable core/shared/theme modules and deduplicated assets; canonical Fusion recipe data; direct filters and verification controls; removed approved stale artifacts and retired runtime markup/CSS.
