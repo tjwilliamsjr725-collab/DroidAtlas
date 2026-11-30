@@ -1,0 +1,57 @@
+name: DroidAtlas source consolidation
+on:
+  push:
+    branches: [maintenance/source-consolidation]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      DA_TEST_SCOPE: full
+      DA_CONSOLIDATION_GATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Extract canonical source on maintenance branch
+        run: |
+          if [ ! -f src/source-manifest.json ]; then
+            test "$GITHUB_EVENT_NAME" = push
+            test "$GITHUB_REF" = refs/heads/maintenance/source-consolidation
+            node tools/extract-approved-source.cjs
+          fi
+      - run: npm install --prefer-offline --no-audit --no-fund
+      - run: |
+          if ! command -v google-chrome >/dev/null; then npx playwright install --with-deps chrome; fi
+      - run: npm test
+      - name: Record validated commit and archive
+        run: |
+          printf 'input_commit=%s\nscope=full\n' "$GITHUB_SHA" > midnight-preview/validation-scope.txt
+          sha256sum index.html release/index.html service-worker.js release/service-worker.js > midnight-preview/checksums.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consolidated-source-validation
+          path: |
+            midnight-preview/
+            release/
+            review-before-deletion/INVENTORY.json
+          if-no-files-found: error
+      - name: Commit extracted source only after all checks pass
+        if: github.event_name == 'push' && github.ref == 'refs/heads/maintenance/source-consolidation'
+        run: |
+          git config user.name 'DroidAtlas maintenance CI'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git reset --quiet -- midnight-preview node_modules || true
+          git diff --cached --quiet && exit 0
+          git commit -m 'Consolidate approved production source and quarantine superseded build files'
+          git push origin HEAD:refs/heads/maintenance/source-consolidation
