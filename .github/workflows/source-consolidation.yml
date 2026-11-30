@@ -1,54 +1,179 @@
 name: DroidAtlas validation
 on:
   push:
-    branches: [maintenance/source-consolidation, main]
+    branches: ['**']
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Validation level (auto or escalation only; equivalence compares the historical accepted build)
+        type: choice
+        options: [auto, integrated, full, equivalence]
+        default: auto
+      stage_generated:
+        description: Stage validated deployment files on this non-main branch
+        type: boolean
+        default: false
 permissions:
   contents: read
+concurrency:
+  group: droidatlas-validation-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.stage_generated) }}
 jobs:
-  validate:
+  plan:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    env:
-      DA_TEST_SCOPE: full
+    outputs:
+      level: ${{ steps.plan.outputs.level }}
+      theme: ${{ steps.plan.outputs.theme }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      stage: ${{ steps.plan.outputs.stage }}
+      production: ${{ steps.plan.outputs.production }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci --prefer-offline --no-audit --no-fund
-      - run: |
-          if ! command -v google-chrome >/dev/null; then npx playwright install --with-deps chrome; fi
-      - run: npm test
-      - name: Stage validated generated artifacts on maintenance branch only
-        if: github.event_name == 'push' && github.ref == 'refs/heads/maintenance/source-consolidation'
+      - run: node tests/ci-plan.cjs
+      - id: plan
+        run: node tools/ci-plan.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-plan
+          path: validation-plan.json
+          retention-days: 7
+  validate:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    name: validate / ${{ matrix.group }}
+    env:
+      DA_TEST_SCOPE: full
+      DA_FOCUSED_THEME: ${{ needs.plan.outputs.theme }}
+      GROUP: ${{ matrix.group }}
+      LEVEL: ${{ needs.plan.outputs.level }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: ${{ matrix.group != 'documentation' && 'npm' || '' }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: validation-plan
+      - if: matrix.group == 'documentation'
+        run: node tests/docs-check.cjs
+      - if: matrix.group != 'documentation'
+        run: npm ci --prefer-offline --no-audit --no-fund
+      - if: matrix.group != 'documentation'
+        run: npm run build
+      - if: matrix.group != 'documentation' && matrix.group != 'integrity'
         run: |
-          git config user.name 'DroidAtlas maintenance CI'
+          if ! command -v google-chrome >/dev/null; then npx playwright install --with-deps chrome; fi
+      - if: matrix.group != 'documentation'
+        run: npm run test:$GROUP
+      - name: Verify checked-in deployment artifacts on production changes
+        if: matrix.group == 'integrity' && needs.plan.outputs.production == 'true'
+        run: git diff --exit-code -- index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/
+      - name: Record test scope and checksums
+        if: matrix.group != 'documentation'
+        run: |
+          printf 'validated_commit=%s\nscope=%s\ngroup=%s\n' "$(git rev-parse HEAD)" "$LEVEL" "$GROUP" > midnight-preview/validation-scope.txt
+          sha256sum index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/index.html release/service-worker.js release/manifest.webmanifest release/icon-192.png release/icon-512.png > midnight-preview/checksums.txt
+      - name: Upload focused browser preview
+        if: matrix.group == 'focused'
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-preview
+          path: midnight-preview/
+          retention-days: 7
+      - name: Upload generated integrity evidence
+        if: matrix.group == 'integrity'
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrity-evidence
+          path: |
+            midnight-preview/source-audit.json
+            midnight-preview/checksums.txt
+            midnight-preview/validation-scope.txt
+          if-no-files-found: error
+          retention-days: 30
+      - name: Upload integrated browser evidence
+        if: matrix.group == 'browser' || matrix.group == 'storage' || matrix.group == 'migration' || matrix.group == 'equivalence'
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ matrix.group }}
+          path: |
+            midnight-preview/*.png
+            midnight-preview/*.json
+            midnight-preview/*.txt
+          retention-days: 30
+      - name: Archive full release package
+        if: matrix.group == 'integrity' && needs.plan.outputs.level == 'full'
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-candidate-package
+          path: |
+            release/
+            midnight-preview/checksums.txt
+            midnight-preview/validation-scope.txt
+          retention-days: 90
+  stage:
+    needs: [plan, validate]
+    if: needs.plan.outputs.stage == 'true' && needs.plan.outputs.level == 'full' && github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main' && startsWith(github.ref, 'refs/heads/')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-candidate-package
+          path: staged-candidate
+      - name: Stage exactly tested output
+        env:
+          TARGET: ${{ github.ref }}
+        run: |
+          test "$(git ls-remote origin "$TARGET" | cut -f1)" = "$GITHUB_SHA"
+          for name in index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png; do
+            cp "staged-candidate/release/$name" "$name"
+            cp "staged-candidate/release/$name" "release/$name"
+          done
+          sha256sum -c staged-candidate/midnight-preview/checksums.txt
+          git config user.name 'DroidAtlas CI'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/
           if ! git diff --cached --quiet; then
-            git commit -m 'Stage validated consolidated deployment artifacts'
-            git push origin HEAD:refs/heads/maintenance/source-consolidation
+            git commit -m 'Stage validated deployment artifacts'
+            git push origin "HEAD:$TARGET"
           fi
-      - name: Verify checked-in generated production artifacts
-        run: git diff --exit-code -- index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/
-      - name: Record validated commit
+  release-gate:
+    name: validation result
+    if: always()
+    needs: [plan, validate, stage]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify planned checks succeeded
+        env:
+          PLAN: ${{ needs.plan.result }}
+          VALIDATE: ${{ needs.validate.result }}
+          STAGE: ${{ needs.stage.result }}
+          STAGE_REQUESTED: ${{ needs.plan.outputs.stage }}
+          LEVEL: ${{ needs.plan.outputs.level }}
         run: |
-          printf 'input_commit=%s\nvalidated_commit=%s\nscope=full\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" > midnight-preview/validation-scope.txt
-          sha256sum index.html release/index.html service-worker.js release/service-worker.js > midnight-preview/checksums.txt
-      - uses: actions/upload-artifact@v4
-        with:
-          name: consolidated-source-validation
-          path: |
-            midnight-preview/
-            release/
-            docs/SOURCE_DISPOSAL_INVENTORY.json
-            docs/SOURCE_REAUDIT.md
-          if-no-files-found: error
+          test "$PLAN" = success
+          test "$VALIDATE" = success
+          if [ "$STAGE_REQUESTED" = true ]; then test "$STAGE" = success; fi
+          echo "Passed validation scope: $LEVEL" >> "$GITHUB_STEP_SUMMARY"
