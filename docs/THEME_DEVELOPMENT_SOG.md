@@ -1,0 +1,66 @@
+# DroidAtlas — Standard Operating Guide (SOG) v1.0
+
+**Current stage:** Hobby development. This guide records our best-known methods, not the only permissible methods. The [SOP](THEME_DEVELOPMENT_SOP.md) governs security, integrity and release outcomes. Adapt this guide when a better approach is available.
+
+## 1. Shared vocabulary and component map
+
+| Area | Components |
+|---|---|
+| Global | Background; application header/title card; navigation tabs; footer; Information dialog (General, Settings, Data & Verification); atmospheric effects |
+| Rebirth Planner | Cycle buttons; Rebirth selector; Hero card (credits and verification); requirement cards; minimum-variant plaques; reported-last-need badges |
+| Fusion Recipes | Title/Hero card; rarity group headings; recipe cards; result name; rarity badge; ingredient fields; artwork field |
+| Droidex | Title/Hero card; collection counter; filter card (search, Class/Rarity/Type, Missing only, artwork field); individual droid/display cards; bulk controls; variant buttons; expandable Kyber selector; acquired-state materials |
+
+These names are a common language, not fixed UI class names. Reusable components should have shared geometry and live controls, with theme-owned surfaces, textures, artwork and effects. See [Fusion](SHARED_FUSION_CARD_STANDARD.md) and [Droidex filter](SHARED_DROIDEX_FILTER_STANDARD.md) reference patterns.
+
+## 2. Default theme workflow
+
+1. Discuss theme identity, inspiration and atmosphere conversationally.
+2. Present/refine/agree on a design scheme outline: palette, materials, motifs, artwork, lighting and motion. Generate concept images only when they clarify an artistic question. Do not invent app content or redesign controls in a concept.
+3. Create a new theme from the current production **Default** baseline (seasonal themes disabled); apply the outline color scheme to a working copy, never overwrite the real Default skin.
+4. Present/refine/approve the background; then global title/header and navigation tabs.
+5. Present/refine/approve Rebirth buttons and Hero card; then requirement cards and their plaques.
+6. Move to Fusion: title card, then recipe cards and associated artwork. Move to Droidex: Hero card, filter card, droid cards and variant controls. Apply the same incremental pattern.
+7. Review global effects and overall consistency; adjust sequence if the work benefits from an alternative approach.
+8. Review integrated application, release candidate, owner approval, deployment/live check and detailed AAR.
+
+Use approvals at meaningful decisions, not every retry. An accepted visual reference is a useful target; revisit it if the owner wants a better result. A theme may reveal shared UX or architecture opportunities. Keep shared behavior independent of seasonal CSS.
+
+## 3. Chat vs. GitHub
+
+| Chat | GitHub |
+|---|---|
+| Discuss ideas, agree on design direction and scope, generate or refine art, evaluate functional previews, discuss significant tradeoffs, approve releases, conduct AAR | Maintain source/assets, build actual previews, run automated checks, track commits, persist significant decisions/current checkpoint, retain release evidence and rollback, maintain docs/backlog |
+
+Start by inspecting the relevant current source and concise checkpoint, not reading the entire historical log for a small edit. Use the real live controls and source as the functional reference. Prefer one coherent preview/commit for related changes. When artwork is accepted, reuse the actual approved transparent asset where practical; don't repeatedly approximate it. Preserve useful signature details and check alpha, contrast, cropping, image size and real browser appearance. Use CSS for responsive frames/materials, HTML/JS for live data/controls. Avoid artwork-generated text in place of live UI. Use the repo build or a staging preview rather than repeated full ZIP transfers; supply a package when useful.
+
+## 4. Scope and flexibility
+
+Ask: What component changes? What else depends on it? Does this affect user data, shared behavior, earlier themes or an accepted design? Is there a quicker/safer approach?
+
+- **Local/routine:** Make the change, check the relevant component and continue. Correct obvious defects, rejected renders and test failures without asking permission to retry.
+- **Shared/material:** Explain the impact in plain language, agree whether to include it now or defer, and test affected themes/functions. Distinguish necessary, beneficial and discretionary scope expansion. Both owner and assistant may introduce scope creep.
+- **Deferred:** Add a short idea to the [refinement backlog](THEME_REFINEMENT_BACKLOG.md) with theme/component and rationale. A suggestion is not implementation or release approval.
+- **Experiment:** Freestyle within safe scope. Compare the result with our known method, keep what works, revert what does not. Capture reusable findings in the AAR, not a new policy on every iteration.
+
+## 5. Proportionate validation
+
+| Level | When | Evidence |
+|---|---|---|
+| Focused | Routine isolated refinement | Relevant actual-browser preview and targeted behavior/layout checks; no unrelated full run by default |
+| Integrated | Shared changes or meaningful theme milestone | Test affected components/themes, responsive layouts, accessibility, interactions, isolation and relevant data/storage checks |
+| Release | Before production application changes | Full regression on exact candidate, generated-artifact parity, canonical data and historical collection safety, navigation/theme persistence, applicable worker/cache migrations/offline, visual review and rollback reference |
+
+Run `npm ci` for reproducible dependencies, `npm run build` for standalone generation and `npm test` for the full suite. The current CI workflow runs the full suite; focused automation is a future efficiency opportunity, not a capability claim. Use focused local tests when available and appropriate; batch coherent changes to reduce runner overhead. Do not bypass required release checks. Check live behavior after deployment; record any limitations. Documentation-only changes need content/link review and proof application files are untouched, not browser regressions solely for text edits; existing automated CI may still run.
+
+## 6. Communication and checkpoint
+
+Use concise statuses: **Working** (actively implementing), **Waiting on GitHub** (CI executing independently), **Troubleshooting** (failed check under investigation), **Blocked** (cannot proceed), **Approval required** (specific owner decision). Link the run/PR when relevant. Never imply work continues between chats unless an independent workflow or configured automation actually does. Explain failure/limits and next action; don't repeatedly ask for routine permission. For significant milestones or handoffs, save branch/commit, latest accepted component, next action, outstanding issues and release status. Short requests need no administrative ceremony.
+
+## 7. Closeout and AAR
+
+After each completed build, conduct a detailed, accessible AAR, even during hobby development. Record intended vs actual outcomes, scope evolution (both participants), sustain/improve, technical/data/security results, collaboration, lessons, agreed corrective actions and deferred ideas. Verify live release, preserve approved evidence and recovery, update changelog/important decisions, and review obsolete artifacts. Keep permanent history and meaningful learning; dispose of routine replaced artifacts when safe and within authority. Escalate uncertain deletion; record any outstanding exceptions without blocking unrelated work unnecessarily. Index completed AARs in [documentation home](README.md).
+
+## 8. Project plan
+
+A short living checkpoint for an individual build is enough: objective, theme/working branch, agreed scheme, components/current focus, significant decisions or changes, next step, test status and deferred ideas. Use a single project log or small plan instead of creating overlapping documents. No formal project charter or per-edit change requests during the hobby stage.

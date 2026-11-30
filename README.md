@@ -1,5 +1,7 @@
 # DroidAtlas — game data 1.2.6
 
+Current production: Midnight Celebration and consolidated source (November 30, 2026). [Developer documentation](docs/README.md) is the starting point. Default, Christmas Command and Midnight Celebration remain selectable.
+
 Data update to the working production 1.2 app, preserving its layout and original artwork. The approved green crystal image replaces the missing Kyber plaque; rebirth numbers remain live text. Blue and purple crystal artwork is retained as optional assets, not automatically assigned to rebirth requirements.
 
 ## Changes
@@ -7,7 +9,7 @@ Data update to the working production 1.2 app, preserving its layout and origina
 - Six community-reported cycles through RB40, with required droids and minimum variants.
 - Expanded roster and distinct Kyber collection states. Proto-Roller remains Legendary; Scourge Prime is Iconic with class unresolved.
 - “Reported last need” shows the final rebirth use in the selected cycle and its required variant, not the variant needed immediately. For Cycle 1 RB2, BDX Explorer and 2BB recur at RB36 as Kyber; Bal-Core has no later reported use in that cycle.
-- Exact historical Droidex tracking, search, filters, bulk controls and 17 Fusion recipes retained. Selling does not clear history, and higher variants never imply acquisition of lower variants or present ownership.
+- Exact historical Droidex tracking, search, filters, bulk controls and 28 Fusion recipes retained; all ingredient combinations owner-reported verified in-game. Selling does not clear history, and higher variants never imply acquisition of lower variants or present ownership.
 - Collection export in the information dialog, raw backup before the first edit, corrupt-save write protection and retained unknown historical entries.
 - Existing installed app updates its cache; unrelated caches and localStorage are preserved.
 
@@ -17,7 +19,7 @@ Official developer notes confirm the [Cycle 6 rework](https://communities.epicga
 
 All 240 requirement rows agree between [Droidex](https://droidex.dubtrackr.win/droid-tycoon-tools/rebirth-cycles/) and [Tycoon Tools](https://www.tycoon-tools.com/droid-tycoon/rebirth-requirements/), after name/order normalization, in the November 5, 2026 review. Agreement is community corroboration, not direct in-game certification. The app labels it accordingly.
 
-**RB36 exact credits remain pending:** sources report 1.19Qa versus 1.2Qa. Current roster completeness, exact upgrade/activation costs, Kyber activation requirements, Scourge collection eligibility and Scourge Prime class still need direct in-game evidence. Do not use the last-need number as a guarantee that selling is safe for fusion, income, other cycles or Scourgedex turn-ins.
+**RB36 exact credits remain unresolved for paths 1, 2, 3, 5 and 6:** sources report 1.19Qa versus 1.2Qa. Path 4 is directly verified at 1.19Qa. Current roster completeness, exact upgrade/activation costs, Kyber activation requirements, Scourge collection eligibility and Scourge Prime class still need direct in-game evidence. Do not use the last-need number as a guarantee that selling is safe for fusion, income, other cycles or Scourgedex turn-ins.
 
 ## Collection safety
 
@@ -25,13 +27,13 @@ The collection key remains `droidatlas-droidex-v1`; no reset or automatic migrat
 
 ## Validation
 
-The isolated-browser suite checks all 240 rows and 720 plaques, independent last-need calculations, exact variant tracking, bulk controls, filters, navigation, corrupt saves, retained unknown keys, backup export and mobile widths 320/360/393/428. An actual installed 1.2 service worker upgraded to 1.2.1 at the same origin while retaining 301 seeded history entries; offline reload and unrelated-cache preservation passed. This does not claim testing on a real phone or use of the user's actual browser storage.
+The isolated-browser suite checks all 240 rows and 720 plaques, independent last-need calculations, exact variant tracking, bulk controls, filters, navigation, corrupt saves, retained unknown keys, backup export and mobile widths 320/360/393/428. Installed-app tests cover original 1.2, Christmas Command and accepted Midnight upgrading to the consolidated release at the same origin, with seeded acquisition histories and unrelated caches preserved. Full theme regression and 27 accepted-reference comparisons passed; see the AAR for evidence and limits. This does not claim testing on a real phone or use of the user's actual browser storage.
 
 ## Development
 
-Install dependencies with `npm install`; the browser tests expect Chrome. `npm run build` assembles the standalone app from `src/app.html`, `src/source-manifest.json`, editable core/shared/theme modules, `data/game-data.json` and `assets/`. It generates root and `release/` app files and a local `midnight-preview/` test output. `npm test` runs build parity, source/asset integrity, theme/browser regressions, both installed upgrade checks, and historical collection safety. Install with `npm ci` for reproducible dependencies.
+Install dependencies with `npm install`; the browser tests expect Chrome. `npm run build` assembles the standalone app from `src/app.html`, `src/source-manifest.json`, editable core/shared/theme modules, `data/game-data.json`, `data/fusion-recipes.json` and `assets/`. It generates root and `release/` app files and a local `midnight-preview/` test output. `npm test` runs build parity, source/asset integrity, theme/browser regressions, all three installed upgrade checks, and historical collection safety. Install with `npm ci` for reproducible dependencies.
 
-The `baseline/` fixtures are retained for migration tests only. The owner-reviewed historical build files and assets were removed from the active maintenance tree on November 30, 2026; see `docs/SOURCE_DISPOSAL_INVENTORY.json` for the retained record. Original bytes remain recoverable from the pre-disposal Git commit. See [source consolidation](docs/SOURCE_CONSOLIDATION.md) for scope and gates.
+The `baseline/` fixtures are retained for migration tests only. The owner-reviewed historical build files and assets were removed from the active maintenance tree on November 30, 2026; see `docs/SOURCE_DISPOSAL_INVENTORY.json` for the retained record. Original bytes remain recoverable from the pre-disposal Git commit. See [source consolidation](docs/SOURCE_CONSOLIDATION.md) for architecture and closeout.
 
 ## Verified in-game: Path 4 / RB36 (2026-11-26)
 

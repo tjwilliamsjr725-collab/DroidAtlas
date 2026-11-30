@@ -1,3 +1,9 @@
+## Source consolidation — November 30, 2026
+
+- Replaced transitional build chain with editable core/shared/theme modules and deduplicated assets; canonical Fusion recipe data; direct filters and verification controls; removed approved stale artifacts and retired runtime markup/CSS.
+- Full maintenance and PR validation passed, including 27 visual comparisons, all three installed migrations, historical collection safeguards and offline behavior. PR #15 merged at 8917ec6; owner passed live review.
+- [Detailed AAR and documentation index](docs/README.md): hobby-stage flexible guidance; no application changes in documentation revision.
+
 ## Midnight Celebration — November 30, 2026
 
 - Owner-approved New Year theme and shared component improvements, including Yellow Kyber, independent collection states, expanded cards, verification controls, animated materials and seasonal effects.

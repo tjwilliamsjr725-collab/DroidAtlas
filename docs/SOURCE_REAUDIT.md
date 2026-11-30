@@ -1,5 +1,7 @@
 # Source re-audit — November 30, 2026
 
+**Historical audit; complete.** Findings below record the sequence of work; see final closeout for resolved status.
+
 Post-disposal full CI run 46427287877 passed on 37ddf013a52f53ec7a87dbc32aab915c2b43488d; 65 previously approved files absent. Git history preserved. Production main unchanged.
 
 ## Confirmed obsolete files (second disposal inventory)
@@ -27,3 +29,7 @@ Read-only CI (no self-modifying workflow), one active build pipeline, locked dep
 Direct filter state and direct verification rendering replace the hidden legacy bridges. Fusion cards and lookup now derive from a single 28-row structured dataset. The old fragments and bridge modules were removed as routine refactoring; history remains recoverable. Targeted retired CSS selectors and outdated roster wording were removed; no storage aliases or evidence changed. The accepted production digest remains the immutable visual reference, but the runtime candidate intentionally has a new digest and cache namespace. The full suite adds accepted-build visual geometry/computed-style comparisons and a real Midnight-to-consolidation installed upgrade. Candidate-only artifact staging is guarded by successful tests. No main changes before approval.
 
 Validation run 46430875130 passed source audit, full theme regression, both earlier installed migrations, storage safeguards, and all 27 accepted-reference comparisons. The new Midnight-to-consolidated test timed out awaiting controllerchange. Updated the test to assert the original installation, avoid a reload/update race, poll actual cache and active-controller state, and record worker fetch generations. The migration gate remains mandatory; no release on timeout.
+
+
+## Final closeout — November 30, 2026
+Full maintenance run 46433678004 and PR run 46436607198 passed, including all 27 visual parity comparisons and the installed Midnight-to-consolidated upgrade. Owner approved deployment at 09:13 EST. PR #15 merged into main at 8917ec62bdb32062092bf0e08da7df54747ba065; owner passed live review at 09:23 EST. Root/release files matched generated output, and no quarantine remained. Rollback e0f3d31d3a863dea1c00d101dab97e87105418c0; candidate a94a0771b919bcec6c2d91c87bc20d15d012aa5e; HTML SHA256 657637da8f8ef37284653699516f07c77f16bff4f3763d3d8e15c4d7c48620f6. See [AAR](MIDNIGHT_CELEBRATION_AAR.md) for archive references, results and limitations. Earlier pending statements above describe history, not current instructions. CI staged generated artifacts only on maintenance after successful checks; current workflow still contains that guarded write step, not a purely read-only pipeline. No application changes in documentation review.

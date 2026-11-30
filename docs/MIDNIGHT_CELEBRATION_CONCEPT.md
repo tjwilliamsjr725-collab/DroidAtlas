@@ -1,5 +1,5 @@
 # Midnight Celebration — Phase 1 concept baseline
-Owner approved 2026-11-28 21:17 EST. Refined design direction is locked; visual reference compositions and exact implementation remain unapproved.
+Owner approved 2026-11-28 21:17 EST. Historical initial concept baseline. The final implementation was subsequently accepted and deployed; see the AAR and development log.
 
 ## Identity
 Elegant, festive, premium, slightly futuristic, readable and distinct from Christmas Command. A sophisticated midnight gala, not a Christmas recolor or party flyer. Working name: Midnight Celebration.
@@ -17,5 +17,5 @@ Smoked glass, polished metal trim, lacquered dark panels, faint reflections, sub
 - Global effects: drifting metallic confetti, tiny sparkles, soft ambient shimmer, occasional distant fireworks glow and subtle light pulses. Lightweight; no interference with taps, scrolling, reading or mobile performance.
 - Typography: functional and readable; elegant headers, accent separators, restrained title glow. No novelty or script fonts in functional UI.
 
-## Gate
-Phase 1 remains active. Next: develop visual concept mock directions for each tab and environmental effects, then obtain explicit approval before Phase 2. No app implementation or production changes authorized. Existing themes, game data and acquisition history remain protected under SOP v1.1.
+## Historical status
+This concept was the initial Phase 1 direction, not an active gate. Final implementation evolved through owner-approved component and shared improvements and was accepted in production November 30, 2026. See [AAR](MIDNIGHT_CELEBRATION_AAR.md).
