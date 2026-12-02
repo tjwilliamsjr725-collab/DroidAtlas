@@ -156,7 +156,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 |---|---|
 | Phase 1 scheme | Owner-approved |
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
-| Global title/header and tabs | Initial mounted-sign and recessed-panel pass; shared logo correction pending review |
+| Global title/header and tabs | Shared logo approved and validated; mounted-sign header and tabs pending final artistic approval |
 | Rebirth cycle/select buttons and Hero card | Pending |
 | Rebirth requirement cards and plaques | Pending |
 | Fusion Hero card | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Review the shared logo correction across all four themes before advancing. Then finish review of the mounted-sign header and recessed navigation panels. Background Concept 01 is accepted and must remain unchanged unless the owner requests refinements. After header/tab approval, proceed to Rebirth cycle/select controls and Hero card. No production release authorized.
+**Handoff:** Shared logo correction is owner-approved and fully validated. Finish artistic review of the mounted-sign header and recessed navigation panels. Background Concept 01 is accepted and must remain unchanged unless the owner requests refinements. After header/tab approval, proceed to Rebirth cycle/select controls and Hero card. No production release authorized.
 
 ## 13. Documentation history
 
@@ -181,3 +181,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01 (21:04 EST): Owner confirmed actual-app background review complete and approved. Full validation run [46791787535](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46791787535) passed all four regression groups for `85e170b6acb8246342888042b81f19d6b9d96eaa`. Original PNG retained in [private artwork archive](https://drive.google.com/file/d/1SA_A7QvPHd-Y4CpEDF3fo0tY8Y2dwzuv/view). First header/navigation pass: mounted warm sandstone/walnut-tone sign, aged-brass inset, localized amber/rose lighting, existing logo and text; recessed dark panels with a burgundy active state. Provisional CSS styling, no new game data or shared component changes; pending owner preview approval. No new artwork or animation yet.
 
 - 2026-12-01 (21:08 EST): Owner identified an off-center circular clipping defect in the common DroidAtlas header logo across all themes and directed a shared correction before further Cantina development. Root cause: a 220×238 source-card image containing duplicate wordmark/border, displayed as a 58×58 cover-scaled image inside a 48×48 circular overflow-hidden holder. The replacement is the existing emblem isolated in a centered 176×176 transparent PNG (original ring, droid and all compass points retained, unrelated text removed), SHA-256 `4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe`. Shared rendering module owns the 48×48 contain-fit geometry; no runtime crop, enlargement or seasonal tinting. Legacy asset remains retrievable from Git history; prior header/navigation pass [46792418648](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46792418648) passed. All-theme logo regression assertions added at 320/393/1024 CSS px. Owner review and full exact-candidate CI pending; production untouched.
+
+- 2026-12-01 (21:15 EST): Owner approved the visual aspect of the shared logo correction. Full exact-candidate validation [46793371471](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46793371471) passed integrity, browser (all-theme logo checks), storage and migration for `531fcc46d9921025bbfbf6092850ddc8bc33a613`. Shared logo accepted; retain this asset and rendering standard across future themes. Header/tab artistic approval remains separate. Production unchanged.
