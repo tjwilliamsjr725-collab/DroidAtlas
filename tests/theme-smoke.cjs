@@ -36,6 +36,18 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(bg.data,'base64')).digest('hex'),cantinaAssetHash);
      assert.deepEqual([bg.width,bg.height],[1672,941]);assert.equal(bg.position,'fixed');assert.equal(bg.pointerEvents,'none');assert.equal(bg.body,'rgba(0, 0, 0, 0)');
      if(width===320||width===393)assert.ok(bg.backgroundPosition.includes('78%'),'Portrait crop must retain the bar side');
+     if(tab==='fusion'){
+      const hero=page.locator('#fusionView .fusionIntro');await hero.scrollIntoViewIfNeeded();
+      const fusionHero=await hero.evaluate(async el=>{
+       const s=getComputedStyle(el),r=el.getBoundingClientRect(),t=el.querySelector('.fusionTitle'),c=el.querySelector('.fusionCount'),b=c.querySelector('button.da-verify-chip');
+       const imgs=[...s.backgroundImage.matchAll(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/g)].map(x=>x[1]);const sizes=await Promise.all(imgs.map(async src=>{const im=new Image();im.src=src;await im.decode();return [im.naturalWidth,im.naturalHeight];}));
+       const contained=[t,c,b].every(n=>{const z=n.getBoundingClientRect();return z.width>0&&z.height>0&&z.left>=r.left&&z.right<=r.right&&z.top>=r.top&&z.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       const z=b.getBoundingClientRect();return {imgs:imgs.map(x=>x.split(',')[1]),sizes,size:s.backgroundSize,position:s.backgroundPosition,contained,title:t.textContent,count:c.textContent,clickable:b.contains(document.elementFromPoint(z.left+z.width/2,z.top+z.height/2)),pseudos:['::before','::after'].map(p=>getComputedStyle(el,p).content)};
+      });
+      assert.deepEqual(fusionHero.imgs.map(x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex')),['e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2','6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24','5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9'],'Fusion Hero approved corner layers and text-free bar artwork');
+      assert.deepEqual(fusionHero.sizes,[[248,153],[248,150],[1200,500]]);assert.ok(fusionHero.size.includes('cover'));assert.deepEqual(fusionHero.pseudos,['none','none']);
+      assert.equal(fusionHero.title,'Fusion Recipes');assert.ok(fusionHero.count.includes('28 known recipes'));assert.ok(fusionHero.contained,'Fusion Hero live labels fit '+width);assert.ok(fusionHero.clickable,'Fusion verification remains clickable '+width);
+     }
      if(tab==='rebirth'){
       await page.locator('#answer .hero').scrollIntoViewIfNeeded();
       const art=await page.locator('#answer .hero').evaluate(async el=>{

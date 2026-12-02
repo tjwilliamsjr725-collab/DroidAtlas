@@ -192,3 +192,31 @@ html[data-da-theme="cupids-cantina"] #rebirthView .req .sellPlate{flex:none;filt
  html[data-da-theme="cupids-cantina"] #rebirthView .req .variant{font-size:12px!important;padding:5px 6px!important}
  html[data-da-theme="cupids-cantina"] #rebirthView .req .sellLabel{font-size:9px}
 }
+
+/* Phase 2b — Fusion Hero only. Full-card scene; independent frame and live
+   title/count/verification. Recipe cards, group headers and RBP stay unchanged. */
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{
+ position:relative;isolation:isolate;overflow:hidden;
+ box-sizing:border-box;border:1px solid #d5ac66!important;border-radius:12px!important;
+ min-height:170px;aspect-ratio:2.4;display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:flex-start;padding:42px 24px 28px 45px!important;
+ background-color:#281c1c!important;
+ background-image:url("@@DA_ASSET_e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2_webp@@"),url("@@DA_ASSET_6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24_webp@@"),
+ linear-gradient(100deg,#180b09d9 0%,#180b09b8 23%,#180b0966 51%,#180b0914 78%,#180b0900 100%),
+ url("@@DA_ASSET_5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9_webp@@")!important;
+ background-position:left 5px top 5px,right 5px bottom 5px,center,70% center!important;
+ background-size:86px auto,86px auto,100% 100%,cover!important;background-repeat:no-repeat!important;
+ box-shadow:inset 0 0 0 3px #392318,inset 0 0 0 4px #e4bc70,inset 0 0 0 6px #64202f,inset 0 0 0 7px #c99c57,inset 0 0 14px 7px #160c0870,0 3px 13px #180e0db3!important;
+}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::after{content:none!important;display:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro > *{position:relative;z-index:1;max-width:100%;min-width:0}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .fusionTitle{color:#fff1d5!important;font-size:clamp(22px,6vw,28px)!important;line-height:1.14;font-weight:950;text-shadow:0 1px 3px #180d0e,0 0 6px #180d0e}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .fusionCount{color:#ffe7ca!important;font-size:13px!important;line-height:1.55;margin-top:6px;font-weight:800;text-shadow:0 1px 3px #180d0e,0 0 5px #180d0e}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .da-verify-chip{vertical-align:middle}
+@media(max-width:360px){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{min-height:162px;padding:39px 18px 25px 37px!important;background-size:76px auto,76px auto,100% 100%,cover!important;background-position:left 5px top 5px,right 5px bottom 5px,center,76% center!important}
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .fusionTitle{font-size:22px!important}
+}
+@media(min-width:480px){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{padding:46px 26px 30px 50px!important;background-size:98px auto,98px auto,100% 100%,cover!important}
+}

@@ -918,6 +918,10 @@
     "@@DA_ASSET_6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24_webp@@": {
       "path": "assets/embedded/6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9_webp@@": {
+      "path": "assets/embedded/5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9.webp",
+      "mime": "image/webp"
     }
   }
 }
