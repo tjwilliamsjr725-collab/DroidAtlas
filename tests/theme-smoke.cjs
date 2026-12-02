@@ -53,8 +53,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
        return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,pseudoBefore,contained,clickable,title:title.textContent,count:count.textContent,summary:summary.textContent,styled,baseline};
       });
-      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a');
-      assert.deepEqual(lounge.dimensions,[900,604]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('63%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03');
+      assert.deepEqual(lounge.dimensions,[1100,352]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('74%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
       assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
      }
      if(tab==='fusion'){
