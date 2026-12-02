@@ -164,30 +164,30 @@ html[data-da-theme="cupids-cantina"] #rebirthView .hero .status{margin-top:auto;
 }
 
 /* Phase 2 — Rebirth requirement cards: refined walnut menu placards.
-   Two identical upright gold-leaf hearts are direct, independently positioned
-   material layers (not rotating pseudo-elements); retain live controls/plaques. */
+   Two distinct full-corner acanthus flourishes extracted from the approved concept.
+   Both hearts upright, each leaf arm follows its respective frame edge. */
 html[data-da-theme="cupids-cantina"] #rebirthView .req .card{
  position:relative;isolation:isolate;overflow:hidden;
- border:1px solid #b68b55!important;border-radius:12px!important;padding:17px 47px 14px!important;
+ border:1px solid #d5ac66!important;border-radius:12px!important;padding:25px 50px 22px!important;
  background-color:#493020!important;
- background-image:url("@@DA_ASSET_33c67bcfea3ebe9adc3a62e7c90e827337cb9094640b47ce795b82b0f122601d_webp@@"),url("@@DA_ASSET_33c67bcfea3ebe9adc3a62e7c90e827337cb9094640b47ce795b82b0f122601d_webp@@"),linear-gradient(180deg,#e0ad7118,transparent 32%,#16090645 100%),url("@@DA_ASSET_9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db_webp@@")!important;
- background-position:left 7px top 7px,right 7px bottom 7px,center,center!important;
- background-size:38px auto,38px auto,100% 100%,cover!important;
+ background-image:url("@@DA_ASSET_e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2_webp@@"),url("@@DA_ASSET_6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24_webp@@"),linear-gradient(180deg,#e0ad7118,transparent 32%,#16090645 100%),url("@@DA_ASSET_9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db_webp@@")!important;
+ background-position:left 5px top 5px,right 5px bottom 5px,center,center!important;
+ background-size:98px auto,98px auto,100% 100%,cover!important;
  background-repeat:no-repeat!important;
- box-shadow:inset 0 0 0 3px #392318,inset 0 0 0 4px #c7a46bc7,inset 0 0 0 6px #6e3643,inset 0 0 0 7px #a47749,inset 0 0 14px 7px #160c08a0,0 3px 10px #180e0d99!important;
+ box-shadow:inset 0 0 0 3px #392318,inset 0 0 0 4px #e4bc70,inset 0 0 0 6px #64202f,inset 0 0 0 7px #c99c57,inset 0 0 14px 7px #160c08a0,0 3px 10px #180e0d99!important;
 }
 html[data-da-theme="cupids-cantina"] #rebirthView .req .card::before,html[data-da-theme="cupids-cantina"] #rebirthView .req .card::after{content:none!important;display:none!important}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .card > *{position:relative;z-index:1}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .cardTop{gap:8px;min-width:0}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .droid{min-width:0;overflow-wrap:break-word;color:#ffe5bc!important;text-shadow:0 1px 2px #26140e,0 0 4px #26140e;font-weight:850}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .variant{flex:none;white-space:nowrap;color:#ffe9c8!important;border:1px solid #c29a62!important;border-radius:5px!important;background:linear-gradient(180deg,#815b39,#523525 32%,#3d261c 76%,#65442a)!important;box-shadow:inset 0 0 0 2px #382116,inset 0 1px 3px #ffd49955,0 0 6px #ffb56326!important;padding:5px 8px!important;text-shadow:0 1px 2px #20120c}
-html[data-da-theme="cupids-cantina"] #rebirthView .req .sell{border-top:1px solid #b88b5359;padding-top:7px;margin-top:9px;gap:8px}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .sell{border-top:1px solid #c99c578c;padding-top:7px;margin-top:9px;gap:8px}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .sellLabel{min-width:0;line-height:1.25;font-size:10px;letter-spacing:.065em;text-shadow:0 1px 3px #23130e}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .sell.now .sellLabel{color:#7df0ba!important}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .sell.keep .sellLabel{color:#ffd97a!important}
 html[data-da-theme="cupids-cantina"] #rebirthView .req .sellPlate{flex:none;filter:drop-shadow(0 2px 2px #180e0dbb) drop-shadow(0 0 3px #ffb56333)}
 @media(max-width:360px){
- html[data-da-theme="cupids-cantina"] #rebirthView .req .card{padding:16px 42px 13px!important;background-size:34px auto,34px auto,100% 100%,cover!important}
+ html[data-da-theme="cupids-cantina"] #rebirthView .req .card{padding:23px 43px 20px!important;background-size:82px auto,82px auto,100% 100%,cover!important}
  html[data-da-theme="cupids-cantina"] #rebirthView .req .droid{font-size:16px!important}
  html[data-da-theme="cupids-cantina"] #rebirthView .req .variant{font-size:12px!important;padding:5px 6px!important}
  html[data-da-theme="cupids-cantina"] #rebirthView .req .sellLabel{font-size:9px}

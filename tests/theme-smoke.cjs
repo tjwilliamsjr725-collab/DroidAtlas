@@ -69,8 +69,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       assert.equal(placards.length,3);
       for(const c of placards){
        assert.ok(c.contained,'Requirement content must fit inside ornamental margins at '+width);
-       assert.deepEqual(c.imgs.map(x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex')),['33c67bcfea3ebe9adc3a62e7c90e827337cb9094640b47ce795b82b0f122601d','33c67bcfea3ebe9adc3a62e7c90e827337cb9094640b47ce795b82b0f122601d','9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db'],'Same upright gold heart in both corners, realistic walnut texture');
-       assert.deepEqual(c.sizes,[[144,132],[144,132],[720,256]]);assert.ok(c.position.includes('7px 7px')&&c.position.includes('100% - 7px'),'Both opposite corners positioned independently');assert.ok(c.size.includes('cover'));assert.deepEqual(c.pseudos,['none','none']);
+       assert.deepEqual(c.imgs.map(x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex')),['e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2','6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24','9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db'],'Distinct approved full-corner flourishes and walnut texture');
+       assert.deepEqual(c.sizes,[[248,153],[248,150],[720,256]]);assert.ok(c.position.includes('5px 5px')&&c.position.includes('100% - 5px'),'Both opposite corners positioned independently');assert.ok(c.size.includes('cover'));assert.deepEqual(c.pseudos,['none','none']);
        assert.ok(c.plate.includes('data:image/'),'Preserve canonical variant plaque');
        assert.equal(c.label,'REPORTED LAST NEED');assert.ok(c.plateTitle.includes('RB '+c.number));assert.equal(c.color,c.now?'rgb(125, 240, 186)':'rgb(255, 217, 122)');assert.ok(c.variant.endsWith('+')&&c.name.length>0);
       }
