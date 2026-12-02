@@ -29,3 +29,64 @@ html[data-da-theme="cupids-cantina"] #app::after{content:none!important;}
   background-image:linear-gradient(90deg,rgba(40,28,28,.18),rgba(40,28,28,.26) 50%,rgba(40,28,28,.16)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
  }
 }
+
+/* Phase 2 — global title/header and navigation, first artistic pass.
+   Mounted spaceport signage, brushed brass inset trim and localized illumination.
+   All geometry, original logo and live labels remain from the shared app. */
+html[data-da-theme="cupids-cantina"] .commandHeader{
+ border-color:#b88b53!important;border-radius:12px!important;
+ background:
+ radial-gradient(ellipse at 20% 0%,#ffb5632b,transparent 58%),
+ radial-gradient(ellipse at 94% 94%,#e986a52b,transparent 52%),
+ linear-gradient(145deg,#624532,#382525 48%,#281c1c)!important;
+ box-shadow:inset 0 0 0 3px #2b1c1a,inset 0 0 0 4px #b88b5366,inset 0 1px 13px #ffe5bc26,0 3px 13px #180e0db3!important;
+}
+html[data-da-theme="cupids-cantina"] .commandHeader::before{
+ content:"";position:absolute;left:6px;top:20%;bottom:20%;width:3px;border-radius:3px;
+ background:linear-gradient(180deg,transparent,#ffb563 35%,#ffe5bc 53%,#ffb563 68%,transparent);
+ box-shadow:0 0 7px #ffb56399;pointer-events:none;
+}
+html[data-da-theme="cupids-cantina"] .commandHeader::after{
+ content:"";position:absolute;left:9%;right:9%;bottom:4px;height:2px;
+ background:linear-gradient(90deg,transparent,#b88b53 18%,#ffb563 40%,#e986a5 70%,transparent);
+ box-shadow:0 0 7px #e986a555;pointer-events:none;
+}
+html[data-da-theme="cupids-cantina"] .commandBrand{position:relative;z-index:1}
+html[data-da-theme="cupids-cantina"] .commandInsigniaImage,
+html[data-da-theme="cupids-cantina"] .commandInsigniaImage img{filter:none!important;mix-blend-mode:normal!important}
+html[data-da-theme="cupids-cantina"] .commandWordmark{color:#ffe5bc!important;text-shadow:0 1px 2px #1e1111,0 0 9px #ffb56344}
+html[data-da-theme="cupids-cantina"] .commandWordmark span{color:#ffb563!important}
+html[data-da-theme="cupids-cantina"] .commandSub{color:#e3c7aa!important}
+html[data-da-theme="cupids-cantina"] .commandMeta{color:#e9a6b5!important}
+html[data-da-theme="cupids-cantina"] .commandHeader #infoBtn{
+ position:relative;z-index:1;color:#ffe5bc!important;border:1px solid #b88b53!important;
+ background:radial-gradient(ellipse at 50% 0%,#9c59434d,transparent 75%),linear-gradient(145deg,#493027,#281c1c)!important;
+ box-shadow:inset 0 0 0 2px #281c1c,inset 0 1px 3px #ffe5bc38!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs{
+ border:1px solid #a5794d!important;border-radius:12px!important;
+ background:linear-gradient(180deg,#73533e,#493027 22%,#281c1c 85%,#4b302a)!important;
+ box-shadow:inset 0 0 0 2px #281c1c,0 3px 12px #180e0d99!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs .tabBtn{
+ color:#f1d8bc!important;border:1px solid #916b49!important;border-radius:7px!important;
+ background:linear-gradient(170deg,#52382e,#352324 45%,#281c1c)!important;
+ box-shadow:inset 0 1px 2px #c5a17d40,inset 0 -2px 3px #140b0b80!important;
+ filter:none!important;transform:none!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab).active{
+ color:#ffe5bc!important;border:1px solid #ffb563!important;
+ background:radial-gradient(ellipse at 50% 100%,#e986a52b,transparent 80%),linear-gradient(180deg,#884455,#702d43 42%,#41252f)!important;
+ box-shadow:inset 0 0 0 2px #493027,inset 0 0 15px #e986a540,0 0 8px #ffb56355!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs .tabBtn.active::after{
+ background:linear-gradient(90deg,transparent,#ffb563 20%,#ffe5bc 50%,#e986a5 80%,transparent);
+ box-shadow:0 0 6px #e986a577;pointer-events:none;
+}
+html[data-da-theme="cupids-cantina"] :is(.tabs .tabBtn,.commandHeader #infoBtn):focus-visible{outline:2px solid #ffe5bc;outline-offset:2px}
+@media(max-width:360px){
+ html[data-da-theme="cupids-cantina"] .tabs .tabBtn{letter-spacing:.25px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="cupids-cantina"] :is(.tabs .tabBtn,.commandHeader #infoBtn){transition:none!important}
+}

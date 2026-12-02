@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 global background Concept 01 owner-approved; initial theme integration submitted for preview validation. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background owner-approved in actual app and fully validated; first header/navigation pass submitted for preview. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -155,8 +155,8 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Milestone | Status |
 |---|---|
 | Phase 1 scheme | Owner-approved |
-| Global background | Concept 01 approved — initial functional preview pending validation |
-| Global title/header and tabs | Pending |
+| Global background | Owner-approved in actual app; full CI passed (46791787535) |
+| Global title/header and tabs | Initial mounted-sign and recessed-panel pass — review pending |
 | Rebirth cycle/select buttons and Hero card | Pending |
 | Rebirth requirement cards and plaques | Pending |
 | Fusion Hero card | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Review the initial functional Cupid’s Cantina background preview on phone and PC, then refine if needed before moving to the header and tabs. Present, refine and approve the background before advancing to global title/header and navigation styling. Use the existing Default app as functional reference and the approved palette/material board as artistic target. The approved background is integrated on the feature branch; validation and hosted preview status must be checked for the exact commit. All other theme components retain the Default baseline. Production remains unchanged.
+**Handoff:** Review the first mounted-sign header and recessed navigation panels in the functional preview. Background Concept 01 is accepted and must remain unchanged unless the owner requests refinements. After header/tab approval, proceed to Rebirth cycle/select controls and Hero card. No production release authorized.
 
 ## 13. Documentation history
 
@@ -177,3 +177,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01: Owner explicitly reinforced the original Mos Eisley film set as the architectural reference, while requiring an original romantic interpretation. Phase 2 art brief saved; artwork pending.
 
 - 2026-12-01: Owner hard-approved original global background Concept 01 (generated image ID 0dbecd52-f7d5-49a7-baa6-1f4691f4930f). Original PNG SHA-256 `f9a5190456b5faf2751d836339b17945dfaf331a7d22e2ff2aa66f43511207e8`. Full-resolution 1672×941 optimized WebP SHA-256 `c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c`, 292600 bytes; [application asset](../assets/embedded/c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c.webp). Background-only isolated theme, fixed viewport, subdued overlay, provisional 78% portrait crop to retain the mechanical bar cues. Figma board remains design reference; functional preview review pending. No production release authorized.
+
+- 2026-12-01 (21:04 EST): Owner confirmed actual-app background review complete and approved. Full validation run [46791787535](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46791787535) passed all four regression groups for `85e170b6acb8246342888042b81f19d6b9d96eaa`. Original PNG retained in [private artwork archive](https://drive.google.com/file/d/1SA_A7QvPHd-Y4CpEDF3fo0tY8Y2dwzuv/view). First header/navigation pass: mounted warm sandstone/walnut-tone sign, aged-brass inset, localized amber/rose lighting, existing logo and text; recessed dark panels with a burgundy active state. Provisional CSS styling, no new game data or shared component changes; pending owner preview approval. No new artwork or animation yet.
