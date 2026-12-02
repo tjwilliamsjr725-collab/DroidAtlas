@@ -129,7 +129,7 @@ html[data-da-theme="cupids-cantina"] #rebirthView .hero::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:
  linear-gradient(180deg,rgba(24,13,14,.86) 0%,rgba(24,13,14,.77) 18%,rgba(24,13,14,.56) 34%,rgba(24,13,14,.12) 56%,transparent 67%,rgba(24,13,14,.24) 86%,rgba(24,13,14,.48) 100%),
- url("@@DA_ASSET_5d9afd1e405a7bb24ccce42966b96bcfd2e66ea3bf67c3d22c5db47366611832_webp@@");
+ url("@@DA_ASSET_b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14_webp@@");
  background-position:center,center 54%;background-size:100% 100%,cover;
  background-repeat:no-repeat;
 }

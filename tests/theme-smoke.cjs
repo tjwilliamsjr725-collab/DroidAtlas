@@ -45,8 +45,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        const clickable=[...el.querySelectorAll('.da-verify-chip')].every(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));});
        return {data:m[1].split(',')[1],natural:[im.naturalWidth,im.naturalHeight],inset:[s.top,s.right,s.bottom,s.left],size:s.backgroundSize,pointer:s.pointerEvents,content,clickable};
       });
-      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.data,'base64')).digest('hex'),'5d9afd1e405a7bb24ccce42966b96bcfd2e66ea3bf67c3d22c5db47366611832','Approved booth asset');
-      assert.deepEqual(art.natural,[1050,345]);assert.deepEqual(art.inset,['0px','0px','0px','0px'],'Artwork must cover the full Hero surface');assert.ok(art.size.includes('cover'));assert.equal(art.pointer,'none');
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.data,'base64')).digest('hex'),'b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14','Approved booth asset');
+      assert.deepEqual(art.natural,[1050,525]);assert.deepEqual(art.inset,['0px','0px','0px','0px'],'Artwork must cover the full Hero surface');assert.ok(art.size.includes('cover'));assert.equal(art.pointer,'none');
       assert.ok(art.content.every(c=>c.contained&&c.width>0&&c.height>0),'Live Hero content must fit the card '+width);assert.ok(art.clickable,'Verification buttons must be unobstructed '+width);
      }
     }
