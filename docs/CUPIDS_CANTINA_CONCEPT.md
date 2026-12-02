@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Hero dimmer Valentine artwork and full-card placement owner-approved; full regression passed; localized lantern and wall-sconce effects strengthened after owner feedback; preview and regression verification pending. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Hero dimmer Valentine artwork and full-card placement owner-approved; full regression passed; localized lantern and wall-sconce effects owner-approved; browser test-harness correction pending validation. Next: Rebirth requirement cards and plaques. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -157,8 +157,8 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Phase 1 scheme | Owner-approved |
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
 | Global title/header and tabs | Owner-approved Vercel preview; shared logo previously validated; exact application regression checks passed (release parity deferred) |
-| Rebirth cycle/select buttons and Hero card | Owner-approved artwork and placement; full regression passed; lighting effects pending preview approval |
-| Rebirth requirement cards and plaques | Pending |
+| Rebirth cycle/select buttons and Hero card | Owner-approved artwork, placement, and lighting effects; final browser assertion rerun pending |
+| Rebirth requirement cards and plaques | Next |
 | Fusion Hero card | Pending |
 | Fusion recipe cards and art | Pending |
 | Droidex Hero card | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: review localized Hero lighting effects, then proceed to requirement cards. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
+**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: Rebirth requirement cards and minimum-variant/reported-last-need plaques; preserve approved Hero and global styling. Verify the corrected browser assertion before further application edits. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
 
 ## 13. Documentation history
 
@@ -201,3 +201,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01 (22:23 EST): Owner authorized subtle table lantern and wall-sconce effects. Independent image-aligned glow masks include lantern reflections on table and glassware, without separate flames. Slow irregular 6.7 s and 11.3 s cycles; no card/text movement, particles or global brightness changes. Exact approved art and crop retained; reduced-motion disables both effects. Responsive assertions cover artwork, masks, click targets and motion preferences. Preview review pending; production unchanged.
 
 - 2026-12-01 (22:26 EST): Owner found initial lighting effect imperceptible. Prior run 46802422148 passed all regression groups, but visual intensity was insufficient. Replaced additive screen glow with localized multiply dimming, so the approved artwork is the brightest frame and the lamps can genuinely dim and recover; increased opacity range and shortened independent irregular cycles to 4.8 s (table) and 7.9 s (walls). Retained crop, artwork hash, layout, controls, reduced-motion behavior and no-particle rule. Added deterministic browser intensity sampling to assert meaningful variation rather than animation name alone. No production changes; review pending.
+
+- 2026-12-01 (22:29 EST): Owner explicitly approved the stronger localized lighting effects in [Vercel preview](https://vercel.com/vdax/droidatlas-preview/AH9Hf4hNvpwCy8DBVDpdzGLGXp34), accepted application source `e4fbe81cff47e355e49a94699f1b516dbd5a92e3`, and requested that the approved design be locked for tomorrow. Freeze the Rebirth controls/Hero artwork, placement and 4.8 s table / 7.9 s wall lighting; no further aesthetic changes unless requested. [CI run 46802704682](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46802704682) passed integrity, storage, migration and preceding functional browser regressions but failed the new intensity assertion at discovery of pseudo-element animations (`Expected two live illumination animations`). Correct test harness to discover named pseudo-element animations through document.getAnimations(); application CSS/art/data remain unchanged. New CI result pending. Next session begins with verification of this test, then Rebirth requirement cards and plaques. Production remains unchanged; no release authorization.

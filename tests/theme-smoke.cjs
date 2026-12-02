@@ -52,7 +52,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const motion=await page.locator('#answer .hero').evaluate(el=>['::before','::after'].map(p=>{const s=getComputedStyle(el,p);return {name:s.animationName,duration:s.animationDuration,pointer:s.pointerEvents};}));
       assert.deepEqual(motion.map(x=>x.name),['da-cantina-table-glow','da-cantina-wall-glow']);assert.deepEqual(motion.map(x=>x.duration),['4.8s','7.9s']);assert.ok(motion.every(x=>x.pointer==='none'));
       const intensity=await page.locator('#answer .hero').evaluate(async el=>{
-       const animations=el.getAnimations().filter(a=>a.animationName&&a.animationName.startsWith('da-cantina-'));if(animations.length!==2)throw Error('Expected two live illumination animations');
+       const animations=document.getAnimations().filter(a=>['da-cantina-table-glow','da-cantina-wall-glow'].includes(a.animationName));if(animations.length!==2)throw Error('Expected two live illumination animations');
        const results=[];
        for(const a of animations){a.pause();await a.ready;const pseudo=a.animationName.includes('table')?'::before':'::after';const duration=a.effect.getTiming().duration;const values=[];for(const f of [0,.12,.2,.51,.57,.65,.76]){a.currentTime=duration*f;values.push(Number(getComputedStyle(el,pseudo).opacity));}results.push({name:a.animationName,range:Math.max(...values)-Math.min(...values),blend:getComputedStyle(el,pseudo).mixBlendMode});}
        return results;
