@@ -311,3 +311,24 @@ html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxKicker{color:#f5cd
 html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxTitle{color:#fff0d3!important;text-shadow:0 1px 3px #180a0b}
 html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxSummary{color:#fff2dc!important;text-shadow:0 1px 2px #180a0b}
 html[data-da-theme="cupids-cantina"] #droidexView .dxIntro #dxCount{color:#ffe2a4!important}
+
+/* Phase 2c — approved full-card Starlight Lounge filter background.
+   Preserve shared geometry and controls; shade only the live control column. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools:has(.da-dx-filter-row){
+ background-color:#281c1c!important;
+ background-image:linear-gradient(90deg,rgba(24,12,13,.88) 0,rgba(24,12,13,.86) 175px,rgba(24,12,13,0) 235px),url("@@DA_ASSET_9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a_webp@@")!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,50% 43%!important;
+ background-repeat:no-repeat!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools #dxSearch{
+ background:#251319f2!important;color:#fff4e2!important;border-color:#cda56c!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools #dxSearch::placeholder{color:#e5d0bb!important;opacity:1}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools .da-dx-filter-select{
+ background:#321722!important;color:#fff4e2!important;border-color:#cda56c!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools .da-dx-filter-select option{background:#321722;color:#fff4e2}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){color:#fff4e2!important;text-shadow:0 1px 3px #180a0b}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools :is(#dxSearch,.da-dx-filter-select,input[type="checkbox"]):focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}

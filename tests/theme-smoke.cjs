@@ -56,6 +56,36 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03');
       assert.deepEqual(lounge.dimensions,[1100,352]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('74%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
       assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
+      const filter=page.locator('#droidexView .dxTools');await filter.scrollIntoViewIfNeeded();
+      const filterArt=await filter.evaluate(async el=>{
+       const sheet=document.getElementById('da-cupids-cantina-background').sheet, prefix='html[data-da-theme="cupids-cantina"] #droidexView .dxTools';
+       const s=getComputedStyle(el), match=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing Starlight Lounge filter art');
+       const im=new Image();im.src=match[1];await im.decode();
+       const nodes=[el,...el.querySelectorAll('input,select,button,.da-dx-filter-row,.da-dx-filter-field,.dxMissing')];
+       const geometry=()=>nodes.map(n=>{const z=n.getBoundingClientRect(),c=getComputedStyle(n);return {rect:[z.x,z.y,z.width,z.height],padding:c.padding,margin:c.margin,fontSize:c.fontSize,lineHeight:c.lineHeight,borderWidth:c.borderWidth};});
+       const styled=geometry(),size=s.backgroundSize,position=s.backgroundPosition,placeholder=getComputedStyle(el,'::after').content;
+       const r=el.getBoundingClientRect(),contained=nodes.every(n=>{const b=n.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1;});
+       const rules=[...sheet.cssRules].map((rule,i)=>({i,selector:rule.selectorText,css:rule.cssText})).filter(x=>x.selector?.startsWith(prefix));if(rules.length!==8)throw Error('Unexpected filter rule count: '+rules.length);
+       let baseline;try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
+       return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,placeholder,styled,baseline,contained};
+      });
+      const filterBytes=Buffer.from(filterArt.data,'base64');assert.equal(filterBytes.length,119136);
+      assert.equal(require('node:crypto').createHash('sha256').update(filterBytes).digest('hex'),'9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a');
+      assert.deepEqual(filterArt.dimensions,[900,604]);assert.ok(filterArt.size.includes('cover'));assert.ok(filterArt.position.includes('43%'));assert.equal(filterArt.placeholder,'none');
+      assert.deepEqual(filterArt.styled,filterArt.baseline,'Filter art must not change geometry '+width);assert.ok(filterArt.contained,'Filter controls must remain contained '+width);
+      const search=filter.locator('#dxSearch'),selects=filter.locator('.da-dx-filter-select'),missing=filter.locator('.dxMissing input');
+      assert.equal(await selects.count(),3);assert.equal(await missing.count(),1);
+      await search.fill('');await selects.nth(0).selectOption({label:'Worker'});await selects.nth(1).selectOption({label:'Rare'});await selects.nth(2).selectOption({label:'Fusion'});
+      assert.equal(await page.locator('.dxCard').count(),data.roster.filter(d=>d.class==='Worker'&&d.rarity==='Rare'&&d.type==='Fusion').length);
+      await search.fill('WHL-EX');assert.equal(await page.locator('.dxCard').count(),1);
+      await missing.check();assert.equal(await missing.isChecked(),true);await missing.uncheck();
+      await search.fill('not-a-droid-123');assert.equal(await page.locator('.dxCard').count(),0);
+      for(let i=0;i<3;i++)await selects.nth(i).selectOption({label:'All'});
+      await search.fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);
+      await search.focus();await page.keyboard.press('Tab');assert.ok(await selects.nth(0).evaluate(el=>document.activeElement===el&&getComputedStyle(el).outlineStyle!=='none'),'Keyboard focus must remain visible');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Filter horizontal overflow '+width);
+      await filter.screenshot({path:path.join(out,'cantina-filter-'+width+'.png'),animations:'disabled'});
+
      }
      if(tab==='fusion'){
       const hero=page.locator('#fusionView .fusionIntro');await hero.scrollIntoViewIfNeeded();
