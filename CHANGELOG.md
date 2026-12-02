@@ -1,9 +1,16 @@
-## Christmas Command refinement — November 30, 2026 (approved release candidate)
+## Cupid’s Cantina — December 2, 2026
+
+- Added the approved Valentine's theme across global environment, Rebirth Planner, Fusion and Droidex, preserving all previous themes and canonical data.
+- Added the global four-delivery server: three-second crossings every eight seconds, alternating directions, with reduced-motion support.
+- Preserved independent historical acquisition, live controls, existing storage and installation behavior; shared logo correction approved.
+- PR #19 merged at `f23bba88b6077b7b31ce96c4bb8e1c22f7dd9fbd`; staging, PR, post-merge regression and hosting passed. Owner confirmed live operation at 15:45 EST. [AAR](docs/CUPIDS_CANTINA_AAR.md).
+
+## Christmas Command refinement — November 30, 2026
 
 - Added the approved Fusion Hero cabin and checklist; replaced all eight recipe motifs with white chalk artwork in the established rotation.
 - Added the transparent illuminated rooftop with Santa and reindeer; extended cabin wall and edges after hosted visual review.
 - Added the animated Search Card hearth, mantle droid and three lantern glows, with reduced-motion support.
-- Retained game data, exact acquisition history, shared card geometry and other themes. Full candidate validation passed; production artifact staging remains required.
+- Retained game data, exact acquisition history, shared card geometry and other themes. Full candidate validation passed; production was subsequently released and owner-confirmed (see Cupid’s Cantina baseline).
 
 ## Source consolidation — November 30, 2026
 

@@ -1,6 +1,6 @@
 # DroidAtlas documentation
 
-**Start here.** Current stage: hobby development; formal app-store Day One not yet declared. Current application: consolidated Midnight Celebration release (November 30, 2026).
+**Start here.** Current stage: hobby development; formal app-store Day One not yet declared. Current application: Cupid’s Cantina (December 2, 2026), owner-confirmed live.
 
 ## Active guidance
 - [SOP](THEME_DEVELOPMENT_SOP.md) — essential integrity, security, source/recovery and release safeguards.
@@ -9,10 +9,11 @@
 - [Shared Fusion card reference](SHARED_FUSION_CARD_STANDARD.md) and [Droidex filter reference](SHARED_DROIDEX_FILTER_STANDARD.md) — reusable implemented layout patterns.
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
-## Active theme development
-- [Cupid’s Cantina — Phase 1 design scheme and checkpoint](CUPIDS_CANTINA_CONCEPT.md) — Valentine’s Day 2027; approved direction, global environment next (feature branch only).
+## Latest completed theme
+- [Cupid’s Cantina — approved design and development history](CUPIDS_CANTINA_CONCEPT.md) — Valentine’s Day 2027; complete and production-accepted.
 
 ## After Action Reviews and history
+- [Cupid’s Cantina AAR](CUPIDS_CANTINA_AAR.md) — final release evidence, lessons, recovery and recommendations.
 - [Christmas Command refinement AAR](CHRISTMAS_REFINEMENT_AAR.md) — approved artwork, hosted preview workflow, full regression and release handoff.
 - [Midnight Celebration / consolidation AAR](MIDNIGHT_CELEBRATION_AAR.md) — detailed lessons and agreed improvements.
 - [Christmas Command AAR and SOP v1.2 history](https://github.com/tjwilliamsjr725-collab/DroidAtlas/blob/8917ec62bdb32062092bf0e08da7df54747ba065/docs/THEME_DEVELOPMENT_SOP.md#christmas-command-aar); [Christmas closeout](https://github.com/tjwilliamsjr725-collab/DroidAtlas/blob/6b6e93a43514d5601c0a5a295d8c849e3a95fa7e/docs/CHRISTMAS_COMMAND_CLOSEOUT.md).
