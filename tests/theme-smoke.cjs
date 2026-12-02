@@ -60,6 +60,21 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       assert.ok(intensity.every(x=>x.range>=.39&&x.blend==='multiply'),'Local illumination must have meaningful dim-to-bright variation');
       await page.emulateMedia({reducedMotion:'reduce'});
       assert.ok(art.content.every(c=>c.contained&&c.width>0&&c.height>0),'Live Hero content must fit the card '+width);assert.ok(art.clickable,'Verification buttons must be unobstructed '+width);
+      const placards=await page.locator('#answer .req .card').evaluateAll(cards=>cards.map(el=>{
+       const r=el.getBoundingClientRect(),p=getComputedStyle(el,'::before'),q=getComputedStyle(el,'::after'),plate=el.querySelector('.sellPlate'),label=el.querySelector('.sellLabel'),v=el.querySelector('.variant'),d=el.querySelector('.droid'),status=el.querySelector('.sell');
+       const contained=[plate,label,v,d].every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       return {contained,ornaments:[p,q].map(s=>({image:s.backgroundImage,position:s.backgroundPosition,pointer:s.pointerEvents})),wood:getComputedStyle(el).backgroundImage,plate:getComputedStyle(plate).backgroundImage,plateTitle:plate.title,number:plate.textContent,label:label.textContent,color:getComputedStyle(label).color,now:status.classList.contains('now'),variant:v.textContent,name:d.textContent};
+      }));
+      assert.equal(placards.length,3);
+      for(const c of placards){
+       assert.ok(c.contained,'Requirement content must fit card at '+width);
+       assert.ok(c.wood.includes('repeating-linear-gradient'),'Walnut texture required');
+       assert.ok(c.ornaments.every(s=>s.image.includes('data:image/svg+xml,')&&s.pointer==='none'),'Heart corner relief must be decorative');
+       assert.deepEqual(c.ornaments.map(s=>s.position),['0% 0%','100% 100%']);
+       assert.ok(c.plate.includes('data:image/'),'Preserve canonical variant plaque');
+       assert.equal(c.label,'REPORTED LAST NEED');assert.ok(c.plateTitle.includes('RB '+c.number));
+       assert.equal(c.color,c.now?'rgb(125, 240, 186)':'rgb(255, 217, 122)');assert.ok(c.variant.endsWith('+')&&c.name.length>0);
+      }
      }
     }
     await page.evaluate(()=>window.scrollTo(0,0));if(width===393)await page.screenshot({path:path.join(out,'theme-'+theme+'-'+tab+'.png'),animations:'disabled'});

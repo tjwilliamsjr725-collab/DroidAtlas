@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Hero dimmer Valentine artwork and full-card placement owner-approved; full regression passed; localized lantern and wall-sconce effects owner-approved; browser test-harness correction validated successfully. Next: Rebirth requirement cards and plaques using established subordinate-card styling. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Hero dimmer Valentine artwork and full-card placement owner-approved; full regression passed; localized lantern and wall-sconce effects owner-approved; browser test-harness correction validated successfully. Rebirth requirement card first pass implemented; owner preview approval pending. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -158,7 +158,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
 | Global title/header and tabs | Owner-approved Vercel preview; shared logo previously validated; exact application regression checks passed (release parity deferred) |
 | Rebirth cycle/select buttons and Hero card | Owner-approved artwork, placement, and lighting effects; full CI passed (46803024121) |
-| Rebirth requirement cards and plaques | Next |
+| Rebirth requirement cards and plaques | First menu placard pass; preview approval pending |
 | Fusion Hero card | Pending |
 | Fusion recipe cards and art | Pending |
 | Droidex Hero card | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: Rebirth requirement cards and minimum-variant/reported-last-need plaques; preserve approved Hero and global styling. Corrected browser assertion and full regression passed. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
+**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: review menu-inspired Rebirth requirement cards and embossed heart-arrow corners; preserve approved Hero and global styling. Corrected browser assertion and full regression passed. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
 
 ## 13. Documentation history
 
@@ -205,3 +205,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01 (22:29 EST): Owner explicitly approved the stronger localized lighting effects in [Vercel preview](https://vercel.com/vdax/droidatlas-preview/AH9Hf4hNvpwCy8DBVDpdzGLGXp34), accepted application source `e4fbe81cff47e355e49a94699f1b516dbd5a92e3`, and requested that the approved design be locked for tomorrow. Freeze the Rebirth controls/Hero artwork, placement and 4.8 s table / 7.9 s wall lighting; no further aesthetic changes unless requested. [CI run 46802704682](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46802704682) passed integrity, storage, migration and preceding functional browser regressions but failed the new intensity assertion at discovery of pseudo-element animations (`Expected two live illumination animations`). Correct test harness to discover named pseudo-element animations through document.getAnimations(); application CSS/art/data remain unchanged. New CI result pending. Next session begins with verification of this test, then Rebirth requirement cards and plaques. Production remains unchanged; no release authorization.
 
 - 2026-12-02 (08:42 EST): Owner clarified that full-card environmental artwork composed around live text applies only to Hero cards, not Rebirth requirement or other subordinate cards. Subordinate cards retain their existing component-specific standards, including localized artwork where established. Updated SOG §3 and Cantina requirement direction; no application design changes in this documentation commit. Prior corrected browser test run [46803024121](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46803024121) completed successfully across all four regression groups and aggregate validation. Approved Rebirth Hero remains locked. Next: requirement cards/menu-inspired wooden holders and variant plaques. Production unchanged.
+
+- 2026-12-02 (08:49 EST): Owner approved menu-placard requirement-card direction including layered walnut frame, burgundy inset, aged-brass trim and embossed heart pierced by Cupid's arrow at opposite corners. Implemented theme-scoped CSS, original hand-authored SVG corner relief, wood grain, cream typography, illuminated neutral minimum-variant holder and unchanged canonical material plaques/semantic last-need colors. Static subordinate-card styling only; no full-card scene. Preserved approved Hero and global CSS prefix exactly; no game data, functional markup or other-theme changes. Responsive browser assertions added. Owner preview and candidate CI pending. Production unchanged.
