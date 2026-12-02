@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 global background owner-approved in actual app and fully validated; first header/navigation pass submitted for preview. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression status pending verification. Rebirth Planner controls and Hero card are next. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -156,8 +156,8 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 |---|---|
 | Phase 1 scheme | Owner-approved |
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
-| Global title/header and tabs | Shared logo approved and validated; mounted-sign header and tabs pending final artistic approval |
-| Rebirth cycle/select buttons and Hero card | Pending |
+| Global title/header and tabs | Owner-approved Vercel preview; shared logo previously validated; exact header refinement CI pending verification |
+| Rebirth cycle/select buttons and Hero card | Next |
 | Rebirth requirement cards and plaques | Pending |
 | Fusion Hero card | Pending |
 | Fusion recipe cards and art | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Shared logo correction is owner-approved and fully validated. Finish artistic review of the mounted-sign header and recessed navigation panels. Background Concept 01 is accepted and must remain unchanged unless the owner requests refinements. After header/tab approval, proceed to Rebirth cycle/select controls and Hero card. No production release authorized.
+**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: Rebirth cycle/select controls and Hero card, using the private dining booth direction. Exact header-refinement CI remains unverified; retain this as an outstanding validation item. No production release authorized.
 
 ## 13. Documentation history
 
@@ -183,3 +183,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01 (21:08 EST): Owner identified an off-center circular clipping defect in the common DroidAtlas header logo across all themes and directed a shared correction before further Cantina development. Root cause: a 220×238 source-card image containing duplicate wordmark/border, displayed as a 58×58 cover-scaled image inside a 48×48 circular overflow-hidden holder. The replacement is the existing emblem isolated in a centered 176×176 transparent PNG (original ring, droid and all compass points retained, unrelated text removed), SHA-256 `4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe`. Shared rendering module owns the 48×48 contain-fit geometry; no runtime crop, enlargement or seasonal tinting. Legacy asset remains retrievable from Git history; prior header/navigation pass [46792418648](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46792418648) passed. All-theme logo regression assertions added at 320/393/1024 CSS px. Owner review and full exact-candidate CI pending; production untouched.
 
 - 2026-12-01 (21:15 EST): Owner approved the visual aspect of the shared logo correction. Full exact-candidate validation [46793371471](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46793371471) passed integrity, browser (all-theme logo checks), storage and migration for `531fcc46d9921025bbfbf6092850ddc8bc33a613`. Shared logo accepted; retain this asset and rendering standard across future themes. Header/tab artistic approval remains separate. Production unchanged.
+
+- 2026-12-01 (21:40 EST): Owner explicitly approved the Vercel preview of the refined global header and navigation tabs ("I like it. The vercel preview is approved"). Accepted source [08c3cffc2bd29e34d4a3b057ca152e32b62dc59d](https://github.com/tjwilliamsjr725-collab/DroidAtlas/commit/08c3cffc2bd29e34d4a3b057ca152e32b62dc59d); [Vercel deployment](https://vercel.com/vdax/droidatlas-preview/8XmZepidUu23aQtfziw4HrYzgFTa) returned success. Theme-only CSS refinement: textured mounted sign, aged brass, overhead amber and lower rose light, recessed inactive panels and burgundy active panel. Commit diff confirms background rules, logo, game data and other themes untouched. GitHub workflow query returned no runs for this exact commit; do not claim regression success. Artistic approval recorded; next Rebirth controls and Hero card. No production authorization.
