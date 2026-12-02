@@ -36,6 +36,19 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(bg.data,'base64')).digest('hex'),cantinaAssetHash);
      assert.deepEqual([bg.width,bg.height],[1672,941]);assert.equal(bg.position,'fixed');assert.equal(bg.pointerEvents,'none');assert.equal(bg.body,'rgba(0, 0, 0, 0)');
      if(width===320||width===393)assert.ok(bg.backgroundPosition.includes('78%'),'Portrait crop must retain the bar side');
+     if(tab==='rebirth'){
+      await page.locator('#answer .hero').scrollIntoViewIfNeeded();
+      const art=await page.locator('#answer .hero').evaluate(async el=>{
+       const s=getComputedStyle(el,'::before'),m=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!m)throw Error('Missing approved Hero art');
+       const im=new Image();im.src=m[1];await im.decode();const bounds=el.getBoundingClientRect();
+       const content=[...el.querySelectorAll('h2,.credits,.sub,.da-verify-chip')].map(n=>{const r=n.getBoundingClientRect();return {contained:r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom,width:r.width,height:r.height}});
+       const clickable=[...el.querySelectorAll('.da-verify-chip')].every(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));});
+       return {data:m[1].split(',')[1],natural:[im.naturalWidth,im.naturalHeight],inset:[s.top,s.right,s.bottom,s.left],size:s.backgroundSize,pointer:s.pointerEvents,content,clickable};
+      });
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.data,'base64')).digest('hex'),'5d9afd1e405a7bb24ccce42966b96bcfd2e66ea3bf67c3d22c5db47366611832','Approved booth asset');
+      assert.deepEqual(art.natural,[1050,345]);assert.deepEqual(art.inset,['0px','0px','0px','0px'],'Artwork must cover the full Hero surface');assert.ok(art.size.includes('cover'));assert.equal(art.pointer,'none');
+      assert.ok(art.content.every(c=>c.contained&&c.width>0&&c.height>0),'Live Hero content must fit the card '+width);assert.ok(art.clickable,'Verification buttons must be unobstructed '+width);
+     }
     }
     await page.evaluate(()=>window.scrollTo(0,0));if(width===393)await page.screenshot({path:path.join(out,'theme-'+theme+'-'+tab+'.png'),animations:'disabled'});
     report.push({theme,tab,width,passed:true});

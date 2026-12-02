@@ -92,7 +92,7 @@ html[data-da-theme="cupids-cantina"] :is(.tabs .tabBtn,.commandHeader #infoBtn):
 
 /* Phase 2 — Rebirth Planner, private booth: controls and Hero only.
    Preserve existing functional markup, data, verification status and requirement cards.
-   The refined rendered booth scene is decorative, isolated below live Hero content. */
+   The approved rendered booth scene fills the card, with live information layered over it. */
 html[data-da-theme="cupids-cantina"] #rebirthView > .label{
  color:#ffe5bc!important;text-shadow:0 1px 3px #211718,0 0 7px #211718;
 }
@@ -115,30 +115,35 @@ html[data-da-theme="cupids-cantina"] #rebirthView #rebirthSelect option{backgrou
 html[data-da-theme="cupids-cantina"] #rebirthView :is(#cycleButtons .cycle,#rebirthSelect):focus-visible{
  outline:2px solid #ffe5bc;outline-offset:2px;
 }
+/* Full-card artwork standard: live content in normal flow over the scene.
+   Preserve the approved artwork; no isolated strip, no baked-in data. */
 html[data-da-theme="cupids-cantina"] #rebirthView .hero{
  position:relative!important;isolation:isolate;overflow:hidden;
  border:1px solid #b88b53!important;border-radius:12px!important;
- background:linear-gradient(180deg,#493027 0%,#322224 24%,#281c1c 100%)!important;
- box-shadow:inset 0 0 0 3px #392923,inset 0 0 0 4px #b88b5377,inset 0 1px 10px #ffb56324,0 3px 13px #180e0db3!important;
- padding:16px 16px 112px!important;
+ background:#281c1c!important;
+ box-shadow:0 3px 13px #180e0db3!important;
+ display:flex;flex-direction:column;min-height:184px;
+ padding:16px!important;
 }
 html[data-da-theme="cupids-cantina"] #rebirthView .hero::before{
- content:"";position:absolute;inset:auto 5px 5px;height:101px;z-index:0;pointer-events:none;
- border-radius:0 0 8px 8px;
- background:linear-gradient(180deg,#281c1c28,transparent 24%,transparent 85%,#281c1c20),url("@@DA_ASSET_5d9afd1e405a7bb24ccce42966b96bcfd2e66ea3bf67c3d22c5db47366611832_webp@@") center center/cover no-repeat!important;
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:
+ linear-gradient(180deg,rgba(24,13,14,.86) 0%,rgba(24,13,14,.77) 18%,rgba(24,13,14,.56) 34%,rgba(24,13,14,.12) 56%,transparent 67%,rgba(24,13,14,.24) 86%,rgba(24,13,14,.48) 100%),
+ url("@@DA_ASSET_5d9afd1e405a7bb24ccce42966b96bcfd2e66ea3bf67c3d22c5db47366611832_webp@@");
+ background-position:center,center 54%;background-size:100% 100%,cover;
+ background-repeat:no-repeat;
 }
 html[data-da-theme="cupids-cantina"] #rebirthView .hero::after{
- content:"";position:absolute;left:8%;right:8%;top:4px;height:1px;z-index:0;pointer-events:none;
- background:linear-gradient(90deg,transparent,#b88b53 20%,#ffb563 50%,#b88b53 80%,transparent);
- box-shadow:0 0 6px #ffb56355;
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ box-shadow:inset 0 0 0 3px #392923b3,inset 0 0 0 4px #b88b5377;
 }
 html[data-da-theme="cupids-cantina"] #rebirthView .hero > *{position:relative;z-index:1}
-html[data-da-theme="cupids-cantina"] #rebirthView .hero h2{color:#ffe5bc!important;text-shadow:0 1px 3px #211718}
-html[data-da-theme="cupids-cantina"] #rebirthView .hero .credits{color:#ffc879!important;text-shadow:0 1px 3px #211718}
-html[data-da-theme="cupids-cantina"] #rebirthView .hero .sub{color:#e1c4ad!important}
-@media(min-width:600px){
- html[data-da-theme="cupids-cantina"] #rebirthView .hero{padding-bottom:136px!important}
- html[data-da-theme="cupids-cantina"] #rebirthView .hero::before{height:125px;background-size:100% 100%,auto 100%!important;background-color:#281c1c!important}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero h2{color:#fff1d5!important;text-shadow:0 1px 3px #180d0e,0 0 6px #180d0e}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero .credits{color:#ffd18e!important;text-shadow:0 1px 3px #180d0e,0 0 6px #180d0e}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero .sub{color:#ffe7ca!important;text-shadow:0 1px 3px #180d0e,0 0 5px #180d0e}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero .status{margin-top:auto;padding-top:12px}
+@media(min-width:480px){
+ html[data-da-theme="cupids-cantina"] #rebirthView .hero{min-height:200px}
 }
 @media(prefers-reduced-motion:reduce){
  html[data-da-theme="cupids-cantina"] #rebirthView :is(#cycleButtons .cycle,#rebirthSelect){transition:none!important}

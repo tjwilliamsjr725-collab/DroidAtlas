@@ -34,6 +34,10 @@ Use approvals at meaningful decisions, not every retry. An accepted visual refer
 
 Start by inspecting the relevant current source and concise checkpoint, not reading the entire historical log for a small edit. Use the real live controls and source as the functional reference. Prefer one coherent preview/commit for related changes. When artwork is accepted, reuse the actual approved transparent asset where practical; don't repeatedly approximate it. Preserve useful signature details and check alpha, contrast, cropping, image size and real browser appearance. Use CSS for responsive frames/materials, HTML/JS for live data/controls. Avoid artwork-generated text in place of live UI. Use the repo build or a staging preview rather than repeated full ZIP transfers; supply a package when useful.
 
+### Artwork-based card standard (owner-approved December 1, 2026)
+
+For new artwork-based cards and refinements, use the artwork as the complete card surface rather than putting it in a separate picture strip or isolated window. Design and compose the scene around the existing live information and controls: use quiet text-safe areas, responsive cropping that preserves important visual elements, localized contrast gradients or subtle shadows as needed, and keep the original asset and live text independent. Do not bake labels, values, badges, or controls into the art. Preserve tap targets, semantic verification colors, acquisition states, legibility and responsive behavior. Inspect the actual app at mobile and desktop widths. Art approval and placement approval are distinct. This is a forward design standard; retain previously approved cards and existing shared layouts until a deliberate, owner-approved refinement is appropriate. It does not require artwork on every card or override functional/data integrity.
+
 ## 4. Scope and flexibility
 
 Ask: What component changes? What else depends on it? Does this affect user data, shared behavior, earlier themes or an accepted design? Is there a quicker/safer approach?
