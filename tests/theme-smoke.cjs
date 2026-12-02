@@ -39,14 +39,19 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      if(tab==='rebirth'){
       await page.locator('#answer .hero').scrollIntoViewIfNeeded();
       const art=await page.locator('#answer .hero').evaluate(async el=>{
-       const s=getComputedStyle(el,'::before'),m=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!m)throw Error('Missing approved Hero art');
+       const s=getComputedStyle(el),p=getComputedStyle(el,'::before'),q=getComputedStyle(el,'::after'),m=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!m)throw Error('Missing approved Hero art');
        const im=new Image();im.src=m[1];await im.decode();const bounds=el.getBoundingClientRect();
        const content=[...el.querySelectorAll('h2,.credits,.sub,.da-verify-chip')].map(n=>{const r=n.getBoundingClientRect();return {contained:r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom,width:r.width,height:r.height}});
        const clickable=[...el.querySelectorAll('.da-verify-chip')].every(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));});
-       return {data:m[1].split(',')[1],natural:[im.naturalWidth,im.naturalHeight],inset:[s.top,s.right,s.bottom,s.left],size:s.backgroundSize,pointer:s.pointerEvents,content,clickable};
+       return {data:m[1].split(',')[1],natural:[im.naturalWidth,im.naturalHeight],size:s.backgroundSize,position:s.backgroundPosition,content,clickable,effects:[p,q].map(k=>({inset:[k.top,k.right,k.bottom,k.left],size:k.backgroundSize,position:k.backgroundPosition,pointer:k.pointerEvents,animation:k.animationName,opacity:k.opacity,image:k.backgroundImage}))};
       });
       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.data,'base64')).digest('hex'),'b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14','Approved booth asset');
-      assert.deepEqual(art.natural,[1050,525]);assert.deepEqual(art.inset,['0px','0px','0px','0px'],'Artwork must cover the full Hero surface');assert.ok(art.size.includes('cover'));assert.equal(art.pointer,'none');
+      assert.deepEqual(art.natural,[1050,525]);assert.ok(art.size.includes('cover'));assert.ok(art.position.includes('54%'));
+      for(const e of art.effects){assert.deepEqual(e.inset,['0px','0px','0px','0px']);assert.equal(e.size,'cover');assert.ok(e.position.includes('54%'));assert.equal(e.pointer,'none');assert.equal(e.animation,'none','Reduced motion disables glow');assert.equal(e.opacity,'0');assert.ok(e.image.includes('data:image/svg+xml,'));}
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      const motion=await page.locator('#answer .hero').evaluate(el=>['::before','::after'].map(p=>{const s=getComputedStyle(el,p);return {name:s.animationName,duration:s.animationDuration,pointer:s.pointerEvents};}));
+      assert.deepEqual(motion.map(x=>x.name),['da-cantina-table-glow','da-cantina-wall-glow']);assert.deepEqual(motion.map(x=>x.duration),['6.7s','11.3s']);assert.ok(motion.every(x=>x.pointer==='none'));
+      await page.emulateMedia({reducedMotion:'reduce'});
       assert.ok(art.content.every(c=>c.contained&&c.width>0&&c.height>0),'Live Hero content must fit the card '+width);assert.ok(art.clickable,'Verification buttons must be unobstructed '+width);
      }
     }

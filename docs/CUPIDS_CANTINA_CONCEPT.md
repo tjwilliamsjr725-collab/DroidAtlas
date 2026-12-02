@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Hero dimmer Valentine artwork and full-card placement owner-approved; full regression passed; localized Hero effects under discussion. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Hero dimmer Valentine artwork and full-card placement owner-approved; full regression passed; localized lantern and wall-sconce effects implemented; preview and regression verification pending. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -157,7 +157,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Phase 1 scheme | Owner-approved |
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
 | Global title/header and tabs | Owner-approved Vercel preview; shared logo previously validated; exact application regression checks passed (release parity deferred) |
-| Rebirth cycle/select buttons and Hero card | Owner-approved artwork and placement; full regression passed; effects pending decision |
+| Rebirth cycle/select buttons and Hero card | Owner-approved artwork and placement; full regression passed; lighting effects pending preview approval |
 | Rebirth requirement cards and plaques | Pending |
 | Fusion Hero card | Pending |
 | Fusion recipe cards and art | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: agree on optional localized Hero lighting effects, then proceed to requirement cards. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
+**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: review localized Hero lighting effects, then proceed to requirement cards. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
 
 ## 13. Documentation history
 
@@ -197,3 +197,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01 (22:18 EST): Owner requested more Valentine character (heart-folded napkins), then softer, more intimate lighting; explicitly approved the resulting dimmer rendered artwork and authorized application. Approved original PNG 1774×887, SHA-256 `5d440f9e1240d92c75a486dcb11a9b668050e154f58ea91483bf62b39282b612`, generated file `file_00000000fc6081f58ce7125e209bb134`. Optimized WebP 1050×525, 102198 bytes, SHA-256 `b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14`; Git blob `7d9fdcbf4a9d398ea8e82ee03b692f2381ffd5b2`. Replace only active Hero artwork reference and test expected hash/dimensions; preserve full-card geometry, overlay, controls, previous approved global assets and game data. Superseded artwork remains in Git history and original Library archive; remove its now-unreferenced runtime asset. Previous full-card placement CI run 46800390711 passed all four groups and aggregate gate. New candidate CI pending; artistic approval of image is distinct from integrated placement review. Production unchanged.
 
 - 2026-12-01 (22:21 EST): Owner explicitly approved the integrated placement of the dim Valentine Hero artwork. Exact candidate `6a7101f8279e1f4cf553560e6232e45d4fb0b058` passed all four regression groups and aggregate validation in [run 46801695467](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46801695467). Original artwork archived as Library `libfile_cc4d970838b08191aad616d493ec96b3`. Preserve accepted static composition and live controls. Discussing subtle localized lantern flicker/reflections, optional subdued wall-sconce modulation; no effect implementation authorized yet. No floating hearts, excessive particles, or rapid flashing. Honor reduced motion. Production unchanged.
+
+- 2026-12-01 (22:23 EST): Owner authorized subtle table lantern and wall-sconce effects. Independent image-aligned glow masks include lantern reflections on table and glassware, without separate flames. Slow irregular 6.7 s and 11.3 s cycles; no card/text movement, particles or global brightness changes. Exact approved art and crop retained; reduced-motion disables both effects. Responsive assertions cover artwork, masks, click targets and motion preferences. Preview review pending; production unchanged.
