@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; global environment artwork not yet developed. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 background art brief established; original artwork pending. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -59,6 +59,38 @@ The main cantina establishes a unified venue: softly lit sandstone architecture,
 | DroidAtlas logo | Existing logo retained |
 
 The conceptual floor plan places the bar and specials at the back, private dining booths on one side and starlight lounge on the other. This is a visual storytelling device, not a new navigation system or fixed floor-plan asset.
+
+## 5a. Global background — Phase 2 art brief
+
+**Owner clarification (December 1, 2026, EST):** Use the actual Star Wars Mos Eisley cantina as the visual reference, not a generic cantina. Do not recreate the film set; retain enough distinctive spaceport architecture and technology that the visual identity is unmistakably science fiction rather than a terrestrial restaurant. The owner selected the direct art-brief approach; final rendered artwork remains subject to visual approval.
+
+### Source references (research, not distributable application assets)
+- [Lucasfilm / StarWars.com — Mos Eisley Cantina History Gallery](https://www.starwars.com/mos-eisley-cantina-history-gallery): primary film imagery, including the dim interior and alien clientele.
+- [Lucasfilm / StarWars.com — 7 Things You Might Not Know About the Mos Eisley Cantina](https://www.starwars.com/news/7-things-you-might-not-know-about-the-mos-eisley-cantina): production context for the original 1977 set.
+- [Film and Furniture — Star Wars: Episode IV — A New Hope](https://filmandfurniture.com/film/star-wars-episode-iv-new-hope/): film reference showing the curved illuminated bar and metallic beverage apparatus.
+- [Tribeca — Star Wars cantina scene reference](https://tribecafilm.com/news/star-wars-the-force-awakens-hamilton-jj-abrams-lin-manuel-miranda-cantina-music): original film still showing thick arches, recessed seating and a cylindrical glowing table lamp.
+- [Behind the scenes of the Mos Eisley cantina](https://www.beliefmedia.com.au/i/behind-the-scenes-of-star-wars-mos-eisley-cantina): set photograph showing integrated equipment and bar/booth relationship.
+
+### Recognizable visual vocabulary
+- Thick rounded plaster arches, low vaulted ceilings, deep recessed seating niches and compact enclosed architecture.
+- Curved illuminated bar with original retro-futuristic beverage apparatus: metallic cylinders, pipes, valves, dispensers, ribbed collars and sparse status lights.
+- Cylindrical electronic tabletop lamps and integrated wall lighting; metallic wall fittings and utilitarian ventilation details.
+- Sandstone/aged plaster, burgundy seating, muted walnut, brushed aged metal and amber glass. Keep wood subordinate to the architectural and mechanical spaceport cues.
+- Use an original arrangement, unique fixtures, new silhouettes and romantic furnishings; no recognizable characters, franchise marks, copied floor plan or directly reproduced film props.
+
+### Composition
+Design a wide, eye-level interior establishing view. Left: intimate recessed booth, paired settings, electronic lantern; right: rounded bar and recognizable industrial beverage machinery; top: low curved ceiling, thick arches and recessed lighting; center: subdued, low-detail architectural depth suitable for live content; far background: optional rounded passage and a restrained hint of desert-outpost night. The setting is unoccupied, calm, maintained and inviting, not a crowded or dangerous saloon.
+
+Amber is the principal illumination; rose is localized indirect mood lighting; burgundy furnishings and deep cocoa shadows provide warmth. Use sparse cyan technology indicators. Valentine identity comes from paired seating, subtle floral accents and lighting, not pink saturation or repeated hearts. Avoid terrestrial cantina cues (sombreros, flags, tile murals, tequila branding, conventional wine racks), luxury hotel design, cyberpunk neon, medieval tavern fixtures, heavy grime and overt franchise branding.
+
+### Responsive background and implementation targets
+- Art first: original background asset without embedded app text, logos, interface elements or control labels. Provide a desktop composition and assess a mobile portrait crop or dedicated variant rather than assuming a centered crop preserves the signature cues. At least one recognizable sci-fi architectural/mechanical cue must survive behind/around the visible mobile UI.
+- Use the Default app's actual live layout as the placement reference. Central and content-bearing regions remain dark and low contrast; artwork must not impair text, Kyber colors, controls or tap targets. Keep important visual details away from areas permanently hidden by cards, while preserving visual interest in exposed margins.
+- Lighting/effect layers remain optional, localized, non-interactive and reduced-motion aware. No gameplay or collection changes. Reuse existing theme architecture and test desktop/mobile previews before approval.
+- Acceptance: (1) reads as a Tatooine-like spaceport without relying on a franchise logo or character, (2) reads as date night, not criminal dealings, (3) original composition rather than direct set recreation, (4) clear readable UI on phone and PC, (5) consistent with approved palette and three venue environments.
+- **Next action:** create original background concept art for review; after artistic approval, apply to an isolated theme preview and validate before moving to header and tabs. No final artwork or production release approved by this brief.
+
+**Visual workspace:** [Cupid’s Cantina Figma design package](https://www.figma.com/design/5dLDGEudahwyDhYfliesUB). [Project hub](https://app.notion.com/p/42a971354ac081ec8b96c3d6345e7d8b?pvs=204). GitHub is authoritative; reference imagery is linked, not redistributed.
 
 ## 6. Rebirth Planner — private dining booths
 
@@ -123,7 +155,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Milestone | Status |
 |---|---|
 | Phase 1 scheme | Owner-approved |
-| Global background | Next — develop artistic direction from Default baseline |
+| Global background | Art brief established — original concept artwork next |
 | Global title/header and tabs | Pending |
 | Rebirth cycle/select buttons and Hero card | Pending |
 | Rebirth requirement cards and plaques | Pending |
@@ -135,9 +167,11 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Resume with global environment/background artistic development. Present, refine and approve the background before advancing to global title/header and navigation styling. Use the existing Default app as functional reference and the approved palette/material board as artistic target. No production artwork, implementation or tests of Cupid’s Cantina exist yet. No application or production changes are included in this documentation checkpoint.
+**Handoff:** Resume with original global background concept art using the Phase 2 brief in section 5a. Present, refine and approve the background before advancing to global title/header and navigation styling. Use the existing Default app as functional reference and the approved palette/material board as artistic target. No production artwork, implementation or tests of Cupid’s Cantina exist yet. No application or production changes are included in this documentation checkpoint.
 
 ## 13. Documentation history
 
 - 2026-11-30: Owner chose a Mos Eisley-style cantina with romantic mood lighting instead of criminal-dealing atmosphere, named Cupid’s Cantina, approved the seven-item Phase 1 review.
 - 2026-12-01: Persisted approved design scheme and checkpoint on dedicated feature branch, based on the existing production release. No new design decisions or production release authorization inferred.
+
+- 2026-12-01: Owner explicitly reinforced the original Mos Eisley film set as the architectural reference, while requiring an original romantic interpretation. Phase 2 art brief saved; artwork pending.
