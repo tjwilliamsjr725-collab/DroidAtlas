@@ -9,6 +9,9 @@
 - [Shared Fusion card reference](SHARED_FUSION_CARD_STANDARD.md) and [Droidex filter reference](SHARED_DROIDEX_FILTER_STANDARD.md) — reusable implemented layout patterns.
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
+## Active theme development
+- [Cupid’s Cantina — Phase 1 design scheme and checkpoint](CUPIDS_CANTINA_CONCEPT.md) — Valentine’s Day 2027; approved direction, global environment next (feature branch only).
+
 ## After Action Reviews and history
 - [Christmas Command refinement AAR](CHRISTMAS_REFINEMENT_AAR.md) — approved artwork, hosted preview workflow, full regression and release handoff.
 - [Midnight Celebration / consolidation AAR](MIDNIGHT_CELEBRATION_AAR.md) — detailed lessons and agreed improvements.
