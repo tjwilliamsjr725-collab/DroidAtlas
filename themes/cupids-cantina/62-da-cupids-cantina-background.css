@@ -380,3 +380,31 @@ html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxKyberPanel{
 html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard :is(.dxVariant:not(.filled),.dxKyberToggle:not(.dxKyberEnergized),.dxBulkBtn):focus-visible{
  outline:2px solid #ffe1a1;outline-offset:1px;
 }
+
+/* Approved global server deliveries, behind all live cards. One fixed viewport
+   layer; image moves within it, so the layer cannot cause horizontal overflow.
+   3 seconds crossing, 5 seconds off-screen, 4 alternating deliveries / 32s. */
+html[data-da-theme="cupids-cantina"]::after{
+ --da-cantina-server-w:min(clamp(150px,34vw,310px),48vh);
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:url("@@DA_ASSET_7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c_webp@@");
+ background-size:var(--da-cantina-server-w) auto;
+ background-repeat:no-repeat;background-position:calc(0px - var(--da-cantina-server-w)) bottom;
+ animation:da-cantina-server-cross 32s linear infinite,da-cantina-server-delivery 32s steps(1,end) infinite;
+}
+@keyframes da-cantina-server-cross{
+ 0%{background-position-x:calc(0px - var(--da-cantina-server-w))}
+ 9.375%,25%{background-position-x:calc(100% + var(--da-cantina-server-w))}
+ 34.375%,50%{background-position-x:calc(0px - var(--da-cantina-server-w))}
+ 59.375%,75%{background-position-x:calc(100% + var(--da-cantina-server-w))}
+ 84.375%,100%{background-position-x:calc(0px - var(--da-cantina-server-w))}
+}
+@keyframes da-cantina-server-delivery{
+ 0%,100%{background-image:url("@@DA_ASSET_7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c_webp@@")}
+ 25%{background-image:url("@@DA_ASSET_03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595_webp@@")}
+ 50%{background-image:url("@@DA_ASSET_bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4_webp@@")}
+ 75%{background-image:url("@@DA_ASSET_016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be_webp@@")}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="cupids-cantina"]::after{content:none!important;animation:none!important}
+}
