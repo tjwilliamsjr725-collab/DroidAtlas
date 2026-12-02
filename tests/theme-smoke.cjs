@@ -36,6 +36,18 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(bg.data,'base64')).digest('hex'),cantinaAssetHash);
      assert.deepEqual([bg.width,bg.height],[1672,941]);assert.equal(bg.position,'fixed');assert.equal(bg.pointerEvents,'none');assert.equal(bg.body,'rgba(0, 0, 0, 0)');
      if(width===320||width===393)assert.ok(bg.backgroundPosition.includes('78%'),'Portrait crop must retain the bar side');
+     if(tab==='droidex'){
+      const hero=page.locator('#droidexView .dxIntro');await hero.scrollIntoViewIfNeeded();
+      const lounge=await hero.evaluate(async el=>{
+       const s=getComputedStyle(el,'::before'),r=el.getBoundingClientRect(),count=el.querySelector('#dxCount'),summary=el.querySelector('.dxSummary'),title=el.querySelector('.dxTitle'),kicker=el.querySelector('.dxKicker'),chip=summary.querySelector('button.da-verify-chip');
+       const match=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing lounge artwork');
+       const im=new Image();im.src=match[1];await im.decode();
+       const contained=[count,summary,title,kicker,chip].every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       const b=chip.getBoundingClientRect();return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],pointer:s.pointerEvents,size:s.backgroundSize,artHeight:parseFloat(s.height),artWidth:parseFloat(s.width),contained,clickable:chip.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)),title:title.textContent,count:count.textContent,summary:summary.textContent};
+      });
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a');
+      assert.deepEqual(lounge.dimensions,[900,604]);assert.equal(lounge.size,'100% 100%');assert.equal(lounge.pointer,'none');assert.ok(Math.abs(lounge.artHeight/lounge.artWidth-604/900)<.01,'Uncropped lounge scene aspect ratio');assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
+     }
      if(tab==='fusion'){
       const hero=page.locator('#fusionView .fusionIntro');await hero.scrollIntoViewIfNeeded();
       const fusionHero=await hero.evaluate(async el=>{

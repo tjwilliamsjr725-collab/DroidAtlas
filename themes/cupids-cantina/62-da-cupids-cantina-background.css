@@ -294,3 +294,41 @@ html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fu
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a4f9950ba04f736b53a1bab735a844eea49913e600e160ff9acacb461fdfa1c4_webp@@")!important}
+
+/* Phase 2c — Droidex Starlight Lounge Hero concept placement preview.
+   Artwork is an exact crop of the concept's scene, without mock statistics.
+   Existing collection title, count and verification remain live and in flow. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro{
+ position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box!important;
+ width:100%;max-width:100%;height:auto!important;min-height:0!important;padding:0 0 20px!important;
+ border:2px solid #cda56c!important;border-radius:13px!important;
+ background:radial-gradient(ellipse at 50% 5%,#811e38 0%,#5b1429 48%,#370e1b 100%)!important;
+ box-shadow:inset 0 0 0 2px #8e632e,inset 0 0 0 4px #edca82,inset 0 0 0 6px #49121f,inset 0 0 0 7px #b38945,0 4px 12px #160d0eb3!important;
+ text-align:center;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro::before{
+ content:""!important;display:block!important;position:relative!important;inset:auto!important;
+ width:100%!important;height:auto!important;aspect-ratio:900/604;
+ margin:0!important;border:0!important;border-bottom:1px solid #e0b66e!important;border-radius:0!important;
+ background:url("@@DA_ASSET_9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a_webp@@") center center/100% 100% no-repeat!important;
+ opacity:1!important;transform:none!important;animation:none!important;pointer-events:none!important;box-shadow:none!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro::after{content:none!important;display:none!important}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .da-dx-garland,html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .da-dx-rooftop,html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .da-pp2-candles{display:none!important}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxKicker,html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxTitle,html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxSummary{position:relative;z-index:1;max-width:100%;box-sizing:border-box}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxKicker{margin:12px 14px 0!important;color:#f5cd86!important;font-size:9px!important;letter-spacing:1.25px!important;text-shadow:0 1px 3px #300910;line-height:1.4}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxTitle{
+ margin:7px 17px 0!important;padding:6px 8px!important;border:1px solid #dcb365;border-radius:5px;
+ background:linear-gradient(180deg,#48372b,#24191a)!important;
+ box-shadow:inset 0 0 0 1px #8e6834,0 2px 4px #1d0812a0;
+ font-family:Georgia,'Times New Roman',serif;color:#ffdb94!important;
+ font-size:clamp(24px,6vw,31px)!important;line-height:1.15;font-weight:850!important;text-transform:none;letter-spacing:1px;text-shadow:0 2px 2px #170a0b;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxSummary{margin:10px 17px 0!important;color:#fff2dc!important;line-height:1.55;font-size:13px!important;font-weight:850;text-shadow:0 1px 2px #310a15;overflow-wrap:anywhere}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro #dxCount{color:#ffe2a4!important;font-weight:950}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxSummary .da-verify-chip{vertical-align:middle}
+@media(max-width:340px){
+ html[data-da-theme="cupids-cantina"] #droidexView .dxIntro{padding-bottom:17px!important}
+ html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxKicker{letter-spacing:.8px!important}
+ html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxTitle,html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxSummary{margin-inline:13px!important}
+}
