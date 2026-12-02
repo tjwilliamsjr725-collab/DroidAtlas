@@ -47,6 +47,26 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       assert.deepEqual(fusionHero.imgs.map(x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex')),['e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2','6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24','5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9'],'Fusion Hero approved corner layers and text-free bar artwork');
       assert.deepEqual(fusionHero.sizes,[[248,153],[248,150],[1200,500]]);assert.ok(fusionHero.size.includes('cover'));assert.deepEqual(fusionHero.pseudos,['none','none']);
       assert.equal(fusionHero.title,'Fusion Recipes');assert.ok(fusionHero.count.includes('28 known recipes'));assert.ok(fusionHero.contained,'Fusion Hero live labels fit '+width);assert.ok(fusionHero.clickable,'Fusion verification remains clickable '+width);
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      const fx=await hero.evaluate(el=>['::before','::after'].map(p=>{const s=getComputedStyle(el,p);return {image:s.backgroundImage,position:s.backgroundPosition,size:s.backgroundSize,pointer:s.pointerEvents,display:s.display,blend:s.mixBlendMode};}));
+      assert.ok(fx.every(x=>x.display==='block'&&x.pointer==='none'&&x.size==='cover'&&x.position===(width<=360?'76% 50%':'70% 50%')));
+      const svgSource=fx.map(x=>decodeURIComponent(x.image.match(/data:image\/svg\+xml,([^"]+)/)[1]));
+      assert.equal((svgSource[0].match(/<circle r=/g)||[]).length,26);assert.ok(svgSource[0].includes('clipPath id="chamber"'));assert.equal((svgSource[1].match(/<ellipse/g)||[]).length,13);
+      assert.equal(fx[1].blend,'multiply');
+      const selector='html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro';
+      for(const hidden of ['::after','::before']){
+       const style=await page.addStyleTag({content:selector+hidden+'{display:none!important}'});
+       try{
+        const first=await hero.screenshot({animations:'allow'});
+        await page.waitForTimeout(460);
+        const second=await hero.screenshot({animations:'allow'});
+        assert.ok(!first.equals(second),'Rendered Fusion effect must visibly change at '+width+' with '+hidden+' isolated');
+       }finally{await style.evaluate(el=>el.remove());}
+      }
+      await page.emulateMedia({reducedMotion:'reduce'});
+      const still=await hero.evaluate(el=>['::before','::after'].map(p=>getComputedStyle(el,p).display));assert.deepEqual(still,['none','none']);
+      const first=await hero.screenshot({animations:'allow'});await page.waitForTimeout(300);assert.ok(first.equals(await hero.screenshot({animations:'allow'})),'Reduced-motion Fusion Hero must be stationary');
+
      }
      if(tab==='rebirth'){
       await page.locator('#answer .hero').scrollIntoViewIfNeeded();
