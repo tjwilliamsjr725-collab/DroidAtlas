@@ -52,8 +52,6 @@ html[data-da-theme="cupids-cantina"] .commandHeader::after{
  box-shadow:0 0 7px #e986a555;pointer-events:none;
 }
 html[data-da-theme="cupids-cantina"] .commandBrand{position:relative;z-index:1}
-html[data-da-theme="cupids-cantina"] .commandInsigniaImage,
-html[data-da-theme="cupids-cantina"] .commandInsigniaImage img{filter:none!important;mix-blend-mode:normal!important}
 html[data-da-theme="cupids-cantina"] .commandWordmark{color:#ffe5bc!important;text-shadow:0 1px 2px #1e1111,0 0 9px #ffb56344}
 html[data-da-theme="cupids-cantina"] .commandWordmark span{color:#ffb563!important}
 html[data-da-theme="cupids-cantina"] .commandSub{color:#e3c7aa!important}

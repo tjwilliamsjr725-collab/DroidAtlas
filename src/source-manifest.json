@@ -366,6 +366,12 @@
       "path": "themes/cupids-cantina/62-da-cupids-cantina-background.css",
       "tag": "style",
       "id": "da-cupids-cantina-background"
+    },
+    {
+      "token": "@@DA_BLOCK_63@@",
+      "path": "src/shared/63-da-shared-brand.css",
+      "tag": "style",
+      "id": "da-shared-brand"
     }
   ],
   "assets": {
@@ -869,10 +875,6 @@
       "path": "assets/embedded/caf26aa89e72f35aa37746b7a88bd0b06d711217bff6a5f509425d6494820295.webp",
       "mime": "image/webp"
     },
-    "@@DA_ASSET_110d25e595f8136f82c40f4a5a86a8eafde1199ca2f89060eac02df49d92f26e_png@@": {
-      "path": "assets/embedded/110d25e595f8136f82c40f4a5a86a8eafde1199ca2f89060eac02df49d92f26e.png",
-      "mime": "image/png"
-    },
     "@@DA_ASSET_e4a3269b1f1810f65289ce29cb174db454556ee4b43a12186f4bf63bd1117f1c_webp@@": {
       "path": "assets/embedded/e4a3269b1f1810f65289ce29cb174db454556ee4b43a12186f4bf63bd1117f1c.webp",
       "mime": "image/webp"
@@ -896,6 +898,10 @@
     "@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@": {
       "path": "assets/embedded/c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe_png@@": {
+      "path": "assets/embedded/4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe.png",
+      "mime": "image/png"
     }
   }
 }

@@ -15,6 +15,16 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   for(const width of [320,393,1024]){
    await page.setViewportSize({width,height:852});
+   const logo=await page.locator('.commandInsigniaImage img').evaluate(async img=>{
+    await img.decode();const holder=img.parentElement,header=img.closest('header'),a=img.getBoundingClientRect(),b=holder.getBoundingClientRect(),h=header.getBoundingClientRect(),s=getComputedStyle(img),p=getComputedStyle(holder);
+    return {data:img.src.split(',')[1],natural:[img.naturalWidth,img.naturalHeight],img:[a.x,a.y,a.width,a.height],holder:[b.x,b.y,b.width,b.height],header:[h.left,h.top,h.right,h.bottom],fit:s.objectFit,transform:s.transform,overflow:p.overflow,clip:s.clipPath,mask:s.maskImage,holderClip:p.clipPath,holderMask:p.maskImage,filter:s.filter,holderFilter:p.filter};
+   });
+   assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo.data,'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe','Canonical logo asset '+theme);
+   assert.deepEqual(logo.natural,[176,176]);assert.deepEqual(logo.holder.slice(2),[48,48]);assert.deepEqual(logo.img,logo.holder,'Logo must fit exactly in shared holder '+theme+' '+width);
+   assert.equal(logo.fit,'contain');assert.equal(logo.transform,'none');assert.equal(logo.overflow,'visible');
+   for(const key of ['clip','mask','holderClip','holderMask','filter','holderFilter'])assert.equal(logo[key],'none',theme+' logo '+key);
+   assert.ok(logo.img[0]>=logo.header[0]&&logo.img[1]>=logo.header[1]&&logo.img[0]+logo.img[2]<=logo.header[2]&&logo.img[1]+logo.img[3]<=logo.header[3],'Header must contain complete logo '+theme+' '+width);
+   if(width===393)await page.locator('.commandInsigniaImage').screenshot({path:path.join(out,'brand-'+theme+'.png'),animations:'disabled'});
    for(const tab of ['rebirth','fusion','droidex']){
     await page.locator('#'+tab+'Tab').click();
     if(tab==='rebirth'){await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('39');assert.equal(await page.locator('#answer .card').count(),3);assert.equal(await page.locator('#answer .status .da-verify-chip').count(),2);}

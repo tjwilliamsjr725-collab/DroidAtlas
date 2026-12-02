@@ -156,7 +156,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 |---|---|
 | Phase 1 scheme | Owner-approved |
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
-| Global title/header and tabs | Initial mounted-sign and recessed-panel pass — review pending |
+| Global title/header and tabs | Initial mounted-sign and recessed-panel pass; shared logo correction pending review |
 | Rebirth cycle/select buttons and Hero card | Pending |
 | Rebirth requirement cards and plaques | Pending |
 | Fusion Hero card | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Review the first mounted-sign header and recessed navigation panels in the functional preview. Background Concept 01 is accepted and must remain unchanged unless the owner requests refinements. After header/tab approval, proceed to Rebirth cycle/select controls and Hero card. No production release authorized.
+**Handoff:** Review the shared logo correction across all four themes before advancing. Then finish review of the mounted-sign header and recessed navigation panels. Background Concept 01 is accepted and must remain unchanged unless the owner requests refinements. After header/tab approval, proceed to Rebirth cycle/select controls and Hero card. No production release authorized.
 
 ## 13. Documentation history
 
@@ -179,3 +179,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01: Owner hard-approved original global background Concept 01 (generated image ID 0dbecd52-f7d5-49a7-baa6-1f4691f4930f). Original PNG SHA-256 `f9a5190456b5faf2751d836339b17945dfaf331a7d22e2ff2aa66f43511207e8`. Full-resolution 1672×941 optimized WebP SHA-256 `c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c`, 292600 bytes; [application asset](../assets/embedded/c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c.webp). Background-only isolated theme, fixed viewport, subdued overlay, provisional 78% portrait crop to retain the mechanical bar cues. Figma board remains design reference; functional preview review pending. No production release authorized.
 
 - 2026-12-01 (21:04 EST): Owner confirmed actual-app background review complete and approved. Full validation run [46791787535](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46791787535) passed all four regression groups for `85e170b6acb8246342888042b81f19d6b9d96eaa`. Original PNG retained in [private artwork archive](https://drive.google.com/file/d/1SA_A7QvPHd-Y4CpEDF3fo0tY8Y2dwzuv/view). First header/navigation pass: mounted warm sandstone/walnut-tone sign, aged-brass inset, localized amber/rose lighting, existing logo and text; recessed dark panels with a burgundy active state. Provisional CSS styling, no new game data or shared component changes; pending owner preview approval. No new artwork or animation yet.
+
+- 2026-12-01 (21:08 EST): Owner identified an off-center circular clipping defect in the common DroidAtlas header logo across all themes and directed a shared correction before further Cantina development. Root cause: a 220×238 source-card image containing duplicate wordmark/border, displayed as a 58×58 cover-scaled image inside a 48×48 circular overflow-hidden holder. The replacement is the existing emblem isolated in a centered 176×176 transparent PNG (original ring, droid and all compass points retained, unrelated text removed), SHA-256 `4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe`. Shared rendering module owns the 48×48 contain-fit geometry; no runtime crop, enlargement or seasonal tinting. Legacy asset remains retrievable from Git history; prior header/navigation pass [46792418648](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46792418648) passed. All-theme logo regression assertions added at 320/393/1024 CSS px. Owner review and full exact-candidate CI pending; production untouched.
