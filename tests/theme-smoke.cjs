@@ -39,14 +39,23 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      if(tab==='droidex'){
       const hero=page.locator('#droidexView .dxIntro');await hero.scrollIntoViewIfNeeded();
       const lounge=await hero.evaluate(async el=>{
-       const s=getComputedStyle(el,'::before'),r=el.getBoundingClientRect(),count=el.querySelector('#dxCount'),summary=el.querySelector('.dxSummary'),title=el.querySelector('.dxTitle'),kicker=el.querySelector('.dxKicker'),chip=summary.querySelector('button.da-verify-chip');
+       const s=getComputedStyle(el),r=el.getBoundingClientRect(),count=el.querySelector('#dxCount'),summary=el.querySelector('.dxSummary'),title=el.querySelector('.dxTitle'),kicker=el.querySelector('.dxKicker'),chip=summary.querySelector('button.da-verify-chip');
        const match=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing lounge artwork');
        const im=new Image();im.src=match[1];await im.decode();
        const contained=[count,summary,title,kicker,chip].every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
-       const b=chip.getBoundingClientRect();return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],pointer:s.pointerEvents,size:s.backgroundSize,artHeight:parseFloat(s.height),artWidth:parseFloat(s.width),contained,clickable:chip.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)),title:title.textContent,count:count.textContent,summary:summary.textContent};
+       const b=chip.getBoundingClientRect(),clickable=chip.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));
+       const geometry=()=>[el,kicker,title,summary,count,chip].map(n=>{const z=n.getBoundingClientRect(),c=getComputedStyle(n);return {rect:[z.x,z.y,z.width,z.height],padding:c.padding,margin:c.margin,fontSize:c.fontSize,fontWeight:c.fontWeight,textAlign:c.textAlign,lineHeight:c.lineHeight,borderWidth:c.borderWidth};});
+       const styled=geometry(),size=s.backgroundSize,position=s.backgroundPosition,pseudoBefore=getComputedStyle(el,'::before').content;
+       const sheet=document.getElementById('da-cupids-cantina-background').sheet,selector='html[data-da-theme="cupids-cantina"] #droidexView .dxIntro';
+       const rules=[...sheet.cssRules].map((rule,i)=>({i,selector:rule.selectorText,css:rule.cssText})).filter(x=>x.selector?.startsWith(selector));
+       if(rules.length!==5)throw Error('Unexpected Droidex Hero rule count: '+rules.length);
+       let baseline;
+       try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
+       return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,pseudoBefore,contained,clickable,title:title.textContent,count:count.textContent,summary:summary.textContent,styled,baseline};
       });
       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a');
-      assert.deepEqual(lounge.dimensions,[900,604]);assert.equal(lounge.size,'100% 100%');assert.equal(lounge.pointer,'none');assert.ok(Math.abs(lounge.artHeight/lounge.artWidth-604/900)<.01,'Uncropped lounge scene aspect ratio');assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
+      assert.deepEqual(lounge.dimensions,[900,604]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('63%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
+      assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
      }
      if(tab==='fusion'){
       const hero=page.locator('#fusionView .fusionIntro');await hero.scrollIntoViewIfNeeded();
