@@ -340,3 +340,43 @@ html[data-da-theme="cupids-cantina"] #droidexView .dxCard{
  border-color:#cda56c!important;
  box-shadow:inset 0 0 0 2px #8e632e,inset 0 0 0 3px #edca82,inset 0 0 0 5px #49121f,0 4px 12px #160d0e99!important;
 }
+
+/* Phase 2c — open jewelry gift box. Existing gilded outer frame is retained.
+   Paint-only satin lid and velvet presentation tray; collected materials untouched. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard{
+ background-color:#35101e!important;
+ background-image:
+  repeating-linear-gradient(117deg,#ffffff04 0px,#ffffff04 1px,transparent 1px,transparent 3px),
+  radial-gradient(ellipse at 50% 12%,#95435b70 0%,transparent 55%),
+  radial-gradient(ellipse at 50% 72%,#70233c 0%,#461326 58%,#260b16 100%)!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard::before{content:none!important}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxCardHead{
+ background:linear-gradient(112deg,#411323 0%,#713047 31%,#8b4157 47%,#5e2539 70%,#3c1120 100%);
+ border-radius:5px;
+ box-shadow:inset 0 1px 0 #e3b8a54d,inset 0 -2px 3px #21081099,0 2px 0 #9b713c,0 3px 4px #1c0813b3;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxName{color:#fff0d9!important;text-shadow:0 1px 2px #260b18}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxFusionRecipe{color:#f2d1a6!important}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxPill{
+ color:#fff0d9!important;border-color:#be965e!important;background:linear-gradient(180deg,#743046,#401322)!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxBulkBtn:not(.complete){
+ color:#fff1d6!important;border-color:#caa36c!important;background:linear-gradient(180deg,#824054,#4a192c)!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxVariants{
+ background:radial-gradient(ellipse at center,#51182e,#290a19);border-radius:5px;
+ box-shadow:0 0 0 1px #a37b485c,inset 0 2px 5px #16071099;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxVariant:not(.filled),
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxKyberToggle:not(.dxKyberEnergized){
+ color:#f7dfce!important;border-color:#9c5f70!important;
+ background:radial-gradient(ellipse at 50% 65%,#5b1f35,#381023 65%,#240a17 100%)!important;
+ box-shadow:inset 0 3px 6px #190611b3,inset 0 -1px 0 #d394a65c,0 1px 1px #180710!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxKyberPanel{
+ background:radial-gradient(ellipse at center,#66233d,#290b19)!important;border-color:#ad8056!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard :is(.dxVariant:not(.filled),.dxKyberToggle:not(.dxKyberEnergized),.dxBulkBtn):focus-visible{
+ outline:2px solid #ffe1a1;outline-offset:1px;
+}

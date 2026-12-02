@@ -87,6 +87,24 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const frameCheck=await page.evaluate(()=>{const selector='#droidexView ',hero=document.querySelector(selector+'.dxIntro'),filter=document.querySelector(selector+'.dxTools'),cards=[...document.querySelectorAll(selector+'.dxCard')];const paint=n=>{const s=getComputedStyle(n);return [s.borderTopColor,s.borderRightColor,s.borderBottomColor,s.borderLeftColor,s.boxShadow];};const expected=paint(hero),before=cards.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height,getComputedStyle(n).borderWidth];});const sheet=document.getElementById('da-cupids-cantina-background').sheet,idx=[...sheet.cssRules].findIndex(r=>r.selectorText==='html[data-da-theme="cupids-cantina"] #droidexView .dxCard');if(idx<0)throw Error('Missing shared Droidex card frame');const rule=sheet.cssRules[idx].cssText,matching=JSON.stringify(paint(filter))===JSON.stringify(expected)&&cards.every(n=>JSON.stringify(paint(n))===JSON.stringify(expected));let after;try{sheet.deleteRule(idx);after=cards.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height,getComputedStyle(n).borderWidth];});}finally{sheet.insertRule(rule,idx);}return {matching,before,after,count:cards.length};});
       assert.equal(frameCheck.count,data.roster.length);assert.ok(frameCheck.matching,'Droidex filter and individual frames must match Hero '+width);assert.deepEqual(frameCheck.before,frameCheck.after,'Droidex border must not change card geometry '+width);
       await filter.screenshot({path:path.join(out,'cantina-filter-'+width+'.png'),animations:'disabled'});
+      const gift=page.locator('#droidexView .dxCard').first();await gift.scrollIntoViewIfNeeded();
+      const giftStyle=await gift.evaluate(el=>{
+       const sheet=document.getElementById('da-cupids-cantina-background').sheet,prefix='html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard';
+       const nodes=[el,...el.querySelectorAll('.dxCardHead,.dxName,.dxMeta,.dxPill,.dxBulkBtn,.dxVariants,.dxVariant,.dxKyberToggle')];
+       const geometry=()=>nodes.map(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {rect:[r.x,r.y,r.width,r.height],padding:c.padding,margin:c.margin,borderWidth:c.borderWidth,fontSize:c.fontSize};});
+       const s=getComputedStyle(el),slot=el.querySelector('.dxVariant:not(.filled)'),head=el.querySelector('.dxCardHead'),tray=el.querySelector('.dxVariants');
+       const styled=geometry(),paint={bg:s.backgroundImage,head:getComputedStyle(head).backgroundImage,tray:getComputedStyle(tray).backgroundImage,slot:slot&&getComputedStyle(slot).backgroundImage,slotInk:slot&&getComputedStyle(slot).color};
+       const rules=[...sheet.cssRules].map((rule,i)=>({i,selector:rule.selectorText,css:rule.cssText})).filter(x=>x.selector?.startsWith(prefix));
+       let baseline;try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
+       return {paint,styled,baseline};
+      });
+      assert.ok(giftStyle.paint.bg.includes('radial-gradient')&&giftStyle.paint.head.includes('linear-gradient')&&giftStyle.paint.tray.includes('radial-gradient'),'Satin lid and velvet tray '+width);
+      assert.ok(giftStyle.paint.slot?.includes('radial-gradient'));assert.equal(giftStyle.paint.slotInk,'rgb(247, 223, 206)');
+      assert.deepEqual(giftStyle.styled,giftStyle.baseline,'Gift box paint must preserve shared card geometry '+width);
+      const gold=gift.locator('.dxVariant[data-variant="Gold"]'),other=gift.locator('.dxVariant[data-variant="Default"]');const goldBefore=await gold.getAttribute('aria-pressed'),otherBefore=await other.getAttribute('aria-pressed');
+      await gold.click();assert.notEqual(await gold.getAttribute('aria-pressed'),goldBefore);assert.equal(await other.getAttribute('aria-pressed'),otherBefore);await gold.click();assert.equal(await gold.getAttribute('aria-pressed'),goldBefore);
+      await gift.screenshot({path:path.join(out,'cantina-gift-box-'+width+'.png'),animations:'disabled'});
+
 
      }
      if(tab==='fusion'){
