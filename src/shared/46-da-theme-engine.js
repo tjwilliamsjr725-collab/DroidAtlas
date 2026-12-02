@@ -5,7 +5,7 @@
   const root=document.documentElement;
   const choice=document.getElementById('da-theme-choice');
   function choose(id,save){
-    if(id!=='christmas-command'&&id!=='midnight-celebration')id='default';
+    if(id!=='christmas-command'&&id!=='midnight-celebration'&&id!=='cupids-cantina')id='default';
     root.setAttribute('data-da-theme',id);
     choice.value=id;
     if(save){try{localStorage.setItem(KEY,id)}catch(_){}}

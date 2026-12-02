@@ -360,6 +360,12 @@
       "path": "src/shared/61-shared-droidex-kyber-selector-visibility.js",
       "tag": "script",
       "id": "shared-droidex-kyber-selector-visibility"
+    },
+    {
+      "token": "@@DA_BLOCK_62@@",
+      "path": "themes/cupids-cantina/62-da-cupids-cantina-background.css",
+      "tag": "style",
+      "id": "da-cupids-cantina-background"
     }
   ],
   "assets": {
@@ -885,6 +891,10 @@
     },
     "@@DA_ASSET_a5bacf9512fed506b38119b3908f327257ce4a2e31d3adce9be7a1f712791c1e_webp@@": {
       "path": "assets/embedded/a5bacf9512fed506b38119b3908f327257ce4a2e31d3adce9be7a1f712791c1e.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@": {
+      "path": "assets/embedded/c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c.webp",
       "mime": "image/webp"
     }
   }

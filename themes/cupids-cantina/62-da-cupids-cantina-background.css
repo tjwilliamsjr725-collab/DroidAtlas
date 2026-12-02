@@ -1,0 +1,31 @@
+/* Cupid's Cantina — Phase 2, global background only. Owner-approved Concept 01, 2026-12-01 EST. */
+/* Stable large-viewport layer, intentionally scoped to this theme. Preserve all live controls. */
+html[data-da-theme="cupids-cantina"]{background:#281c1c!important;}
+html[data-da-theme="cupids-cantina"]::before{
+ content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),#281c1c;
+ background-image:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
+ background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat;
+}
+html[data-da-theme="cupids-cantina"] body,
+html[data-da-theme="cupids-cantina"] body:has(#rebirthView:not([hidden])),
+html[data-da-theme="cupids-cantina"] body:has(#fusionView:not([hidden])),
+html[data-da-theme="cupids-cantina"] body:has(#droidexView:not([hidden])),
+html[data-da-theme="cupids-cantina"] :is(.wrap,#rebirthView,#fusionView,#droidexView){background:transparent!important;}
+html[data-da-theme="cupids-cantina"] body::before,
+html[data-da-theme="cupids-cantina"] body::after,
+html[data-da-theme="cupids-cantina"] body:has(#rebirthView:not([hidden]))::before,
+html[data-da-theme="cupids-cantina"] body:has(#rebirthView:not([hidden]))::after,
+html[data-da-theme="cupids-cantina"] body:has(#fusionView:not([hidden]))::before,
+html[data-da-theme="cupids-cantina"] body:has(#fusionView:not([hidden]))::after,
+html[data-da-theme="cupids-cantina"] body:has(#droidexView:not([hidden]))::before,
+html[data-da-theme="cupids-cantina"] body:has(#droidexView:not([hidden]))::after,
+html[data-da-theme="cupids-cantina"] #app::before,
+html[data-da-theme="cupids-cantina"] #app::after{content:none!important;}
+/* Keep the bar's mechanical spaceport cues within a portrait crop. Revisit after owner mobile review. */
+@media(max-aspect-ratio:3/4){
+ html[data-da-theme="cupids-cantina"]::before{
+  background-position:center center,78% center;
+  background-image:linear-gradient(90deg,rgba(40,28,28,.18),rgba(40,28,28,.26) 50%,rgba(40,28,28,.16)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
+ }
+}

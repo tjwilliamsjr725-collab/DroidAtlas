@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 background art brief established; original artwork pending. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background Concept 01 owner-approved; initial theme integration submitted for preview validation. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -155,7 +155,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Milestone | Status |
 |---|---|
 | Phase 1 scheme | Owner-approved |
-| Global background | Art brief established — original concept artwork next |
+| Global background | Concept 01 approved — initial functional preview pending validation |
 | Global title/header and tabs | Pending |
 | Rebirth cycle/select buttons and Hero card | Pending |
 | Rebirth requirement cards and plaques | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Resume with original global background concept art using the Phase 2 brief in section 5a. Present, refine and approve the background before advancing to global title/header and navigation styling. Use the existing Default app as functional reference and the approved palette/material board as artistic target. No production artwork, implementation or tests of Cupid’s Cantina exist yet. No application or production changes are included in this documentation checkpoint.
+**Handoff:** Review the initial functional Cupid’s Cantina background preview on phone and PC, then refine if needed before moving to the header and tabs. Present, refine and approve the background before advancing to global title/header and navigation styling. Use the existing Default app as functional reference and the approved palette/material board as artistic target. The approved background is integrated on the feature branch; validation and hosted preview status must be checked for the exact commit. All other theme components retain the Default baseline. Production remains unchanged.
 
 ## 13. Documentation history
 
@@ -175,3 +175,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01: Persisted approved design scheme and checkpoint on dedicated feature branch, based on the existing production release. No new design decisions or production release authorization inferred.
 
 - 2026-12-01: Owner explicitly reinforced the original Mos Eisley film set as the architectural reference, while requiring an original romantic interpretation. Phase 2 art brief saved; artwork pending.
+
+- 2026-12-01: Owner hard-approved original global background Concept 01 (generated image ID 0dbecd52-f7d5-49a7-baa6-1f4691f4930f). Original PNG SHA-256 `f9a5190456b5faf2751d836339b17945dfaf331a7d22e2ff2aa66f43511207e8`. Full-resolution 1672×941 optimized WebP SHA-256 `c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c`, 292600 bytes; [application asset](../assets/embedded/c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c.webp). Background-only isolated theme, fixed viewport, subdued overlay, provisional 78% portrait crop to retain the mechanical bar cues. Figma board remains design reference; functional preview review pending. No production release authorized.
