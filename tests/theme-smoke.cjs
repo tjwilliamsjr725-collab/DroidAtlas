@@ -50,7 +50,14 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       for(const e of art.effects){assert.deepEqual(e.inset,['0px','0px','0px','0px']);assert.equal(e.size,'cover');assert.ok(e.position.includes('54%'));assert.equal(e.pointer,'none');assert.equal(e.animation,'none','Reduced motion disables glow');assert.equal(e.opacity,'0');assert.ok(e.image.includes('data:image/svg+xml,'));}
       await page.emulateMedia({reducedMotion:'no-preference'});
       const motion=await page.locator('#answer .hero').evaluate(el=>['::before','::after'].map(p=>{const s=getComputedStyle(el,p);return {name:s.animationName,duration:s.animationDuration,pointer:s.pointerEvents};}));
-      assert.deepEqual(motion.map(x=>x.name),['da-cantina-table-glow','da-cantina-wall-glow']);assert.deepEqual(motion.map(x=>x.duration),['6.7s','11.3s']);assert.ok(motion.every(x=>x.pointer==='none'));
+      assert.deepEqual(motion.map(x=>x.name),['da-cantina-table-glow','da-cantina-wall-glow']);assert.deepEqual(motion.map(x=>x.duration),['4.8s','7.9s']);assert.ok(motion.every(x=>x.pointer==='none'));
+      const intensity=await page.locator('#answer .hero').evaluate(async el=>{
+       const animations=el.getAnimations().filter(a=>a.animationName&&a.animationName.startsWith('da-cantina-'));if(animations.length!==2)throw Error('Expected two live illumination animations');
+       const results=[];
+       for(const a of animations){a.pause();await a.ready;const pseudo=a.animationName.includes('table')?'::before':'::after';const duration=a.effect.getTiming().duration;const values=[];for(const f of [0,.12,.2,.51,.57,.65,.76]){a.currentTime=duration*f;values.push(Number(getComputedStyle(el,pseudo).opacity));}results.push({name:a.animationName,range:Math.max(...values)-Math.min(...values),blend:getComputedStyle(el,pseudo).mixBlendMode});}
+       return results;
+      });
+      assert.ok(intensity.every(x=>x.range>=.39&&x.blend==='multiply'),'Local illumination must have meaningful dim-to-bright variation');
       await page.emulateMedia({reducedMotion:'reduce'});
       assert.ok(art.content.every(c=>c.contained&&c.width>0&&c.height>0),'Live Hero content must fit the card '+width);assert.ok(art.clickable,'Verification buttons must be unobstructed '+width);
      }
