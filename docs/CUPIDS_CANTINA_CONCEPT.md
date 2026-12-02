@@ -5,7 +5,7 @@
 **Owner approval:** November 30, 2026, 17:11 EST (all seven design-review items approved; no revision notes).
 **Working branch:** `feature/cupids-cantina-2027`
 **Production baseline:** `189c75a4bab5dcaf069e6ff5d66d309fde01d496` (Christmas Command refinement merged and owner-confirmed live November 30).
-**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). Rebirth Planner controls and Hero card are next. Production application changes are not authorized.
+**Current status:** Phase 1 design scheme approved; Phase 2 global background and refined header/navigation owner-approved in actual app; latest header regression checks passed (release staging deferred). First Rebirth controls/Hero pass deployed and focused CI passed; owner visual review pending. Production application changes are not authorized.
 
 ## 1. Concept overview and design philosophy
 
@@ -157,7 +157,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Phase 1 scheme | Owner-approved |
 | Global background | Owner-approved in actual app; full CI passed (46791787535) |
 | Global title/header and tabs | Owner-approved Vercel preview; shared logo previously validated; exact application regression checks passed (release parity deferred) |
-| Rebirth cycle/select buttons and Hero card | Next |
+| Rebirth cycle/select buttons and Hero card | First pass deployed; focused CI passed; owner review pending |
 | Rebirth requirement cards and plaques | Pending |
 | Fusion Hero card | Pending |
 | Fusion recipe cards and art | Pending |
@@ -167,7 +167,7 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 | Integrated atmosphere, accessibility and responsive review | Pending |
 | Release validation, explicit release approval, live verification and AAR | Pending |
 
-**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: Rebirth cycle/select controls and Hero card, using the private dining booth direction. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
+**Handoff:** Background Concept 01, shared logo, mounted sign and recessed navigation tabs are owner-approved. Preserve them. Next: review the deployed private-booth Hero, cycle buttons and selector; refine if requested, then proceed to requirement cards. Header-refinement regression tests passed; production generated-artifact staging and aggregate release gate remain deferred until release preparation. No production release authorized.
 
 ## 13. Documentation history
 
@@ -187,3 +187,5 @@ The exact swatches, component concepts, floor plan, bartender droid and candidat
 - 2026-12-01 (21:40 EST): Owner explicitly approved the Vercel preview of the refined global header and navigation tabs ("I like it. The vercel preview is approved"). Accepted source [08c3cffc2bd29e34d4a3b057ca152e32b62dc59d](https://github.com/tjwilliamsjr725-collab/DroidAtlas/commit/08c3cffc2bd29e34d4a3b057ca152e32b62dc59d); [Vercel deployment](https://vercel.com/vdax/droidatlas-preview/8XmZepidUu23aQtfziw4HrYzgFTa) returned success. Theme-only CSS refinement: textured mounted sign, aged brass, overhead amber and lower rose light, recessed inactive panels and burgundy active panel. Commit diff confirms background rules, logo, game data and other themes untouched. GitHub workflow query returned no runs for this exact commit; do not claim regression success. Artistic approval recorded; next Rebirth controls and Hero card. No production authorization.
 
 - 2026-12-01 (21:43 EST): Resolved outstanding header regression verification via temporary draft PR #18, [CI run 46797027065](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46797027065). Tested head `0eedc1a67d6d179b4ea104d30d7d6ff7e12c9fc9`; compare with approved `08c3cffc2bd29e34d4a3b057ca152e32b62dc59d` confirms only this documentation file changed, not application source. All four npm test groups passed: integrity (build parity, canonical data, source/assets and 28 Fusion recipes), browser (full regression, 36 checks across four themes/three tabs/three widths, shared logo and approved Cantina art), storage safety, and installed-app migrations. Built HTML SHA-256 `dcfcec9009d8c6068fa80a7a9e9e75123768e7ddedee8726d3390bb2faa8a7c6`. Overall workflow failed solely at the main-target PR's checked-in generated deployment parity guard, after successful integrity tests; release files are intentionally unstaged during incomplete theme development. PR #18 closed without merging; no production or app-source changes. Retain this release guard and stage the exact validated package only during final release preparation. Header regression item closed for development; full production gate still required. Continue Rebirth Planner controls/Hero.
+
+- 2026-12-01 (21:48 EST): First private-booth Rebirth controls/Hero implementation committed at [35a8169b83e39045e5bd64d80978fd5a50b2853d](https://github.com/tjwilliamsjr725-collab/DroidAtlas/commit/35a8169b83e39045e5bd64d80978fd5a50b2853d). [Vercel preview](https://vercel.com/vdax/droidatlas-preview/8FeuorLQiixz7BRzAFwpJqoN4AET) succeeded. Theme-only CSS appended; approved background/header/tab rules retained byte-for-byte apart from trailing whitespace, shared logo and data untouched. Cycle buttons and native selector use walnut/brass and illuminated burgundy. Original inline SVG private booth below live Hero content features curved alcove, burgundy seating, paired place settings and amber lantern; vector treatment and card height are provisional pending owner visual review. No requirement-card changes. Exact push-triggered [focused CI run 46797678787](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/46797678787) succeeded: integrity and nine theme/tab/viewport smoke checks, built HTML SHA-256 `312b6301ce9267a76899dd6cc7adf27b07b757504ca0ece4ed93bf43808f81d9`. SVG references and scoping checked in source; rendered artwork not independently visually inspected. Use direct run-list query for branch CI rather than opening a main-target PR for routine focused checks. Production unchanged; no release authorization. Next: owner preview review, then requirement cards.
