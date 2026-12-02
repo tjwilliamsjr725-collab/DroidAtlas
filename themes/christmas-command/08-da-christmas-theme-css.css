@@ -44,8 +44,6 @@ html[data-da-theme="christmas-command"] .commandHeader::after{
 }
 /* Brand logo itself is protected: no filters, masks, substitutions or logo pseudoelements. */
 html[data-da-theme="christmas-command"] .commandBrand,
-html[data-da-theme="christmas-command"] .commandInsigniaImage,
-html[data-da-theme="christmas-command"] .commandInsigniaImage img,
 html[data-da-theme="christmas-command"] .commandWordmark{filter:none !important;mix-blend-mode:normal !important;}
 /* This text is contextual header decoration, not a replacement for wordmark. */
 html[data-da-theme="christmas-command"] .commandSub{color:#dfd9bd !important}

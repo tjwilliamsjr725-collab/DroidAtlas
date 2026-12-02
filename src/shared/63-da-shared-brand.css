@@ -1,0 +1,13 @@
+/* Shared DroidAtlas brand standard: one intact, centered 176x176 insignia asset.
+   Source artwork retained; extraneous source-card border, number and duplicate wordmark removed.
+   Never crop, enlarge, tint, mask or substitute the logo in a seasonal theme. */
+.commandInsigniaImage{
+ width:48px;height:48px;flex:0 0 48px;
+ display:grid;place-items:center;overflow:visible;border-radius:0;
+ filter:none!important;mix-blend-mode:normal!important;clip-path:none;mask:none;
+}
+.commandInsigniaImage img{
+ display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+ object-fit:contain;object-position:center;transform:none;
+ border-radius:0;filter:none!important;mix-blend-mode:normal!important;clip-path:none;mask:none;
+}

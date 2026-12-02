@@ -1,0 +1,410 @@
+/* Cupid's Cantina — Phase 2, global background only. Owner-approved Concept 01, 2026-12-01 EST. */
+/* Stable large-viewport layer, intentionally scoped to this theme. Preserve all live controls. */
+html[data-da-theme="cupids-cantina"]{background:#281c1c!important;}
+html[data-da-theme="cupids-cantina"]::before{
+ content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
+ background:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),#281c1c;
+ background-image:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
+ background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat;
+}
+html[data-da-theme="cupids-cantina"] body,
+html[data-da-theme="cupids-cantina"] body:has(#rebirthView:not([hidden])),
+html[data-da-theme="cupids-cantina"] body:has(#fusionView:not([hidden])),
+html[data-da-theme="cupids-cantina"] body:has(#droidexView:not([hidden])),
+html[data-da-theme="cupids-cantina"] :is(.wrap,#rebirthView,#fusionView,#droidexView){background:transparent!important;}
+html[data-da-theme="cupids-cantina"] body::before,
+html[data-da-theme="cupids-cantina"] body::after,
+html[data-da-theme="cupids-cantina"] body:has(#rebirthView:not([hidden]))::before,
+html[data-da-theme="cupids-cantina"] body:has(#rebirthView:not([hidden]))::after,
+html[data-da-theme="cupids-cantina"] body:has(#fusionView:not([hidden]))::before,
+html[data-da-theme="cupids-cantina"] body:has(#fusionView:not([hidden]))::after,
+html[data-da-theme="cupids-cantina"] body:has(#droidexView:not([hidden]))::before,
+html[data-da-theme="cupids-cantina"] body:has(#droidexView:not([hidden]))::after,
+html[data-da-theme="cupids-cantina"] #app::before,
+html[data-da-theme="cupids-cantina"] #app::after{content:none!important;}
+/* Keep the bar's mechanical spaceport cues within a portrait crop. Revisit after owner mobile review. */
+@media(max-aspect-ratio:3/4){
+ html[data-da-theme="cupids-cantina"]::before{
+  background-position:center center,78% center;
+  background-image:linear-gradient(90deg,rgba(40,28,28,.18),rgba(40,28,28,.26) 50%,rgba(40,28,28,.16)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
+ }
+}
+
+/* Phase 2 — global title/header and navigation, architectural refinement.
+   Original mounted spaceport sign and inset control panels, warm plaster,
+   aged brass and amber illumination; no geometry or shared logo changes. */
+html[data-da-theme="cupids-cantina"] .commandHeader{
+ border:1px solid #b88b53!important;border-radius:12px!important;
+ background:
+ radial-gradient(ellipse at 50% -35%,#ffb56335,transparent 72%),
+ radial-gradient(ellipse at 100% 100%,#e986a51c,transparent 52%),
+ repeating-linear-gradient(102deg,#c5a17d07 0 1px,transparent 1px 5px),
+ linear-gradient(180deg,#795a44 0%,#51382d 9%,#382625 15%,#2b1d1d 84%,#50352d 96%,#78573c 100%)!important;
+ box-shadow:inset 0 0 0 3px #392923,inset 0 0 0 4px #b88b5380,inset 0 7px 18px #130b0b80,0 3px 13px #180e0db3!important;
+}
+html[data-da-theme="cupids-cantina"] .commandHeader::before{
+ content:"";position:absolute;left:12%;right:12%;top:4px;bottom:auto;width:auto;height:2px;border-radius:4px;
+ background:linear-gradient(90deg,transparent,#b88b53 14%,#ffb563 32%,#ffe5bc 50%,#ffb563 68%,#b88b53 86%,transparent);
+ box-shadow:0 1px 6px #ffb56388;pointer-events:none;
+}
+html[data-da-theme="cupids-cantina"] .commandHeader::after{
+ content:"";position:absolute;left:9%;right:9%;bottom:4px;height:2px;
+ background:linear-gradient(90deg,transparent,#78503f 15%,#a96670 38%,#e986a5 50%,#a96670 62%,#78503f 85%,transparent);
+ box-shadow:0 0 6px #e986a544;pointer-events:none;
+}
+html[data-da-theme="cupids-cantina"] .commandBrand{position:relative;z-index:1}
+html[data-da-theme="cupids-cantina"] .commandWordmark{color:#ffe5bc!important;text-shadow:0 1px 2px #1e1111,0 0 8px #ffb56344}
+html[data-da-theme="cupids-cantina"] .commandWordmark span{color:#ffb563!important}
+html[data-da-theme="cupids-cantina"] .commandSub{color:#e3c7aa!important}
+html[data-da-theme="cupids-cantina"] .commandMeta{color:#e9a6b5!important}
+html[data-da-theme="cupids-cantina"] .commandHeader #infoBtn{
+ position:relative;z-index:1;color:#ffe5bc!important;border:1px solid #b88b53!important;
+ background:radial-gradient(ellipse at 50% 0%,#9c59434d,transparent 75%),linear-gradient(145deg,#493027,#281c1c)!important;
+ box-shadow:inset 0 0 0 2px #281c1c,inset 0 1px 3px #ffe5bc38!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs{
+ border:1px solid #a5794d!important;border-radius:12px!important;
+ background:repeating-linear-gradient(115deg,#c5a17d08 0 1px,transparent 1px 5px),linear-gradient(180deg,#85634b,#654631 13%,#493027 50%,#634634 90%,#99704d)!important;
+ box-shadow:inset 0 0 0 2px #382722,inset 0 2px 4px #ffe5bc33,0 3px 12px #180e0d99!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs .tabBtn{
+ color:#f1d8bc!important;border:1px solid #8c684b!important;border-radius:7px!important;
+ background:radial-gradient(ellipse at 50% 0%,#c5a17d14,transparent 75%),linear-gradient(180deg,#2c1e1e,#382726 40%,#2d1e1e)!important;
+ box-shadow:inset 0 2px 5px #170e0ecc,inset 0 -1px 1px #c5a17d40!important;
+ filter:none!important;transform:none!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab).active{
+ color:#ffe5bc!important;border:1px solid #ffb563!important;
+ background:radial-gradient(ellipse at 50% 100%,#e986a54a,transparent 80%),linear-gradient(180deg,#653144,#702d43 48%,#482531)!important;
+ box-shadow:inset 0 0 0 2px #493027,inset 0 2px 5px #1b101188,inset 0 0 13px #e986a535,0 0 7px #ffb56350!important;
+}
+html[data-da-theme="cupids-cantina"] .tabs .tabBtn.active::after{
+ background:linear-gradient(90deg,transparent,#ffb563 20%,#ffe5bc 50%,#e986a5 80%,transparent);
+ box-shadow:0 0 6px #e986a577;pointer-events:none;
+}
+html[data-da-theme="cupids-cantina"] :is(.tabs .tabBtn,.commandHeader #infoBtn):focus-visible{outline:2px solid #ffe5bc;outline-offset:2px}
+@media(max-width:360px){
+ html[data-da-theme="cupids-cantina"] .tabs .tabBtn{letter-spacing:.25px!important;font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="cupids-cantina"] :is(.tabs .tabBtn,.commandHeader #infoBtn){transition:none!important}
+}
+
+/* Phase 2 — Rebirth Planner, private booth: controls and Hero only.
+   Preserve existing functional markup, data, verification status and requirement cards.
+   The approved rendered booth scene fills the card, with live information layered over it. */
+html[data-da-theme="cupids-cantina"] #rebirthView > .label{
+ color:#ffe5bc!important;text-shadow:0 1px 3px #211718,0 0 7px #211718;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView #cycleButtons .cycle{
+ color:#f4dcc0!important;border:1px solid #9b744e!important;border-radius:8px!important;
+ background:repeating-linear-gradient(105deg,#c5a17d0c 0 1px,transparent 1px 5px),linear-gradient(180deg,#624432,#382827 70%,#493027)!important;
+ box-shadow:inset 0 0 0 2px #382523,inset 0 1px 2px #e5b47a33,0 2px 5px #21171899!important;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView #cycleButtons .cycle.active{
+ color:#fff0d3!important;border-color:#ffb563!important;
+ background:radial-gradient(ellipse at 50% 90%,#e986a543,transparent 82%),linear-gradient(180deg,#844353,#702d43 60%,#452630)!important;
+ box-shadow:inset 0 0 0 2px #493027,inset 0 0 12px #e986a532,0 0 8px #ffb56344!important;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView #rebirthSelect{
+ color:#ffe5bc!important;color-scheme:dark;border:1px solid #b88b53!important;border-radius:9px!important;
+ background:linear-gradient(180deg,#634532,#392828 22%,#2f2020 86%,#493027)!important;
+ box-shadow:inset 0 0 0 2px #392923,inset 0 1px 2px #ffe5bc38,0 2px 6px #21171899!important;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView #rebirthSelect option{background:#382828;color:#ffe5bc}
+html[data-da-theme="cupids-cantina"] #rebirthView :is(#cycleButtons .cycle,#rebirthSelect):focus-visible{
+ outline:2px solid #ffe5bc;outline-offset:2px;
+}
+/* Full-card artwork standard: live content in normal flow over the scene.
+   Preserve the approved artwork; no isolated strip, no baked-in data. */
+html[data-da-theme="cupids-cantina"] #rebirthView .hero{
+ position:relative!important;isolation:isolate;overflow:hidden;
+ border:1px solid #b88b53!important;border-radius:12px!important;
+ background-color:#281c1c!important;
+ background-image:linear-gradient(180deg,rgba(24,13,14,.86) 0%,rgba(24,13,14,.77) 18%,rgba(24,13,14,.56) 34%,rgba(24,13,14,.12) 56%,transparent 67%,rgba(24,13,14,.24) 86%,rgba(24,13,14,.48) 100%),url("@@DA_ASSET_b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14_webp@@")!important;
+ background-position:center,center 54%!important;background-size:100% 100%,cover!important;
+ background-repeat:no-repeat!important;background-origin:padding-box!important;background-clip:padding-box!important;
+ box-shadow:inset 0 0 0 3px #392923b3,inset 0 0 0 4px #b88b5377,0 3px 13px #180e0db3!important;
+ display:flex;flex-direction:column;min-height:184px;
+ padding:16px!important;
+}
+/* Animate localized illumination DOWN from the approved image instead of
+   adding glow to its already bright lamp cores. Separate soft masks follow
+   the original crop. Full card, text, napkins and base art stay stationary. */
+html[data-da-theme="cupids-cantina"] #rebirthView .hero::before,
+html[data-da-theme="cupids-cantina"] #rebirthView .hero::after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background-position:center 54%;background-size:cover;background-repeat:no-repeat;
+ opacity:0;mix-blend-mode:multiply;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero::before{
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221050%22%20height%3D%22525%22%20viewBox%3D%220%200%201050%20525%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22warm%22%3E%3Cstop%20stop-color%3D%22%23160604%22%20stop-opacity%3D%22.80%22%2F%3E%3Cstop%20offset%3D%22.4%22%20stop-color%3D%22%23200b05%22%20stop-opacity%3D%22.50%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23200b05%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22core%22%3E%3Cstop%20stop-color%3D%22%23190803%22%20stop-opacity%3D%22.90%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23220b04%22%20stop-opacity%3D%22.65%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23220b04%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22529%22%20cy%3D%22297%22%20rx%3D%2260%22%20ry%3D%2279%22%20fill%3D%22url%28%23warm%29%22%2F%3E%3Cellipse%20cx%3D%22529%22%20cy%3D%22297%22%20rx%3D%2229%22%20ry%3D%2245%22%20fill%3D%22url%28%23core%29%22%2F%3E%3Cellipse%20cx%3D%22529%22%20cy%3D%22426%22%20rx%3D%2266%22%20ry%3D%2256%22%20fill%3D%22url%28%23warm%29%22%2F%3E%3Cellipse%20cx%3D%22414%22%20cy%3D%22289%22%20rx%3D%2223%22%20ry%3D%2247%22%20fill%3D%22url%28%23warm%29%22%2F%3E%3Cellipse%20cx%3D%22655%22%20cy%3D%22289%22%20rx%3D%2223%22%20ry%3D%2247%22%20fill%3D%22url%28%23warm%29%22%2F%3E%3C%2Fsvg%3E");animation:da-cantina-table-glow 4.8s ease-in-out infinite;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero::after{
+ background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221050%22%20height%3D%22525%22%20viewBox%3D%220%200%201050%20525%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22warm%22%3E%3Cstop%20stop-color%3D%22%23160604%22%20stop-opacity%3D%22.80%22%2F%3E%3Cstop%20offset%3D%22.4%22%20stop-color%3D%22%23200b05%22%20stop-opacity%3D%22.50%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23200b05%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22core%22%3E%3Cstop%20stop-color%3D%22%23190803%22%20stop-opacity%3D%22.90%22%2F%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%23220b04%22%20stop-opacity%3D%22.65%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23220b04%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%22248%22%20cy%3D%2274%22%20rx%3D%2262%22%20ry%3D%2277%22%20fill%3D%22url%28%23warm%29%22%2F%3E%3Cellipse%20cx%3D%22248%22%20cy%3D%2275%22%20rx%3D%2220%22%20ry%3D%2239%22%20fill%3D%22url%28%23core%29%22%2F%3E%3Cellipse%20cx%3D%22808%22%20cy%3D%2277%22%20rx%3D%2262%22%20ry%3D%2277%22%20fill%3D%22url%28%23warm%29%22%2F%3E%3Cellipse%20cx%3D%22808%22%20cy%3D%2277%22%20rx%3D%2220%22%20ry%3D%2239%22%20fill%3D%22url%28%23core%29%22%2F%3E%3C%2Fsvg%3E");animation:da-cantina-wall-glow 7.9s ease-in-out infinite;
+}
+@keyframes da-cantina-table-glow{
+ 0%,100%{opacity:.06} 12%{opacity:.58} 24%{opacity:.16} 38%{opacity:.42} 51%{opacity:.04} 65%{opacity:.65} 79%{opacity:.21} 90%{opacity:.38}
+}
+@keyframes da-cantina-wall-glow{
+ 0%,100%{opacity:.04} 20%{opacity:.48} 38%{opacity:.13} 57%{opacity:.55} 76%{opacity:.09} 88%{opacity:.32}
+}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero > *{position:relative;z-index:1}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero h2{color:#fff1d5!important;text-shadow:0 1px 3px #180d0e,0 0 6px #180d0e}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero .credits{color:#ffd18e!important;text-shadow:0 1px 3px #180d0e,0 0 6px #180d0e}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero .sub{color:#ffe7ca!important;text-shadow:0 1px 3px #180d0e,0 0 5px #180d0e}
+html[data-da-theme="cupids-cantina"] #rebirthView .hero .status{margin-top:auto;padding-top:12px}
+@media(min-width:480px){
+ html[data-da-theme="cupids-cantina"] #rebirthView .hero{min-height:200px}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="cupids-cantina"] #rebirthView :is(#cycleButtons .cycle,#rebirthSelect){transition:none!important}
+ html[data-da-theme="cupids-cantina"] #rebirthView .hero::before,
+ html[data-da-theme="cupids-cantina"] #rebirthView .hero::after{animation:none!important;opacity:0!important}
+}
+
+/* Phase 2 — Rebirth requirement cards: refined walnut menu placards.
+   Two distinct full-corner acanthus flourishes extracted from the approved concept.
+   Both hearts upright, each leaf arm follows its respective frame edge. */
+html[data-da-theme="cupids-cantina"] #rebirthView .req .card{
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid #d5ac66!important;border-radius:12px!important;padding:25px 50px 22px!important;
+ background-color:#493020!important;
+ background-image:url("@@DA_ASSET_e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2_webp@@"),url("@@DA_ASSET_6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24_webp@@"),linear-gradient(180deg,#e0ad7118,transparent 32%,#16090645 100%),url("@@DA_ASSET_9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db_webp@@")!important;
+ background-position:left 5px top 5px,right 5px bottom 5px,center,center!important;
+ background-size:98px auto,98px auto,100% 100%,cover!important;
+ background-repeat:no-repeat!important;
+ box-shadow:inset 0 0 0 3px #392318,inset 0 0 0 4px #e4bc70,inset 0 0 0 6px #64202f,inset 0 0 0 7px #c99c57,inset 0 0 14px 7px #160c08a0,0 3px 10px #180e0d99!important;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .card::before,html[data-da-theme="cupids-cantina"] #rebirthView .req .card::after{content:none!important;display:none!important}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .card > *{position:relative;z-index:1}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .cardTop{gap:8px;min-width:0}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .droid{min-width:0;overflow-wrap:break-word;color:#ffe5bc!important;text-shadow:0 1px 2px #26140e,0 0 4px #26140e;font-weight:850}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .variant{flex:none;white-space:nowrap;color:#ffe9c8!important;border:1px solid #c29a62!important;border-radius:5px!important;background:linear-gradient(180deg,#815b39,#523525 32%,#3d261c 76%,#65442a)!important;box-shadow:inset 0 0 0 2px #382116,inset 0 1px 3px #ffd49955,0 0 6px #ffb56326!important;padding:5px 8px!important;text-shadow:0 1px 2px #20120c}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .sell{border-top:1px solid #c99c578c;padding-top:7px;margin-top:9px;gap:8px}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .sellLabel{min-width:0;line-height:1.25;font-size:10px;letter-spacing:.065em;text-shadow:0 1px 3px #23130e}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .sell.now .sellLabel{color:#7df0ba!important}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .sell.keep .sellLabel{color:#ffd97a!important}
+html[data-da-theme="cupids-cantina"] #rebirthView .req .sellPlate{flex:none;filter:drop-shadow(0 2px 2px #180e0dbb) drop-shadow(0 0 3px #ffb56333)}
+@media(max-width:360px){
+ html[data-da-theme="cupids-cantina"] #rebirthView .req .card{padding:23px 43px 20px!important;background-size:82px auto,82px auto,100% 100%,cover!important}
+ html[data-da-theme="cupids-cantina"] #rebirthView .req .droid{font-size:16px!important}
+ html[data-da-theme="cupids-cantina"] #rebirthView .req .variant{font-size:12px!important;padding:5px 6px!important}
+ html[data-da-theme="cupids-cantina"] #rebirthView .req .sellLabel{font-size:9px}
+}
+
+/* Phase 2b — Fusion Hero only. Full-card scene; independent frame and live
+   title/count/verification. Recipe cards, group headers and RBP stay unchanged. */
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{
+ position:relative;isolation:isolate;overflow:hidden;
+ box-sizing:border-box;border:1px solid #d5ac66!important;border-radius:12px!important;
+ min-height:170px;aspect-ratio:2.4;display:flex;flex-direction:column;align-items:flex-start;
+ justify-content:flex-start;padding:42px 24px 28px 45px!important;
+ background-color:#281c1c!important;
+ background-image:url("@@DA_ASSET_e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2_webp@@"),url("@@DA_ASSET_6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24_webp@@"),
+ linear-gradient(100deg,#180b09d9 0%,#180b09b8 23%,#180b0966 51%,#180b0914 78%,#180b0900 100%),
+ url("@@DA_ASSET_5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9_webp@@")!important;
+ background-position:left 5px top 5px,right 5px bottom 5px,center,70% center!important;
+ background-size:86px auto,86px auto,100% 100%,cover!important;background-repeat:no-repeat!important;
+ box-shadow:inset 0 0 0 3px #392318,inset 0 0 0 4px #e4bc70,inset 0 0 0 6px #64202f,inset 0 0 0 7px #c99c57,inset 0 0 14px 7px #160c0870,0 3px 13px #180e0db3!important;
+}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::after{content:none!important;display:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro > *{position:relative;z-index:1;max-width:100%;min-width:0}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .fusionTitle{color:#fff1d5!important;font-size:clamp(22px,6vw,28px)!important;line-height:1.14;font-weight:950;text-shadow:0 1px 3px #180d0e,0 0 6px #180d0e}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .fusionCount{color:#ffe7ca!important;font-size:13px!important;line-height:1.55;margin-top:6px;font-weight:800;text-shadow:0 1px 3px #180d0e,0 0 5px #180d0e}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .da-verify-chip{vertical-align:middle}
+@media(max-width:360px){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{min-height:162px;padding:39px 18px 25px 37px!important;background-size:76px auto,76px auto,100% 100%,cover!important;background-position:left 5px top 5px,right 5px bottom 5px,center,76% center!important}
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro .fusionTitle{font-size:22px!important}
+}
+@media(min-width:480px){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{padding:46px 26px 30px 50px!important;background-size:98px auto,98px auto,100% 100%,cover!important}
+}
+
+/* Phase 2b — approved Fusion Hero environmental effects. Image-aligned
+   animated SVG layers use the exact approved 1200x500 crop. Bubbles and
+   currents are clipped inside the beverage chamber; lighting is local. */
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro{max-width:100%!important;width:100%!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ width:auto!important;height:auto!important;margin:0!important;padding:0!important;
+ border:0!important;box-shadow:none!important;transform:none!important;
+ background-repeat:no-repeat!important;background-size:cover!important;
+ background-position:70% center!important;pointer-events:none!important;
+ opacity:1!important;z-index:0!important;clip-path:inset(7px round 5px);
+}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22500%22%20viewBox%3D%220%200%201200%20500%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22chamber%22%3E%3Cpath%20d%3D%22M824%20120%20Q871%20116%20918%20120%20L918%20211%20Q870%20217%20824%20211Z%22%2F%3E%3C%2FclipPath%3E%3CradialGradient%20id%3D%22bubble%22%3E%3Cstop%20stop-color%3D%22%23ffdfb9%22%20stop-opacity%3D%22.14%22%2F%3E%3Cstop%20offset%3D%22.68%22%20stop-color%3D%22%23ff967e%22%20stop-opacity%3D%22.15%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22%23ffd4a2%22%20stop-opacity%3D%22.95%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff8b78%22%20stop-opacity%3D%22.18%22%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%22current%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%220%22%3E%3Cstop%20stop-color%3D%22%23ffb163%22%20stop-opacity%3D%220%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ffc58d%22%20stop-opacity%3D%22.75%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23ff5a67%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23chamber%29%22%3E%3Cg%20opacity%3D%22.25%22%3E%3Cpath%20d%3D%22M830%20211%20Q852%20190%20835%20170%20T842%20124%22%20fill%3D%22none%22%20stroke%3D%22url%28%23current%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%2210%2022%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%220%22%20to%3D%22-64%22%20dur%3D%222.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.05%3B.44%3B.20%3B.05%22%20dur%3D%223.1s%22%20begin%3D%220.0s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3C%2Fg%3E%3Cg%20opacity%3D%22.25%22%3E%3Cpath%20d%3D%22M855%20211%20Q877%20190%20860%20170%20T867%20124%22%20fill%3D%22none%22%20stroke%3D%22url%28%23current%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%2210%2022%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%220%22%20to%3D%22-64%22%20dur%3D%222.75s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.05%3B.44%3B.20%3B.05%22%20dur%3D%223.5s%22%20begin%3D%22-0.7s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3C%2Fg%3E%3Cg%20opacity%3D%22.25%22%3E%3Cpath%20d%3D%22M880%20211%20Q902%20190%20885%20170%20T892%20124%22%20fill%3D%22none%22%20stroke%3D%22url%28%23current%29%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22%20stroke-dasharray%3D%2210%2022%22%3E%3Canimate%20attributeName%3D%22stroke-dashoffset%22%20from%3D%220%22%20to%3D%22-64%22%20dur%3D%223.0999999999999996s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.05%3B.44%3B.20%3B.05%22%20dur%3D%223.9000000000000004s%22%20begin%3D%22-1.4s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fpath%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28857.28%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0.10%20-32%3B-0.05%20-66%3B0.08%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.71s%22%20begin%3D%22-1.95s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.71s%22%20begin%3D%22-1.95s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.87%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.20%22%20cy%3D%22-1.39%22%20r%3D%220.89%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28860.56%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-1.81%20-32%3B0.91%20-66%3B-1.45%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.06s%22%20begin%3D%22-1.47s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.06s%22%20begin%3D%22-1.47s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.36%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.35%22%20cy%3D%22-1.57%22%20r%3D%221.00%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28832.46%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B1.54%20-32%3B-0.77%20-66%3B1.23%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%223.04s%22%20begin%3D%22-1.38s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%223.04s%22%20begin%3D%22-1.38s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.05%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.25%22%20cy%3D%22-1.46%22%20r%3D%220.93%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28849.26%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-5.97%20-32%3B2.99%20-66%3B-4.78%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.37s%22%20begin%3D%22-1.73s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.37s%22%20begin%3D%22-1.73s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%222.68%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.83%22%20cy%3D%22-0.97%22%20r%3D%220.62%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28907.58%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-2.32%20-32%3B1.16%20-66%3B-1.86%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.52s%22%20begin%3D%22-0.59s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.52s%22%20begin%3D%22-0.59s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%222.99%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.93%22%20cy%3D%22-1.07%22%20r%3D%220.69%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28853.63%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-0.52%20-32%3B0.26%20-66%3B-0.42%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.36s%22%20begin%3D%22-0.84s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.36s%22%20begin%3D%22-0.84s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.14%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.97%22%20cy%3D%22-1.13%22%20r%3D%220.72%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28838.22%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B4.42%20-32%3B-2.21%20-66%3B3.54%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.54s%22%20begin%3D%22-0.54s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.54s%22%20begin%3D%22-0.54s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%222.68%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.83%22%20cy%3D%22-0.97%22%20r%3D%220.62%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28863.84%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-2.73%20-32%3B1.37%20-66%3B-2.19%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.95s%22%20begin%3D%22-2.06s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.95s%22%20begin%3D%22-2.06s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.51%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.09%22%20cy%3D%22-1.26%22%20r%3D%220.81%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28854.67%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-0.35%20-32%3B0.17%20-66%3B-0.28%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.57s%22%20begin%3D%22-1.27s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.57s%22%20begin%3D%22-1.27s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.08%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.27%22%20cy%3D%22-1.47%22%20r%3D%220.94%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28839.97%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B3.89%20-32%3B-1.95%20-66%3B3.12%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.58s%22%20begin%3D%22-0.30s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.58s%22%20begin%3D%22-0.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.06%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.95%22%20cy%3D%22-1.10%22%20r%3D%220.70%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28907.39%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B4.75%20-32%3B-2.38%20-66%3B3.80%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.18s%22%20begin%3D%22-1.98s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.18s%22%20begin%3D%22-1.98s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.16%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.29%22%20cy%3D%22-1.50%22%20r%3D%220.96%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28852.00%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0.52%20-32%3B-0.26%20-66%3B0.41%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%223.07s%22%20begin%3D%22-1.34s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%223.07s%22%20begin%3D%22-1.34s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.65%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.13%22%20cy%3D%22-1.31%22%20r%3D%220.84%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28837.80%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-2.42%20-32%3B1.21%20-66%3B-1.94%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%223.03s%22%20begin%3D%22-2.84s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%223.03s%22%20begin%3D%22-2.84s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%222.92%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.90%22%20cy%3D%22-1.05%22%20r%3D%220.67%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28879.38%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B1.84%20-32%3B-0.92%20-66%3B1.47%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.23s%22%20begin%3D%22-2.17s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.23s%22%20begin%3D%22-2.17s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.61%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.12%22%20cy%3D%22-1.30%22%20r%3D%220.83%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28845.56%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-4.55%20-32%3B2.27%20-66%3B-3.64%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.36s%22%20begin%3D%22-0.93s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.36s%22%20begin%3D%22-0.93s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.08%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.26%22%20cy%3D%22-1.47%22%20r%3D%220.94%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28904.63%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-0.39%20-32%3B0.19%20-66%3B-0.31%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.42s%22%20begin%3D%22-1.60s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.42s%22%20begin%3D%22-1.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.02%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.24%22%20cy%3D%22-1.45%22%20r%3D%220.92%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28860.94%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-4.38%20-32%3B2.19%20-66%3B-3.50%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.48s%22%20begin%3D%22-0.50s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.48s%22%20begin%3D%22-0.5s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%223.60%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.12%22%20cy%3D%22-1.30%22%20r%3D%220.83%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28883.67%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-3.68%20-32%3B1.84%20-66%3B-2.94%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.59s%22%20begin%3D%22-0.54s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.59s%22%20begin%3D%22-0.54s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%224.27%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-1.32%22%20cy%3D%22-1.54%22%20r%3D%220.98%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28855.03%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B5.98%20-32%3B-2.99%20-66%3B4.79%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.64s%22%20begin%3D%22-2.47s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.64s%22%20begin%3D%22-2.47s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%222.94%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.91%22%20cy%3D%22-1.06%22%20r%3D%220.68%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28865.61%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B3.78%20-32%3B-1.89%20-66%3B3.02%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.62s%22%20begin%3D%22-1.26s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.62s%22%20begin%3D%22-1.26s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.90%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.59%22%20cy%3D%22-0.68%22%20r%3D%220.44%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28875.75%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-1.22%20-32%3B0.61%20-66%3B-0.97%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.75s%22%20begin%3D%22-0.52s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.75s%22%20begin%3D%22-0.52s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.76%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.55%22%20cy%3D%22-0.63%22%20r%3D%220.42%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28868.42%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B4.59%20-32%3B-2.29%20-66%3B3.67%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.63s%22%20begin%3D%22-1.49s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.63s%22%20begin%3D%22-1.49s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.88%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.58%22%20cy%3D%22-0.68%22%20r%3D%220.43%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28895.50%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-4.80%20-32%3B2.40%20-66%3B-3.84%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%223.06s%22%20begin%3D%22-2.29s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%223.06s%22%20begin%3D%22-2.29s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.34%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.41%22%20cy%3D%22-0.48%22%20r%3D%220.42%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28864.78%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B0.48%20-32%3B-0.24%20-66%3B0.38%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.38s%22%20begin%3D%22-0.60s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.38s%22%20begin%3D%22-0.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.63%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.51%22%20cy%3D%22-0.59%22%20r%3D%220.42%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28852.46%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-0.69%20-32%3B0.35%20-66%3B-0.56%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%222.88s%22%20begin%3D%22-0.56s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%222.88s%22%20begin%3D%22-0.56s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.38%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.43%22%20cy%3D%22-0.50%22%20r%3D%220.42%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28889.00%20216%29%22%3E%3Cg%3E%3CanimateTransform%20attributeName%3D%22transform%22%20type%3D%22translate%22%20values%3D%220%200%3B-0.17%20-32%3B0.09%20-66%3B-0.14%20-101%22%20keyTimes%3D%220%3B.32%3B.68%3B1%22%20dur%3D%221.97s%22%20begin%3D%22-1.77s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Cg%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%220%3B.93%3B.78%3B.85%3B0%22%20dur%3D%221.97s%22%20begin%3D%22-1.77s%22%20repeatCount%3D%22indefinite%22%2F%3E%3Ccircle%20r%3D%221.99%22%20fill%3D%22url%28%23bubble%29%22%20stroke%3D%22%23ffdbad%22%20stroke-opacity%3D%22.85%22%20stroke-width%3D%22.65%22%2F%3E%3Ccircle%20cx%3D%22-0.62%22%20cy%3D%22-0.71%22%20r%3D%220.46%22%20fill%3D%22%23fff7d9%22%20opacity%3D%22.95%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3Cellipse%20cx%3D%22958%22%20cy%3D%22155%22%20rx%3D%225%22%20ry%3D%2229%22%20fill%3D%22%2302131e%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.38%3B.1%3B.48%3B.04%22%20dur%3D%223.9s%22%20begin%3D%22-0.8s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%221030%22%20cy%3D%22145%22%20rx%3D%225%22%20ry%3D%2224%22%20fill%3D%22%2302131e%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.38%3B.1%3B.48%3B.04%22%20dur%3D%225.3s%22%20begin%3D%22-0.8s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22984%22%20cy%3D%2251%22%20rx%3D%222.7%22%20ry%3D%227%22%20fill%3D%22%2302131e%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.38%3B.1%3B.48%3B.04%22%20dur%3D%224.7s%22%20begin%3D%22-0.8s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3C%2Fsvg%3E")!important;mix-blend-mode:normal}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22500%22%20viewBox%3D%220%200%201200%20500%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22dim%22%3E%3Cstop%20stop-color%3D%22%231b0803%22%20stop-opacity%3D%22.85%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%23250d06%22%20stop-opacity%3D%22.50%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23250d06%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%221119%22%20cy%3D%22267%22%20rx%3D%2257%22%20ry%3D%2291%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.05%3B.58%3B.14%3B.43%3B.04%3B.65%3B.22%3B.05%22%20dur%3D%224.8s%22%20begin%3D%22-0.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%221115%22%20cy%3D%22416%22%20rx%3D%2282%22%20ry%3D%2252%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.05%3B.58%3B.14%3B.43%3B.04%3B.65%3B.22%3B.05%22%20dur%3D%224.8s%22%20begin%3D%22-0.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%221005%22%20cy%3D%22331%22%20rx%3D%2237%22%20ry%3D%2245%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.42%3B.10%3B.54%3B.04%22%20dur%3D%225.7s%22%20begin%3D%22-0.9s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%221009%22%20cy%3D%22389%22%20rx%3D%2242%22%20ry%3D%2225%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.42%3B.10%3B.54%3B.04%22%20dur%3D%225.7s%22%20begin%3D%22-0.9s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22568%22%20cy%3D%22103%22%20rx%3D%2233%22%20ry%3D%2251%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.48%3B.13%3B.55%3B.09%3B.04%22%20dur%3D%227.9s%22%20begin%3D%22-1.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22348%22%20cy%3D%22151%22%20rx%3D%2225%22%20ry%3D%2239%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.05%3B.45%3B.12%3B.53%3B.05%22%20dur%3D%226.3s%22%20begin%3D%22-2.1s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22755%22%20cy%3D%22154%22%20rx%3D%22110%22%20ry%3D%2253%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.03%3B.32%3B.08%3B.39%3B.03%22%20dur%3D%228.7s%22%20begin%3D%22-3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22490%22%20cy%3D%22157%22%20rx%3D%2276%22%20ry%3D%2237%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.02%3B.31%3B.08%3B.35%3B.02%22%20dur%3D%229.2s%22%20begin%3D%22-4s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22373%22%20cy%3D%22290%22%20rx%3D%2237%22%20ry%3D%2229%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.51%3B.15%3B.60%3B.04%22%20dur%3D%224.8s%22%20begin%3D%22-1.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22373%22%20cy%3D%22332%22%20rx%3D%2246%22%20ry%3D%2238%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.51%3B.15%3B.60%3B.04%22%20dur%3D%224.8s%22%20begin%3D%22-1.6s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22407%22%20cy%3D%22288%22%20rx%3D%2221%22%20ry%3D%2226%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.47%3B.08%3B.54%3B.04%22%20dur%3D%225.6s%22%20begin%3D%22-2s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22406%22%20cy%3D%22330%22%20rx%3D%2228%22%20ry%3D%2230%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.47%3B.08%3B.54%3B.04%22%20dur%3D%225.6s%22%20begin%3D%22-2s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3Cellipse%20cx%3D%22100%22%20cy%3D%22286%22%20rx%3D%2230%22%20ry%3D%2234%22%20fill%3D%22url%28%23dim%29%22%20opacity%3D%220%22%3E%3Canimate%20attributeName%3D%22opacity%22%20values%3D%22.04%3B.43%3B.13%3B.47%3B.04%22%20dur%3D%226.5s%22%20begin%3D%22-2.3s%22%20repeatCount%3D%22indefinite%22%2F%3E%3C%2Fellipse%3E%3C%2Fsvg%3E")!important;mix-blend-mode:multiply}
+@media(max-width:360px){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::after{background-position:76% center!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro::after{content:none!important;display:none!important}
+}
+
+/* Phase 2b — approved recipe drink tickets. All canonical recipes;
+   exact approved bouquet/cherub art extracted from the approved concept.
+   Existing shared geometry, names, ingredient order and rarity untouched. */
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe{
+ position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box!important;
+ border:1px solid #a27735!important;border-radius:7px!important;
+ padding:40px 24px 28px!important;
+ color:#641c32!important;background-color:#fafafa!important;
+ background-image:url("@@DA_ASSET_6ef5c0fb3517f614d8a3b26c42c2c0c984953960d0a7172d056c83f898b214c3_webp@@"),url("@@DA_ASSET_a5c4dbbb47106de4c30f05a9b95b91fdb4fc0d09d71dca226540ff4272ad09d3_webp@@"),linear-gradient(135deg,#ffffff50,transparent 38%,#c7c2b512),url("@@DA_ASSET_4bab21f429905fb38bb310f6b83c0aee8af08ef19ec17ea16d1de1a6aa62add8_webp@@")!important;
+ background-position:left 4px top 4px,right 4px bottom 4px,center,center!important;
+ background-size:70px auto,70px auto,100% 100%,auto!important;background-repeat:no-repeat,no-repeat,no-repeat,repeat!important;
+ box-shadow:inset 0 0 0 2px #f4d394,inset 0 0 0 5px #771b37,inset 0 0 0 6px #d3aa55,inset 0 0 0 8px #fafafa,inset 0 0 0 9px #c79c51,0 2px 0 #c9a36b,0 4px 10px #180d0c9c!important;
+}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe::after{content:none!important;display:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .fusionTop{position:relative;z-index:1;border-bottom:1px solid #ba9250;padding-bottom:5px}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .fusionResult{color:#681d32!important;font-family:Georgia,'Times New Roman',serif;font-weight:700!important;text-shadow:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .rarity{border-radius:4px!important;box-shadow:0 0 0 1px #c49b54,inset 0 0 0 1px #ffffff22!important;text-shadow:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-ingredient-row .ingredient{color:#ffffff!important;background:linear-gradient(180deg,#802943,#64192f)!important;border:1px solid #b88b53!important;border-radius:4px!important;box-shadow:inset 0 0 0 1px #f8de9c30!important;font-weight:750!important;text-shadow:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .ingredient::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .ingredient::after{content:none!important;display:none!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-recipe-art{background-image:url("@@DA_ASSET_8161ed7a8d757edcd3bfc30c80c84b2a04b54d38c85945a13713c3a6a22e1a60_webp@@")!important;background-repeat:no-repeat!important;background-position:center 40%!important;background-size:contain!important;box-sizing:border-box;min-height:96px}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-recipe-art > *{display:none!important}
+@media(max-width:340px){
+ html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe{padding:38px 20px 26px!important;background-size:62px auto,62px auto,100% 100%,auto!important}
+}
+@media(max-width:280px){html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-recipe-art{display:none!important}}
+
+/* Eight approved printed illustrations, continuous across rarity groups.
+   Artwork changes only; canonical recipe markup/data remain unchanged. */
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(1 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(8 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a62e491e22840c9bd489d5e407fb53ed3db0c67724612fdd60080892461aed2b_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(1 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(5 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(9 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_28338ab7b49278076a39418e8563ef5661ae052eefc0f2ce14e6b0c85c9245df_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(2 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(10 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_69350aadf0b9035949a465b8218e5dad2411b3d5aed9c40212ac96052eabdbf8_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(2 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_741aa29caa93f48a172021ab0c81ba1786def8db9338e6037268263e350cb7b5_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(2 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a994ba6ea24c723f3da3ca417ef5cd4feb22fe5a59950b918fc3230cbc06d4dc_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(5 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_93a181f615f4a5d702dd64d6d56230a8e171753dc2ee3338e1a8127c1133564f_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art,
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a4f9950ba04f736b53a1bab735a844eea49913e600e160ff9acacb461fdfa1c4_webp@@")!important}
+
+/* Phase 2c — Droidex Hero: artwork adapts to the existing card.
+   No geometry, typography, alignment, padding or content overrides.
+   Wide booth-perspective table setting and dancing couple, text-free art. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro{
+ background-color:#281c1c!important;
+ background-image:linear-gradient(90deg,rgba(25,12,12,.87) 0%,rgba(25,12,12,.78) 28%,rgba(25,12,12,.38) 50%,rgba(25,12,12,.04) 82%),url("@@DA_ASSET_7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03_webp@@")!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,74% center!important;
+ background-repeat:no-repeat!important;
+ border-color:#cda56c!important;
+ box-shadow:inset 0 0 0 2px #8e632e,inset 0 0 0 3px #edca82,inset 0 0 0 5px #49121f,0 4px 12px #160d0e99!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxKicker{color:#f5cd86!important;text-shadow:0 1px 3px #180a0b}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxTitle{color:#fff0d3!important;text-shadow:0 1px 3px #180a0b}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro .dxSummary{color:#fff2dc!important;text-shadow:0 1px 2px #180a0b}
+html[data-da-theme="cupids-cantina"] #droidexView .dxIntro #dxCount{color:#ffe2a4!important}
+
+/* Phase 2c — approved full-card Starlight Lounge filter background.
+   Preserve shared geometry and controls; shade only the live control column. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools:has(.da-dx-filter-row){
+ background-color:#281c1c!important;
+ background-image:linear-gradient(90deg,rgba(24,12,13,.88) 0,rgba(24,12,13,.86) 175px,rgba(24,12,13,0) 235px),url("@@DA_ASSET_9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a_webp@@")!important;
+ background-size:100% 100%,cover!important;
+ background-position:center,50% 43%!important;
+ background-repeat:no-repeat!important;
+ border-color:#cda56c!important;
+ box-shadow:inset 0 0 0 2px #8e632e,inset 0 0 0 3px #edca82,inset 0 0 0 5px #49121f,0 4px 12px #160d0e99!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools #dxSearch{
+ background:#251319f2!important;color:#fff4e2!important;border-color:#cda56c!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools #dxSearch::placeholder{color:#e5d0bb!important;opacity:1}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools .da-dx-filter-select{
+ background:#321722!important;color:#fff4e2!important;border-color:#cda56c!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools .da-dx-filter-select option{background:#321722;color:#fff4e2}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){color:#fff4e2!important;text-shadow:0 1px 3px #180a0b}
+html[data-da-theme="cupids-cantina"] #droidexView .dxTools :is(#dxSearch,.da-dx-filter-select,input[type="checkbox"]):focus-visible{outline:2px solid #ffe1a1;outline-offset:2px}
+
+/* Owner-approved shared Droidex frame: copy the Hero's paint only. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard{
+ border-color:#cda56c!important;
+ box-shadow:inset 0 0 0 2px #8e632e,inset 0 0 0 3px #edca82,inset 0 0 0 5px #49121f,0 4px 12px #160d0e99!important;
+}
+
+/* Phase 2c — open jewelry gift box. Existing gilded outer frame is retained.
+   Paint-only satin lid and velvet presentation tray; collected materials untouched. */
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard{
+ background-color:#35101e!important;
+ background-image:
+  repeating-linear-gradient(117deg,#ffffff04 0px,#ffffff04 1px,transparent 1px,transparent 3px),
+  radial-gradient(ellipse at 50% 12%,#95435b70 0%,transparent 55%),
+  radial-gradient(ellipse at 50% 72%,#70233c 0%,#461326 58%,#260b16 100%)!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard::before{content:none!important}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxCardHead{
+ background:linear-gradient(112deg,#411323 0%,#713047 31%,#8b4157 47%,#5e2539 70%,#3c1120 100%);
+ border-radius:5px;
+ box-shadow:inset 0 1px 0 #e3b8a54d,inset 0 -2px 3px #21081099,0 2px 0 #9b713c,0 3px 4px #1c0813b3;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxName{color:#fff0d9!important;text-shadow:0 1px 2px #260b18}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxFusionRecipe{color:#f2d1a6!important}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxPill{
+ color:#fff0d9!important;border-color:#be965e!important;background:linear-gradient(180deg,#743046,#401322)!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxBulkBtn:not(.complete){
+ color:#fff1d6!important;border-color:#caa36c!important;background:linear-gradient(180deg,#824054,#4a192c)!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxVariants{
+ background:radial-gradient(ellipse at center,#51182e,#290a19);border-radius:5px;
+ box-shadow:0 0 0 1px #a37b485c,inset 0 2px 5px #16071099;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxVariant:not(.filled),
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxKyberToggle:not(.dxKyberEnergized){
+ color:#f7dfce!important;border-color:#9c5f70!important;
+ background:radial-gradient(ellipse at 50% 65%,#5b1f35,#381023 65%,#240a17 100%)!important;
+ box-shadow:inset 0 3px 6px #190611b3,inset 0 -1px 0 #d394a65c,0 1px 1px #180710!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard .dxKyberPanel{
+ background:radial-gradient(ellipse at center,#66233d,#290b19)!important;border-color:#ad8056!important;
+}
+html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard :is(.dxVariant:not(.filled),.dxKyberToggle:not(.dxKyberEnergized),.dxBulkBtn):focus-visible{
+ outline:2px solid #ffe1a1;outline-offset:1px;
+}
+
+/* Approved global server deliveries, behind all live cards. One fixed viewport
+   layer; image moves within it, so the layer cannot cause horizontal overflow.
+   3 seconds crossing, 5 seconds off-screen, 4 alternating deliveries / 32s. */
+html[data-da-theme="cupids-cantina"]::after{
+ --da-cantina-server-w:min(clamp(150px,34vw,310px),48vh);
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:url("@@DA_ASSET_7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c_webp@@");
+ background-size:var(--da-cantina-server-w) auto;
+ background-repeat:no-repeat;background-position:calc(0px - var(--da-cantina-server-w)) bottom;
+ animation:da-cantina-server-cross 32s linear infinite,da-cantina-server-delivery 32s steps(1,end) infinite;
+}
+@keyframes da-cantina-server-cross{
+ 0%{background-position-x:calc(0px - var(--da-cantina-server-w))}
+ 9.375%,25%{background-position-x:calc(100% + var(--da-cantina-server-w))}
+ 34.375%,50%{background-position-x:calc(0px - var(--da-cantina-server-w))}
+ 59.375%,75%{background-position-x:calc(100% + var(--da-cantina-server-w))}
+ 84.375%,100%{background-position-x:calc(0px - var(--da-cantina-server-w))}
+}
+@keyframes da-cantina-server-delivery{
+ 0%,100%{background-image:url("@@DA_ASSET_7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c_webp@@")}
+ 25%{background-image:url("@@DA_ASSET_03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595_webp@@")}
+ 50%{background-image:url("@@DA_ASSET_bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4_webp@@")}
+ 75%{background-image:url("@@DA_ASSET_016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be_webp@@")}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="cupids-cantina"]::after{content:none!important;animation:none!important}
+}

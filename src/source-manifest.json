@@ -360,6 +360,18 @@
       "path": "src/shared/61-shared-droidex-kyber-selector-visibility.js",
       "tag": "script",
       "id": "shared-droidex-kyber-selector-visibility"
+    },
+    {
+      "token": "@@DA_BLOCK_62@@",
+      "path": "themes/cupids-cantina/62-da-cupids-cantina-background.css",
+      "tag": "style",
+      "id": "da-cupids-cantina-background"
+    },
+    {
+      "token": "@@DA_BLOCK_63@@",
+      "path": "src/shared/63-da-shared-brand.css",
+      "tag": "style",
+      "id": "da-shared-brand"
     }
   ],
   "assets": {
@@ -863,10 +875,6 @@
       "path": "assets/embedded/caf26aa89e72f35aa37746b7a88bd0b06d711217bff6a5f509425d6494820295.webp",
       "mime": "image/webp"
     },
-    "@@DA_ASSET_110d25e595f8136f82c40f4a5a86a8eafde1199ca2f89060eac02df49d92f26e_png@@": {
-      "path": "assets/embedded/110d25e595f8136f82c40f4a5a86a8eafde1199ca2f89060eac02df49d92f26e.png",
-      "mime": "image/png"
-    },
     "@@DA_ASSET_e4a3269b1f1810f65289ce29cb174db454556ee4b43a12186f4bf63bd1117f1c_webp@@": {
       "path": "assets/embedded/e4a3269b1f1810f65289ce29cb174db454556ee4b43a12186f4bf63bd1117f1c.webp",
       "mime": "image/webp"
@@ -885,6 +893,102 @@
     },
     "@@DA_ASSET_a5bacf9512fed506b38119b3908f327257ce4a2e31d3adce9be7a1f712791c1e_webp@@": {
       "path": "assets/embedded/a5bacf9512fed506b38119b3908f327257ce4a2e31d3adce9be7a1f712791c1e.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@": {
+      "path": "assets/embedded/c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe_png@@": {
+      "path": "assets/embedded/4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe.png",
+      "mime": "image/png"
+    },
+    "@@DA_ASSET_b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14_webp@@": {
+      "path": "assets/embedded/b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db_webp@@": {
+      "path": "assets/embedded/9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2_webp@@": {
+      "path": "assets/embedded/e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24_webp@@": {
+      "path": "assets/embedded/6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9_webp@@": {
+      "path": "assets/embedded/5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_8161ed7a8d757edcd3bfc30c80c84b2a04b54d38c85945a13713c3a6a22e1a60_webp@@": {
+      "path": "assets/embedded/8161ed7a8d757edcd3bfc30c80c84b2a04b54d38c85945a13713c3a6a22e1a60.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_6ef5c0fb3517f614d8a3b26c42c2c0c984953960d0a7172d056c83f898b214c3_webp@@": {
+      "path": "assets/embedded/6ef5c0fb3517f614d8a3b26c42c2c0c984953960d0a7172d056c83f898b214c3.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_a5c4dbbb47106de4c30f05a9b95b91fdb4fc0d09d71dca226540ff4272ad09d3_webp@@": {
+      "path": "assets/embedded/a5c4dbbb47106de4c30f05a9b95b91fdb4fc0d09d71dca226540ff4272ad09d3.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_4bab21f429905fb38bb310f6b83c0aee8af08ef19ec17ea16d1de1a6aa62add8_webp@@": {
+      "path": "assets/embedded/4bab21f429905fb38bb310f6b83c0aee8af08ef19ec17ea16d1de1a6aa62add8.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_a62e491e22840c9bd489d5e407fb53ed3db0c67724612fdd60080892461aed2b_webp@@": {
+      "path": "assets/embedded/a62e491e22840c9bd489d5e407fb53ed3db0c67724612fdd60080892461aed2b.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_28338ab7b49278076a39418e8563ef5661ae052eefc0f2ce14e6b0c85c9245df_webp@@": {
+      "path": "assets/embedded/28338ab7b49278076a39418e8563ef5661ae052eefc0f2ce14e6b0c85c9245df.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_69350aadf0b9035949a465b8218e5dad2411b3d5aed9c40212ac96052eabdbf8_webp@@": {
+      "path": "assets/embedded/69350aadf0b9035949a465b8218e5dad2411b3d5aed9c40212ac96052eabdbf8.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_741aa29caa93f48a172021ab0c81ba1786def8db9338e6037268263e350cb7b5_webp@@": {
+      "path": "assets/embedded/741aa29caa93f48a172021ab0c81ba1786def8db9338e6037268263e350cb7b5.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_a994ba6ea24c723f3da3ca417ef5cd4feb22fe5a59950b918fc3230cbc06d4dc_webp@@": {
+      "path": "assets/embedded/a994ba6ea24c723f3da3ca417ef5cd4feb22fe5a59950b918fc3230cbc06d4dc.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_93a181f615f4a5d702dd64d6d56230a8e171753dc2ee3338e1a8127c1133564f_webp@@": {
+      "path": "assets/embedded/93a181f615f4a5d702dd64d6d56230a8e171753dc2ee3338e1a8127c1133564f.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_a4f9950ba04f736b53a1bab735a844eea49913e600e160ff9acacb461fdfa1c4_webp@@": {
+      "path": "assets/embedded/a4f9950ba04f736b53a1bab735a844eea49913e600e160ff9acacb461fdfa1c4.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03_webp@@": {
+      "path": "assets/embedded/7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a_webp@@": {
+      "path": "assets/embedded/9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c_webp@@": {
+      "path": "assets/embedded/7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595_webp@@": {
+      "path": "assets/embedded/03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4_webp@@": {
+      "path": "assets/embedded/bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be_webp@@": {
+      "path": "assets/embedded/016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be.webp",
       "mime": "image/webp"
     }
   }

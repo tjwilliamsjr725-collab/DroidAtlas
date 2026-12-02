@@ -8,18 +8,214 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const themes=only?[only]:all;
+ const cantinaAssetHash='c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c';
  for(const theme of themes){
   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(theme);await page.locator('#closeInfo').click();
   assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   for(const width of [320,393,1024]){
    await page.setViewportSize({width,height:852});
+   const logo=await page.locator('.commandInsigniaImage img').evaluate(async img=>{
+    await img.decode();const holder=img.parentElement,header=img.closest('header'),a=img.getBoundingClientRect(),b=holder.getBoundingClientRect(),h=header.getBoundingClientRect(),s=getComputedStyle(img),p=getComputedStyle(holder);
+    return {data:img.src.split(',')[1],natural:[img.naturalWidth,img.naturalHeight],img:[a.x,a.y,a.width,a.height],holder:[b.x,b.y,b.width,b.height],header:[h.left,h.top,h.right,h.bottom],fit:s.objectFit,transform:s.transform,overflow:p.overflow,clip:s.clipPath,mask:s.maskImage,holderClip:p.clipPath,holderMask:p.maskImage,filter:s.filter,holderFilter:p.filter};
+   });
+   assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo.data,'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe','Canonical logo asset '+theme);
+   assert.deepEqual(logo.natural,[176,176]);assert.deepEqual(logo.holder.slice(2),[48,48]);assert.deepEqual(logo.img,logo.holder,'Logo must fit exactly in shared holder '+theme+' '+width);
+   assert.equal(logo.fit,'contain');assert.equal(logo.transform,'none');assert.equal(logo.overflow,'visible');
+   for(const key of ['clip','mask','holderClip','holderMask','filter','holderFilter'])assert.equal(logo[key],'none',theme+' logo '+key);
+   assert.ok(logo.img[0]>=logo.header[0]&&logo.img[1]>=logo.header[1]&&logo.img[0]+logo.img[2]<=logo.header[2]&&logo.img[1]+logo.img[3]<=logo.header[3],'Header must contain complete logo '+theme+' '+width);
+   if(width===393)await page.locator('.commandInsigniaImage').screenshot({path:path.join(out,'brand-'+theme+'.png'),animations:'disabled'});
    for(const tab of ['rebirth','fusion','droidex']){
     await page.locator('#'+tab+'Tab').click();
     if(tab==='rebirth'){await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('39');assert.equal(await page.locator('#answer .card').count(),3);assert.equal(await page.locator('#answer .status .da-verify-chip').count(),2);}
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
+    if(theme==='cupids-cantina'){
+     const reducedServer=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement,'::after');return [s.content,s.animationName]});
+     assert.deepEqual(reducedServer,['none','none'],'Reduced motion hides server layer');
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     const serverStyle=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement,'::after');return {name:s.animationName,duration:s.animationDuration,pointer:s.pointerEvents,position:s.position,z:s.zIndex,y:s.backgroundPositionY,repeat:s.backgroundRepeat};});
+     assert.equal(serverStyle.name,'da-cantina-server-cross, da-cantina-server-delivery');assert.equal(serverStyle.duration,'32s, 32s');assert.equal(serverStyle.pointer,'none');assert.equal(serverStyle.position,'fixed');assert.equal(serverStyle.z,'-1');assert.equal(serverStyle.y,'100%');assert.equal(serverStyle.repeat,'no-repeat');
+     if(tab==='droidex'){
+      const trips=await page.evaluate(async()=>{
+       const names=['da-cantina-server-cross','da-cantina-server-delivery'],anims=document.getAnimations().filter(a=>names.includes(a.animationName));if(anims.length!==2)throw Error('Missing live server animations');
+       for(const a of anims){a.pause();await a.ready}
+       const state=ms=>{for(const a of anims)a.currentTime=ms;const s=getComputedStyle(document.documentElement,'::after');return {x:s.backgroundPositionX,img:s.backgroundImage};};
+       const cross=anims.find(a=>a.animationName===names[0]);const offsets=cross.effect.getKeyframes().map(k=>k.offset);
+       const samples=[];for(let i=0;i<4;i++){const t=i*8000,first=state(t+500),middle=state(t+1500),last=state(t+2500),rest1=state(t+3500),rest2=state(t+7500);const match=middle.img.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing server sprite');const im=new Image();im.src=match[1];await im.decode();const percent=x=>{const m=x.match(/(-?[0-9.]+)%/);return m?Number(m[1]):0};samples.push({data:match[1].split(',')[1],size:[im.naturalWidth,im.naturalHeight],first:percent(first.x),middle:percent(middle.x),last:percent(last.x),rest:rest1.x===rest2.x,same:first.img===middle.img&&middle.img===last.img&&last.img===rest1.img&&rest1.img===rest2.img});}
+       return {samples,offsets,overflow:document.documentElement.scrollWidth>innerWidth+1};
+      });
+      const expected=["7b627ae7b99edbc860ba5d7ea6f0d117f0e7ec31b08b2aa98b916b567a51460c","03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595","bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4","016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be"];
+      assert.deepEqual(trips.samples.map(s=>require('node:crypto').createHash('sha256').update(Buffer.from(s.data,'base64')).digest('hex')),expected);
+      assert.deepEqual(trips.samples.map(s=>s.size),[[500,352],[496,353],[500,353],[500,355]]);
+      for(const [i,s] of trips.samples.entries()){assert.ok(s.rest&&s.same,'One item per trip '+i);assert.ok(Math.abs(s.middle-50)<1,'Cross midpoint '+i);assert.ok(i%2===0?s.first<s.last:s.first>s.last,'Alternating direction '+i);}
+      for(const offset of [0,.09375,.25,.34375,.5,.59375,.75,.84375,1])assert.ok(trips.offsets.some(x=>Math.abs(x-offset)<.0001),'Exact timing '+offset);
+      assert.equal(trips.overflow,false);
+     }
+     await page.emulateMedia({reducedMotion:'reduce'});
+
+     const bg=await page.evaluate(async()=>{const style=getComputedStyle(document.documentElement,'::before'),match=style.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing Cantina art');const image=new Image();image.src=match[1];await image.decode();return {data:match[1].split(',')[1],width:image.naturalWidth,height:image.naturalHeight,position:style.position,pointerEvents:style.pointerEvents,backgroundPosition:style.backgroundPosition,body:getComputedStyle(document.body).backgroundColor};});
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(bg.data,'base64')).digest('hex'),cantinaAssetHash);
+     assert.deepEqual([bg.width,bg.height],[1672,941]);assert.equal(bg.position,'fixed');assert.equal(bg.pointerEvents,'none');assert.equal(bg.body,'rgba(0, 0, 0, 0)');
+     if(width===320||width===393)assert.ok(bg.backgroundPosition.includes('78%'),'Portrait crop must retain the bar side');
+     if(tab==='droidex'){
+      const hero=page.locator('#droidexView .dxIntro');await hero.scrollIntoViewIfNeeded();
+      const lounge=await hero.evaluate(async el=>{
+       const s=getComputedStyle(el),r=el.getBoundingClientRect(),count=el.querySelector('#dxCount'),summary=el.querySelector('.dxSummary'),title=el.querySelector('.dxTitle'),kicker=el.querySelector('.dxKicker'),chip=summary.querySelector('button.da-verify-chip');
+       const match=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing lounge artwork');
+       const im=new Image();im.src=match[1];await im.decode();
+       const contained=[count,summary,title,kicker,chip].every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       const b=chip.getBoundingClientRect(),clickable=chip.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));
+       const geometry=()=>[el,kicker,title,summary,count,chip].map(n=>{const z=n.getBoundingClientRect(),c=getComputedStyle(n);return {rect:[z.x,z.y,z.width,z.height],padding:c.padding,margin:c.margin,fontSize:c.fontSize,fontWeight:c.fontWeight,textAlign:c.textAlign,lineHeight:c.lineHeight,borderWidth:c.borderWidth};});
+       const styled=geometry(),size=s.backgroundSize,position=s.backgroundPosition,pseudoBefore=getComputedStyle(el,'::before').content;
+       const sheet=document.getElementById('da-cupids-cantina-background').sheet,selector='html[data-da-theme="cupids-cantina"] #droidexView .dxIntro';
+       const rules=[...sheet.cssRules].map((rule,i)=>({i,selector:rule.selectorText,css:rule.cssText})).filter(x=>x.selector?.startsWith(selector));
+       if(rules.length!==5)throw Error('Unexpected Droidex Hero rule count: '+rules.length);
+       let baseline;
+       try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
+       return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,pseudoBefore,contained,clickable,title:title.textContent,count:count.textContent,summary:summary.textContent,styled,baseline};
+      });
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03');
+      assert.deepEqual(lounge.dimensions,[1100,352]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('74%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
+      assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
+      const filter=page.locator('#droidexView .dxTools');await filter.scrollIntoViewIfNeeded();
+      const filterArt=await filter.evaluate(async el=>{
+       const sheet=document.getElementById('da-cupids-cantina-background').sheet, prefix='html[data-da-theme="cupids-cantina"] #droidexView .dxTools';
+       const s=getComputedStyle(el), match=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing Starlight Lounge filter art');
+       const im=new Image();im.src=match[1];await im.decode();
+       const nodes=[el,...el.querySelectorAll('input,select,button,.da-dx-filter-row,.da-dx-filter-field,.dxMissing')];
+       const geometry=()=>nodes.map(n=>{const z=n.getBoundingClientRect(),c=getComputedStyle(n);return {rect:[z.x,z.y,z.width,z.height],padding:c.padding,margin:c.margin,fontSize:c.fontSize,lineHeight:c.lineHeight,borderWidth:c.borderWidth};});
+       const styled=geometry(),size=s.backgroundSize,position=s.backgroundPosition,placeholder=getComputedStyle(el,'::after').content;
+       const r=el.getBoundingClientRect(),contained=nodes.every(n=>{const b=n.getBoundingClientRect();return b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1;});
+       const rules=[...sheet.cssRules].map((rule,i)=>({i,selector:rule.selectorText,css:rule.cssText})).filter(x=>x.selector?.startsWith(prefix));if(rules.length!==8)throw Error('Unexpected filter rule count: '+rules.length);
+       let baseline;try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
+       return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,placeholder,styled,baseline,contained};
+      });
+      const filterBytes=Buffer.from(filterArt.data,'base64');assert.equal(filterBytes.length,119136);
+      assert.equal(require('node:crypto').createHash('sha256').update(filterBytes).digest('hex'),'9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a');
+      assert.deepEqual(filterArt.dimensions,[900,604]);assert.ok(filterArt.size.includes('cover'));assert.ok(filterArt.position.includes('43%'));assert.equal(filterArt.placeholder,'none');
+      assert.deepEqual(filterArt.styled,filterArt.baseline,'Filter art must not change geometry '+width);assert.ok(filterArt.contained,'Filter controls must remain contained '+width);
+      const search=filter.locator('#dxSearch'),selects=filter.locator('.da-dx-filter-select'),missing=filter.locator('.dxMissing input');
+      assert.equal(await selects.count(),3);assert.equal(await missing.count(),1);
+      await search.fill('');await selects.nth(0).selectOption({label:'Worker'});await selects.nth(1).selectOption({label:'Rare'});await selects.nth(2).selectOption({label:'Fusion'});
+      assert.equal(await page.locator('.dxCard').count(),data.roster.filter(d=>d.class==='Worker'&&d.rarity==='Rare'&&d.type==='Fusion').length);
+      await search.fill('WHL-EX');assert.equal(await page.locator('.dxCard').count(),1);
+      await missing.check();assert.equal(await missing.isChecked(),true);await missing.uncheck();
+      await search.fill('not-a-droid-123');assert.equal(await page.locator('.dxCard').count(),0);
+      for(let i=0;i<3;i++)await selects.nth(i).selectOption({label:'All'});
+      await search.fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);
+      await search.focus();await page.keyboard.press('Tab');assert.ok(await selects.nth(0).evaluate(el=>document.activeElement===el&&getComputedStyle(el).outlineStyle!=='none'),'Keyboard focus must remain visible');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Filter horizontal overflow '+width);
+      const frameCheck=await page.evaluate(()=>{const selector='#droidexView ',hero=document.querySelector(selector+'.dxIntro'),filter=document.querySelector(selector+'.dxTools'),cards=[...document.querySelectorAll(selector+'.dxCard')];const paint=n=>{const s=getComputedStyle(n);return [s.borderTopColor,s.borderRightColor,s.borderBottomColor,s.borderLeftColor,s.boxShadow];};const expected=paint(hero),before=cards.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height,getComputedStyle(n).borderWidth];});const sheet=document.getElementById('da-cupids-cantina-background').sheet,idx=[...sheet.cssRules].findIndex(r=>r.selectorText==='html[data-da-theme="cupids-cantina"] #droidexView .dxCard');if(idx<0)throw Error('Missing shared Droidex card frame');const rule=sheet.cssRules[idx].cssText,matching=JSON.stringify(paint(filter))===JSON.stringify(expected)&&cards.every(n=>JSON.stringify(paint(n))===JSON.stringify(expected));let after;try{sheet.deleteRule(idx);after=cards.map(n=>{const r=n.getBoundingClientRect();return [r.x,r.y,r.width,r.height,getComputedStyle(n).borderWidth];});}finally{sheet.insertRule(rule,idx);}return {matching,before,after,count:cards.length};});
+      assert.equal(frameCheck.count,data.roster.length);assert.ok(frameCheck.matching,'Droidex filter and individual frames must match Hero '+width);assert.deepEqual(frameCheck.before,frameCheck.after,'Droidex border must not change card geometry '+width);
+      await filter.screenshot({path:path.join(out,'cantina-filter-'+width+'.png'),animations:'disabled'});
+      const gift=page.locator('#droidexView .dxCard').first();await gift.scrollIntoViewIfNeeded();
+      const giftStyle=await gift.evaluate(el=>{
+       const sheet=document.getElementById('da-cupids-cantina-background').sheet,prefix='html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard';
+       const nodes=[el,...el.querySelectorAll('.dxCardHead,.dxName,.dxMeta,.dxPill,.dxBulkBtn,.dxVariants,.dxVariant,.dxKyberToggle')];
+       const geometry=()=>nodes.map(n=>{const r=n.getBoundingClientRect(),c=getComputedStyle(n);return {rect:[r.x,r.y,r.width,r.height],padding:c.padding,margin:c.margin,borderWidth:c.borderWidth,fontSize:c.fontSize};});
+       const s=getComputedStyle(el),slot=el.querySelector('.dxVariant:not(.filled)'),head=el.querySelector('.dxCardHead'),tray=el.querySelector('.dxVariants');
+       const styled=geometry(),paint={bg:s.backgroundImage,head:getComputedStyle(head).backgroundImage,tray:getComputedStyle(tray).backgroundImage,slot:slot&&getComputedStyle(slot).backgroundImage,slotInk:slot&&getComputedStyle(slot).color};
+       const rules=[...sheet.cssRules].map((rule,i)=>({i,selector:rule.selectorText,css:rule.cssText})).filter(x=>x.selector?.startsWith(prefix));
+       let baseline;try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
+       return {paint,styled,baseline};
+      });
+      assert.ok(giftStyle.paint.bg.includes('radial-gradient')&&giftStyle.paint.head.includes('linear-gradient')&&giftStyle.paint.tray.includes('radial-gradient'),'Satin lid and velvet tray '+width);
+      assert.ok(giftStyle.paint.slot?.includes('radial-gradient'));assert.equal(giftStyle.paint.slotInk,'rgb(247, 223, 206)');
+      assert.deepEqual(giftStyle.styled,giftStyle.baseline,'Gift box paint must preserve shared card geometry '+width);
+      const gold=gift.locator('.dxVariant[data-variant="Gold"]'),other=gift.locator('.dxVariant[data-variant="Default"]');const goldBefore=await gold.getAttribute('aria-pressed'),otherBefore=await other.getAttribute('aria-pressed');
+      await gold.click();assert.notEqual(await gold.getAttribute('aria-pressed'),goldBefore);assert.equal(await other.getAttribute('aria-pressed'),otherBefore);await gold.click();assert.equal(await gold.getAttribute('aria-pressed'),goldBefore);
+      await gift.screenshot({path:path.join(out,'cantina-gift-box-'+width+'.png'),animations:'disabled'});
+
+
+     }
+     if(tab==='fusion'){
+      const hero=page.locator('#fusionView .fusionIntro');await hero.scrollIntoViewIfNeeded();
+      const fusionHero=await hero.evaluate(async el=>{
+       const s=getComputedStyle(el),r=el.getBoundingClientRect(),t=el.querySelector('.fusionTitle'),c=el.querySelector('.fusionCount'),b=c.querySelector('button.da-verify-chip');
+       const imgs=[...s.backgroundImage.matchAll(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/g)].map(x=>x[1]);const sizes=await Promise.all(imgs.map(async src=>{const im=new Image();im.src=src;await im.decode();return [im.naturalWidth,im.naturalHeight];}));
+       const contained=[t,c,b].every(n=>{const z=n.getBoundingClientRect();return z.width>0&&z.height>0&&z.left>=r.left&&z.right<=r.right&&z.top>=r.top&&z.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       const z=b.getBoundingClientRect();return {imgs:imgs.map(x=>x.split(',')[1]),sizes,size:s.backgroundSize,position:s.backgroundPosition,contained,title:t.textContent,count:c.textContent,clickable:b.contains(document.elementFromPoint(z.left+z.width/2,z.top+z.height/2)),pseudos:['::before','::after'].map(p=>getComputedStyle(el,p).content)};
+      });
+      assert.deepEqual(fusionHero.imgs.map(x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex')),['e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2','6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24','5753742ea33c121b2242eb850b5e5fe776d50975c913330b8c4a9028b7a2e2d9'],'Fusion Hero approved corner layers and text-free bar artwork');
+      assert.deepEqual(fusionHero.sizes,[[248,153],[248,150],[1200,500]]);assert.ok(fusionHero.size.includes('cover'));assert.deepEqual(fusionHero.pseudos,['none','none']);
+      assert.equal(fusionHero.title,'Fusion Recipes');assert.ok(fusionHero.count.includes('28 known recipes'));assert.ok(fusionHero.contained,'Fusion Hero live labels fit '+width);assert.ok(fusionHero.clickable,'Fusion verification remains clickable '+width);
+      const tickets=await page.locator('#fusionView .fusionCard').evaluateAll(async cards=>Promise.all(cards.map(async el=>{
+       const s=getComputedStyle(el),art=el.querySelector('.da-recipe-art'),a=getComputedStyle(art),r=el.getBoundingClientRect(),children=[el.querySelector('.fusionResult'),el.querySelector('.rarity'),...el.querySelectorAll('.ingredient'),art];
+       const images=[...s.backgroundImage.matchAll(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/g)].map(x=>x[1].split(',')[1]);const illustration=a.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);
+       const contained=children.every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left&&b.right<=r.right&&b.top>=r.top&&b.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       return {images,illustration:illustration?.[1].split(',')[1]||null,contained,name:children[0].textContent,artFit:a.backgroundSize,ink:getComputedStyle(children[0]).color,paper:s.backgroundColor,ingredients:[...el.querySelectorAll('.ingredient')].map(n=>{const g=getComputedStyle(n);return {color:g.color,background:g.backgroundImage};})};
+      })));
+      const hash=x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex');
+      const approvedRotation=["8161ed7a8d757edcd3bfc30c80c84b2a04b54d38c85945a13713c3a6a22e1a60","a62e491e22840c9bd489d5e407fb53ed3db0c67724612fdd60080892461aed2b","28338ab7b49278076a39418e8563ef5661ae052eefc0f2ce14e6b0c85c9245df","69350aadf0b9035949a465b8218e5dad2411b3d5aed9c40212ac96052eabdbf8","741aa29caa93f48a172021ab0c81ba1786def8db9338e6037268263e350cb7b5","a994ba6ea24c723f3da3ca417ef5cd4feb22fe5a59950b918fc3230cbc06d4dc","93a181f615f4a5d702dd64d6d56230a8e171753dc2ee3338e1a8127c1133564f","a4f9950ba04f736b53a1bab735a844eea49913e600e160ff9acacb461fdfa1c4"];
+      assert.equal(tickets.length,28);
+      assert.equal(new Set(tickets.map(t=>hash(t.illustration))).size,8,'All eight motifs represented');
+      for(const [i,t] of tickets.entries()){
+       assert.equal(t.name,recipes[i].name);assert.deepEqual(t.images.map(hash),['6ef5c0fb3517f614d8a3b26c42c2c0c984953960d0a7172d056c83f898b214c3','a5c4dbbb47106de4c30f05a9b95b91fdb4fc0d09d71dca226540ff4272ad09d3','4bab21f429905fb38bb310f6b83c0aee8af08ef19ec17ea16d1de1a6aa62add8']);assert.equal(hash(t.illustration),approvedRotation[i%8],'Approved artwork order '+t.name);assert.equal(t.artFit,'contain');assert.equal(t.ink,'rgb(104, 29, 50)');assert.ok(t.contained,'Ticket content must remain contained '+t.name+' '+width);assert.equal(t.paper,'rgb(250, 250, 250)');assert.equal(t.ingredients.length,3);assert.ok(t.ingredients.every(i=>i.color==='rgb(255, 255, 255)'&&i.background.includes('rgb(128, 41, 67)')&&i.background.includes('rgb(100, 25, 47)')),'White lettering on burgundy ingredient fields');
+      }
+
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      const fx=await hero.evaluate(el=>['::before','::after'].map(p=>{const s=getComputedStyle(el,p);return {image:s.backgroundImage,position:s.backgroundPosition,size:s.backgroundSize,pointer:s.pointerEvents,display:s.display,blend:s.mixBlendMode};}));
+      assert.ok(fx.every(x=>x.display==='block'&&x.pointer==='none'&&x.size==='cover'&&x.position===(width<=360?'76% 50%':'70% 50%')));
+      const svgSource=fx.map(x=>decodeURIComponent(x.image.match(/data:image\/svg\+xml,([^"]+)/)[1]));
+      assert.equal((svgSource[0].match(/<circle r=/g)||[]).length,26);assert.ok(svgSource[0].includes('clipPath id="chamber"'));assert.equal((svgSource[1].match(/<ellipse/g)||[]).length,13);
+      assert.equal(fx[1].blend,'multiply');
+      const selector='html[data-da-theme="cupids-cantina"] #fusionView .fusionIntro';
+      for(const hidden of ['::after','::before']){
+       const style=await page.addStyleTag({content:selector+hidden+'{display:none!important}'});
+       try{
+        const first=await hero.screenshot({animations:'allow'});
+        await page.waitForTimeout(460);
+        const second=await hero.screenshot({animations:'allow'});
+        assert.ok(!first.equals(second),'Rendered Fusion effect must visibly change at '+width+' with '+hidden+' isolated');
+       }finally{await style.evaluate(el=>el.remove());}
+      }
+      await page.emulateMedia({reducedMotion:'reduce'});
+      const still=await hero.evaluate(el=>['::before','::after'].map(p=>getComputedStyle(el,p).display));assert.deepEqual(still,['none','none']);
+      const first=await hero.screenshot({animations:'allow'});await page.waitForTimeout(300);assert.ok(first.equals(await hero.screenshot({animations:'allow'})),'Reduced-motion Fusion Hero must be stationary');
+
+     }
+     if(tab==='rebirth'){
+      await page.locator('#answer .hero').scrollIntoViewIfNeeded();
+      const art=await page.locator('#answer .hero').evaluate(async el=>{
+       const s=getComputedStyle(el),p=getComputedStyle(el,'::before'),q=getComputedStyle(el,'::after'),m=s.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!m)throw Error('Missing approved Hero art');
+       const im=new Image();im.src=m[1];await im.decode();const bounds=el.getBoundingClientRect();
+       const content=[...el.querySelectorAll('h2,.credits,.sub,.da-verify-chip')].map(n=>{const r=n.getBoundingClientRect();return {contained:r.left>=bounds.left&&r.right<=bounds.right&&r.top>=bounds.top&&r.bottom<=bounds.bottom,width:r.width,height:r.height}});
+       const clickable=[...el.querySelectorAll('.da-verify-chip')].every(n=>{const r=n.getBoundingClientRect();return n.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));});
+       return {data:m[1].split(',')[1],natural:[im.naturalWidth,im.naturalHeight],size:s.backgroundSize,position:s.backgroundPosition,content,clickable,effects:[p,q].map(k=>({inset:[k.top,k.right,k.bottom,k.left],size:k.backgroundSize,position:k.backgroundPosition,pointer:k.pointerEvents,animation:k.animationName,opacity:k.opacity,image:k.backgroundImage}))};
+      });
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.data,'base64')).digest('hex'),'b350e6303fef9ceb9d0b80b9a44b6a7e1deb0c5ae1bcf9793d1ce9e1a88cae14','Approved booth asset');
+      assert.deepEqual(art.natural,[1050,525]);assert.ok(art.size.includes('cover'));assert.ok(art.position.includes('54%'));
+      for(const e of art.effects){assert.deepEqual(e.inset,['0px','0px','0px','0px']);assert.equal(e.size,'cover');assert.ok(e.position.includes('54%'));assert.equal(e.pointer,'none');assert.equal(e.animation,'none','Reduced motion disables glow');assert.equal(e.opacity,'0');assert.ok(e.image.includes('data:image/svg+xml,'));}
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      const motion=await page.locator('#answer .hero').evaluate(el=>['::before','::after'].map(p=>{const s=getComputedStyle(el,p);return {name:s.animationName,duration:s.animationDuration,pointer:s.pointerEvents};}));
+      assert.deepEqual(motion.map(x=>x.name),['da-cantina-table-glow','da-cantina-wall-glow']);assert.deepEqual(motion.map(x=>x.duration),['4.8s','7.9s']);assert.ok(motion.every(x=>x.pointer==='none'));
+      const intensity=await page.locator('#answer .hero').evaluate(async el=>{
+       const animations=document.getAnimations().filter(a=>['da-cantina-table-glow','da-cantina-wall-glow'].includes(a.animationName));if(animations.length!==2)throw Error('Expected two live illumination animations');
+       const results=[];
+       for(const a of animations){a.pause();await a.ready;const pseudo=a.animationName.includes('table')?'::before':'::after';const duration=a.effect.getTiming().duration;const values=[];for(const f of [0,.12,.2,.51,.57,.65,.76]){a.currentTime=duration*f;values.push(Number(getComputedStyle(el,pseudo).opacity));}results.push({name:a.animationName,range:Math.max(...values)-Math.min(...values),blend:getComputedStyle(el,pseudo).mixBlendMode});}
+       return results;
+      });
+      assert.ok(intensity.every(x=>x.range>=.39&&x.blend==='multiply'),'Local illumination must have meaningful dim-to-bright variation');
+      await page.emulateMedia({reducedMotion:'reduce'});
+      assert.ok(art.content.every(c=>c.contained&&c.width>0&&c.height>0),'Live Hero content must fit the card '+width);assert.ok(art.clickable,'Verification buttons must be unobstructed '+width);
+      const placards=await page.locator('#answer .req .card').evaluateAll(async cards=>Promise.all(cards.map(async el=>{
+       const r=el.getBoundingClientRect(),s=getComputedStyle(el),p=getComputedStyle(el,'::before'),q=getComputedStyle(el,'::after'),plate=el.querySelector('.sellPlate'),label=el.querySelector('.sellLabel'),v=el.querySelector('.variant'),d=el.querySelector('.droid'),status=el.querySelector('.sell');
+       const contained=[plate,label,v,d].every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left+36&&b.right<=r.right-36&&b.top>=r.top&&b.bottom<=r.bottom&&n.scrollWidth<=n.clientWidth+1;});
+       const imgs=[...s.backgroundImage.matchAll(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/g)].map(x=>x[1]);const sizes=await Promise.all(imgs.map(async src=>{const im=new Image();im.src=src;await im.decode();return [im.naturalWidth,im.naturalHeight];}));
+       return {contained,imgs:imgs.map(x=>x.split(',')[1]),sizes,position:s.backgroundPosition,size:s.backgroundSize,pseudos:[p.content,q.content],plate:getComputedStyle(plate).backgroundImage,plateTitle:plate.title,number:plate.textContent,label:label.textContent,color:getComputedStyle(label).color,now:status.classList.contains('now'),variant:v.textContent,name:d.textContent};
+      })));
+      assert.equal(placards.length,3);
+      for(const c of placards){
+       assert.ok(c.contained,'Requirement content must fit inside ornamental margins at '+width);
+       assert.deepEqual(c.imgs.map(x=>require('node:crypto').createHash('sha256').update(Buffer.from(x,'base64')).digest('hex')),['e3ac5517fd2094109b09c641bc4090e9f1e09f2c8341cc8c325032bb098d15b2','6459e464d40210195bd61dcfad99402c36ada3fbaeb69df51f700519b06d5e24','9f20f6edb0e798ab808efb8ccb5a25df586732354c8eebaa67a9bdb58e9ff0db'],'Distinct approved full-corner flourishes and walnut texture');
+       assert.deepEqual(c.sizes,[[248,153],[248,150],[720,256]]);assert.ok(c.position.includes('5px 5px')&&c.position.includes('100% - 5px'),'Both opposite corners positioned independently');assert.ok(c.size.includes('cover'));assert.deepEqual(c.pseudos,['none','none']);
+       assert.ok(c.plate.includes('data:image/'),'Preserve canonical variant plaque');
+       assert.equal(c.label,'REPORTED LAST NEED');assert.ok(c.plateTitle.includes('RB '+c.number));assert.equal(c.color,c.now?'rgb(125, 240, 186)':'rgb(255, 217, 122)');assert.ok(c.variant.endsWith('+')&&c.name.length>0);
+      }
+     }
+    }
     await page.evaluate(()=>window.scrollTo(0,0));if(width===393)await page.screenshot({path:path.join(out,'theme-'+theme+'-'+tab+'.png'),animations:'disabled'});
     report.push({theme,tab,width,passed:true});
    }

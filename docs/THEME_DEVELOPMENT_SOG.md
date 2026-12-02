@@ -34,6 +34,14 @@ Use approvals at meaningful decisions, not every retry. An accepted visual refer
 
 Start by inspecting the relevant current source and concise checkpoint, not reading the entire historical log for a small edit. Use the real live controls and source as the functional reference. Prefer one coherent preview/commit for related changes. When artwork is accepted, reuse the actual approved transparent asset where practical; don't repeatedly approximate it. Preserve useful signature details and check alpha, contrast, cropping, image size and real browser appearance. Use CSS for responsive frames/materials, HTML/JS for live data/controls. Avoid artwork-generated text in place of live UI. Use the repo build or a staging preview rather than repeated full ZIP transfers; supply a package when useful.
 
+### Hero artwork and subordinate-card standards (owner clarified December 2, 2026)
+
+Full-card environmental artwork is the default **only for Hero cards**. Compose the scene around existing live information and controls, using quiet text-safe areas, responsive cropping that preserves important visual elements, and localized contrast gradients or subtle shadows as needed. Keep original artwork and live text independent.
+
+Subordinate cards (Rebirth requirement cards, Fusion recipe cards, Droidex search/filter and individual droid cards) retain their established component-specific layout and artwork standards. Use themed materials, borders, textures, plaques and localized decorative artwork where appropriate. Do not require full-card environmental backgrounds or turn subordinate cards into miniature Hero cards. Preserve existing shared Fusion and Droidex filter artwork fields, variant identities and semantic indicators.
+
+For all cards, do not bake labels, values, badges or controls into artwork. Preserve tap targets, semantic verification colors, acquisition states, legibility and responsive behavior. Inspect actual app at mobile and desktop widths. Artwork approval and placement approval are distinct. Apply prospectively; retain previously approved cards unless deliberately refined with owner approval. This supersedes the broader December 1 artwork standard; functional/data integrity remains mandatory.
+
 ## 4. Scope and flexibility
 
 Ask: What component changes? What else depends on it? Does this affect user data, shared behavior, earlier themes or an accepted design? Is there a quicker/safer approach?
