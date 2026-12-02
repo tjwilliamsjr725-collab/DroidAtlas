@@ -30,29 +30,30 @@ html[data-da-theme="cupids-cantina"] #app::after{content:none!important;}
  }
 }
 
-/* Phase 2 — global title/header and navigation, first artistic pass.
-   Mounted spaceport signage, brushed brass inset trim and localized illumination.
-   All geometry, original logo and live labels remain from the shared app. */
+/* Phase 2 — global title/header and navigation, architectural refinement.
+   Original mounted spaceport sign and inset control panels, warm plaster,
+   aged brass and amber illumination; no geometry or shared logo changes. */
 html[data-da-theme="cupids-cantina"] .commandHeader{
- border-color:#b88b53!important;border-radius:12px!important;
+ border:1px solid #b88b53!important;border-radius:12px!important;
  background:
- radial-gradient(ellipse at 20% 0%,#ffb5632b,transparent 58%),
- radial-gradient(ellipse at 94% 94%,#e986a52b,transparent 52%),
- linear-gradient(145deg,#624532,#382525 48%,#281c1c)!important;
- box-shadow:inset 0 0 0 3px #2b1c1a,inset 0 0 0 4px #b88b5366,inset 0 1px 13px #ffe5bc26,0 3px 13px #180e0db3!important;
+ radial-gradient(ellipse at 50% -35%,#ffb56335,transparent 72%),
+ radial-gradient(ellipse at 100% 100%,#e986a51c,transparent 52%),
+ repeating-linear-gradient(102deg,#c5a17d07 0 1px,transparent 1px 5px),
+ linear-gradient(180deg,#795a44 0%,#51382d 9%,#382625 15%,#2b1d1d 84%,#50352d 96%,#78573c 100%)!important;
+ box-shadow:inset 0 0 0 3px #392923,inset 0 0 0 4px #b88b5380,inset 0 7px 18px #130b0b80,0 3px 13px #180e0db3!important;
 }
 html[data-da-theme="cupids-cantina"] .commandHeader::before{
- content:"";position:absolute;left:6px;top:20%;bottom:20%;width:3px;border-radius:3px;
- background:linear-gradient(180deg,transparent,#ffb563 35%,#ffe5bc 53%,#ffb563 68%,transparent);
- box-shadow:0 0 7px #ffb56399;pointer-events:none;
+ content:"";position:absolute;left:12%;right:12%;top:4px;bottom:auto;width:auto;height:2px;border-radius:4px;
+ background:linear-gradient(90deg,transparent,#b88b53 14%,#ffb563 32%,#ffe5bc 50%,#ffb563 68%,#b88b53 86%,transparent);
+ box-shadow:0 1px 6px #ffb56388;pointer-events:none;
 }
 html[data-da-theme="cupids-cantina"] .commandHeader::after{
  content:"";position:absolute;left:9%;right:9%;bottom:4px;height:2px;
- background:linear-gradient(90deg,transparent,#b88b53 18%,#ffb563 40%,#e986a5 70%,transparent);
- box-shadow:0 0 7px #e986a555;pointer-events:none;
+ background:linear-gradient(90deg,transparent,#78503f 15%,#a96670 38%,#e986a5 50%,#a96670 62%,#78503f 85%,transparent);
+ box-shadow:0 0 6px #e986a544;pointer-events:none;
 }
 html[data-da-theme="cupids-cantina"] .commandBrand{position:relative;z-index:1}
-html[data-da-theme="cupids-cantina"] .commandWordmark{color:#ffe5bc!important;text-shadow:0 1px 2px #1e1111,0 0 9px #ffb56344}
+html[data-da-theme="cupids-cantina"] .commandWordmark{color:#ffe5bc!important;text-shadow:0 1px 2px #1e1111,0 0 8px #ffb56344}
 html[data-da-theme="cupids-cantina"] .commandWordmark span{color:#ffb563!important}
 html[data-da-theme="cupids-cantina"] .commandSub{color:#e3c7aa!important}
 html[data-da-theme="cupids-cantina"] .commandMeta{color:#e9a6b5!important}
@@ -63,19 +64,19 @@ html[data-da-theme="cupids-cantina"] .commandHeader #infoBtn{
 }
 html[data-da-theme="cupids-cantina"] .tabs{
  border:1px solid #a5794d!important;border-radius:12px!important;
- background:linear-gradient(180deg,#73533e,#493027 22%,#281c1c 85%,#4b302a)!important;
- box-shadow:inset 0 0 0 2px #281c1c,0 3px 12px #180e0d99!important;
+ background:repeating-linear-gradient(115deg,#c5a17d08 0 1px,transparent 1px 5px),linear-gradient(180deg,#85634b,#654631 13%,#493027 50%,#634634 90%,#99704d)!important;
+ box-shadow:inset 0 0 0 2px #382722,inset 0 2px 4px #ffe5bc33,0 3px 12px #180e0d99!important;
 }
 html[data-da-theme="cupids-cantina"] .tabs .tabBtn{
- color:#f1d8bc!important;border:1px solid #916b49!important;border-radius:7px!important;
- background:linear-gradient(170deg,#52382e,#352324 45%,#281c1c)!important;
- box-shadow:inset 0 1px 2px #c5a17d40,inset 0 -2px 3px #140b0b80!important;
+ color:#f1d8bc!important;border:1px solid #8c684b!important;border-radius:7px!important;
+ background:radial-gradient(ellipse at 50% 0%,#c5a17d14,transparent 75%),linear-gradient(180deg,#2c1e1e,#382726 40%,#2d1e1e)!important;
+ box-shadow:inset 0 2px 5px #170e0ecc,inset 0 -1px 1px #c5a17d40!important;
  filter:none!important;transform:none!important;
 }
 html[data-da-theme="cupids-cantina"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab).active{
  color:#ffe5bc!important;border:1px solid #ffb563!important;
- background:radial-gradient(ellipse at 50% 100%,#e986a52b,transparent 80%),linear-gradient(180deg,#884455,#702d43 42%,#41252f)!important;
- box-shadow:inset 0 0 0 2px #493027,inset 0 0 15px #e986a540,0 0 8px #ffb56355!important;
+ background:radial-gradient(ellipse at 50% 100%,#e986a54a,transparent 80%),linear-gradient(180deg,#653144,#702d43 48%,#482531)!important;
+ box-shadow:inset 0 0 0 2px #493027,inset 0 2px 5px #1b101188,inset 0 0 13px #e986a535,0 0 7px #ffb56350!important;
 }
 html[data-da-theme="cupids-cantina"] .tabs .tabBtn.active::after{
  background:linear-gradient(90deg,transparent,#ffb563 20%,#ffe5bc 50%,#e986a5 80%,transparent);
