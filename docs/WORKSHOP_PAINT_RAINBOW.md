@@ -11,3 +11,7 @@ Owner accepted the initial Rainbow skin (full run 47166445559 passed) and author
 ## Hero visibility correction — December 3, 2026, 13:13 EST
 
 Owner reported missing Hero art. Vercel deployed ce9045e but browser run 47169773560 failed with Missing approved Hero artwork; exact source files still present. Replace Rainbow-only multilayer artwork background with explicit decoded image elements in the existing card envelope, isolated moving spectrum overlay (color blend), left-edge fade, and live labels above. Other themes hide these decorative nodes; no extra geometry. Keep exact asset hashes, original shared clock and source crop positions. Add rendered pixel comparison with artwork visible vs hidden, not merely a CSS string check, and verify moving overlay and stationary image at all viewport sizes. Preview/validation pending.
+
+## Hero artwork acceptance and border restoration — December 3, 2026, 13:17 EST
+
+Owner approved the artwork and synchronized effect after visibility correction; full validation 47171505653 passed. Owner noted missing Hero border. Restore existing 3px inward Rainbow material rim above artwork using a masked decorative ring on the three Heroes only. Same global phase, no independent animation; unchanged image assets, crop, color effect and geometry. Add actual rendered pixel check for rim plus synchronization check. Preview and regression pending; border restoration requires owner acceptance.

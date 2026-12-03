@@ -91,3 +91,22 @@ html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#d
 html[data-da-theme="rainbow"] #fusionView .da-recipe-art{background:none!important}
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::after{background:none!important;border-color:#8D89B633}
 html[data-da-theme="rainbow"] #droidexView .dxCard.dxCard .dxVariant.filled[data-variant="Rainbow"]{animation:none!important;background-position:0 0,0 0,var(--da-rainbow-phase) 50%!important}
+
+/* Restore the same 3px inward Rainbow rim as the approved requirement cards.
+   Paint above the artwork, without changing the approved crop or card geometry.
+   The frame is a masked ring, not a second animation. */
+html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro)::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ width:auto!important;height:auto!important;box-sizing:border-box!important;
+ padding:3px!important;margin:0!important;border:0!important;border-radius:inherit!important;
+ background:var(--rainbow-gloss),var(--rainbow-light),var(--rainbow-spectrum)!important;
+ background-size:100% 100%,100% 100%,200% 100%!important;
+ background-position:0 0,0 0,var(--da-rainbow-phase) 50%!important;
+ background-repeat:no-repeat!important;
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask-composite:exclude;
+ opacity:1!important;transform:none!important;pointer-events:none!important;
+ z-index:2!important;animation:none!important;box-shadow:none!important;
+}

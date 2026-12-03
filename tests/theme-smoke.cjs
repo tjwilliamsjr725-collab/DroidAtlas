@@ -122,7 +122,14 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(heroArt.bytes,'base64')).digest('hex'),heroHash,'Exact approved mechanical Hero image');
      assert.ok(heroArt.shown&&heroArt.inside&&heroArt.natural.every(n=>n>0),'Decoded artwork has a visible nonzero in-card region '+tab+' '+width);
      assert.equal(heroArt.fit,'cover');assert.equal(heroArt.blend,'color');assert.equal(heroArt.phase,'25%');assert.equal(heroArt.pointer,'none');
+     const frame=()=>hero.evaluate(e=>{const s=getComputedStyle(e,'::after');return {content:s.content,display:s.display,padding:s.padding,position:s.backgroundPosition,mask:s.maskComposite,phase:s.getPropertyValue('--da-rainbow-phase').trim(),pointer:s.pointerEvents,z:s.zIndex,animation:s.animationName};});
+     const stillFrame=await frame();assert.equal(stillFrame.display,'block');assert.equal(stillFrame.padding,'3px');assert.equal(stillFrame.mask,'exclude');assert.equal(stillFrame.phase,'25%');assert.equal(stillFrame.pointer,'none');assert.equal(stillFrame.z,'2');assert.equal(stillFrame.animation,'none');
      if(width===393){
+      const withFrame=await hero.screenshot({animations:'disabled'});
+      await hero.evaluate(e=>{e.dataset.testFrame='off';const style=document.createElement('style');style.id='test-rainbow-frame';style.textContent='html[data-da-theme="rainbow"] [data-test-frame="off"]::after{visibility:hidden!important}';document.head.append(style);});
+      const withoutFrame=await hero.screenshot({animations:'disabled'});
+      await hero.evaluate(e=>{delete e.dataset.testFrame;document.getElementById('test-rainbow-frame').remove();});
+      assert.ok(!withFrame.equals(withoutFrame),'Rainbow border changes rendered pixels '+tab);
       const withArt=await hero.screenshot({animations:'disabled'});
       await art.evaluate(e=>e.style.setProperty('visibility','hidden','important'));
       const withoutArt=await hero.screenshot({animations:'disabled'});
@@ -130,11 +137,11 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       assert.ok(!withArt.equals(withoutArt),'Artwork must change actual rendered pixels '+tab);
      }
      const still=await capture();assert.equal(still.phase,'25%');assert.equal(still.animation,'none');assert.ok(still.gradient.includes('#953eff')&&still.gradient.includes('#ff2977'));
-     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
+     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),frameMoving=await frame(),artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),frameLater=await frame(),artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
      assert.equal(moving.animation,'da-rainbow-master');assert.equal(moving.duration,'12s');assert.notEqual(moving.phase,later.phase);
      assert.ok(later.nodes.every(n=>n.phase===later.phase&&n.animation!=='daRainbowFlow'&&n.animation!=='da-rainbow-master'),'Shared phase only');
      assert.ok(later.nodes.every((n,i)=>n.position!==moving.nodes[i].position),'Every surface actually pans');assert.notEqual(later.body,moving.body);
-     assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
+     assert.notEqual(frameMoving.position,frameLater.position,'Hero rim pans with global clock');assert.equal(frameLater.animation,'none');assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
      await page.emulateMedia({reducedMotion:'reduce'});assert.equal((await capture()).phase,'25%');
     }
     if(theme==='diamond'){
