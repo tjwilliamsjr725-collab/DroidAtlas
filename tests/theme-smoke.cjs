@@ -108,6 +108,14 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        assert.equal(card.face,plaques[0].face);assert.equal(card.title,'rgb(48, 32, 14)');assert.equal(card.ingredient,'rgb(48, 32, 14)');
       }
      }
+     if(tab==='droidex'){
+      const doubloon=await page.locator('#droidexView .dxTools').evaluate(el=>{const coin=getComputedStyle(el,'::after'),stamp=getComputedStyle(el,'::before'),filter=el.querySelector('.da-dx-filter-row'),r=filter.getBoundingClientRect(),box=el.getBoundingClientRect();return {coin:coin.backgroundImage,stamp:stamp.maskImage,pointers:[coin.pointerEvents,stamp.pointerEvents],left:parseFloat(coin.left),filterRight:r.right-box.left,animation:[coin.animationName,stamp.animationName],mode:stamp.maskMode};});
+      assert.ok(doubloon.coin.includes('DROIDATLAS')&&doubloon.coin.includes('DOUBLOON'),'Original pirate gold coin');
+      const logo=doubloon.stamp.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(logo,'Doubloon canonical insignia');
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+      assert.deepEqual(doubloon.pointers,['none','none']);assert.deepEqual(doubloon.animation,['none','none']);assert.equal(doubloon.mode,'luminance');
+      assert.ok(doubloon.left>=doubloon.filterRight,'Doubloon clear of filter controls');
+     }
      const frames=await page.evaluate(tab=>{
       const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};
       const nodes=[...document.querySelectorAll(selectors[tab])],root=document.documentElement;

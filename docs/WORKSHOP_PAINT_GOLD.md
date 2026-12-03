@@ -85,3 +85,7 @@ Owner directed solid gold recipe plaques with the DroidAtlas logo stamped into t
 ## Fusion — locked December 3, 2026, 11:15 EST
 
 Owner approved the solid gold recipe plaques and requested lock-in. Gold Fusion is complete: preserve the approved articulated-hand Hero artwork, polished shared frame and fastened corners, all 28 solid gold recipe plaques, recessed ingredient fields, canonical stamped logo and current rarity treatments. No additional artwork or effects without explicit owner direction. Necessary regression fixes must preserve the accepted appearance and functionality. Rebirth Planner remains locked. Next review Droidex. Component approval does not authorize production. Candidate d9b8b7ccc440757d61d5032765bedc779dd76083; validation 47147441787 (success).
+
+## Droidex filter doubloon — December 3, 2026, 11:18 EST
+
+Owner requested a DroidAtlas-stamped piece of pirate gold in the filter card art section. Implemented a single original antique doubloon with an irregular struck rim, beaded border, recessed canonical insignia, DROIDATLAS / DOUBLOON lettering and warm metallic shading. Use only the existing right artwork field; no geometry, filter, Hero, shared frame or locked-tab changes. Static noninteractive artwork with narrow-screen fallback retained. Added exact logo hash and filter clearance assertions. Preview and regression pending; production unchanged.
