@@ -23,3 +23,7 @@ Owner accepted all three Hero cards, including restored borders, and directed lo
 ## Fusion artwork approval and lock — December 3, 2026, 13:34 EST
 
 Owner approved the stained etched-glass medallion concept (render 350b0125-5174-4c11-9cf9-9b239574c68f), explicitly rejected a pirate coin treatment, directed application to all recipe cards, then locked Fusion. Exact circular medallion extracted from approved image, antialiased alpha crop, 320×320 WebP, 44,152 bytes, SHA-256 a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6. Only the medallion, not mockup UI or fictional recipes, is used. Shared existing art slot in all 28 canonical recipes, 96px cap, fixed original glass relief and synchronized color-blend overlay. Readable recessed ingredient panels and bright title; no layout, rarity, recipe, Hero, or other theme changes. Hero lock regression 47173827932 passed. Design locked; implementation and full validation pending until new preview passes. Next open design: Droidex filter.
+
+## Droidex filter artwork — December 3, 2026
+
+Owner approved the molten server-droid casting mold artwork and requested application with synchronized Rainbow effects confined to the lava and background colored tubes. Exact approved artwork and selective alpha mask registered in the asset manifest. Existing master phase, reduced-motion handling, filter layout, and functional controls preserved. Preview deployment, integrated validation and owner visual acceptance pending; production unchanged.
