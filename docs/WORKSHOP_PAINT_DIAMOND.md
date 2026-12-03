@@ -29,3 +29,7 @@ Owner accepted the revised high-contrast Diamond engraving and moved to Droidex 
 ## Droidex filter emblem — December 3, 2026, 12:13 EST
 
 Owner supplied the canonical compass/droid logo screenshot (1796317857454.jpeg), rejected a different emblem direction by requesting the actual logo, and approved the full diamond compass emblem render (generation 3a39609a-8bb8-48e1-bb37-f26343be5f1b) for the filter artwork. Use exact approved image, reduced from 1254 square RGBA to 420 square transparent WebP, quality 88, 75014 bytes, SHA-256 e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc. Existing right-hand artwork slot only, contain, no new control or layout changes; hide at <=300px as existing Gold behavior. No additional motion. Header logo, Fusion, Rebirth, other skins and tracking remain unchanged. Owner approval covers art placement; integrated preview and regression pending. Production not authorized.
+
+## Final visual acceptance — December 3, 2026, 12:20 EST
+
+Owner approved final Diamond filter artwork; all original theme design locked. Full validation 47160226717 passed. Owner requested shared Fusion rarity filtering and subsequently approved Default preview and all-theme skin rollout on feature/fusion-rarity-default-preview, descended from the accepted Diamond candidate. Original Diamond branch retained as rollback/reference. No production authorization yet.

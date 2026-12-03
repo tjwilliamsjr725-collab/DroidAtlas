@@ -19,11 +19,11 @@
   choice.addEventListener('change',()=>choose(choice.value,true));
 })();
 
-/* Default-only Fusion rarity preview. Existing rarity groups are the data source.
+/* Shared Fusion rarity filtering. Existing rarity groups are the data source.
    Preserve verification button, recipe DOM and stored collection data. */
 (()=>{
  const root=document.documentElement,view=document.getElementById('fusionView'),select=document.getElementById('da-fusion-rarity'),panel=select.closest('.da-fusion-rarity-card'),count=view.querySelector('.fusionCount'),countText=count.firstChild,groups=[...view.querySelectorAll('.fusionGroup')].map(el=>({el,rarity:el.querySelector('h2').textContent.trim(),count:el.querySelectorAll('.fusionCard').length})),total=groups.reduce((n,g)=>n+g.count,0);
  for(const g of groups){const option=document.createElement('option');option.value=g.rarity;option.textContent=g.rarity;select.append(option);}
- function apply(){const enabled=root.dataset.daTheme==='default';panel.hidden=!enabled;if(!enabled)select.value='All';const rarity=select.value;let shown=0;for(const g of groups){g.el.hidden=rarity!=='All'&&g.rarity!==rarity;if(!g.el.hidden)shown+=g.count;}countText.textContent=rarity==='All'?total+' known recipes':shown+' of '+total+' recipes';}
- select.addEventListener('change',apply);new MutationObserver(apply).observe(root,{attributes:true,attributeFilter:['data-da-theme']});apply();
+ function apply(){panel.hidden=false;const rarity=select.value;let shown=0;for(const g of groups){g.el.hidden=rarity!=='All'&&g.rarity!==rarity;if(!g.el.hidden)shown+=g.count;}countText.textContent=rarity==='All'?total+' known recipes':shown+' of '+total+' recipes';}
+ select.addEventListener('change',apply);apply();
 })();
