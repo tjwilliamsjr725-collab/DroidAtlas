@@ -21,7 +21,7 @@ These names are a common language, not fixed UI class names. Reusable components
 4. Present/refine/approve the background; then global title/header and navigation tabs.
 5. Present/refine/approve Rebirth buttons and Hero card; then requirement cards and their plaques.
 6. Move to Fusion: title card, then recipe cards and associated artwork. Move to Droidex: Hero card, filter card, droid cards and variant controls. Apply the same incremental pattern.
-7. Review global effects and overall consistency; adjust sequence if the work benefits from an alternative approach.
+7. Review global effects and overall consistency, including the Information dialog (General, Settings, Data & Verification). Seasonal skins must reuse the actual approved global background artwork and existing theme-specific button, rail and frame treatments, with localized contrast behind live content. A palette-only recolor is insufficient for a seasonal skin. Match its shell, active/inactive tabs, close and backup buttons, dropdowns, links, focus and dividers. Keep it a shared functional dialog, not a fourth independently designed environment; preserve verification colors and scrolling. Adjust sequence if the work benefits from an alternative approach.
 8. Review integrated application, release candidate, owner approval, deployment/live check and detailed AAR.
 
 Use approvals at meaningful decisions, not every retry. An accepted visual reference is a useful target; revisit it if the owner wants a better result. A theme may reveal shared UX or architecture opportunities. Keep shared behavior independent of seasonal CSS.
@@ -50,6 +50,10 @@ Ask: What component changes? What else depends on it? Does this affect user data
 - **Shared/material:** Explain the impact in plain language, agree whether to include it now or defer, and test affected themes/functions. Distinguish necessary, beneficial and discretionary scope expansion. Both owner and assistant may introduce scope creep.
 - **Deferred:** Add a short idea to the [refinement backlog](THEME_REFINEMENT_BACKLOG.md) with theme/component and rationale. A suggestion is not implementation or release approval.
 - **Experiment:** Freestyle within safe scope. Compare the result with our known method, keep what works, revert what does not. Capture reusable findings in the AAR, not a new policy on every iteration.
+
+### Workshop Paint workflow
+
+For static palette-based paints, use the reusable Default-derived material framework and the in-game paint name; approve the palette rather than individual cards. Apply the palette across all tabs and the Information dialog. Batch related paints into a release and use one integrated preview/full regression and AAR when appropriate. Specialized materials can receive their own artistic pass. No new environmental motion for basic color paints.
 
 ## 5. Proportionate validation
 

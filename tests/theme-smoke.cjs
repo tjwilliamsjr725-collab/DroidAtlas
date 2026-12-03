@@ -7,12 +7,51 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
+ const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
+ for(const id of Object.keys(paintPalettes))assert.ok(all.includes(id),'Workshop Paint registered: '+id);
  const themes=only?[only]:all;
  const cantinaAssetHash='c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c';
  for(const theme of themes){
   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(theme);await page.locator('#closeInfo').click();
   assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
+  // Global Information dialog is part of every skin, including Settings and Verification.
+  for(const menuWidth of [320,393,1024]){
+   await page.setViewportSize({width:menuWidth,height:852});
+   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();
+   assert.equal(await page.locator('#da-theme-choice').inputValue(),theme);
+   assert.ok(await page.locator('#exportCollection').isVisible());
+   const menu=await page.evaluate(()=>{
+    const get=id=>document.getElementById(id),style=id=>getComputedStyle(get(id)),dlg=get('info'),r=dlg.getBoundingClientRect();
+    const root=getComputedStyle(document.documentElement);
+    const s=style('info'),active=style('da-info-tab-settings'),inactive=style('da-info-tab-general'),exportButton=style('exportCollection'),choice=style('da-theme-choice');
+    return {border:s.borderTopColor,background:s.backgroundImage,active:active.backgroundImage,inactive:inactive.backgroundImage,exportBg:exportButton.backgroundImage,choice:choice.backgroundImage,mainActive:getComputedStyle(document.querySelector('.tabs .tabBtn.active')).backgroundImage,paintLine:root.getPropertyValue('--wp-line').trim(),fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,close:style('closeInfo').width};
+   });
+   assert.ok(menu.fit,'Information dialog viewport '+theme+' '+menuWidth);assert.equal(menu.close,'44px');
+   if(theme!=='default'){
+    assert.notEqual(menu.active,menu.inactive,'Visible selected Information tab '+theme);
+    assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
+    assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
+    assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
+    const expected={'christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
+    assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
+    const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
+    if(seasonalArt[theme]){
+     const art=menu.background.match(/base64,([A-Za-z0-9+/=]+)/);
+     assert.ok(art,'Original seasonal backdrop in Information dialog '+theme);
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art[1],'base64')).digest('hex'),seasonalArt[theme],'Exact approved background artwork '+theme);
+     assert.equal(menu.active,menu.mainActive,'Information tab uses actual main active button finish '+theme);
+    }
+
+   }
+   if(menuWidth===393)await page.locator('#info').screenshot({path:path.join(out,'settings-'+theme+'.png'),animations:'disabled'});
+   await page.locator('#da-info-tab-verification').click();
+   const chips=await page.locator('#info .da-verify-legend .da-verify-chip').evaluateAll(es=>es.map(e=>getComputedStyle(e).color));
+   assert.deepEqual(chips,['rgb(140, 235, 185)','rgb(255, 218, 136)','rgb(255, 202, 133)'],'Semantic verification colors in dialog '+theme);
+   await page.locator('#closeInfo').click();
+  }
+
   for(const width of [320,393,1024]){
    await page.setViewportSize({width,height:852});
    const logo=await page.locator('.commandInsigniaImage img').evaluate(async img=>{
@@ -31,6 +70,22 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
+    if(Object.hasOwn(paintPalettes,theme)){
+     const comparison=await page.evaluate(({tab,theme})=>{
+       const root=document.documentElement,style=n=>getComputedStyle(n),selectors=['.commandHeader','.tabs','#'+tab+'Tab',...(tab==='rebirth'?['#rebirthView .hero','#rebirthView .card','#rebirthSelect','#cycleButtons .cycle.active']:tab==='fusion'?['#fusionView .fusionIntro','#fusionView .fusionCard','#fusionView .ingredient']:['#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard','#dxSearch'])];
+       const snapshot=()=>selectors.map(sel=>{const el=document.querySelector(sel),s=style(el),r=el.getBoundingClientRect();return {selector:sel,w:r.width,h:r.height,font:s.fontSize,padding:s.padding,radius:s.borderRadius,background:s.backgroundImage,color:s.color,animation:s.animationName}});
+       const protectedSelectors=['.sellPlate','.sellLabel','.rarity','.da-verify-chip','.dxVariant:not(.filled)','.dxVariant.filled','.dxBulkBtn.complete'];
+       const semantic=()=>protectedSelectors.map(sel=>[...document.querySelectorAll(sel)].slice(0,4).map(n=>{const s=style(n);return [s.color,s.backgroundColor,s.backgroundImage,s.borderColor]}));
+       const paint=style(root).getPropertyValue('--wp-paint').trim(),isPaint=root.hasAttribute('data-da-paint'),red=snapshot(),redSemantic=semantic();
+       root.removeAttribute('data-da-paint');root.setAttribute('data-da-theme','default');const base=snapshot(),baseSemantic=semantic();root.setAttribute('data-da-theme',theme);root.setAttribute('data-da-paint','');
+       return {paint,isPaint,red,base,redSemantic,baseSemantic};
+     },{tab,theme});
+     assert.equal(comparison.paint.toUpperCase(),paintPalettes[theme]);assert.ok(comparison.isPaint);
+     for(const [i,red] of comparison.red.entries()){const base=comparison.base[i];for(const key of ['w','h','font','padding','radius'])assert.equal(red[key],base[key],'Default geometry '+red.selector+' '+key);assert.equal(red.animation,'none','Static workshop chrome '+red.selector);}
+     assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
+     assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
+     assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
+    }
     if(theme==='cupids-cantina'){
      const reducedServer=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement,'::after');return [s.content,s.animationName]});
      assert.deepEqual(reducedServer,['none','none'],'Reduced motion hides server layer');
