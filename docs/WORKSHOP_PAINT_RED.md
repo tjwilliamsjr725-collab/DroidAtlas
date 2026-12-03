@@ -5,3 +5,17 @@ Owner direction December 2, 2026, 20:38 EST: implement the first static Workshop
 Branch `feature/workshop-paint-red` from accepted production `87a514bb566aa0dd948e45c02b59bfdab81cf542`. Theme selection marks paint options with data-workshop-paint; shared theme engine toggles data-da-paint. One reusable CSS module holds palette variables, color-independent static SVG edge wear and scoped decorative overrides. Future paint palettes can reuse the material rules. No changes to Default source files, semantic material selectors, data or production. Existing shared acquired-variant behavior (including its motion) is deliberately preserved; no new decorative animation. Actual-app review and CI pending. Production deployment not authorized.
 
 2026-12-02 (20:45 EST): Owner approved the integrated Red preview and explicitly authorized production. Future straightforward paints should use palette-only owner approval and the same reusable framework, subject to validation. Initial candidate 2194903597f5201694bad923950e7e4c44f1ec4b: Vercel successful; CI run 47013774291 passed integrity, migration and storage; existing Midnight/Christmas browser suites passed but the new theme smoke script could not parse an over-escaped regex. Replace it with a literal substring assertion; no application source, colors or approved appearance changed. Rerun full checks, stage validated generated artifacts, validate PR and deploy. Production remains unchanged until gates pass.
+
+## Basic Workshop Paint batch
+
+Owner approved batching all six simple skins on December 2, 2026, 20:47 EST, superseding separate Red production release. At 20:50 EST supplied in-game Yellow, Blue, Worker Green, Astromech Purple and Battle Orange screenshots, and at 20:52 EST approved all five presented palettes. No separate artistic previews required; use exact approved anchors, shared Red wear and geometry, and supporting dark shades for readable controls. Keep production unchanged until the batch passes full validation and is staged for release.
+
+| Paint | Primary | Secondary | Shadow | Highlight | Panel | Background |
+|---|---|---|---|---|---|---|
+| Yellow | #E3B52F | #C69A25 | #927019 | #F8D66B | #51411C | #19160E |
+| Blue | #8D9DE8 | #6278C9 | #40579C | #B5C5FF | #26365D | #0C1426 |
+| Worker Green | #38665F | #2C514B | #203B36 | #79A697 | #253E38 | #0D1B18 |
+| Astromech Purple | #CC54D9 | #A63BB7 | #792589 | #EDA0F5 | #482052 | #190D21 |
+| Battle Orange | #F57F48 | #C95A2D | #963D20 | #FFB080 | #592B19 | #21120B |
+
+Red remains unchanged except explicit preservation of the Default neutral rarity foreground. CI run 47014310048 reached the new browser assertion and detected an inherited neutral rarity foreground change (warm white instead of Default white); preserve the original neutral rarity foreground, not a change to the approved paint palette. Extend the same theme reload, Default geometry, static chrome, semantic material and palette assertions to all six paints. Production release remains gated on full checks.

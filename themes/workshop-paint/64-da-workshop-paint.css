@@ -9,6 +9,46 @@ html[data-da-theme="red"] {
  --wp-panel-dark:#351417; --wp-text:#FFF1F2; --wp-muted:#DAB8B6;
  --wp-line:#9A5351; --wp-active-top:#B54439; --wp-active-bottom:#762229;
 }
+html[data-da-theme="yellow"] {
+ --wp-paint:#E3B52F; --wp-deep:#C69A25; --wp-shadow:#927019;
+ --wp-light:#F8D66B; --wp-faded:#D5BA73; --wp-dust:#F9E09A;
+ --wp-metal:#A8A1A0; --wp-steel:#6E6767;
+ --wp-bg:#19160E; --wp-panel:#51411C; --wp-recess:#241F12;
+ --wp-panel-dark:#342B17; --wp-text:#FFF8E5; --wp-muted:#DCD0AF;
+ --wp-line:#A48A44; --wp-active-top:#79601B; --wp-active-bottom:#4B3811;
+}
+html[data-da-theme="blue"] {
+ --wp-paint:#8D9DE8; --wp-deep:#6278C9; --wp-shadow:#40579C;
+ --wp-light:#B5C5FF; --wp-faded:#9CAAD9; --wp-dust:#C8D4FF;
+ --wp-metal:#A8A1A0; --wp-steel:#6E6767;
+ --wp-bg:#0C1426; --wp-panel:#26365D; --wp-recess:#141D32;
+ --wp-panel-dark:#1B2845; --wp-text:#F1F4FF; --wp-muted:#C0CAE4;
+ --wp-line:#7285BB; --wp-active-top:#40579C; --wp-active-bottom:#24375F;
+}
+html[data-da-theme="worker-green"] {
+ --wp-paint:#38665F; --wp-deep:#2C514B; --wp-shadow:#203B36;
+ --wp-light:#79A697; --wp-faded:#648B7D; --wp-dust:#A0C2B5;
+ --wp-metal:#A8A1A0; --wp-steel:#6E6767;
+ --wp-bg:#0D1B18; --wp-panel:#253E38; --wp-recess:#162721;
+ --wp-panel-dark:#1D302A; --wp-text:#EFF8F3; --wp-muted:#B6D0C4;
+ --wp-line:#648B7D; --wp-active-top:#38665F; --wp-active-bottom:#203B36;
+}
+html[data-da-theme="astromech-purple"] {
+ --wp-paint:#CC54D9; --wp-deep:#A63BB7; --wp-shadow:#792589;
+ --wp-light:#EDA0F5; --wp-faded:#C486CE; --wp-dust:#F0B9F5;
+ --wp-metal:#A8A1A0; --wp-steel:#6E6767;
+ --wp-bg:#190D21; --wp-panel:#482052; --wp-recess:#24122D;
+ --wp-panel-dark:#35193E; --wp-text:#FFF2FF; --wp-muted:#E0BDE7;
+ --wp-line:#A065A9; --wp-active-top:#792589; --wp-active-bottom:#482052;
+}
+html[data-da-theme="battle-orange"] {
+ --wp-paint:#F57F48; --wp-deep:#C95A2D; --wp-shadow:#963D20;
+ --wp-light:#FFB080; --wp-faded:#D9916D; --wp-dust:#FFD0AD;
+ --wp-metal:#A8A1A0; --wp-steel:#6E6767;
+ --wp-bg:#21120B; --wp-panel:#592B19; --wp-recess:#2D1B13;
+ --wp-panel-dark:#3B2116; --wp-text:#FFF3EB; --wp-muted:#E1C1AF;
+ --wp-line:#B47652; --wp-active-top:#963D20; --wp-active-bottom:#592B19;
+}
 html[data-da-paint] {
  --bg:var(--wp-bg); --panel:var(--wp-panel-dark); --panel2:var(--wp-panel);
  --text:var(--wp-text); --muted:var(--wp-muted); --line:var(--wp-line);
@@ -102,3 +142,6 @@ html[data-da-paint] #fusionView .fusionCard::after{border-color:color-mix(in srg
 html[data-da-paint] #droidexView .da-dx-filter-select:focus-visible{outline-color:var(--wp-dust)}
 /* No added animation; existing shared collected-variant effects are intentionally untouched. */
 html[data-da-paint] .tabBtn{transition:none!important}
+
+/* Keep the Default neutral rarity foreground even when no rarity-specific color is assigned. */
+html[data-da-paint] .rarity:not(.rarity-rare,.rarity-epic,.rarity-legendary,.rarity-mythic){color:#f8fafc}

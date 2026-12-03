@@ -7,6 +7,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
+ const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
+ for(const id of Object.keys(paintPalettes))assert.ok(all.includes(id),'Workshop Paint registered: '+id);
  const themes=only?[only]:all;
  const cantinaAssetHash='c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c';
  for(const theme of themes){
@@ -31,21 +33,21 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
-    if(theme==='red'){
-     const comparison=await page.evaluate(tab=>{
+    if(Object.hasOwn(paintPalettes,theme)){
+     const comparison=await page.evaluate(({tab,theme})=>{
        const root=document.documentElement,style=n=>getComputedStyle(n),selectors=['.commandHeader','.tabs','#'+tab+'Tab',...(tab==='rebirth'?['#rebirthView .hero','#rebirthView .card','#rebirthSelect','#cycleButtons .cycle.active']:tab==='fusion'?['#fusionView .fusionIntro','#fusionView .fusionCard','#fusionView .ingredient']:['#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard','#dxSearch'])];
        const snapshot=()=>selectors.map(sel=>{const el=document.querySelector(sel),s=style(el),r=el.getBoundingClientRect();return {selector:sel,w:r.width,h:r.height,font:s.fontSize,padding:s.padding,radius:s.borderRadius,background:s.backgroundImage,color:s.color,animation:s.animationName}});
        const protectedSelectors=['.sellPlate','.sellLabel','.rarity','.da-verify-chip','.dxVariant:not(.filled)','.dxVariant.filled','.dxBulkBtn.complete'];
        const semantic=()=>protectedSelectors.map(sel=>[...document.querySelectorAll(sel)].slice(0,4).map(n=>{const s=style(n);return [s.color,s.backgroundColor,s.backgroundImage,s.borderColor]}));
        const paint=style(root).getPropertyValue('--wp-paint').trim(),isPaint=root.hasAttribute('data-da-paint'),red=snapshot(),redSemantic=semantic();
-       root.removeAttribute('data-da-paint');root.setAttribute('data-da-theme','default');const base=snapshot(),baseSemantic=semantic();root.setAttribute('data-da-theme','red');root.setAttribute('data-da-paint','');
+       root.removeAttribute('data-da-paint');root.setAttribute('data-da-theme','default');const base=snapshot(),baseSemantic=semantic();root.setAttribute('data-da-theme',theme);root.setAttribute('data-da-paint','');
        return {paint,isPaint,red,base,redSemantic,baseSemantic};
-     },tab);
-     assert.equal(comparison.paint.toLowerCase(),'#d23435');assert.ok(comparison.isPaint);
+     },{tab,theme});
+     assert.equal(comparison.paint.toUpperCase(),paintPalettes[theme]);assert.ok(comparison.isPaint);
      for(const [i,red] of comparison.red.entries()){const base=comparison.base[i];for(const key of ['w','h','font','padding','radius'])assert.equal(red[key],base[key],'Default geometry '+red.selector+' '+key);assert.equal(red.animation,'none','Static workshop chrome '+red.selector);}
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
      assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
-     assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Red active tab not recolored');
+     assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
     }
     if(theme==='cupids-cantina'){
      const reducedServer=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement,'::after');return [s.content,s.animationName]});
