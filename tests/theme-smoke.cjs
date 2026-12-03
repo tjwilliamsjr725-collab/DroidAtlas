@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
- assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
+ assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","diamond","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
@@ -34,7 +34,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
     assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
-    const expected={'gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const expected={'diamond':'rgb(89, 158, 209)','gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
     const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
@@ -86,6 +86,26 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
      assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
      assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
+    }
+    if(theme==='diamond'){
+     const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];
+     const material=await page.locator(selector).evaluate(el=>{const root=document.documentElement,s=getComputedStyle(el),r=el.getBoundingClientRect(),geometry=[r.width,r.height,s.padding,s.borderRadius],art=s.getPropertyValue('--diamond-art'),texture=root.style.getPropertyValue('--da-diamond-facet-texture'),blend=s.backgroundBlendMode,frame=s.borderImageSource,animation=s.animationName;root.dataset.daTheme='gold';const b=el.getBoundingClientRect(),bs=getComputedStyle(el),baseline=[b.width,b.height,bs.padding,bs.borderRadius],goldArt=bs.getPropertyValue('--gold-art');root.dataset.daTheme='diamond';return {geometry,baseline,art,goldArt,texture,blend,frame,animation};});
+     assert.deepEqual(material.geometry,material.baseline,'Diamond preserves Gold Hero geometry '+tab);
+     assert.equal(material.art,material.goldArt,'Diamond reuses approved mechanical subject '+tab);
+     assert.ok(material.texture.includes('data:image/png;base64,'),'Shared exact procedural Diamond material');
+     assert.ok(material.blend.includes('color')&&material.blend.includes('soft-light'),'Refractive hero material');
+     assert.ok(material.frame.includes('data:image/svg+xml'),'Diamond frame');
+     assert.equal(material.animation,'none','Diamond reduced motion');
+     assert.equal(await page.locator('html').getAttribute('data-da-paint'),null);
+     if(tab==='droidex'){
+      const filter=await page.locator('#droidexView .dxTools').evaluate(e=>({art:getComputedStyle(e,'::after').backgroundImage,frame:getComputedStyle(e).borderImageSource}));
+      assert.ok(!filter.art.includes('base64'),'Reserved filter artwork must not reuse Gold coin');
+      assert.equal(filter.frame,'none','Filter card left for separate design');
+     }
+     if(tab==='fusion')assert.equal(await page.locator('#fusionView .da-standard-recipe').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 41, 75)','Reserved neutral recipe face');
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).animationName),'da-diamond-hero-reflection');
+     await page.emulateMedia({reducedMotion:'reduce'});
     }
     if(theme==='gold'){
      const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];

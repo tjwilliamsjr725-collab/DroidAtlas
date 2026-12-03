@@ -384,6 +384,12 @@
       "path": "themes/workshop-paint/65-da-gold-material.css",
       "tag": "style",
       "id": "da-gold-material"
+    },
+    {
+      "token": "@@DA_BLOCK_66@@",
+      "path": "themes/workshop-paint/66-da-diamond-material.css",
+      "tag": "style",
+      "id": "da-diamond-material"
     }
   ],
   "assets": {

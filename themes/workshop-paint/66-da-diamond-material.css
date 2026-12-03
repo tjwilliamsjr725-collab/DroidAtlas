@@ -1,0 +1,149 @@
+/* Diamond premium material: Gold's approved geometry and mechanical subjects,
+   recolored through the display layer, reusing the actual procedural Diamond
+   plate from the acquired-variant material. Fusion recipe faces and the
+   Droidex filter are pending separate owner design decisions. */
+@property --diamond-sweep-position{syntax:"<percentage>";inherits:false;initial-value:100%}
+html[data-da-theme="diamond"]{
+ --diamond-primary:#1769E7;--diamond-deep:#123EAD;--diamond-shadow:#164B80;
+ --diamond-reflection:#73C6F1;--diamond-highlight:#DEFBFF;--diamond-panel:#10294B;
+ --diamond-background:#071225;--diamond-text:#E8FAFF;--diamond-muted:#B9DDF5;--diamond-line:#599ED1;
+ --bg:var(--diamond-background);--panel:#0B1F3B;--panel2:var(--diamond-panel);
+ --text:var(--diamond-text);--muted:var(--diamond-muted);--line:var(--diamond-line);
+ --accent:var(--diamond-reflection);--accent2:var(--diamond-shadow);
+ --vdax-orange:var(--diamond-primary);--vdax-orange-2:var(--diamond-highlight);
+ --vdax-blue:var(--diamond-primary);--vdax-blue-2:var(--diamond-highlight);
+ --cmd-orange:var(--diamond-primary);--cmd-orange2:var(--diamond-highlight);
+ --cmd-blue:var(--diamond-primary);--cmd-blue2:var(--diamond-highlight);
+ --da-orange:var(--diamond-primary);--da-blue:var(--diamond-reflection);--da-green:var(--diamond-reflection);
+ --diamond-satin:linear-gradient(155deg,#173E73 0%,#10294B 12%,#0D2141 44%,#15335C 82%,#09172C 100%);
+ --diamond-rail:linear-gradient(160deg,#164B80 0%,#1769E7 11%,#73C6F1 17%,#245DA6 24%,#10294B 46%,#0A1A35 84%,#123EAD 100%);
+ --diamond-control:linear-gradient(180deg,#173558,#0A192F 70%,#112D51);
+ --diamond-active:linear-gradient(115deg,#DEFBFF00 35%,#DEFBFF25 46%,#DEFBFF00 57%),linear-gradient(175deg,#286AB5 0%,#174B91 18%,#103166 55%,#1A4381 85%,#2969A7);
+ --diamond-frame:inset 0 1px 0 #DEFBFF80,inset 0 -1px 0 #164B80,0 0 0 1px #091D36,0 5px 12px #0005;
+ --diamond-sheen:linear-gradient(115deg,transparent 40%,#DEFBFF1A 49%,transparent 58%);
+}
+html[data-da-theme="diamond"] body{background:radial-gradient(ellipse at 50% -10%,#123EAD33,transparent 48%),linear-gradient(145deg,#0B1E3A,#071225 75%)!important}
+html[data-da-theme="diamond"] body::before{border-color:#123EAD25;box-shadow:none;background:linear-gradient(90deg,transparent 49.7%,#73C6F10C 50%,transparent 50.3%)}
+html[data-da-theme="diamond"] body::after{color:#73C6F112}
+html[data-da-theme="diamond"] #app::before{background:linear-gradient(115deg,transparent 18%,#123EAD1A 18.2% 18.4%,transparent 18.6%),repeating-linear-gradient(90deg,transparent 0 70px,#123EAD09 70px 71px)}
+html[data-da-theme="diamond"] #app::after{border-color:#123EAD1A;background:none;box-shadow:none}
+html[data-da-theme="diamond"] .commandHeader,
+html[data-da-theme="diamond"] #rebirthView .card,
+html[data-da-theme="diamond"] #fusionView .fusionCard.da-standard-recipe,
+html[data-da-theme="diamond"] #droidexView .dxCard,
+html[data-da-theme="diamond"] #info{
+ background:var(--diamond-satin)!important;border-color:var(--diamond-line)!important;box-shadow:var(--diamond-frame)!important;
+}
+html[data-da-theme="diamond"] .commandHeader{background:var(--diamond-sheen),var(--diamond-rail)!important;background-size:260% 100%,100% 100%!important;background-position:var(--diamond-sweep-position) 0,0 0!important;border-color:var(--diamond-reflection)!important}
+html[data-da-theme="diamond"] .commandHeader::before{background:var(--diamond-primary)}
+html[data-da-theme="diamond"] .commandHeader::after{background:linear-gradient(90deg,var(--diamond-shadow),var(--diamond-highlight),transparent)}
+html[data-da-theme="diamond"] .commandWordmark{color:var(--diamond-text)}
+html[data-da-theme="diamond"] .commandWordmark span{color:var(--diamond-highlight)}
+html[data-da-theme="diamond"] :is(.commandSub,.commandMeta,footer,footer::before){color:var(--diamond-muted)!important}
+html[data-da-theme="diamond"] footer{border-color:var(--diamond-line)!important}
+html[data-da-theme="diamond"] .tabs{background:#0A1A32!important;border-color:var(--diamond-line)!important}
+html[data-da-theme="diamond"] .tabBtn:not(.active){color:var(--diamond-muted);filter:none}
+html[data-da-theme="diamond"] :is(#rebirthTab,#fusionTab,#droidexTab).active,
+html[data-da-theme="diamond"] #rebirthView #cycleButtons .cycle.active,
+html[data-da-theme="diamond"] #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
+ background:var(--diamond-active)!important;background-size:220% 100%,100% 100%!important;background-position:var(--diamond-sweep-position) 0,0 0!important;border-color:var(--diamond-reflection)!important;color:#fff!important;box-shadow:inset 0 1px 0 #DEFBFF99,inset 0 -2px 0 #07122599!important;
+}
+html[data-da-theme="diamond"] .tabBtn.active::after{box-shadow:none}
+html[data-da-theme="diamond"] #rebirthView .cycle:not(.active),
+html[data-da-theme="diamond"] #rebirthView select,
+html[data-da-theme="diamond"] #rebirthView .nav button,
+html[data-da-theme="diamond"] #fusionView .ingredient,
+html[data-da-theme="diamond"] .infoBtn,
+html[data-da-theme="diamond"] #info .da-info-tab:not([aria-selected="true"]),
+html[data-da-theme="diamond"] #info #closeInfo,
+html[data-da-theme="diamond"] #info select,
+html[data-da-theme="diamond"] .dxBulkBtn:not(.complete){
+ background:var(--diamond-control)!important;border-color:var(--diamond-line)!important;color:var(--diamond-text)!important;box-shadow:inset 0 1px 0 #DEFBFF26!important;
+}
+html[data-da-theme="diamond"] #info{color-scheme:dark;color:var(--diamond-text)}
+html[data-da-theme="diamond"] #info .da-info-tabs{background:var(--diamond-rail);border-radius:8px;box-shadow:inset 0 0 0 1px var(--diamond-line)}
+html[data-da-theme="diamond"] #info select option{background:#0D2141;color:var(--diamond-text)}
+html[data-da-theme="diamond"] #info .da-info-panel a{color:var(--diamond-highlight)}
+html[data-da-theme="diamond"] #info :is(h3,h4,.da-theme-setting label){color:var(--diamond-text)!important}
+html[data-da-theme="diamond"] #info :is(p,.da-row-status){color:var(--diamond-muted)!important}
+html[data-da-theme="diamond"] #info :is(.da-theme-setting,.da-verify-section,.da-verify-selected,details){border-color:var(--diamond-line)!important}
+html[data-da-theme="diamond"] #rebirthView .label,
+html[data-da-theme="diamond"] #droidexView :is(.dxIntro p,.dxMissing,.da-dx-filter-field,.dxEmpty,.dxPill){color:var(--diamond-muted)!important}
+html[data-da-theme="diamond"] #droidexView .dxPill{border-color:var(--diamond-line)}
+html[data-da-theme="diamond"] #droidexView :is(.dxKicker,.dxSummary,.dxGroupTitle,.dxFusionRecipe),
+html[data-da-theme="diamond"] #fusionView :is(.fusionCount,.fusionGroup h2),
+html[data-da-theme="diamond"] #rebirthView .credits{color:var(--diamond-highlight)!important}
+html[data-da-theme="diamond"] #droidexView .dxGroupTitle{border-left-color:var(--diamond-primary)}
+html[data-da-theme="diamond"] #droidexView .dxCard::before{background:linear-gradient(180deg,transparent,var(--diamond-primary),transparent)}
+
+html[data-da-theme="diamond"] #fusionView .ingredient::before{background:var(--diamond-reflection)!important;box-shadow:none!important}
+html[data-da-theme="diamond"] #fusionView .fusionCard::after{border-color:#599ED160!important;pointer-events:none}
+html[data-da-theme="diamond"] .rarity:not(.rarity-rare,.rarity-epic,.rarity-legendary,.rarity-mythic){color:#f8fafc}
+html[data-da-theme="diamond"] :is(button,select,a,summary,input):focus-visible{outline:2px solid var(--diamond-highlight);outline-offset:2px}
+
+/* Artwork-only crops from the approved concept; no layout or content changes.
+   Portrait sources are right-aligned behind a localized readability scrim. */
+html[data-da-theme="diamond"] #rebirthView .hero{--diamond-art:url("@@DA_ASSET_391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb_webp@@");--diamond-art-y:47%}
+html[data-da-theme="diamond"] #fusionView .fusionIntro{--diamond-art:url("@@DA_ASSET_d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202_webp@@");--diamond-art-y:52%}
+html[data-da-theme="diamond"] #droidexView .dxIntro{--diamond-art:url("@@DA_ASSET_7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a_webp@@");--diamond-art-y:53%}
+html[data-da-theme="diamond"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){
+ background:var(--diamond-sheen),linear-gradient(90deg,#09172DF7 0%,#09172DF0 36%,#09172DC9 57%,#09172D40 81%,#09172D20 100%),var(--da-diamond-facet-texture,linear-gradient(145deg,#36B9F6,#123EAD)),linear-gradient(#1769E7,#36B9F6),var(--diamond-art),var(--diamond-satin)!important;
+ background-blend-mode:screen,normal,soft-light,color,normal,normal;
+ background-size:260% 100%,100% 100%,58% 100%,58% 100%,58% auto,100% 100%!important;
+ background-position:var(--diamond-sweep-position) 0,0 0,right center,right center,right var(--diamond-art-y),0 0!important;background-repeat:no-repeat!important;
+ border-color:var(--diamond-reflection)!important;box-shadow:var(--diamond-frame)!important;
+}
+html[data-da-theme="diamond"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(h2,h3,.dxTitle){color:var(--diamond-text)!important;text-shadow:0 1px 3px #040C1E,0 0 8px #040C1E}
+html[data-da-theme="diamond"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(p,.label,.fusionCount,.dxSummary,.dxKicker,.credits){text-shadow:0 1px 3px #040C1E,0 0 8px #040C1E}
+@media(min-width:720px){html[data-da-theme="diamond"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){background-size:260% 100%,100% 100%,48% 100%,48% 100%,48% auto,100% 100%!important}}
+/* One gentle light sweep per cycle. Ordinary cards never use this animation. */
+@keyframes da-diamond-hero-reflection{0%,65%{--diamond-sweep-position:100%}85%,100%{--diamond-sweep-position:0%}}
+@keyframes da-diamond-rail-reflection{0%,65%{--diamond-sweep-position:100%}85%,100%{--diamond-sweep-position:0%}}
+/* Animate a registered property so the sheen can move while the art stays fixed. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-da-theme="diamond"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){animation:da-diamond-hero-reflection 14s ease-in-out infinite}
+ html[data-da-theme="diamond"] .commandHeader,html[data-da-theme="diamond"] :is(#rebirthTab,#fusionTab,#droidexTab).active{animation:da-diamond-rail-reflection 14s ease-in-out infinite}
+ html[data-da-theme="diamond"] :is(#rebirthView .cycle,#info .da-info-tab,#info #exportCollection,.infoBtn):is(:hover,:focus-visible,:active){box-shadow:inset 0 1px 0 #DEFBFF,inset 0 0 12px #73C6F125!important;transition:box-shadow .22s ease}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="diamond"] :is(.commandHeader,#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro,#rebirthTab,#fusionTab,#droidexTab){animation:none!important}
+}
+
+/* Owner-approved common polished frame: one nine-slice vector, four
+   chamfered fastened corner plates. Inward paint only, no padding or box-size
+   changes, no added animation, no overlays on functional controls. */
+html[data-da-theme="diamond"] :is(#rebirthView .hero,#rebirthView .card,#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe,#droidexView .dxIntro,#droidexView .dxCard){
+ border-image-source:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22metal%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.9%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23164B80%22%2F%3E%3Cstop%20offset%3D%22.25%22%20stop-color%3D%22%231769E7%22%2F%3E%3Cstop%20offset%3D%22.45%22%20stop-color%3D%22%23DEFBFF%22%2F%3E%3Cstop%20offset%3D%22.63%22%20stop-color%3D%22%2373C6F1%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23123EAD%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22rail%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23164B80%22%2F%3E%3Cstop%20offset%3D%22.2%22%20stop-color%3D%22%23DEFBFF%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%231769E7%22%2F%3E%3Cstop%20offset%3D%22.78%22%20stop-color%3D%22%23123EAD%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2373C6F1%22%2F%3E%3C%2FlinearGradient%3E%3Cg%20id%3D%22c%22%3E%3Cpath%20d%3D%22M0%2013%2013%200H24L24%206%206%2024H0Z%22%20fill%3D%22url(%23metal)%22%20stroke%3D%22%23153D74%22%20stroke-width%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M1.5%2013.5%2013.5%201.5H23L5%2022.5H1.5Z%22%20fill%3D%22none%22%20stroke%3D%22%23DEFBFF%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M6%2023%2023%206%22%20stroke%3D%22%23164B80%22%20stroke-width%3D%221.5%22%2F%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%223.8%22%20fill%3D%22%23164B80%22%20stroke%3D%22%23DEFBFF%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%228.5%22%20cy%3D%228.5%22%20r%3D%222.5%22%20fill%3D%22%2310294B%22%2F%3E%3Cpath%20d%3D%22m7%2010%203-3%22%20stroke%3D%22%231769E7%22%20stroke-width%3D%221%22%2F%3E%3C%2Fg%3E%3Cg%20id%3D%22r%22%3E%3Cpath%20d%3D%22M13%200H107V6H13Z%22%20fill%3D%22url(%23rail)%22%2F%3E%3Cpath%20d%3D%22M13%201.3H107%22%20stroke%3D%22%23DEFBFF%22%20stroke-width%3D%22.7%22%2F%3E%3Cpath%20d%3D%22M13%205.1H107%22%20stroke%3D%22%23164B80%22%20stroke-width%3D%22.8%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23r%22%2F%3E%3Cuse%20href%3D%22%23r%22%20transform%3D%22translate(120%200)%20rotate(90)%22%2F%3E%3Cuse%20href%3D%22%23r%22%20transform%3D%22translate(120%20120)%20rotate(180)%22%2F%3E%3Cuse%20href%3D%22%23r%22%20transform%3D%22translate(0%20120)%20rotate(270)%22%2F%3E%3Cuse%20href%3D%22%23c%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(120%200)%20rotate(90)%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(120%20120)%20rotate(180)%22%2F%3E%3Cuse%20href%3D%22%23c%22%20transform%3D%22translate(0%20120)%20rotate(270)%22%2F%3E%3C%2Fsvg%3E")!important;
+ border-image-slice:24!important;
+ border-image-width:18px!important;
+ border-image-outset:0!important;
+ border-image-repeat:stretch!important;
+}
+
+
+/* Existing procedural crystal, static on ordinary cards; controlled refraction on major rails. */
+html[data-da-theme="diamond"] .commandHeader{
+ background:var(--diamond-sheen),linear-gradient(90deg,#09172D80,#10294BD9 45%,#07122580),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80))!important;
+ background-size:260% 100%,100% 100%,100% 100%!important;
+ background-position:var(--diamond-sweep-position) 0,0 0,0 0!important;
+}
+html[data-da-theme="diamond"] :is(#rebirthTab,#fusionTab,#droidexTab).active,
+html[data-da-theme="diamond"] #rebirthView #cycleButtons .cycle.active,
+html[data-da-theme="diamond"] #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
+ background:var(--diamond-sheen),linear-gradient(180deg,#10294B66,#071225B8),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80))!important;
+ background-size:220% 100%,100% 100%,100% 100%!important;
+ background-position:var(--diamond-sweep-position) 0,0 0,0 0!important;
+}
+html[data-da-theme="diamond"] #info .da-info-tabs{
+ background:linear-gradient(180deg,#10294B99,#071225AA),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover;
+}
+html[data-da-theme="diamond"] :is(#rebirthView .card,#droidexView .dxCard){
+ background:linear-gradient(120deg,#10294BEB,#071225F0),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover!important;
+}
+/* Reserved areas: no Gold plaque face, logo stamp or treasure coin is copied.
+   Neutral temporary recipe surface; same live ingredient fields and frame. */
+html[data-da-theme="diamond"] #fusionView .fusionCard.da-standard-recipe{
+ background:#10294B!important;
+}
+html[data-da-theme="diamond"] #fusionView .da-standard-recipe .fusionResult{color:var(--diamond-text)!important}
+html[data-da-theme="diamond"] #fusionView .da-standard-recipe .ingredient{color:var(--diamond-text)!important}
