@@ -33,3 +33,7 @@ Owner supplied the canonical compass/droid logo screenshot (1796317857454.jpeg),
 ## Final visual acceptance — December 3, 2026, 12:20 EST
 
 Owner approved final Diamond filter artwork; all original theme design locked. Full validation 47160226717 passed. Owner requested shared Fusion rarity filtering and subsequently approved Default preview and all-theme skin rollout on feature/fusion-rarity-default-preview, descended from the accepted Diamond candidate. Original Diamond branch retained as rollback/reference. No production authorization yet.
+
+## Owner lock — December 3, 2026, 12:42 EST
+
+Owner approved and directed lock of the complete Diamond + all-theme Fusion rarity filter candidate. Full regression 47162642837 and Vercel preview passed. Preserve this exact application snapshot as the release candidate; Rainbow will branch from this lock separately. Production authorization has not been given.
