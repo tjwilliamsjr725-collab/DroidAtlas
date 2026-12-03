@@ -121,3 +121,45 @@ html[data-da-theme="gold"] :is(#rebirthView .hero,#rebirthView .card,#fusionView
  border-image-outset:0!important;
  border-image-repeat:stretch!important;
 }
+
+/* Fusion only: solid gold ingot/plaque face and recessed original logo stamp.
+   Reuse exact canonical PNG as a luminance relief; the header asset is untouched.
+   No geometry, recipe, rarity foreground or approved Hero/other-tab changes. */
+html[data-da-theme="gold"] #fusionView .fusionCard.da-standard-recipe{
+ background:linear-gradient(118deg,#FFE7A315 0%,transparent 34%,#FFE7A325 49%,transparent 65%),linear-gradient(165deg,#F4CC71 0%,#D99A35 23%,#C68A2E 54%,#E6B551 79%,#AF6818 100%)!important;
+ box-shadow:inset 0 1px 0 #FFE7A3,inset 0 -3px 6px #8B4A1066,0 5px 12px #0005!important;
+}
+html[data-da-theme="gold"] #fusionView .fusionCard.da-standard-recipe::before,
+html[data-da-theme="gold"] #fusionView .fusionCard.da-standard-recipe::after{content:none!important}
+html[data-da-theme="gold"] #fusionView .da-standard-recipe .fusionResult{
+ color:#30200E!important;text-shadow:0 1px 0 #FFE7A380;
+}
+html[data-da-theme="gold"] #fusionView .da-standard-recipe .rarity:not(.rarity-rare,.rarity-epic,.rarity-legendary,.rarity-mythic){
+ background:#493019;border-color:#8B4A10;
+}
+html[data-da-theme="gold"] #fusionView .da-standard-recipe .ingredient{
+ background:linear-gradient(180deg,#A8671D,#D99A35 16%,#E7B961 78%,#F4CC71)!important;
+ color:#30200E!important;border-color:#8B4A10!important;
+ box-shadow:inset 0 2px 3px #49301966,inset 0 -1px 0 #FFE7A380!important;
+ text-shadow:0 1px 0 #FFE7A355;
+}
+html[data-da-theme="gold"] #fusionView .da-standard-recipe .ingredient::before{background:#8B4A10!important;box-shadow:none!important}
+html[data-da-theme="gold"] #fusionView .da-recipe-art{
+ --gold-logo-stamp:url("@@DA_ASSET_4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe_png@@");
+}
+html[data-da-theme="gold"] #fusionView .da-recipe-art::before,
+html[data-da-theme="gold"] #fusionView .da-recipe-art::after{
+ content:"";position:absolute;inset:0;margin:auto;width:min(100%,96px);height:min(100%,96px);pointer-events:none;
+ mask-image:var(--gold-logo-stamp);mask-mode:luminance;mask-repeat:no-repeat;
+ mask-size:contain;mask-position:center;
+}
+html[data-da-theme="gold"] #fusionView .da-recipe-art::before{
+ background:#FFE7A3;transform:translate(0,1.4px);
+}
+html[data-da-theme="gold"] #fusionView .da-recipe-art::after{
+ background:#63350D;transform:translate(0,-.5px);
+}
+@media(max-width:340px){
+ html[data-da-theme="gold"] #fusionView .da-recipe-art::before,
+ html[data-da-theme="gold"] #fusionView .da-recipe-art::after{mask-size:contain}
+}

@@ -94,6 +94,20 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(hero.data,'base64')).digest('hex'),expected[tab],'Exact approved Gold art '+tab);
      assert.deepEqual(hero.geometry,hero.baseline,'Gold preserves Default hero geometry '+tab);
      assert.equal(hero.animation,'none','Reduced-motion Gold Hero');
+     if(tab==='fusion'){
+      const plaques=await page.locator('#fusionView .da-standard-recipe').evaluateAll(es=>es.map(e=>{
+       const art=e.querySelector('.da-recipe-art'),s=getComputedStyle(e),stamp=getComputedStyle(art,'::after'),edge=getComputedStyle(art,'::before'),r=e.getBoundingClientRect();
+       return {face:s.backgroundImage,stamp:stamp.maskImage,mode:stamp.maskMode,dark:stamp.backgroundColor,light:edge.backgroundColor,pointer:stamp.pointerEvents,rect:[r.width,r.height],title:getComputedStyle(e.querySelector('.fusionResult')).color,ingredient:getComputedStyle(e.querySelector('.ingredient')).color};
+      }));
+      assert.equal(plaques.length,recipes.length);
+      for(const card of plaques){
+       const logo=card.stamp.match(/base64,([A-Za-z0-9+/=]+)/);
+       assert.ok(logo,'Canonical logo stamp in each Fusion artwork slot');
+       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+       assert.equal(card.mode,'luminance');assert.notEqual(card.dark,card.light);assert.equal(card.pointer,'none');
+       assert.equal(card.face,plaques[0].face);assert.equal(card.title,'rgb(48, 32, 14)');assert.equal(card.ingredient,'rgb(48, 32, 14)');
+      }
+     }
      const frames=await page.evaluate(tab=>{
       const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};
       const nodes=[...document.querySelectorAll(selectors[tab])],root=document.documentElement;
