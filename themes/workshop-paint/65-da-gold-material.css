@@ -1,0 +1,111 @@
+/* Gold premium material: exact approved macro crops, no generated UI.
+   Only decorative surfaces change; shared control geometry and semantic
+   variant/rarity/verification treatments remain independent. */
+html[data-da-theme="gold"]{
+ --gold-primary:#D99A35;--gold-deep:#AF6818;--gold-shadow:#8B4A10;
+ --gold-reflection:#F4CC71;--gold-highlight:#FFE7A3;--gold-panel:#493019;
+ --gold-background:#1B130B;--gold-text:#FFF5DE;--gold-muted:#E1C79F;--gold-line:#B98439;
+ --bg:var(--gold-background);--panel:#2D2013;--panel2:var(--gold-panel);
+ --text:var(--gold-text);--muted:var(--gold-muted);--line:var(--gold-line);
+ --accent:var(--gold-reflection);--accent2:var(--gold-shadow);
+ --vdax-orange:var(--gold-primary);--vdax-orange-2:var(--gold-highlight);
+ --vdax-blue:var(--gold-primary);--vdax-blue-2:var(--gold-highlight);
+ --cmd-orange:var(--gold-primary);--cmd-orange2:var(--gold-highlight);
+ --cmd-blue:var(--gold-primary);--cmd-blue2:var(--gold-highlight);
+ --da-orange:var(--gold-primary);--da-blue:var(--gold-reflection);--da-green:var(--gold-reflection);
+ --gold-satin:linear-gradient(155deg,#5A391B 0%,#493019 12%,#302014 44%,#3E2918 82%,#21160E 100%);
+ --gold-rail:linear-gradient(160deg,#8B4A10 0%,#D99A35 11%,#F4CC71 17%,#80501C 24%,#493019 46%,#2B1B10 84%,#AF6818 100%);
+ --gold-control:linear-gradient(180deg,#46301D,#271B11 70%,#3B2716);
+ --gold-active:linear-gradient(115deg,#FFE7A300 35%,#FFE7A325 46%,#FFE7A300 57%),linear-gradient(175deg,#A46C27 0%,#754719 18%,#533114 55%,#69421A 85%,#9F6321);
+ --gold-frame:inset 0 1px 0 #FFE7A380,inset 0 -1px 0 #8B4A10,0 0 0 1px #38200F,0 5px 12px #0005;
+ --gold-sheen:linear-gradient(115deg,transparent 40%,#FFE7A31A 49%,transparent 58%);
+}
+html[data-da-theme="gold"] body{background:radial-gradient(ellipse at 50% -10%,#AF681833,transparent 48%),linear-gradient(145deg,#261A10,#1B130B 75%)!important}
+html[data-da-theme="gold"] body::before{border-color:#AF681825;box-shadow:none;background:linear-gradient(90deg,transparent 49.7%,#F4CC710C 50%,transparent 50.3%)}
+html[data-da-theme="gold"] body::after{color:#F4CC7112}
+html[data-da-theme="gold"] #app::before{background:linear-gradient(115deg,transparent 18%,#AF68181A 18.2% 18.4%,transparent 18.6%),repeating-linear-gradient(90deg,transparent 0 70px,#AF681809 70px 71px)}
+html[data-da-theme="gold"] #app::after{border-color:#AF68181A;background:none;box-shadow:none}
+html[data-da-theme="gold"] .commandHeader,
+html[data-da-theme="gold"] #rebirthView .card,
+html[data-da-theme="gold"] #fusionView .fusionCard.da-standard-recipe,
+html[data-da-theme="gold"] #droidexView .dxTools,
+html[data-da-theme="gold"] #droidexView .dxCard,
+html[data-da-theme="gold"] #info{
+ background:var(--gold-satin)!important;border-color:var(--gold-line)!important;box-shadow:var(--gold-frame)!important;
+}
+html[data-da-theme="gold"] .commandHeader{background:var(--gold-sheen),var(--gold-rail)!important;background-size:260% 100%,100% 100%!important;background-position:100% 0,0 0;border-color:var(--gold-reflection)!important}
+html[data-da-theme="gold"] .commandHeader::before{background:var(--gold-primary)}
+html[data-da-theme="gold"] .commandHeader::after{background:linear-gradient(90deg,var(--gold-shadow),var(--gold-highlight),transparent)}
+html[data-da-theme="gold"] .commandWordmark{color:var(--gold-text)}
+html[data-da-theme="gold"] .commandWordmark span{color:var(--gold-highlight)}
+html[data-da-theme="gold"] :is(.commandSub,.commandMeta,footer,footer::before){color:var(--gold-muted)!important}
+html[data-da-theme="gold"] footer{border-color:var(--gold-line)!important}
+html[data-da-theme="gold"] .tabs{background:#24180F!important;border-color:var(--gold-line)!important}
+html[data-da-theme="gold"] .tabBtn:not(.active){color:var(--gold-muted);filter:none}
+html[data-da-theme="gold"] :is(#rebirthTab,#fusionTab,#droidexTab).active,
+html[data-da-theme="gold"] #rebirthView #cycleButtons .cycle.active,
+html[data-da-theme="gold"] #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
+ background:var(--gold-active)!important;background-size:220% 100%,100% 100%!important;background-position:100% 0,0 0;border-color:var(--gold-reflection)!important;color:#fff!important;box-shadow:inset 0 1px 0 #FFE7A399,inset 0 -2px 0 #1B130B99!important;
+}
+html[data-da-theme="gold"] .tabBtn.active::after{box-shadow:none}
+html[data-da-theme="gold"] #rebirthView .cycle:not(.active),
+html[data-da-theme="gold"] #rebirthView select,
+html[data-da-theme="gold"] #rebirthView .nav button,
+html[data-da-theme="gold"] #fusionView .ingredient,
+html[data-da-theme="gold"] #droidexView #dxSearch,
+html[data-da-theme="gold"] #droidexView .da-dx-filter-select,
+html[data-da-theme="gold"] #droidexView .da-dx-filter-select option,
+html[data-da-theme="gold"] .infoBtn,
+html[data-da-theme="gold"] #info .da-info-tab:not([aria-selected="true"]),
+html[data-da-theme="gold"] #info #closeInfo,
+html[data-da-theme="gold"] #info select,
+html[data-da-theme="gold"] .dxBulkBtn:not(.complete){
+ background:var(--gold-control)!important;border-color:var(--gold-line)!important;color:var(--gold-text)!important;box-shadow:inset 0 1px 0 #FFE7A326!important;
+}
+html[data-da-theme="gold"] #info{color-scheme:dark;color:var(--gold-text)}
+html[data-da-theme="gold"] #info .da-info-tabs{background:var(--gold-rail);border-radius:8px;box-shadow:inset 0 0 0 1px var(--gold-line)}
+html[data-da-theme="gold"] #info select option{background:#302014;color:var(--gold-text)}
+html[data-da-theme="gold"] #info .da-info-panel a{color:var(--gold-highlight)}
+html[data-da-theme="gold"] #info :is(h3,h4,.da-theme-setting label){color:var(--gold-text)!important}
+html[data-da-theme="gold"] #info :is(p,.da-row-status){color:var(--gold-muted)!important}
+html[data-da-theme="gold"] #info :is(.da-theme-setting,.da-verify-section,.da-verify-selected,details){border-color:var(--gold-line)!important}
+html[data-da-theme="gold"] #rebirthView .label,
+html[data-da-theme="gold"] #droidexView :is(.dxIntro p,.dxMissing,.da-dx-filter-field,.dxEmpty,.dxPill){color:var(--gold-muted)!important}
+html[data-da-theme="gold"] #droidexView .dxPill{border-color:var(--gold-line)}
+html[data-da-theme="gold"] #droidexView :is(.dxKicker,.dxSummary,.dxGroupTitle,.dxFusionRecipe),
+html[data-da-theme="gold"] #fusionView :is(.fusionCount,.fusionGroup h2),
+html[data-da-theme="gold"] #rebirthView .credits{color:var(--gold-highlight)!important}
+html[data-da-theme="gold"] #droidexView .dxGroupTitle{border-left-color:var(--gold-primary)}
+html[data-da-theme="gold"] #droidexView .dxCard::before{background:linear-gradient(180deg,transparent,var(--gold-primary),transparent)}
+html[data-da-theme="gold"] #droidexView .dxMissing input{accent-color:var(--gold-primary)}
+html[data-da-theme="gold"] #fusionView .ingredient::before{background:var(--gold-reflection)!important;box-shadow:none!important}
+html[data-da-theme="gold"] #fusionView .fusionCard::after{border-color:#B9843960!important;pointer-events:none}
+html[data-da-theme="gold"] .rarity:not(.rarity-rare,.rarity-epic,.rarity-legendary,.rarity-mythic){color:#f8fafc}
+html[data-da-theme="gold"] :is(button,select,a,summary,input):focus-visible{outline:2px solid var(--gold-highlight);outline-offset:2px}
+
+/* Artwork-only crops from the approved concept; no layout or content changes.
+   Portrait sources are right-aligned behind a localized readability scrim. */
+html[data-da-theme="gold"] #rebirthView .hero{--gold-art:url("@@DA_ASSET_391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb_webp@@");--gold-art-y:47%}
+html[data-da-theme="gold"] #fusionView .fusionIntro{--gold-art:url("@@DA_ASSET_d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202_webp@@");--gold-art-y:52%}
+html[data-da-theme="gold"] #droidexView .dxIntro{--gold-art:url("@@DA_ASSET_7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a_webp@@");--gold-art-y:53%}
+html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){
+ background:var(--gold-sheen),linear-gradient(90deg,#21160FF7 0%,#21160FF0 36%,#21160FC9 57%,#21160F40 81%,#21160F20 100%),var(--gold-art),var(--gold-satin)!important;
+ background-size:260% 100%,100% 100%,58% auto,100% 100%!important;
+ background-position:100% 0,0 0,right var(--gold-art-y),0 0;background-repeat:no-repeat!important;
+ border-color:var(--gold-reflection)!important;box-shadow:var(--gold-frame)!important;
+}
+html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(h2,h3,.dxTitle){color:var(--gold-text)!important;text-shadow:0 1px 3px #150D08,0 0 8px #150D08}
+html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(p,.label,.fusionCount,.dxSummary,.dxKicker,.credits){text-shadow:0 1px 3px #150D08,0 0 8px #150D08}
+@media(min-width:720px){html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){background-size:260% 100%,100% 100%,48% auto,100% 100%!important}}
+/* One gentle light sweep per cycle. Ordinary cards never use this animation. */
+@keyframes da-gold-hero-reflection{0%,65%{background-position:100% 0,0 0,right var(--gold-art-y),0 0}85%,100%{background-position:0% 0,0 0,right var(--gold-art-y),0 0}}
+@keyframes da-gold-rail-reflection{0%,65%{background-position:100% 0,0 0}85%,100%{background-position:0% 0,0 0}}
+/* Keep background-position animation effective over earlier theme declarations. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){animation:da-gold-hero-reflection 14s ease-in-out infinite}
+ html[data-da-theme="gold"] .commandHeader,html[data-da-theme="gold"] :is(#rebirthTab,#fusionTab,#droidexTab).active{animation:da-gold-rail-reflection 14s ease-in-out infinite}
+ html[data-da-theme="gold"] :is(#rebirthView .cycle,#info .da-info-tab,#info #exportCollection,.infoBtn):is(:hover,:focus-visible,:active){box-shadow:inset 0 1px 0 #FFE7A3,inset 0 0 12px #F4CC7125!important;transition:box-shadow .22s ease}
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-da-theme="gold"] :is(.commandHeader,#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro,#rebirthTab,#fusionTab,#droidexTab){animation:none!important}
+}

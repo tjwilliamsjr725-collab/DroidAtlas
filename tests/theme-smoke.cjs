@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
- assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
+ assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
@@ -34,7 +34,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
     assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
-    const expected={'christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const expected={'gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
     const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
@@ -86,6 +86,18 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
      assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
      assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
+    }
+    if(theme==='gold'){
+     const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];
+     const expected={"rebirth":"391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb","fusion":"d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202","droidex":"7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a"};
+     const hero=await page.locator(selector).evaluate(async el=>{const s=getComputedStyle(el),match=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved Gold artwork');const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();const rect=el.getBoundingClientRect(),root=document.documentElement;const geometry=[rect.width,rect.height,s.padding,s.borderRadius];root.setAttribute('data-da-theme','default');const base=el.getBoundingClientRect(),bs=getComputedStyle(el);const baseline=[base.width,base.height,bs.padding,bs.borderRadius];root.setAttribute('data-da-theme','gold');return {data:match[1],geometry,baseline,animation:s.animationName};});
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(hero.data,'base64')).digest('hex'),expected[tab],'Exact approved Gold art '+tab);
+     assert.deepEqual(hero.geometry,hero.baseline,'Gold preserves Default hero geometry '+tab);
+     assert.equal(hero.animation,'none','Reduced-motion Gold Hero');
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).animationName),'da-gold-hero-reflection');
+     await page.emulateMedia({reducedMotion:'reduce'});
+     assert.equal(await page.locator('html').getAttribute('data-da-paint'),null,'Gold must not use chipped paint');
     }
     if(theme==='cupids-cantina'){
      const reducedServer=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement,'::after');return [s.content,s.animationName]});

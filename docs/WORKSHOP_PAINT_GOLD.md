@@ -61,3 +61,11 @@ IP boundary: original generic robotics is a lower-risk approach, not a legal cle
 ## Resume checkpoint — December 2, 22:11 EST
 
 Owner requested stopping for the night. Next session starts with the three original mechanical macro Hero concepts, not a restart of the palette or theme direction. All previous Gold decisions and Appearance ordering remain locked. Batch 1 is production accepted and its AAR is on main. Gold branch has the ordered selector change and its test, plus this handoff; Gold artwork and material implementation remain pending. No Gold production authorization. Do not push application changes as part of this checkpoint.
+
+## Hero artwork approval and implementation — December 3, 2026
+
+Owner approved the three-subject Gold concept at 10:49 EST, and directed Hero integration. Exact interior art regions extracted from the approved 1536×1024 render, excluding generated UI, insignia, frame and label artwork; exported as optimized WebP (quality 90). No regenerated or substitute imagery. Gold added between colors and seasonal themes, using separate scoped CSS and the approved palette; preserve live card geometry and semantic materials. Right-aligned crop and local dark scrim chosen for responsive readability. Initial 14-second ambient reflection cadence is delegated, subject to review. Exact art hash, geometry and reduced-motion tests added. Preview and validation pending; production unchanged.
+
+- rebirth: `assets/embedded/391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb.webp`
+- fusion: `assets/embedded/d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202.webp`
+- droidex: `assets/embedded/7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a.webp`
