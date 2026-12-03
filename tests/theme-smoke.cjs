@@ -95,7 +95,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.deepEqual(hero.geometry,hero.baseline,'Gold preserves Default hero geometry '+tab);
      assert.equal(hero.animation,'none','Reduced-motion Gold Hero');
      await page.emulateMedia({reducedMotion:'no-preference'});
-     assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).animationName),'da-gold-hero-reflection');
+     const sweep=await page.locator(selector).evaluate(async el=>{const animation=el.getAnimations().find(a=>a.animationName==='da-gold-hero-reflection');if(!animation)throw Error('Missing live reflection');animation.pause();await animation.ready;animation.currentTime=0;const first=getComputedStyle(el).backgroundPosition;animation.currentTime=12500;const last=getComputedStyle(el).backgroundPosition;animation.cancel();return {first,last};});
+     assert.notEqual(sweep.first,sweep.last,'Gold reflection must actually travel '+tab);
      await page.emulateMedia({reducedMotion:'reduce'});
      assert.equal(await page.locator('html').getAttribute('data-da-paint'),null,'Gold must not use chipped paint');
     }

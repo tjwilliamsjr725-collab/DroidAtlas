@@ -1,6 +1,7 @@
 /* Gold premium material: exact approved macro crops, no generated UI.
    Only decorative surfaces change; shared control geometry and semantic
    variant/rarity/verification treatments remain independent. */
+@property --gold-sweep-position{syntax:"<percentage>";inherits:false;initial-value:100%}
 html[data-da-theme="gold"]{
  --gold-primary:#D99A35;--gold-deep:#AF6818;--gold-shadow:#8B4A10;
  --gold-reflection:#F4CC71;--gold-highlight:#FFE7A3;--gold-panel:#493019;
@@ -33,7 +34,7 @@ html[data-da-theme="gold"] #droidexView .dxCard,
 html[data-da-theme="gold"] #info{
  background:var(--gold-satin)!important;border-color:var(--gold-line)!important;box-shadow:var(--gold-frame)!important;
 }
-html[data-da-theme="gold"] .commandHeader{background:var(--gold-sheen),var(--gold-rail)!important;background-size:260% 100%,100% 100%!important;background-position:100% 0,0 0;border-color:var(--gold-reflection)!important}
+html[data-da-theme="gold"] .commandHeader{background:var(--gold-sheen),var(--gold-rail)!important;background-size:260% 100%,100% 100%!important;background-position:var(--gold-sweep-position) 0,0 0!important;border-color:var(--gold-reflection)!important}
 html[data-da-theme="gold"] .commandHeader::before{background:var(--gold-primary)}
 html[data-da-theme="gold"] .commandHeader::after{background:linear-gradient(90deg,var(--gold-shadow),var(--gold-highlight),transparent)}
 html[data-da-theme="gold"] .commandWordmark{color:var(--gold-text)}
@@ -45,7 +46,7 @@ html[data-da-theme="gold"] .tabBtn:not(.active){color:var(--gold-muted);filter:n
 html[data-da-theme="gold"] :is(#rebirthTab,#fusionTab,#droidexTab).active,
 html[data-da-theme="gold"] #rebirthView #cycleButtons .cycle.active,
 html[data-da-theme="gold"] #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
- background:var(--gold-active)!important;background-size:220% 100%,100% 100%!important;background-position:100% 0,0 0;border-color:var(--gold-reflection)!important;color:#fff!important;box-shadow:inset 0 1px 0 #FFE7A399,inset 0 -2px 0 #1B130B99!important;
+ background:var(--gold-active)!important;background-size:220% 100%,100% 100%!important;background-position:var(--gold-sweep-position) 0,0 0!important;border-color:var(--gold-reflection)!important;color:#fff!important;box-shadow:inset 0 1px 0 #FFE7A399,inset 0 -2px 0 #1B130B99!important;
 }
 html[data-da-theme="gold"] .tabBtn.active::after{box-shadow:none}
 html[data-da-theme="gold"] #rebirthView .cycle:not(.active),
@@ -91,16 +92,16 @@ html[data-da-theme="gold"] #droidexView .dxIntro{--gold-art:url("@@DA_ASSET_7ab2
 html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){
  background:var(--gold-sheen),linear-gradient(90deg,#21160FF7 0%,#21160FF0 36%,#21160FC9 57%,#21160F40 81%,#21160F20 100%),var(--gold-art),var(--gold-satin)!important;
  background-size:260% 100%,100% 100%,58% auto,100% 100%!important;
- background-position:100% 0,0 0,right var(--gold-art-y),0 0;background-repeat:no-repeat!important;
+ background-position:var(--gold-sweep-position) 0,0 0,right var(--gold-art-y),0 0!important;background-repeat:no-repeat!important;
  border-color:var(--gold-reflection)!important;box-shadow:var(--gold-frame)!important;
 }
 html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(h2,h3,.dxTitle){color:var(--gold-text)!important;text-shadow:0 1px 3px #150D08,0 0 8px #150D08}
 html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(p,.label,.fusionCount,.dxSummary,.dxKicker,.credits){text-shadow:0 1px 3px #150D08,0 0 8px #150D08}
 @media(min-width:720px){html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){background-size:260% 100%,100% 100%,48% auto,100% 100%!important}}
 /* One gentle light sweep per cycle. Ordinary cards never use this animation. */
-@keyframes da-gold-hero-reflection{0%,65%{background-position:100% 0,0 0,right var(--gold-art-y),0 0}85%,100%{background-position:0% 0,0 0,right var(--gold-art-y),0 0}}
-@keyframes da-gold-rail-reflection{0%,65%{background-position:100% 0,0 0}85%,100%{background-position:0% 0,0 0}}
-/* Keep background-position animation effective over earlier theme declarations. */
+@keyframes da-gold-hero-reflection{0%,65%{--gold-sweep-position:100%}85%,100%{--gold-sweep-position:0%}}
+@keyframes da-gold-rail-reflection{0%,65%{--gold-sweep-position:100%}85%,100%{--gold-sweep-position:0%}}
+/* Animate a registered property so the sheen can move while the art stays fixed. */
 @media(prefers-reduced-motion:no-preference){
  html[data-da-theme="gold"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){animation:da-gold-hero-reflection 14s ease-in-out infinite}
  html[data-da-theme="gold"] .commandHeader,html[data-da-theme="gold"] :is(#rebirthTab,#fusionTab,#droidexTab).active{animation:da-gold-rail-reflection 14s ease-in-out infinite}
