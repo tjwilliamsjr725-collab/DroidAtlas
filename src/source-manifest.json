@@ -372,6 +372,12 @@
       "path": "src/shared/63-da-shared-brand.css",
       "tag": "style",
       "id": "da-shared-brand"
+    },
+    {
+      "token": "@@DA_BLOCK_64@@",
+      "path": "themes/workshop-paint/64-da-workshop-paint.css",
+      "tag": "style",
+      "id": "da-workshop-paint"
     }
   ],
   "assets": {

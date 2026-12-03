@@ -9,6 +9,9 @@
 - [Shared Fusion card reference](SHARED_FUSION_CARD_STANDARD.md) and [Droidex filter reference](SHARED_DROIDEX_FILTER_STANDARD.md) — reusable implemented layout patterns.
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
+## Active theme development
+- [Red — Workshop Paint](WORKSHOP_PAINT_RED.md) — static recolor of Default; development branch only.
+
 ## Latest completed theme
 - [Cupid’s Cantina — approved design and development history](CUPIDS_CANTINA_CONCEPT.md) — Valentine’s Day 2027; complete and production-accepted.
 
