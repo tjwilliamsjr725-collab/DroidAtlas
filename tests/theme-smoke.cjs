@@ -25,7 +25,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     const get=id=>document.getElementById(id),style=id=>getComputedStyle(get(id)),dlg=get('info'),r=dlg.getBoundingClientRect();
     const root=getComputedStyle(document.documentElement);
     const s=style('info'),active=style('da-info-tab-settings'),inactive=style('da-info-tab-general'),exportButton=style('exportCollection'),choice=style('da-theme-choice');
-    return {border:s.borderTopColor,background:s.backgroundImage,active:active.backgroundImage,inactive:inactive.backgroundImage,exportBg:exportButton.backgroundImage,choice:choice.backgroundImage,paintLine:root.getPropertyValue('--wp-line').trim(),fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,close:style('closeInfo').width};
+    return {border:s.borderTopColor,background:s.backgroundImage,active:active.backgroundImage,inactive:inactive.backgroundImage,exportBg:exportButton.backgroundImage,choice:choice.backgroundImage,mainActive:getComputedStyle(document.querySelector('.tabs .tabBtn.active')).backgroundImage,paintLine:root.getPropertyValue('--wp-line').trim(),fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,close:style('closeInfo').width};
    });
    assert.ok(menu.fit,'Information dialog viewport '+theme+' '+menuWidth);assert.equal(menu.close,'44px');
    if(theme!=='default'){
@@ -36,6 +36,14 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     const expected={'christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
+    const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
+    if(seasonalArt[theme]){
+     const art=menu.background.match(/base64,([A-Za-z0-9+/=]+)/);
+     assert.ok(art,'Original seasonal backdrop in Information dialog '+theme);
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art[1],'base64')).digest('hex'),seasonalArt[theme],'Exact approved background artwork '+theme);
+     assert.equal(menu.active,menu.mainActive,'Information tab uses actual main active button finish '+theme);
+    }
+
    }
    if(menuWidth===393)await page.locator('#info').screenshot({path:path.join(out,'settings-'+theme+'.png'),animations:'disabled'});
    await page.locator('#da-info-tab-verification').click();
