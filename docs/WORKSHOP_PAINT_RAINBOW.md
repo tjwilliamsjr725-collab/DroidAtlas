@@ -31,3 +31,7 @@ Owner approved the molten server-droid casting mold artwork and requested applic
 ## Full-card filter artwork — December 3, 2026
 
 Owner approved the existing artwork as a full filter-card background, rather than the reserved right artwork field. Preserve the exact original artwork and aligned selective mask, use matching cover crops behind live controls, keep the existing card envelope and 3px moving rim, and retain the inherited 12-second phase and reduced-motion behavior. Do not use generated UI mockups or add controls. Added integrated checks for image/mask decoding, alignment, visible pixels and synchronized movement. Preview and validation pending; production unchanged.
+
+## Rainbow lock and release authorization — December 3, 2026, 14:10 EST
+
+Owner visually approved the full-card Droidex filter preview, locked Rainbow, authorized production promotion of completed work, and deferred Beskar. The exact accepted application candidate is 155b903a16e894e9591a6557e6047f0101e5e556; Vercel preview succeeded and full CI validation 47181657489 passed (integrity, browser, storage, migration, validation result). Preserve approved Hero, recipe, and filter artwork, exact selective mask, single master phase, existing geometry and controls. The release includes Diamond, Rainbow and shared Fusion rarity filter work since main c9f6aac553c0193b2e22aa138f0f71e90a4f35e2. Production authorization recorded; staging exact validated generated output and production deployment still required. Main remains the rollback checkpoint until promotion.
