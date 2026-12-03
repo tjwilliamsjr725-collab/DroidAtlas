@@ -139,27 +139,30 @@ html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#d
  z-index:2!important;animation:none!important;box-shadow:none!important;
 }
 
-/* Rainbow Droidex filter: approved molten server-droid mold.
-   Both layers use identical contain geometry. The only chromatic motion
-   is within the alpha mask; phase is inherited from the master clock. */
-html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row){isolation:isolate}
+/* Rainbow Droidex filter: full-card artwork behind live controls.
+   The existing 3px moving material rim remains exposed. Both artwork
+   and selective lava/tube mask use identical cover geometry. */
+html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row){
+ isolation:isolate;overflow:hidden;
+}
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::before,
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
- content:"";position:absolute;left:192px;right:10px;top:56px;bottom:10px;
- border:0!important;border-radius:8px;pointer-events:none;z-index:0;
- opacity:1;animation:none!important;
+ content:""!important;display:block!important;position:absolute!important;
+ inset:3px!important;width:auto!important;height:auto!important;
+ border:0!important;border-radius:5px;pointer-events:none!important;z-index:0;
+ opacity:1;animation:none!important;transform:none!important;
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::before{
- background:url("@@DA_ASSET_cdf93016cb5057e4e3f2790b75dc8d0b02e8fb24b17b08b468b59f01b2200fc6_webp@@") center/contain no-repeat!important;
+ background:url("@@DA_ASSET_cdf93016cb5057e4e3f2790b75dc8d0b02e8fb24b17b08b468b59f01b2200fc6_webp@@") center/cover no-repeat!important;
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
  background:var(--rainbow-spectrum)!important;
  background-size:200% 100%!important;
  background-position:var(--da-rainbow-phase) 50%!important;
  background-repeat:no-repeat!important;
- mask:url("@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@") center/contain no-repeat;
- -webkit-mask:url("@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@") center/contain no-repeat;
+ -webkit-mask:url("@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@") center/cover no-repeat;
+ mask:url("@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@") center/cover no-repeat;
  mix-blend-mode:color;opacity:.9;
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)>*{position:relative;z-index:1}
-@media(max-width:300px){html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::before,html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none!important;display:none!important}}
+html[data-da-theme="rainbow"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){color:#F4F5FF!important;text-shadow:0 1px 3px #080713,0 0 5px #080713}

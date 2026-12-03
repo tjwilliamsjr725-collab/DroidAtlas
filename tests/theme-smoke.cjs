@@ -156,12 +156,32 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        assert.ok(!withMedallion.equals(withoutMedallion),'Approved glass artwork visibly paints pixels');
       }
      }
+     let filterMotion=null;
+     if(tab==='droidex'){
+      const filter=page.locator('#droidexView .dxTools');
+      const layers=await filter.evaluate(async e=>{
+       const a=getComputedStyle(e,'::before'),b=getComputedStyle(e,'::after');
+       const decode=async value=>{const url=value.match(/url\("?(data:[^")]+)"?\)/)?.[1];if(!url)throw Error('Missing filter artwork or mask');const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight];};
+       return {art:await decode(a.backgroundImage),mask:await decode(b.maskImage),fit:a.backgroundSize,maskFit:b.maskSize,insets:[a.top,a.right,a.bottom,a.left,b.top,b.right,b.bottom,b.left],pointer:[a.pointerEvents,b.pointerEvents],shown:a.display==='block'&&b.display==='block',phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
+      });
+      assert.deepEqual(layers.art,layers.mask,'Full filter artwork and mask align');assert.equal(layers.fit,'cover');assert.equal(layers.maskFit,'cover');
+      assert.ok(layers.insets.every(v=>v==='3px')&&layers.shown,'Full-card art and mask cover the card interior');
+      assert.deepEqual(layers.pointer,['none','none']);assert.equal(layers.phase,'25%');assert.equal(layers.animation,'none');assert.equal(layers.blend,'color');
+      filterMotion=()=>filter.evaluate(e=>getComputedStyle(e,'::after').backgroundPosition);
+      if(width===393){
+       const painted=await filter.screenshot({animations:'disabled'});
+       await filter.evaluate(e=>{e.dataset.testFilterArt='off';const s=document.createElement('style');s.id='test-filter-art';s.textContent='[data-test-filter-art="off"]::before,[data-test-filter-art="off"]::after{visibility:hidden!important}';document.head.append(s);});
+       const blank=await filter.screenshot({animations:'disabled'});
+       await filter.evaluate(e=>{delete e.dataset.testFilterArt;document.getElementById('test-filter-art').remove();});
+       assert.ok(!painted.equals(blank),'Full-card filter artwork must paint visible pixels');
+      }
+     }
      const still=await capture();assert.equal(still.phase,'25%');assert.equal(still.animation,'none');assert.ok(still.gradient.includes('#953eff')&&still.gradient.includes('#ff2977'));
-     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),frameMoving=await frame(),medallionMoving=recipeMotion?await recipeMotion():null,artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),frameLater=await frame(),medallionLater=recipeMotion?await recipeMotion():null,artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
+     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),frameMoving=await frame(),medallionMoving=recipeMotion?await recipeMotion():null,filterMoving=filterMotion?await filterMotion():null,artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),frameLater=await frame(),medallionLater=recipeMotion?await recipeMotion():null,filterLater=filterMotion?await filterMotion():null,artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
      assert.equal(moving.animation,'da-rainbow-master');assert.equal(moving.duration,'12s');assert.notEqual(moving.phase,later.phase);
      assert.ok(later.nodes.every(n=>n.phase===later.phase&&n.animation!=='daRainbowFlow'&&n.animation!=='da-rainbow-master'),'Shared phase only');
      assert.ok(later.nodes.every((n,i)=>n.position!==moving.nodes[i].position),'Every surface actually pans');assert.notEqual(later.body,moving.body);
-     if(recipeMotion)assert.notEqual(medallionMoving,medallionLater,'Recipe glass moves with global clock');assert.notEqual(frameMoving.position,frameLater.position,'Hero rim pans with global clock');assert.equal(frameLater.animation,'none');assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
+     if(filterMotion)assert.notEqual(filterMoving,filterLater,'Filter lava and tubes use global clock');if(recipeMotion)assert.notEqual(medallionMoving,medallionLater,'Recipe glass moves with global clock');assert.notEqual(frameMoving.position,frameLater.position,'Hero rim pans with global clock');assert.equal(frameLater.animation,'none');assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
      await page.emulateMedia({reducedMotion:'reduce'});assert.equal((await capture()).phase,'25%');
     }
     if(theme==='diamond'){

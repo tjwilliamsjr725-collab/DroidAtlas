@@ -27,3 +27,7 @@ Owner approved the stained etched-glass medallion concept (render 350b0125-5174-
 ## Droidex filter artwork — December 3, 2026
 
 Owner approved the molten server-droid casting mold artwork and requested application with synchronized Rainbow effects confined to the lava and background colored tubes. Exact approved artwork and selective alpha mask registered in the asset manifest. Existing master phase, reduced-motion handling, filter layout, and functional controls preserved. Preview deployment, integrated validation and owner visual acceptance pending; production unchanged.
+
+## Full-card filter artwork — December 3, 2026
+
+Owner approved the existing artwork as a full filter-card background, rather than the reserved right artwork field. Preserve the exact original artwork and aligned selective mask, use matching cover crops behind live controls, keep the existing card envelope and 3px moving rim, and retain the inherited 12-second phase and reduced-motion behavior. Do not use generated UI mockups or add controls. Added integrated checks for image/mask decoding, alignment, visible pixels and synchronized movement. Preview and validation pending; production unchanged.
