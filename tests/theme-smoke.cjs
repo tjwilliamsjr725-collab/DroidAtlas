@@ -94,6 +94,20 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(hero.data,'base64')).digest('hex'),expected[tab],'Exact approved Gold art '+tab);
      assert.deepEqual(hero.geometry,hero.baseline,'Gold preserves Default hero geometry '+tab);
      assert.equal(hero.animation,'none','Reduced-motion Gold Hero');
+     const frames=await page.evaluate(tab=>{
+      const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};
+      const nodes=[...document.querySelectorAll(selectors[tab])],root=document.documentElement;
+      const snapshot=()=>nodes.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {frame:s.borderImageSource,slice:s.borderImageSlice,trim:s.borderImageWidth,outset:s.borderImageOutset,geometry:[r.width,r.height,s.padding,s.borderRadius]}});
+      const gold=snapshot();root.setAttribute('data-da-theme','default');const base=snapshot();root.setAttribute('data-da-theme','gold');return {gold,base};
+     },tab);
+     assert.ok(frames.gold.length>=2,'Gold frame scope '+tab);
+     for(const [i,card] of frames.gold.entries()){
+      assert.ok(card.frame.includes('data:image/svg+xml'),'Gold frame missing '+tab+' '+i);
+      assert.equal(card.frame,frames.gold[0].frame,'Identical gold frame on all cards');
+      assert.equal(card.slice,'24');assert.equal(card.trim,'18px');assert.equal(card.outset,'0');
+      assert.deepEqual(card.geometry,frames.base[i].geometry,'Frame preserves layout '+tab+' '+i);
+      assert.notEqual(frames.base[i].frame,card.frame,'Frame isolated from Default');
+     }
      await page.emulateMedia({reducedMotion:'no-preference'});
      const sweep=await page.locator(selector).evaluate(async el=>{const animation=el.getAnimations().find(a=>a.animationName==='da-gold-hero-reflection');if(!animation)throw Error('Missing live reflection');animation.pause();await animation.ready;animation.currentTime=0;const first=getComputedStyle(el).backgroundPosition;animation.currentTime=12500;const last=getComputedStyle(el).backgroundPosition;animation.cancel();return {first,last};});
      assert.notEqual(sweep.first,sweep.last,'Gold reflection must actually travel '+tab);

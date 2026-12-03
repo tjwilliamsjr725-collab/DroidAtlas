@@ -69,3 +69,7 @@ Owner approved the three-subject Gold concept at 10:49 EST, and directed Hero in
 - rebirth: `assets/embedded/391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb.webp`
 - fusion: `assets/embedded/d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202.webp`
 - droidex: `assets/embedded/7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a.webp`
+
+## Common Gold frame approval — December 3, 2026, 11:04 EST
+
+Owner approved integrated Hero cards at 11:03 EST. Prior full validation 47145123886 passed all suites. Owner then approved the heavier polished-gold rail with chamfered, fastened corner plates in the border concept (droidatlas_gold_premium_droid_dashboard.png) and directed reuse on every card in all three Gold tabs. Implement one scalable nine-slice vector frame with 18px decorative corner reach and approximately 4.5px rails, drawn inside the existing border box; preserve original card geometry, artwork and live controls. Apply to three Heroes, Rebirth requirements, Fusion recipes, Droidex filter and droid cards. No new effects or per-card variants. Tests assert identical frame and unchanged Default geometry across widths; updated preview and regression pending. Production unchanged.
