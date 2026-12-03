@@ -136,12 +136,32 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       await art.evaluate(e=>e.style.removeProperty('visibility'));
       assert.ok(!withArt.equals(withoutArt),'Artwork must change actual rendered pixels '+tab);
      }
+     let recipeMotion=null;
+     if(tab==='fusion'){
+      const medallions=page.locator('#fusionView .da-standard-recipe .da-recipe-art');
+      assert.equal(await medallions.count(),recipes.length);
+      const allArt=await medallions.evaluateAll(async es=>Promise.all(es.map(async e=>{
+       const a=getComputedStyle(e,'::before'),b=getComputedStyle(e,'::after'),rect=e.getBoundingClientRect();
+       const match=a.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved medallion');
+       const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();
+       return {bytes:match[1],natural:[img.naturalWidth,img.naturalHeight],visible:a.display==='block'&&a.opacity==='1'&&rect.width>0&&rect.height>0,mask:b.maskImage,phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
+      })));
+      for(const art of allArt){assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.bytes,'base64')).digest('hex'),'a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6');assert.deepEqual(art.natural,[320,320]);assert.ok(art.visible);assert.ok(art.mask.includes(art.bytes));assert.equal(art.phase,'25%');assert.equal(art.animation,'none');assert.equal(art.blend,'color');}
+      recipeMotion=()=>medallions.first().evaluate(e=>getComputedStyle(e,'::after').backgroundPosition);
+      if(width===393){
+       const slot=medallions.first(),withMedallion=await slot.screenshot({animations:'disabled'});
+       await slot.evaluate(e=>{e.dataset.testMedallion='off';const s=document.createElement('style');s.id='test-medallion';s.textContent='[data-test-medallion="off"]::before,[data-test-medallion="off"]::after{visibility:hidden!important}';document.head.append(s);});
+       const withoutMedallion=await slot.screenshot({animations:'disabled'});
+       await slot.evaluate(e=>{delete e.dataset.testMedallion;document.getElementById('test-medallion').remove();});
+       assert.ok(!withMedallion.equals(withoutMedallion),'Approved glass artwork visibly paints pixels');
+      }
+     }
      const still=await capture();assert.equal(still.phase,'25%');assert.equal(still.animation,'none');assert.ok(still.gradient.includes('#953eff')&&still.gradient.includes('#ff2977'));
-     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),frameMoving=await frame(),artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),frameLater=await frame(),artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
+     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),frameMoving=await frame(),medallionMoving=recipeMotion?await recipeMotion():null,artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),frameLater=await frame(),medallionLater=recipeMotion?await recipeMotion():null,artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
      assert.equal(moving.animation,'da-rainbow-master');assert.equal(moving.duration,'12s');assert.notEqual(moving.phase,later.phase);
      assert.ok(later.nodes.every(n=>n.phase===later.phase&&n.animation!=='daRainbowFlow'&&n.animation!=='da-rainbow-master'),'Shared phase only');
      assert.ok(later.nodes.every((n,i)=>n.position!==moving.nodes[i].position),'Every surface actually pans');assert.notEqual(later.body,moving.body);
-     assert.notEqual(frameMoving.position,frameLater.position,'Hero rim pans with global clock');assert.equal(frameLater.animation,'none');assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
+     if(recipeMotion)assert.notEqual(medallionMoving,medallionLater,'Recipe glass moves with global clock');assert.notEqual(frameMoving.position,frameLater.position,'Hero rim pans with global clock');assert.equal(frameLater.animation,'none');assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
      await page.emulateMedia({reducedMotion:'reduce'});assert.equal((await capture()).phase,'25%');
     }
     if(theme==='diamond'){
