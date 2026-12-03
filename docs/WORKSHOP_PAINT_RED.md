@@ -29,3 +29,7 @@ All six paint themes passed full regression in run 47015274024 before this addit
 ## Final design acceptance and release authorization
 
 December 2, 2026, 21:15 EST: owner reviewed the integrated preview and approved all six Workshop Paint skins and all seasonal Information menu refinements; explicitly authorized production release. Candidate 6afd0a523850848c66f0665ed47ea8da9f1b7427 passed full validation run 47017456032 (integrity, browser, migration, storage and aggregate gate); Vercel preview succeeded. Lock design; no further app changes authorized. Stage exact validated generated deployment artifacts on this branch, validate PR and merge after gates pass; verify live deployment and obtain owner live confirmation before closeout AAR. Prior main/rollback: 87a514bb566aa0dd948e45c02b59bfdab81cf542. Production not yet changed at this checkpoint.
+
+## Production acceptance — complete
+
+PR #20 staged commit 8309949e1ecf56adf963014d220d3793f90859f5; full staging run 47018406234 and PR validation 47018925768 passed, then merged to main at 3f635798b5b9ce4351ca116a5a5d3b4da548a5b4 on December 2, 21:26 EST. Pages run 47019715026, post-merge full validation 47019717160 and Vercel succeeded. Owner confirmed at 21:44 EST: “Live testing passed. The push worked.” Release accepted; see [batch AAR](WORKSHOP_PAINT_BATCH_1_AAR.md). Prior rollback 87a514bb566aa0dd948e45c02b59bfdab81cf542. Gold and theme list ordering are separate next-release scope, not part of this release.

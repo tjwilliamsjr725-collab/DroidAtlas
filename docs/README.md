@@ -1,6 +1,6 @@
 # DroidAtlas documentation
 
-**Start here.** Current stage: hobby development; formal app-store Day One not yet declared. Current application: Cupid’s Cantina (December 2, 2026), owner-confirmed live.
+**Start here.** Current stage: hobby development; formal app-store Day One not yet declared. Current application: Workshop Paint Batch 1 and seasonal Information menus (December 2, 2026), owner-confirmed live.
 
 ## Active guidance
 - [SOP](THEME_DEVELOPMENT_SOP.md) — essential integrity, security, source/recovery and release safeguards.
@@ -9,10 +9,10 @@
 - [Shared Fusion card reference](SHARED_FUSION_CARD_STANDARD.md) and [Droidex filter reference](SHARED_DROIDEX_FILTER_STANDARD.md) — reusable implemented layout patterns.
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
-## Active theme development
-- [Basic Workshop Paint batch](WORKSHOP_PAINT_RED.md) — Red, Yellow, Blue, Worker Green, Astromech Purple and Battle Orange; owner-approved palettes, development branch only.
+## Latest completed release
+- [Basic Workshop Paint batch](WORKSHOP_PAINT_RED.md) — six colors plus seasonal Information menus; production accepted. [AAR](WORKSHOP_PAINT_BATCH_1_AAR.md).
 
-## Latest completed theme
+## Previous completed theme
 - [Cupid’s Cantina — approved design and development history](CUPIDS_CANTINA_CONCEPT.md) — Valentine’s Day 2027; complete and production-accepted.
 
 ## After Action Reviews and history

@@ -1,6 +1,6 @@
 # DroidAtlas — game data 1.2.6
 
-Current production: Cupid’s Cantina (December 2, 2026), owner-confirmed live. [Developer documentation](docs/README.md) is the starting point. Default, Christmas Command, Midnight Celebration and Cupid’s Cantina are selectable; game data remains 1.2.6. [Release AAR](docs/CUPIDS_CANTINA_AAR.md).
+Current production: Workshop Paint Batch 1 and seasonal Information menus (December 2, 2026), owner-confirmed live. [Developer documentation](docs/README.md) is the starting point. Default, Red, Yellow, Blue, Worker Green, Astromech Purple, Battle Orange, Christmas Command, Midnight Celebration and Cupid’s Cantina are selectable; game data remains 1.2.6. [Release AAR](docs/WORKSHOP_PAINT_BATCH_1_AAR.md).
 
 Data update to the working production 1.2 app, preserving its layout and original artwork. The approved green crystal image replaces the missing Kyber plaque; rebirth numbers remain live text. Blue and purple crystal artwork is retained as optional assets, not automatically assigned to rebirth requirements.
 

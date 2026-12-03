@@ -1,3 +1,9 @@
+## Workshop Paint Batch 1 — December 2, 2026
+
+- Added six static Workshop Paint skins using shared Default-derived geometry and chipped-metal treatment: Red, Yellow, Blue, Worker Green, Astromech Purple and Battle Orange.
+- Themed the Information dialog throughout all skins; seasonal menus reuse original backdrop artwork and actual navigation materials. SOP/SOG require complete Information menu coverage.
+- Preserved game data, collection history, storage, backup, logo, prior layouts and acquired-state materials. Full staging, PR and post-merge regression passed; PR #20 merged at `3f635798b5b9ce4351ca116a5a5d3b4da548a5b4`. Pages/Vercel succeeded; owner confirmed live operation at 21:44 EST. [AAR](docs/WORKSHOP_PAINT_BATCH_1_AAR.md).
+
 ## Cupid’s Cantina — December 2, 2026
 
 - Added the approved Valentine's theme across global environment, Rebirth Planner, Fusion and Droidex, preserving all previous themes and canonical data.
