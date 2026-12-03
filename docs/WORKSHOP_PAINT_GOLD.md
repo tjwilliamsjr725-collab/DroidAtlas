@@ -42,3 +42,22 @@ Direction approved; development authorized. Handoff only: no application impleme
 ## Appearance ordering — owner direction 21:44 EST
 
 Default first; basic colors next (retain existing sequence, with Battle Orange before Astromech Purple to match the planned base-color order); material themes next in ascending in-game rarity, starting with Gold when implemented; seasonal themes by recurring calendar date starting with New Year, then Valentine's, then Christmas. Future materials with unknown rarity need owner/game confirmation before insertion. Keep identifiers and storage unchanged; only reorder display options. This next-update change is separate from the accepted Batch 1 release.
+
+
+## Approved next step — original mechanical macro artwork
+
+Owner proposed close-up portions of droid components on the Hero cards (December 2, 22:03 EST; reference 1796266935453.jpeg), then approved the lower-risk original-art direction at 22:11 EST. Use actual droids only as general mechanical inspiration, not as designs to reproduce. No cropped game screenshots, extracted models/textures, traced recognizable droid parts or distinctive franchise-specific silhouettes in the new Gold artwork. Original mechanical designs should showcase the approved material, using dramatic macro composition, realistic reflections and existing card dimensions/text-safe areas.
+
+| Hero | Approved concept |
+|---|---|
+| Rebirth Planner | Original spherical mechanical chassis detail |
+| Fusion | Original articulated robotic hand with exposed gold-plated joints |
+| Droidex | Original gold optical sensor assembly |
+
+Create the artwork concepts for review first when work resumes; retain the approved palette and material behavior. Integrate accepted art into the actual Hero geometry, with restrained local reflective effects where useful and reduced-motion support. Ordinary cards remain calm and static. No environmental effects or change to live text/controls. Reuse this artistic approach for future premium materials with distinct original mechanical components.
+
+IP boundary: original generic robotics is a lower-risk approach, not a legal clearance determination. Cropping or recoloring existing designs is not inherently safe. Record a pre-app-store IP audit of existing art, branding and game references as a future release-readiness task; disclaimers alone do not grant rights. No finding of clearance for existing assets.
+
+## Resume checkpoint — December 2, 22:11 EST
+
+Owner requested stopping for the night. Next session starts with the three original mechanical macro Hero concepts, not a restart of the palette or theme direction. All previous Gold decisions and Appearance ordering remain locked. Batch 1 is production accepted and its AAR is on main. Gold branch has the ordered selector change and its test, plus this handoff; Gold artwork and material implementation remain pending. No Gold production authorization. Do not push application changes as part of this checkpoint.
