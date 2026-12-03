@@ -72,7 +72,7 @@ function render(){
   }).join('');
 
   answer.innerHTML=`
-    <section class="hero">
+    <section class="hero"><span class="da-rainbow-hero-art" aria-hidden="true" hidden><img src="@@DA_ASSET_391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb_webp@@" alt="" decoding="async"><span class="da-rainbow-hero-spectrum"></span></span>
       <div class="heroTop">
         <div>
           <h2>Cycle ${cycle} · RB ${rb}</h2>

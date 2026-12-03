@@ -117,16 +117,24 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      const capture=()=>page.evaluate(selectors=>{const root=document.documentElement,s=getComputedStyle(root);return {phase:s.getPropertyValue('--da-rainbow-phase').trim(),animation:s.animationName,duration:s.animationDuration,gradient:s.getPropertyValue('--rainbow-spectrum'),body:getComputedStyle(document.body).backgroundPosition,nodes:selectors.map(q=>{const c=getComputedStyle(document.querySelector(q));return {q,phase:c.getPropertyValue('--da-rainbow-phase').trim(),position:c.backgroundPosition,animation:c.animationName}})}},selectors);
      const heroSelector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];
      const heroHash={rebirth:'391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb',fusion:'d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202',droidex:'7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a'}[tab];
-     const heroArt=await page.locator(heroSelector).evaluate(async e=>{const s=getComputedStyle(e),match=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved Hero artwork');const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();const r=e.getBoundingClientRect(),geometry=[r.width,r.height,s.padding,s.borderRadius],root=document.documentElement;root.dataset.daTheme='gold';const g=getComputedStyle(e),gr=e.getBoundingClientRect();const goldGeometry=[gr.width,gr.height,g.padding,g.borderRadius];root.dataset.daTheme='rainbow';return {bytes:match[1],geometry,goldGeometry,blend:getComputedStyle(e).backgroundBlendMode,size:getComputedStyle(e).backgroundSize,position:getComputedStyle(e).backgroundPosition};});
+     const hero=page.locator(heroSelector),art=hero.locator('.da-rainbow-hero-art'),image=art.locator('img'),overlay=art.locator('.da-rainbow-hero-spectrum');
+     const heroArt=await image.evaluate(async img=>{await img.decode();const holder=img.parentElement,card=holder.parentElement,hs=getComputedStyle(holder),s=getComputedStyle(img),r=img.getBoundingClientRect(),c=card.getBoundingClientRect(),os=getComputedStyle(holder.querySelector('.da-rainbow-hero-spectrum'));return {bytes:img.src.split(',')[1],natural:[img.naturalWidth,img.naturalHeight],shown:hs.display!=='none'&&s.display!=='none'&&s.opacity==='1'&&r.width>0&&r.height>0,inside:r.left>=c.left-1&&r.right<=c.right+1&&r.top>=c.top-1&&r.bottom<=c.bottom+1,blend:os.mixBlendMode,fit:s.objectFit,phase:os.getPropertyValue('--da-rainbow-phase').trim(),pointer:hs.pointerEvents};});
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(heroArt.bytes,'base64')).digest('hex'),heroHash,'Exact approved mechanical Hero image');
-     assert.deepEqual(heroArt.geometry,heroArt.goldGeometry,'Premium Hero geometry unchanged');
-     assert.ok(heroArt.blend.includes('soft-light, color'));assert.ok(heroArt.size.includes('200% 100%'));
+     assert.ok(heroArt.shown&&heroArt.inside&&heroArt.natural.every(n=>n>0),'Decoded artwork has a visible nonzero in-card region '+tab+' '+width);
+     assert.equal(heroArt.fit,'cover');assert.equal(heroArt.blend,'color');assert.equal(heroArt.phase,'25%');assert.equal(heroArt.pointer,'none');
+     if(width===393){
+      const withArt=await hero.screenshot({animations:'disabled'});
+      await art.evaluate(e=>e.style.setProperty('visibility','hidden','important'));
+      const withoutArt=await hero.screenshot({animations:'disabled'});
+      await art.evaluate(e=>e.style.removeProperty('visibility'));
+      assert.ok(!withArt.equals(withoutArt),'Artwork must change actual rendered pixels '+tab);
+     }
      const still=await capture();assert.equal(still.phase,'25%');assert.equal(still.animation,'none');assert.ok(still.gradient.includes('#953eff')&&still.gradient.includes('#ff2977'));
-     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture();await page.waitForTimeout(180);const later=await capture();
+     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
      assert.equal(moving.animation,'da-rainbow-master');assert.equal(moving.duration,'12s');assert.notEqual(moving.phase,later.phase);
      assert.ok(later.nodes.every(n=>n.phase===later.phase&&n.animation!=='daRainbowFlow'&&n.animation!=='da-rainbow-master'),'Shared phase only');
      assert.ok(later.nodes.every((n,i)=>n.position!==moving.nodes[i].position),'Every surface actually pans');assert.notEqual(later.body,moving.body);
-     const heroMoving=moving.nodes.find(n=>n.q===heroSelector),heroLater=later.nodes.find(n=>n.q===heroSelector);assert.equal(heroMoving.position.split(',')[3].trim(),heroLater.position.split(',')[3].trim(),'Fixed artwork position during global motion');
+     assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
      await page.emulateMedia({reducedMotion:'reduce'});assert.equal((await capture()).phase,'25%');
     }
     if(theme==='diamond'){

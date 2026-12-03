@@ -58,19 +58,35 @@ html[data-da-theme="rainbow"] :is(.commandSub,.commandMeta,footer,#rebirthView .
 html[data-da-theme="rainbow"] :is(.fusionCount,.fusionGroup h2,.dxKicker,.dxSummary,.dxGroupTitle,.credits){color:#F0F4FF!important}
 html[data-da-theme="rainbow"] #droidexView #dxMissingOnly{accent-color:#8D89D9}
 html[data-da-theme="rainbow"] :is(button,select,a,summary,input):focus-visible{outline:2px solid #F0F4FF;outline-offset:2px}
-html[data-da-theme="rainbow"] #rebirthView .hero{--rainbow-art:url("@@DA_ASSET_391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb_webp@@");--rainbow-art-y:47%}
-html[data-da-theme="rainbow"] #fusionView .fusionIntro{--rainbow-art:url("@@DA_ASSET_d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202_webp@@");--rainbow-art-y:52%}
-html[data-da-theme="rainbow"] #droidexView .dxIntro{--rainbow-art:url("@@DA_ASSET_7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a_webp@@");--rainbow-art-y:53%}
+/* Explicit image element: source cannot be lost in a multi-layer shorthand.
+   Preserve the original premium crop placement; tint in its own isolated
+   stacking context, not through the parent background. */
+.da-rainbow-hero-art[hidden]{display:none!important}
 html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){
- /* Full-spectrum color and soft-light passes are tied to the same inherited
-    phase. The original art remains fixed, with its detail and specular
-    highlights visible; dark left-side scrim protects live labels. */
- background:linear-gradient(90deg,#101022FA 0%,#101022F5 32%,#101022C7 44%,#10102255 60%,#10102208 82%,#10102200 100%),var(--rainbow-spectrum),var(--rainbow-spectrum),var(--rainbow-art),var(--rainbow-scrim),var(--rainbow-spectrum)!important;
- background-blend-mode:normal,soft-light,color,normal,normal,normal;
- background-size:100% 100%,200% 100%,200% 100%,58% auto,100% 100%,200% 100%!important;
- background-position:0 0,var(--da-rainbow-phase) 50%,var(--da-rainbow-phase) 50%,right var(--rainbow-art-y),0 0,var(--da-rainbow-phase) 50%!important;background-repeat:no-repeat!important;
+ position:relative;isolation:isolate;overflow:hidden;
 }
-@media(min-width:720px){html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro){background-size:100% 100%,200% 100%,200% 100%,48% auto,100% 100%,200% 100%!important}}
+html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro)>.da-rainbow-hero-art[hidden]{
+ display:block!important;position:absolute!important;inset:0 0 0 auto!important;width:58%;height:100%;margin:0!important;padding:0!important;
+ overflow:hidden;isolation:isolate;pointer-events:none;z-index:0;
+ mask-image:linear-gradient(90deg,transparent 0%,#0007 19%,#000 48%,#000 100%);
+}
+html[data-da-theme="rainbow"] .da-rainbow-hero-art>img{
+ display:block!important;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+ object-fit:cover;object-position:center var(--rainbow-art-y,50%);opacity:1;filter:none;
+}
+html[data-da-theme="rainbow"] #rebirthView .hero{--rainbow-art-y:47%}
+html[data-da-theme="rainbow"] #fusionView .fusionIntro{--rainbow-art-y:52%}
+html[data-da-theme="rainbow"] #droidexView .dxIntro{--rainbow-art-y:53%}
+html[data-da-theme="rainbow"] .da-rainbow-hero-spectrum{
+ position:absolute;inset:0;display:block;background-image:var(--rainbow-spectrum);
+ background-size:200% 100%;background-position:var(--da-rainbow-phase) 50%;
+ background-repeat:no-repeat;mix-blend-mode:color;opacity:.78;pointer-events:none;
+}
+html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro)>:not(.da-rainbow-hero-art){
+ position:relative;z-index:1;
+}
+html[data-da-theme="rainbow"] #fusionView .fusionIntro::before{position:relative;z-index:1}
+@media(min-width:720px){html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro)>.da-rainbow-hero-art[hidden]{width:48%}}
 html[data-da-theme="rainbow"] :is(#rebirthView .hero,#fusionView .fusionIntro,#droidexView .dxIntro) :is(h2,h3,.dxTitle,.fusionTitle,p,.label,.fusionCount,.dxSummary,.dxKicker,.credits){text-shadow:0 1px 3px #080713,0 0 8px #080713}
 html[data-da-theme="rainbow"] #fusionView .da-recipe-art{background:none!important}
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::after{background:none!important;border-color:#8D89B633}
