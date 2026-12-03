@@ -181,3 +181,19 @@ html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
  html[data-da-theme="diamond"] #fusionView .fusionCard:nth-child(3n) .da-recipe-art::after{animation-delay:-12s}
 }
 @media(prefers-reduced-motion:reduce){html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{animation:none!important;opacity:0!important}}
+
+/* Diamond Droidex filter controls; artwork remains reserved for owner review. */
+html[data-da-theme="diamond"] #droidexView .dxTools{
+ background:linear-gradient(120deg,#10294BF0,#071225ED),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover!important;
+ border-color:var(--diamond-line)!important;box-shadow:var(--diamond-frame)!important;
+}
+html[data-da-theme="diamond"] #droidexView .dxTools :is(#dxSearch,.da-dx-filter-select){
+ background:var(--diamond-control)!important;border-color:var(--diamond-line)!important;color:var(--diamond-text)!important;
+ box-shadow:inset 0 1px 0 #DEFBFF26!important;color-scheme:dark;
+}
+html[data-da-theme="diamond"] #droidexView .dxTools #dxSearch::placeholder{color:var(--diamond-muted)}
+html[data-da-theme="diamond"] #droidexView .dxTools .da-dx-filter-select option{background:#10294B;color:var(--diamond-text)}
+html[data-da-theme="diamond"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){color:var(--diamond-muted)!important}
+html[data-da-theme="diamond"] #droidexView .dxTools #dxMissingOnly{accent-color:var(--diamond-primary)}
+html[data-da-theme="diamond"] #droidexView .dxTools :is(#dxSearch,.da-dx-filter-select,#dxMissingOnly):focus-visible{outline:2px solid var(--diamond-highlight);outline-offset:2px}
+html[data-da-theme="diamond"] #droidexView .dxTools:has(.da-dx-filter-row)::after{border-color:#73C6F125;background:none}

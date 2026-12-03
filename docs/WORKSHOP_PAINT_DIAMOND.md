@@ -21,3 +21,7 @@ Owner confirmed the cut-crystal border worked and authorized precision-cut blue 
 ## Fusion engraving visibility refinement — December 3, 2026, 12:04 EST
 
 Owner reported the initial jewel etching was barely visible. Increase the exact existing insignia from a maximum 34px to 54px (responsive 58% of art field), use full-opacity deep sapphire engraving with a pale bevel highlight, center the impression lower on the jewel, and keep it above the reduced-intensity refractive sweep. No other card or theme changes. Visual acceptance and validation pending.
+
+## Fusion acceptance and Droidex filter controls — December 3, 2026, 12:07 EST
+
+Owner accepted the revised high-contrast Diamond engraving and moved to Droidex filter. Lock Fusion art, plaques, ingredients, crystal frame and current local reflection behavior. Apply sapphire panel finish, blue search/select surfaces and blue missing-only checkbox accent inside the existing filter card; keep live layout and common border. Create separate diamond DroidAtlas emblem artwork preview for approval before adding the asset. No artwork placed yet. Gold and other tabs unchanged. Validation pending; no production authorization.
