@@ -109,12 +109,10 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       }
      }
      if(tab==='droidex'){
-      const doubloon=await page.locator('#droidexView .dxTools').evaluate(el=>{const coin=getComputedStyle(el,'::after'),stamp=getComputedStyle(el,'::before'),filter=el.querySelector('.da-dx-filter-row'),r=filter.getBoundingClientRect(),box=el.getBoundingClientRect();return {coin:coin.backgroundImage,stamp:stamp.maskImage,pointers:[coin.pointerEvents,stamp.pointerEvents],left:parseFloat(coin.left),filterRight:r.right-box.left,animation:[coin.animationName,stamp.animationName],mode:stamp.maskMode};});
-      assert.ok(doubloon.coin.includes('DROIDATLAS')&&doubloon.coin.includes('DOUBLOON'),'Original pirate gold coin');
-      const logo=doubloon.stamp.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(logo,'Doubloon canonical insignia');
-      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
-      assert.deepEqual(doubloon.pointers,['none','none']);assert.deepEqual(doubloon.animation,['none','none']);assert.equal(doubloon.mode,'luminance');
-      assert.ok(doubloon.left>=doubloon.filterRight,'Doubloon clear of filter controls');
+      const doubloon=await page.locator('#droidexView .dxTools').evaluate(async el=>{const coin=getComputedStyle(el,'::after'),filter=el.querySelector('.da-dx-filter-row'),r=filter.getBoundingClientRect(),box=el.getBoundingClientRect(),search=el.querySelector('#dxSearch').getBoundingClientRect();const match=coin.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved coin art');const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();return {data:match[1],dimensions:[img.naturalWidth,img.naturalHeight],pointer:coin.pointerEvents,left:parseFloat(coin.left),filterRight:r.right-box.left,top:parseFloat(coin.top),searchBottom:search.bottom-box.top,animation:coin.animationName};});
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(doubloon.data,'base64')).digest('hex'),'f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658','Exact approved engraved coin art');
+      assert.deepEqual(doubloon.dimensions,[420,396]);assert.equal(doubloon.pointer,'none');assert.equal(doubloon.animation,'none');
+      assert.ok(doubloon.left>=doubloon.filterRight,'Coin clear of filter controls');assert.ok(doubloon.top>=doubloon.searchBottom-2,'Coin clear of search field');
      }
      const frames=await page.evaluate(tab=>{
       const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};

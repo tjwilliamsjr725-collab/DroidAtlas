@@ -1014,6 +1014,10 @@
     "@@DA_ASSET_7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a_webp@@": {
       "path": "assets/embedded/7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658_webp@@": {
+      "path": "assets/embedded/f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658.webp",
+      "mime": "image/webp"
     }
   }
 }
