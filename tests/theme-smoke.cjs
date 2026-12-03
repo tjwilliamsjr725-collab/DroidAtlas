@@ -15,6 +15,35 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(theme);await page.locator('#closeInfo').click();
   assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
+  // Global Information dialog is part of every skin, including Settings and Verification.
+  for(const menuWidth of [320,393,1024]){
+   await page.setViewportSize({width:menuWidth,height:852});
+   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();
+   assert.equal(await page.locator('#da-theme-choice').inputValue(),theme);
+   assert.ok(await page.locator('#exportCollection').isVisible());
+   const menu=await page.evaluate(()=>{
+    const get=id=>document.getElementById(id),style=id=>getComputedStyle(get(id)),dlg=get('info'),r=dlg.getBoundingClientRect();
+    const root=getComputedStyle(document.documentElement);
+    const s=style('info'),active=style('da-info-tab-settings'),inactive=style('da-info-tab-general'),exportButton=style('exportCollection'),choice=style('da-theme-choice');
+    return {border:s.borderTopColor,background:s.backgroundImage,active:active.backgroundImage,inactive:inactive.backgroundImage,exportBg:exportButton.backgroundImage,choice:choice.backgroundImage,paintLine:root.getPropertyValue('--wp-line').trim(),fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,close:style('closeInfo').width};
+   });
+   assert.ok(menu.fit,'Information dialog viewport '+theme+' '+menuWidth);assert.equal(menu.close,'44px');
+   if(theme!=='default'){
+    assert.notEqual(menu.active,menu.inactive,'Visible selected Information tab '+theme);
+    assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
+    assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
+    assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
+    const expected={'christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
+    assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
+   }
+   if(menuWidth===393)await page.locator('#info').screenshot({path:path.join(out,'settings-'+theme+'.png'),animations:'disabled'});
+   await page.locator('#da-info-tab-verification').click();
+   const chips=await page.locator('#info .da-verify-legend .da-verify-chip').evaluateAll(es=>es.map(e=>getComputedStyle(e).color));
+   assert.deepEqual(chips,['rgb(140, 235, 185)','rgb(255, 218, 136)','rgb(255, 202, 133)'],'Semantic verification colors in dialog '+theme);
+   await page.locator('#closeInfo').click();
+  }
+
   for(const width of [320,393,1024]){
    await page.setViewportSize({width,height:852});
    const logo=await page.locator('.commandInsigniaImage img').evaluate(async img=>{

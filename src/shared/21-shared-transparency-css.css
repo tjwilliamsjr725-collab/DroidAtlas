@@ -37,3 +37,53 @@ button.da-verify-chip{cursor:pointer;min-height:24px}
 #rebirthView .status .da-verify-chip{min-height:26px}
 button.da-verify-chip:focus-visible,#info .da-info-tab:focus-visible{outline:2px solid #d7e9ff;outline-offset:2px}
 
+
+/* Information dialog is a global themed surface, not a fourth environment.
+   Palette tokens are scoped to the dialog; the underlying application, live
+   controls, verification colors and scrolling/keyboard geometry are untouched.
+   Christmas retains its existing approved outer shell. */
+html[data-da-theme="christmas-command"] #info{
+ --info-line:#d5b774;--info-text:#fff1df;--info-muted:#c4d7d0;
+ --info-accent:#ffe1a0;--info-link:#f0ce8a;
+ --info-control:linear-gradient(150deg,#173c32,#0b261c);
+ --info-active:linear-gradient(150deg,#963244,#581c2a);
+ --info-option:#123329;
+}
+html[data-da-theme="midnight-celebration"] #info{
+ --info-line:#c8a352;--info-text:#fff9e8;--info-muted:#d4d6e4;
+ --info-accent:#fce0a0;--info-link:#f0ce8a;
+ --info-control:linear-gradient(150deg,#172840,#081323);
+ --info-active:linear-gradient(180deg,#805117,#51300b);
+ --info-option:#101c30;
+ background:linear-gradient(150deg,#14253f,#071323 55%,#101426)!important;
+ border-color:var(--info-line)!important;color:var(--info-text)!important;
+ box-shadow:inset 0 0 0 1px #695126,inset 0 0 18px #34557925,0 10px 32px #0009!important;
+}
+html[data-da-theme="cupids-cantina"] #info{
+ --info-line:#b88b53;--info-text:#ffe5bc;--info-muted:#e3c7aa;
+ --info-accent:#ffb563;--info-link:#ffc68a;
+ --info-control:linear-gradient(180deg,#382726,#281c1c);
+ --info-active:linear-gradient(180deg,#653144,#482531);
+ --info-option:#382726;
+ background:radial-gradient(ellipse at 50% -25%,#ffb56320,transparent 70%),repeating-linear-gradient(102deg,#c5a17d07 0 1px,transparent 1px 5px),linear-gradient(155deg,#51382d,#2b1d1d 55%,#382625)!important;
+ border-color:var(--info-line)!important;color:var(--info-text)!important;
+ box-shadow:inset 0 0 0 3px #392923,inset 0 0 0 4px #b88b5380,0 10px 32px #180e0db3!important;
+}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info{
+ color-scheme:dark;
+}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info :is(.da-info-tab,#closeInfo,#exportCollection,select){
+ background:var(--info-control)!important;border:1px solid var(--info-line)!important;
+ color:var(--info-text)!important;box-shadow:inset 0 1px 0 #ffffff14!important;
+}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
+ background:var(--info-active)!important;border-color:var(--info-accent)!important;color:var(--info-text)!important;
+}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info select option{
+ background:var(--info-option);color:var(--info-text);
+}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info :is(h3,h4,.da-theme-setting label){color:var(--info-text)!important}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info :is(p,.da-row-status){color:var(--info-muted)!important}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info .da-info-panel a{color:var(--info-link)!important}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info :is(.da-theme-setting,.da-verify-section,.da-verify-selected,details){border-color:var(--info-line)!important}
+html:is([data-da-theme="christmas-command"],[data-da-theme="midnight-celebration"],[data-da-theme="cupids-cantina"]) #info :is(button,select,a,summary):focus-visible{outline:2px solid var(--info-accent);outline-offset:2px}

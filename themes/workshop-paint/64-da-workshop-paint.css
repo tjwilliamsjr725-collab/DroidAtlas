@@ -145,3 +145,16 @@ html[data-da-paint] .tabBtn{transition:none!important}
 
 /* Keep the Default neutral rarity foreground even when no rarity-specific color is assigned. */
 html[data-da-paint] .rarity:not(.rarity-rare,.rarity-epic,.rarity-legendary,.rarity-mythic){color:#f8fafc}
+
+/* Same static worn finish inside the global Information dialog. */
+html[data-da-paint] #info{
+ background:var(--wp-wear) left top/211px 8px repeat-x,var(--wp-wear-bottom) right bottom/193px 8px repeat-x,var(--wp-surface)!important;
+ border-color:var(--wp-line)!important;color-scheme:dark;
+ box-shadow:var(--wp-edges)!important;
+}
+html[data-da-paint] #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
+ background:linear-gradient(180deg,var(--wp-active-top),var(--wp-active-bottom))!important;
+ border-color:var(--wp-dust)!important;color:#fff!important;
+}
+html[data-da-paint] #info select option{background:var(--wp-panel-dark);color:var(--wp-text)}
+html[data-da-paint] #info :is(button,select,a,summary):focus-visible{outline:2px solid var(--wp-dust);outline-offset:2px}

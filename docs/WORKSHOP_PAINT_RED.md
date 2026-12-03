@@ -19,3 +19,7 @@ Owner approved batching all six simple skins on December 2, 2026, 20:47 EST, sup
 | Battle Orange | #F57F48 | #C95A2D | #963D20 | #FFB080 | #592B19 | #21120B |
 
 Red remains unchanged except explicit preservation of the Default neutral rarity foreground. CI run 47014310048 reached the new browser assertion and detected an inherited neutral rarity foreground change (warm white instead of Default white); preserve the original neutral rarity foreground, not a change to the approved paint palette. Extend the same theme reload, Default geometry, static chrome, semantic material and palette assertions to all six paints. Production release remains gated on full checks.
+
+## Information dialog completeness (owner-directed December 2, 2026, 20:59 EST)
+
+All six paint themes passed full regression in run 47015274024 before this addition. Owner requested matching Settings styling for Midnight Celebration and Cupid’s Cantina before releasing the paint batch, and a standing rule for future themes. Scope includes all three Information sections, preserving shared layout, scrolling, keyboard navigation, backup, theme persistence and semantic verification colors. Midnight uses navy/champagne gold; Cupid uses walnut/burgundy/brass; Christmas retains its approved green/gold outer shell with matching controls; the six paints inherit their own existing paint finish. Default is unchanged. Update SOP/SOG and verify all themes at mobile and desktop widths. No production merge yet.
