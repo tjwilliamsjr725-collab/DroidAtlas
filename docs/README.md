@@ -9,6 +9,9 @@
 - [Shared Fusion card reference](SHARED_FUSION_CARD_STANDARD.md) and [Droidex filter reference](SHARED_DROIDEX_FILTER_STANDARD.md) — reusable implemented layout patterns.
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
+## Active theme development
+- [Gold — premium Workshop Paint handoff](WORKSHOP_PAINT_GOLD.md) — separate development branch; palette and metallic behavior approved.
+
 ## Latest completed release
 - [Basic Workshop Paint batch](WORKSHOP_PAINT_RED.md) — six colors plus seasonal Information menus; production accepted. [AAR](WORKSHOP_PAINT_BATCH_1_AAR.md).
 

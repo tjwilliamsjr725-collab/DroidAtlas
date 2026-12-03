@@ -5,6 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
+ assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
@@ -33,7 +34,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
     assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
-    const expected={'christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const expected={'gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
     const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
@@ -85,6 +86,53 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
      assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
      assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
+    }
+    if(theme==='gold'){
+     const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];
+     const expected={"rebirth":"391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb","fusion":"d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202","droidex":"7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a"};
+     const hero=await page.locator(selector).evaluate(async el=>{const s=getComputedStyle(el),match=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved Gold artwork');const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();const rect=el.getBoundingClientRect(),root=document.documentElement;const geometry=[rect.width,rect.height,s.padding,s.borderRadius];root.setAttribute('data-da-theme','default');const base=el.getBoundingClientRect(),bs=getComputedStyle(el);const baseline=[base.width,base.height,bs.padding,bs.borderRadius];root.setAttribute('data-da-theme','gold');return {data:match[1],geometry,baseline,animation:s.animationName};});
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(hero.data,'base64')).digest('hex'),expected[tab],'Exact approved Gold art '+tab);
+     assert.deepEqual(hero.geometry,hero.baseline,'Gold preserves Default hero geometry '+tab);
+     assert.equal(hero.animation,'none','Reduced-motion Gold Hero');
+     if(tab==='fusion'){
+      const plaques=await page.locator('#fusionView .da-standard-recipe').evaluateAll(es=>es.map(e=>{
+       const art=e.querySelector('.da-recipe-art'),s=getComputedStyle(e),stamp=getComputedStyle(art,'::after'),edge=getComputedStyle(art,'::before'),r=e.getBoundingClientRect();
+       return {face:s.backgroundImage,stamp:stamp.maskImage,mode:stamp.maskMode,dark:stamp.backgroundColor,light:edge.backgroundColor,pointer:stamp.pointerEvents,rect:[r.width,r.height],title:getComputedStyle(e.querySelector('.fusionResult')).color,ingredient:getComputedStyle(e.querySelector('.ingredient')).color};
+      }));
+      assert.equal(plaques.length,recipes.length);
+      for(const card of plaques){
+       const logo=card.stamp.match(/base64,([A-Za-z0-9+/=]+)/);
+       assert.ok(logo,'Canonical logo stamp in each Fusion artwork slot');
+       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+       assert.equal(card.mode,'luminance');assert.notEqual(card.dark,card.light);assert.equal(card.pointer,'none');
+       assert.equal(card.face,plaques[0].face);assert.equal(card.title,'rgb(48, 32, 14)');assert.equal(card.ingredient,'rgb(48, 32, 14)');
+      }
+     }
+     if(tab==='droidex'){
+      const doubloon=await page.locator('#droidexView .dxTools').evaluate(async el=>{const coin=getComputedStyle(el,'::after'),filter=el.querySelector('.da-dx-filter-row'),r=filter.getBoundingClientRect(),box=el.getBoundingClientRect(),search=el.querySelector('#dxSearch').getBoundingClientRect();const match=coin.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved coin art');const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();return {data:match[1],dimensions:[img.naturalWidth,img.naturalHeight],pointer:coin.pointerEvents,left:parseFloat(coin.left),filterRight:r.right-box.left,top:parseFloat(coin.top),searchBottom:search.bottom-box.top,animation:coin.animationName};});
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(doubloon.data,'base64')).digest('hex'),'f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658','Exact approved engraved coin art');
+      assert.deepEqual(doubloon.dimensions,[420,396]);assert.equal(doubloon.pointer,'none');assert.equal(doubloon.animation,'none');
+      assert.ok(doubloon.left>=doubloon.filterRight,'Coin clear of filter controls');assert.ok(doubloon.top>=doubloon.searchBottom-2,'Coin clear of search field');
+     }
+     const frames=await page.evaluate(tab=>{
+      const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};
+      const nodes=[...document.querySelectorAll(selectors[tab])],root=document.documentElement;
+      const snapshot=()=>nodes.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {frame:s.borderImageSource,slice:s.borderImageSlice,trim:s.borderImageWidth,outset:s.borderImageOutset,geometry:[r.width,r.height,s.padding,s.borderRadius]}});
+      const gold=snapshot();root.setAttribute('data-da-theme','default');const base=snapshot();root.setAttribute('data-da-theme','gold');return {gold,base};
+     },tab);
+     assert.ok(frames.gold.length>=2,'Gold frame scope '+tab);
+     for(const [i,card] of frames.gold.entries()){
+      assert.ok(card.frame.includes('data:image/svg+xml'),'Gold frame missing '+tab+' '+i);
+      assert.equal(card.frame,frames.gold[0].frame,'Identical gold frame on all cards');
+      assert.equal(card.slice,'24');assert.equal(card.trim,'18px');assert.equal(card.outset,'0');
+      assert.deepEqual(card.geometry,frames.base[i].geometry,'Frame preserves layout '+tab+' '+i);
+      assert.notEqual(frames.base[i].frame,card.frame,'Frame isolated from Default');
+     }
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     const sweep=await page.locator(selector).evaluate(async el=>{const animation=el.getAnimations().find(a=>a.animationName==='da-gold-hero-reflection');if(!animation)throw Error('Missing live reflection');animation.pause();await animation.ready;animation.currentTime=0;const first=getComputedStyle(el).backgroundPosition;animation.currentTime=12500;const last=getComputedStyle(el).backgroundPosition;animation.cancel();return {first,last};});
+     assert.notEqual(sweep.first,sweep.last,'Gold reflection must actually travel '+tab);
+     await page.emulateMedia({reducedMotion:'reduce'});
+     assert.equal(await page.locator('html').getAttribute('data-da-paint'),null,'Gold must not use chipped paint');
     }
     if(theme==='cupids-cantina'){
      const reducedServer=await page.evaluate(()=>{const s=getComputedStyle(document.documentElement,'::after');return [s.content,s.animationName]});

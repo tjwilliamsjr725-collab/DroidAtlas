@@ -378,6 +378,12 @@
       "path": "themes/workshop-paint/64-da-workshop-paint.css",
       "tag": "style",
       "id": "da-workshop-paint"
+    },
+    {
+      "token": "@@DA_BLOCK_65@@",
+      "path": "themes/workshop-paint/65-da-gold-material.css",
+      "tag": "style",
+      "id": "da-gold-material"
     }
   ],
   "assets": {
@@ -995,6 +1001,22 @@
     },
     "@@DA_ASSET_016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be_webp@@": {
       "path": "assets/embedded/016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb_webp@@": {
+      "path": "assets/embedded/391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202_webp@@": {
+      "path": "assets/embedded/d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a_webp@@": {
+      "path": "assets/embedded/7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658_webp@@": {
+      "path": "assets/embedded/f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658.webp",
       "mime": "image/webp"
     }
   }
