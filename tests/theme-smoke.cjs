@@ -44,7 +44,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(comparison.paint.toLowerCase(),'#d23435');assert.ok(comparison.isPaint);
      for(const [i,red] of comparison.red.entries()){const base=comparison.base[i];for(const key of ['w','h','font','padding','radius'])assert.equal(red[key],base[key],'Default geometry '+red.selector+' '+key);assert.equal(red.animation,'none','Static workshop chrome '+red.selector);}
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
-     assert.match(comparison.red[0].background,/data:image\\/svg\\+xml/,'Paint chip texture missing');
+     assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
      assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Red active tab not recolored');
     }
     if(theme==='cupids-cantina'){
