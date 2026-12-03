@@ -163,17 +163,18 @@ html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
  content:"";position:absolute;inset:0;pointer-events:none;
 }
 html[data-da-theme="diamond"] #fusionView .da-recipe-art::before{
- background:linear-gradient(160deg,#F4FEFF,#B9E9FF 45%,#164B80 85%);
- mask-image:var(--diamond-etch);mask-mode:luminance;mask-repeat:no-repeat;mask-position:center 36%;
- mask-size:auto min(35%,34px);
- opacity:.84;filter:drop-shadow(0 1px 0 #164B80);
+ /* Dark, high-contrast recessed engraving, rather than pale surface glare. */
+ background:linear-gradient(165deg,#03142F 0%,#082650 48%,#164B80 86%,#DAF8FF 100%);
+ mask-image:var(--diamond-etch);mask-mode:luminance;mask-repeat:no-repeat;mask-position:center 43%;
+ mask-size:min(58%,54px) auto;
+ opacity:1;filter:drop-shadow(0 1px 0 #E8FAFF);z-index:2;
 }
 html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
  background:linear-gradient(117deg,transparent 43%,#E8FAFFB0 49%,#73C6F155 51%,transparent 57%) 100% 0/260% 100% no-repeat;
  mask-image:var(--diamond-jewel);mask-repeat:no-repeat;mask-size:contain;mask-position:center;
  opacity:0;
 }
-@keyframes da-diamond-jewel-refraction{0%,72%{background-position:100% 0;opacity:0}74%{opacity:.6}86%{background-position:0 0;opacity:.6}88%,100%{background-position:0 0;opacity:0}}
+@keyframes da-diamond-jewel-refraction{0%,72%{background-position:100% 0;opacity:0}74%{opacity:.42}86%{background-position:0 0;opacity:.42}88%,100%{background-position:0 0;opacity:0}}
 @media(prefers-reduced-motion:no-preference){
  html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{animation:da-diamond-jewel-refraction 18s ease-in-out infinite}
  html[data-da-theme="diamond"] #fusionView .fusionCard:nth-child(3n+2) .da-recipe-art::after{animation-delay:-6s}

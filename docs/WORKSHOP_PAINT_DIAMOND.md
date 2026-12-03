@@ -17,3 +17,7 @@ Owner approved the rendered faceted Diamond border concept (diamond_droidatlas_d
 ## Diamond Fusion crystal plaques — December 3, 2026, 12:01 EST
 
 Owner confirmed the cut-crystal border worked and authorized precision-cut blue diamond recipe plaques: deep sapphire crystal face using the exact existing procedural facet plate, frosted recessed ingredient panels, bright engraved-style headings, one original brilliant-cut jewel with the canonical insignia laser-etched via luminance mask in every artwork slot. Retain approved common crystal frame, live geometry and recipe/rarity semantics. Local jewel-only refractive sweep uses an 18-second cycle staggered in three groups; no card-face animation; reduced motion suppresses decorative sheen. Timing and vector jewel design selected during implementation, pending visual acceptance. Rebirth, Hero artwork, Gold and all other skins unchanged. Droidex filter artwork remains reserved. Prior border full run 47156970260 passed. New preview and regression pending; production not authorized.
+
+## Fusion engraving visibility refinement — December 3, 2026, 12:04 EST
+
+Owner reported the initial jewel etching was barely visible. Increase the exact existing insignia from a maximum 34px to 54px (responsive 58% of art field), use full-opacity deep sapphire engraving with a pale bevel highlight, center the impression lower on the jewel, and keep it above the reduced-intensity refractive sweep. No other card or theme changes. Visual acceptance and validation pending.
