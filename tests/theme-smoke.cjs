@@ -123,7 +123,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.ok(heroArt.shown&&heroArt.inside&&heroArt.natural.every(n=>n>0),'Decoded artwork has a visible nonzero in-card region '+tab+' '+width);
      assert.equal(heroArt.fit,'cover');assert.equal(heroArt.blend,'color');assert.equal(heroArt.phase,'25%');assert.equal(heroArt.pointer,'none');
      const frame=()=>hero.evaluate(e=>{const s=getComputedStyle(e,'::after');return {content:s.content,display:s.display,padding:s.padding,position:s.backgroundPosition,mask:s.maskComposite,phase:s.getPropertyValue('--da-rainbow-phase').trim(),pointer:s.pointerEvents,z:s.zIndex,animation:s.animationName};});
-     const stillFrame=await frame();assert.equal(stillFrame.display,'block');assert.equal(stillFrame.padding,'3px');assert.equal(stillFrame.mask,'exclude');assert.equal(stillFrame.phase,'25%');assert.equal(stillFrame.pointer,'none');assert.equal(stillFrame.z,'2');assert.equal(stillFrame.animation,'none');
+     const stillFrame=await frame();assert.equal(stillFrame.display,'block');assert.equal(stillFrame.padding,'3px');assert.ok(stillFrame.mask.split(',').every(mode=>mode.trim()==='exclude'),'Frame masks subtract the center');assert.equal(stillFrame.phase,'25%');assert.equal(stillFrame.pointer,'none');assert.equal(stillFrame.z,'2');assert.equal(stillFrame.animation,'none');
      if(width===393){
       const withFrame=await hero.screenshot({animations:'disabled'});
       await hero.evaluate(e=>{e.dataset.testFrame='off';const style=document.createElement('style');style.id='test-rainbow-frame';style.textContent='html[data-da-theme="rainbow"] [data-test-frame="off"]::after{visibility:hidden!important}';document.head.append(style);});

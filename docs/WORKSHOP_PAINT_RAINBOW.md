@@ -15,3 +15,7 @@ Owner reported missing Hero art. Vercel deployed ce9045e but browser run 4716977
 ## Hero artwork acceptance and border restoration — December 3, 2026, 13:17 EST
 
 Owner approved the artwork and synchronized effect after visibility correction; full validation 47171505653 passed. Owner noted missing Hero border. Restore existing 3px inward Rainbow material rim above artwork using a masked decorative ring on the three Heroes only. Same global phase, no independent animation; unchanged image assets, crop, color effect and geometry. Add actual rendered pixel check for rim plus synchronization check. Preview and regression pending; border restoration requires owner acceptance.
+
+## Hero lock — December 3, 2026, 13:25 EST
+
+Owner accepted all three Hero cards, including restored borders, and directed lock. Preserve exact artwork, overlay, rim, synchronized clock and geometry from 04d38f45a62b3cbf96c76852ca4365ececee2b79. Browser run 47172198490 failed solely on a test expectation at the first reported assertion: Chromium serializes the two mask layers as `exclude, exclude`, not `exclude`. Normalize the assertion to verify every layer uses exclude; retain pixel and motion checks. No application changes in this lock commit. Full validation must pass before release. Next open design: Fusion recipe cards; no modification to locked Heroes.
