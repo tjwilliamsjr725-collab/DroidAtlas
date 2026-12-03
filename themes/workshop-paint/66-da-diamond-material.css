@@ -140,10 +140,43 @@ html[data-da-theme="diamond"] #info .da-info-tabs{
 html[data-da-theme="diamond"] :is(#rebirthView .card,#droidexView .dxCard){
  background:linear-gradient(120deg,#10294BEB,#071225F0),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover!important;
 }
-/* Reserved areas: no Gold plaque face, logo stamp or treasure coin is copied.
-   Neutral temporary recipe surface; same live ingredient fields and frame. */
+/* Diamond Fusion: precision-cut crystal plaque; exact existing procedural
+   material under a readable sapphire scrim, frosted recessed fields, one
+   brilliant-cut crystal with canonical laser-etched logo in every art slot. */
 html[data-da-theme="diamond"] #fusionView .fusionCard.da-standard-recipe{
- background:#10294B!important;
+ background:linear-gradient(112deg,#10294BE8 0%,#10294BE0 54%,#10294B91 100%),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover!important;
+ box-shadow:inset 0 1px 0 #DEFBFF85,inset 0 -3px 8px #07122588,0 5px 12px #0005!important;
 }
-html[data-da-theme="diamond"] #fusionView .da-standard-recipe .fusionResult{color:var(--diamond-text)!important}
-html[data-da-theme="diamond"] #fusionView .da-standard-recipe .ingredient{color:var(--diamond-text)!important}
+html[data-da-theme="diamond"] #fusionView .da-standard-recipe .fusionResult{color:#E8FAFF!important;text-shadow:0 1px 1px #071225,0 -1px 0 #B9DDF555}
+html[data-da-theme="diamond"] #fusionView .da-standard-recipe .ingredient{
+ color:#E8FAFF!important;border-color:#73C6F1A0!important;
+ background:linear-gradient(170deg,#B9DDF536,#73C6F124 26%,#174B9166 80%,#CFF4FF26),#10294B!important;
+ box-shadow:inset 0 2px 3px #07122588,inset 0 -1px 0 #DEFBFF50!important;
+}
+html[data-da-theme="diamond"] #fusionView .da-recipe-art{
+ --diamond-jewel:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%20140%22%3E%3Ctitle%3EBrilliant-cut%20blue%20diamond%3C%2Ftitle%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%22.9%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23F4FEFF%22%2F%3E%3Cstop%20offset%3D%22.24%22%20stop-color%3D%22%23A4E9FF%22%2F%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%233198F1%22%2F%3E%3Cstop%20offset%3D%22.84%22%20stop-color%3D%22%23154FB7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230A245E%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22table%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23BCEEFF%22%2F%3E%3Cstop%20offset%3D%22.42%22%20stop-color%3D%22%2364C7F5%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231D58B6%22%2F%3E%3C%2FlinearGradient%3E%3CradialGradient%20id%3D%22light%22%3E%3Cstop%20stop-color%3D%22%2379DDFF%22%20stop-opacity%3D%22.35%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2379DDFF%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Cellipse%20cx%3D%2280%22%20cy%3D%22122%22%20rx%3D%2267%22%20ry%3D%2215%22%20fill%3D%22url(%23light)%22%2F%3E%3Cpath%20d%3D%22M8%2044%2032%2013%20128%2013%20152%2044%2080%20132Z%22%20fill%3D%22url(%23g)%22%20stroke%3D%22%23A9E7FF%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22M8%2044%2032%2013%2045%2044Z%22%20fill%3D%22%23CFF4FF%22%2F%3E%3Cpath%20d%3D%22M32%2013%2056%2013%2045%2044Z%22%20fill%3D%22%2375BFF1%22%2F%3E%3Cpath%20d%3D%22M56%2013%20104%2013%20115%2044%2080%2068%2045%2044Z%22%20fill%3D%22url(%23table)%22%2F%3E%3Cpath%20d%3D%22M104%2013%20128%2013%20115%2044Z%22%20fill%3D%22%23D8F8FF%22%2F%3E%3Cpath%20d%3D%22M128%2013%20152%2044%20115%2044Z%22%20fill%3D%22%23469EE9%22%2F%3E%3Cpath%20d%3D%22M8%2044%2045%2044%2080%20132Z%22%20fill%3D%22%231B59C4%22%2F%3E%3Cpath%20d%3D%22M45%2044%2080%2068%2080%20132Z%22%20fill%3D%22%2387DFFF%22%2F%3E%3Cpath%20d%3D%22M80%2068%20115%2044%2080%20132Z%22%20fill%3D%22%231C69D9%22%2F%3E%3Cpath%20d%3D%22M115%2044%20152%2044%2080%20132Z%22%20fill%3D%22%23103B8E%22%2F%3E%3Cpath%20d%3D%22M8%2044%20152%2044M32%2013%2045%2044%2080%20132%20115%2044%20128%2013M45%2044%2080%2068%20115%2044%22%20fill%3D%22none%22%20stroke%3D%22%23DAF8FF%22%20stroke-opacity%3D%22.76%22%20stroke-width%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M10%2044%2033%2014%2055%2014M105%2014%20127%2014%20151%2044%22%20fill%3D%22none%22%20stroke%3D%22%23F3FDFF%22%20stroke-width%3D%221.8%22%2F%3E%3Cpath%20d%3D%22m46%2047%2024%2052-17-42Z%22%20fill%3D%22%23F1FEFF%22%20opacity%3D%22.52%22%2F%3E%3Cpath%20d%3D%22m116%2046%2029-1-13%2015Z%22%20fill%3D%22%239DE9FF%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M56%2015%20103%2015%20112%2042%2080%2064%2048%2042Z%22%20fill%3D%22none%22%20stroke%3D%22%23E6FAFF%22%20stroke-opacity%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M21%2028%2026%2029%2024%2034%2023%2029%2018%2028%2023%2027%2024%2022%2025%2027Z%22%20fill%3D%22%23fff%22%20opacity%3D%22.9%22%2F%3E%3C%2Fsvg%3E");
+ --diamond-etch:url("@@DA_ASSET_4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe_png@@");
+ background:var(--diamond-jewel) center/contain no-repeat!important;
+}
+html[data-da-theme="diamond"] #fusionView .da-recipe-art::before,
+html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+}
+html[data-da-theme="diamond"] #fusionView .da-recipe-art::before{
+ background:linear-gradient(160deg,#F4FEFF,#B9E9FF 45%,#164B80 85%);
+ mask-image:var(--diamond-etch);mask-mode:luminance;mask-repeat:no-repeat;mask-position:center 36%;
+ mask-size:auto min(35%,34px);
+ opacity:.84;filter:drop-shadow(0 1px 0 #164B80);
+}
+html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
+ background:linear-gradient(117deg,transparent 43%,#E8FAFFB0 49%,#73C6F155 51%,transparent 57%) 100% 0/260% 100% no-repeat;
+ mask-image:var(--diamond-jewel);mask-repeat:no-repeat;mask-size:contain;mask-position:center;
+ opacity:0;
+}
+@keyframes da-diamond-jewel-refraction{0%,72%{background-position:100% 0;opacity:0}74%{opacity:.6}86%{background-position:0 0;opacity:.6}88%,100%{background-position:0 0;opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{animation:da-diamond-jewel-refraction 18s ease-in-out infinite}
+ html[data-da-theme="diamond"] #fusionView .fusionCard:nth-child(3n+2) .da-recipe-art::after{animation-delay:-6s}
+ html[data-da-theme="diamond"] #fusionView .fusionCard:nth-child(3n) .da-recipe-art::after{animation-delay:-12s}
+}
+@media(prefers-reduced-motion:reduce){html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{animation:none!important;opacity:0!important}}

@@ -115,7 +115,21 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       assert.ok(!filter.art.includes('base64'),'Reserved filter artwork must not reuse Gold coin');
       assert.equal(filter.frame,material.frame,'Filter uses approved common crystal border; artwork remains reserved');
      }
-     if(tab==='fusion')assert.equal(await page.locator('#fusionView .da-standard-recipe').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 41, 75)','Reserved neutral recipe face');
+     if(tab==='fusion'){
+      const plaques=await page.locator('#fusionView .da-standard-recipe').evaluateAll(es=>es.map(e=>{const art=e.querySelector('.da-recipe-art'),s=getComputedStyle(e),a=getComputedStyle(art),etch=getComputedStyle(art,'::before'),sheen=getComputedStyle(art,'::after');return {face:s.backgroundImage,jewel:a.backgroundImage,logo:etch.maskImage,mode:etch.maskMode,motion:sheen.animationName,cardMotion:s.animationName,pointer:sheen.pointerEvents,ingredient:getComputedStyle(e.querySelector('.ingredient')).backgroundImage};}));
+      assert.equal(plaques.length,recipes.length);
+      for(const plaque of plaques){
+       assert.ok(plaque.face.includes('data:image/png;base64,'),'Crystal plaque uses shared material');
+       assert.ok(plaque.jewel.includes('Brilliant-cut'),'Original cut jewel');
+       assert.equal(plaque.jewel,plaques[0].jewel,'Same jewel artwork across recipes');
+       const logo=plaque.logo.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(logo,'Laser etched canonical insignia');
+       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+       assert.equal(plaque.mode,'luminance');assert.equal(plaque.motion,'none');assert.equal(plaque.cardMotion,'none');assert.equal(plaque.pointer,'none');assert.ok(plaque.ingredient.includes('gradient'));
+      }
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      assert.equal(await page.locator('#fusionView .da-recipe-art').first().evaluate(e=>getComputedStyle(e,'::after').animationName),'da-diamond-jewel-refraction');
+      await page.emulateMedia({reducedMotion:'reduce'});
+     }
      await page.emulateMedia({reducedMotion:'no-preference'});
      assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).animationName),'da-diamond-hero-reflection');
      await page.emulateMedia({reducedMotion:'reduce'});
