@@ -31,3 +31,16 @@ html[data-da-theme="christmas-command"] #fusionView .da-standard-recipe .da-reci
  #fusionView .da-standard-recipe .fusionTop{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* Default-only approval preview, compact card using the established Fusion blue frame.
+   Shared structure and behavior; no other theme is exposed until owner approves. */
+#fusionView .da-fusion-rarity-card[hidden],#fusionView .fusionGroup[hidden]{display:none!important}
+html[data-da-theme="default"] #fusionView .da-fusion-rarity-card:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;
+ border:1px solid #2f5275;border-radius:8px;padding:10px 14px;margin:0 0 12px;
+ background:linear-gradient(145deg,rgba(45,140,255,.055),transparent 25%),linear-gradient(180deg,#0c1723,#09131e);
+ box-shadow:0 12px 28px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.018);
+}
+#fusionView .da-fusion-rarity-card label{font-size:13px;font-weight:850;color:var(--cmd-blue2);min-width:0}
+#fusionView #da-fusion-rarity{font:inherit;font-size:13px;font-weight:800;min-width:0;width:46%;max-width:180px;min-height:34px;box-sizing:border-box;border:1px solid #3473ad;border-radius:6px;padding:5px 8px;background:#07121b;color:var(--text);color-scheme:dark}
+#fusionView #da-fusion-rarity:focus-visible{outline:2px solid var(--cmd-blue2);outline-offset:2px}

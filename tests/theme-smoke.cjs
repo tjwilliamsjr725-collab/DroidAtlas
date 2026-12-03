@@ -69,6 +69,25 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     await page.locator('#'+tab+'Tab').click();
     if(tab==='rebirth'){await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('39');assert.equal(await page.locator('#answer .card').count(),3);assert.equal(await page.locator('#answer .status .da-verify-chip').count(),2);}
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
+    if(tab==='fusion'){
+     const filter=page.locator('#da-fusion-rarity');
+     assert.equal(await filter.isVisible(),theme==='default','Default-only preview scope');
+     if(theme==='default'){
+      const rarities=[...new Set(recipes.map(x=>x.rarity))];
+      assert.deepEqual(await filter.locator('option').evaluateAll(es=>es.map(e=>e.value)),['All',...rarities]);
+      for(const rarity of rarities){
+       await filter.selectOption(rarity);
+       assert.equal(await page.locator('.fusionCard:visible').count(),recipes.filter(r=>r.rarity===rarity).length);
+       assert.deepEqual(await page.locator('.fusionGroup:visible h2').allTextContents(),[rarity]);
+       assert.ok((await page.locator('.fusionCount').textContent()).includes(recipes.filter(r=>r.rarity===rarity).length+' of '+recipes.length+' recipes'));
+       assert.equal(await page.locator('.fusionCount .da-verify-chip').count(),1);
+      }
+      await filter.selectOption('All');
+      assert.equal(await page.locator('.fusionCard:visible').count(),recipes.length);
+      assert.ok((await page.locator('.fusionCount').textContent()).includes(recipes.length+' known recipes'));
+      assert.ok(await filter.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect();return r.left>=p.left&&r.right<=p.right&&p.height<=64;}),'Compact filter fits');
+     }
+    }
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
     if(Object.hasOwn(paintPalettes,theme)){
