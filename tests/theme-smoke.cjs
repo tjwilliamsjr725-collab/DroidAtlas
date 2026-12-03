@@ -95,12 +95,25 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.ok(material.texture.includes('data:image/png;base64,'),'Shared exact procedural Diamond material');
      assert.ok(material.blend.includes('color')&&material.blend.includes('soft-light'),'Refractive hero material');
      assert.ok(material.frame.includes('data:image/svg+xml'),'Diamond frame');
+     const crystal=await page.evaluate(tab=>{
+      const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};
+      const root=document.documentElement,nodes=[...document.querySelectorAll(selectors[tab])],snapshot=()=>nodes.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {source:s.borderImageSource,slice:s.borderImageSlice,width:s.borderImageWidth,repeat:s.borderImageRepeat,outset:s.borderImageOutset,geometry:[r.width,r.height,s.padding,s.borderRadius]}});
+      const diamond=snapshot();root.dataset.daTheme='gold';const gold=snapshot();root.dataset.daTheme='diamond';return {diamond,gold};
+     },tab);
+     assert.ok(crystal.diamond.length>=2,'Crystal border coverage '+tab);
+     for(const [i,c] of crystal.diamond.entries()){
+      assert.equal(c.source,material.frame,'Identical Diamond frame on every card');
+      assert.ok(c.source.includes('crystalCorner')&&c.source.includes('crystalRail')&&!c.source.includes('%3Ccircle'),'Cut crystal planes, not bolts');
+      assert.equal(c.slice,'24');assert.equal(c.width,'18px');assert.equal(c.repeat,'round');assert.equal(c.outset,'0');
+      assert.deepEqual(c.geometry,crystal.gold[i].geometry,'Preserve Gold card geometry '+tab+' '+i);
+      assert.notEqual(c.source,crystal.gold[i].source,'Gold frame unaffected');
+     }
      assert.equal(material.animation,'none','Diamond reduced motion');
      assert.equal(await page.locator('html').getAttribute('data-da-paint'),null);
      if(tab==='droidex'){
       const filter=await page.locator('#droidexView .dxTools').evaluate(e=>({art:getComputedStyle(e,'::after').backgroundImage,frame:getComputedStyle(e).borderImageSource}));
       assert.ok(!filter.art.includes('base64'),'Reserved filter artwork must not reuse Gold coin');
-      assert.equal(filter.frame,'none','Filter card left for separate design');
+      assert.equal(filter.frame,material.frame,'Filter uses approved common crystal border; artwork remains reserved');
      }
      if(tab==='fusion')assert.equal(await page.locator('#fusionView .da-standard-recipe').first().evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 41, 75)','Reserved neutral recipe face');
      await page.emulateMedia({reducedMotion:'no-preference'});
