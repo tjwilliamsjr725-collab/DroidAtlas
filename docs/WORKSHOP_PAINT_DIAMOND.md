@@ -25,3 +25,7 @@ Owner reported the initial jewel etching was barely visible. Increase the exact 
 ## Fusion acceptance and Droidex filter controls — December 3, 2026, 12:07 EST
 
 Owner accepted the revised high-contrast Diamond engraving and moved to Droidex filter. Lock Fusion art, plaques, ingredients, crystal frame and current local reflection behavior. Apply sapphire panel finish, blue search/select surfaces and blue missing-only checkbox accent inside the existing filter card; keep live layout and common border. Create separate diamond DroidAtlas emblem artwork preview for approval before adding the asset. No artwork placed yet. Gold and other tabs unchanged. Validation pending; no production authorization.
+
+## Droidex filter emblem — December 3, 2026, 12:13 EST
+
+Owner supplied the canonical compass/droid logo screenshot (1796317857454.jpeg), rejected a different emblem direction by requesting the actual logo, and approved the full diamond compass emblem render (generation 3a39609a-8bb8-48e1-bb37-f26343be5f1b) for the filter artwork. Use exact approved image, reduced from 1254 square RGBA to 420 square transparent WebP, quality 88, 75014 bytes, SHA-256 e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc. Existing right-hand artwork slot only, contain, no new control or layout changes; hide at <=300px as existing Gold behavior. No additional motion. Header logo, Fusion, Rebirth, other skins and tracking remain unchanged. Owner approval covers art placement; integrated preview and regression pending. Production not authorized.

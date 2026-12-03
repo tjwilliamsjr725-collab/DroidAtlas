@@ -111,9 +111,11 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(material.animation,'none','Diamond reduced motion');
      assert.equal(await page.locator('html').getAttribute('data-da-paint'),null);
      if(tab==='droidex'){
-      const filter=await page.locator('#droidexView .dxTools').evaluate(e=>({art:getComputedStyle(e,'::after').backgroundImage,frame:getComputedStyle(e).borderImageSource}));
-      assert.ok(!filter.art.includes('base64'),'Reserved filter artwork must not reuse Gold coin');
-      assert.equal(filter.frame,material.frame,'Filter uses approved common crystal border; artwork remains reserved');
+      const filter=await page.locator('#droidexView .dxTools').evaluate(e=>({art:getComputedStyle(e,'::after').backgroundImage,fit:getComputedStyle(e,'::after').backgroundSize,pointer:getComputedStyle(e,'::after').pointerEvents,frame:getComputedStyle(e).borderImageSource}));
+      const emblem=filter.art.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(emblem,'Approved Diamond emblem present');
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(emblem[1],'base64')).digest('hex'),'e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc','Exact approved artwork');
+      assert.equal(filter.fit,'contain');assert.equal(filter.pointer,'none');
+      assert.equal(filter.frame,material.frame,'Filter uses approved common crystal border');
       const internals=await page.locator('#droidexView .dxTools').evaluate(e=>{const root=document.documentElement,controls=[...e.querySelectorAll('#dxSearch,.da-dx-filter-select')],snap=()=>[e,...controls].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {geometry:[r.width,r.height,s.padding,s.borderRadius],border:s.borderTopColor,background:s.backgroundImage,color:s.color}});const diamond=snap(),accent=getComputedStyle(e.querySelector('#dxMissingOnly')).accentColor;root.dataset.daTheme='gold';const gold=snap();root.dataset.daTheme='diamond';return {diamond,gold,accent};});
       assert.equal(internals.diamond.length,5);
       for(const [i,n] of internals.diamond.entries()){assert.equal(n.border,'rgb(89, 158, 209)');assert.ok(n.background.includes('gradient'));assert.deepEqual(n.geometry,internals.gold[i].geometry,'Filter geometry preserved');if(i>0)assert.equal(n.color,'rgb(232, 250, 255)');}

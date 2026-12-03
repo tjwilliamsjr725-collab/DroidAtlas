@@ -182,7 +182,7 @@ html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
 }
 @media(prefers-reduced-motion:reduce){html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{animation:none!important;opacity:0!important}}
 
-/* Diamond Droidex filter controls; artwork remains reserved for owner review. */
+/* Diamond Droidex filter controls and approved crystal compass emblem. */
 html[data-da-theme="diamond"] #droidexView .dxTools{
  background:linear-gradient(120deg,#10294BF0,#071225ED),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover!important;
  border-color:var(--diamond-line)!important;box-shadow:var(--diamond-frame)!important;
@@ -196,4 +196,9 @@ html[data-da-theme="diamond"] #droidexView .dxTools .da-dx-filter-select option{
 html[data-da-theme="diamond"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){color:var(--diamond-muted)!important}
 html[data-da-theme="diamond"] #droidexView .dxTools #dxMissingOnly{accent-color:var(--diamond-primary)}
 html[data-da-theme="diamond"] #droidexView .dxTools :is(#dxSearch,.da-dx-filter-select,#dxMissingOnly):focus-visible{outline:2px solid var(--diamond-highlight);outline-offset:2px}
-html[data-da-theme="diamond"] #droidexView .dxTools:has(.da-dx-filter-row)::after{border-color:#73C6F125;background:none}
+html[data-da-theme="diamond"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
+ border:0!important;border-radius:0!important;
+ background:url("@@DA_ASSET_e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc_webp@@") center/contain no-repeat!important;
+ pointer-events:none!important;z-index:0;
+}
+@media(max-width:300px){html[data-da-theme="diamond"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none!important;display:none!important}}
