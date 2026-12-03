@@ -10,6 +10,7 @@
 - [Application README](../README.md), [changelog](../CHANGELOG.md), [source architecture and closeout](SOURCE_CONSOLIDATION.md).
 
 ## Active theme development
+- [Rainbow — premium material preview](WORKSHOP_PAINT_RAINBOW.md) — shared synchronized material clock.
 - [Diamond — premium material development](WORKSHOP_PAINT_DIAMOND.md) — Gold-derived skin; Fusion recipe face and filter card reserved.
 - [Gold — premium Workshop Paint handoff](WORKSHOP_PAINT_GOLD.md) — separate development branch; palette and metallic behavior approved.
 

@@ -390,6 +390,12 @@
       "path": "themes/workshop-paint/66-da-diamond-material.css",
       "tag": "style",
       "id": "da-diamond-material"
+    },
+    {
+      "token": "@@DA_BLOCK_67@@",
+      "path": "themes/workshop-paint/67-da-rainbow-material.css",
+      "tag": "style",
+      "id": "da-rainbow-material"
     }
   ],
   "assets": {

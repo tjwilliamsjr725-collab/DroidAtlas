@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
- assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","diamond","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
+ assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","diamond","rainbow","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
@@ -34,7 +34,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
     assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
-    const expected={'diamond':'rgb(89, 158, 209)','gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const expected={'rainbow':'rgb(141, 137, 182)','diamond':'rgb(89, 158, 209)','gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
     const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
@@ -88,7 +88,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const compact=await filter.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect(),s=getComputedStyle(el),panel=getComputedStyle(el.parentElement),label=getComputedStyle(el.parentElement.querySelector('label'));return {height:r.height,panelHeight:p.height,fit:r.left>=p.left&&r.right<=p.right,face:panel.backgroundImage,border:panel.borderTopColor,frame:panel.borderImageSource,control:s.backgroundImage,color:s.color,label:label.color,focus:s.outlineColor};});
       assert.ok(compact.fit&&compact.height===34&&compact.panelHeight<=64,'Compact filter fits '+theme+' '+width+' '+JSON.stringify(compact));
       assert.notEqual(compact.face,'none','Theme card finish '+theme);
-      const expectedBorder={default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
+      const expectedBorder={rainbow:'rgb(141, 137, 182)',default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
       if(expectedBorder[theme])assert.equal(compact.border,expectedBorder[theme]);else assert.equal(compact.border,await filter.evaluate(e=>{const probe=document.createElement('span');probe.style.color='var(--wp-line)';e.parentElement.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color;}),'Paint palette border');
       if(theme==='gold'||theme==='diamond')assert.equal(compact.frame,await page.locator('#fusionView .fusionCard').first().evaluate(e=>getComputedStyle(e).borderImageSource),'Exact approved premium frame');
       if(['christmas-command','cupids-cantina','midnight-celebration'].includes(theme))assert.ok(compact.face.includes('gradient')||compact.face.includes('base64'));
@@ -111,6 +111,16 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
      assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
      assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
+    }
+    if(theme==='rainbow'){
+     const selectors={rebirth:['.commandHeader','#rebirthView .hero','#rebirthView .card','#rebirthTab'],fusion:['.commandHeader','#fusionView .fusionIntro','#fusionView .fusionCard','#fusionView .da-fusion-rarity-card','#da-fusion-rarity','#fusionTab'],droidex:['.commandHeader','#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard','#droidexTab']}[tab];
+     const capture=()=>page.evaluate(selectors=>{const root=document.documentElement,s=getComputedStyle(root);return {phase:s.getPropertyValue('--da-rainbow-phase').trim(),animation:s.animationName,duration:s.animationDuration,gradient:s.getPropertyValue('--rainbow-spectrum'),body:getComputedStyle(document.body).backgroundPosition,nodes:selectors.map(q=>{const c=getComputedStyle(document.querySelector(q));return {q,phase:c.getPropertyValue('--da-rainbow-phase').trim(),position:c.backgroundPosition,animation:c.animationName}})}},selectors);
+     const still=await capture();assert.equal(still.phase,'25%');assert.equal(still.animation,'none');assert.ok(still.gradient.includes('#953eff')&&still.gradient.includes('#ff2977'));
+     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture();await page.waitForTimeout(180);const later=await capture();
+     assert.equal(moving.animation,'da-rainbow-master');assert.equal(moving.duration,'12s');assert.notEqual(moving.phase,later.phase);
+     assert.ok(later.nodes.every(n=>n.phase===later.phase&&n.animation!=='daRainbowFlow'&&n.animation!=='da-rainbow-master'),'Shared phase only');
+     assert.ok(later.nodes.every((n,i)=>n.position!==moving.nodes[i].position),'Every surface actually pans');assert.notEqual(later.body,moving.body);
+     await page.emulateMedia({reducedMotion:'reduce'});assert.equal((await capture()).phase,'25%');
     }
     if(theme==='diamond'){
      const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];

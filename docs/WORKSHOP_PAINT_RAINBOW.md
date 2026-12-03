@@ -1,0 +1,5 @@
+# Rainbow — premium material preview
+
+Owner direction December 3, 2026, 12:42–12:44 EST: use approved premium structure and exact acquired Rainbow material; synchronize every Rainbow surface. Based on locked Diamond and shared Fusion rarity filter f6d737cdcfae57d4f34b6294376f5f65f6ac00e9. No production authorization.
+
+Exact original seven-color gradient, stop positions and 12-second linear pan. Single inherited registered --da-rainbow-phase on html, no per-card animation; acquired Rainbow buttons use same phase when Rainbow theme active, retain original behavior elsewhere. Reduced motion freezes at 25%. Dark neutral scrims preserve text and semantic rarity/verification/collection states. Same approved mechanical Hero sources, recolored through display blend; moving spectrum rims and surfaces across header, navigation, Rebirth, Fusion, rarity filter, Droidex, Information and global background. Initial support palette and border treatment chosen for preview; recipe and filter artwork left blank for refinement. No changed data, card geometry or prior skins. Appearance follows Diamond. Validation pending.
