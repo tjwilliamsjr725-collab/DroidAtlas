@@ -28,3 +28,13 @@ let live=exerciseTheme(null,'gold');assert.equal(live.initial,'gold');assert.dee
 assert.equal(exerciseTheme('invalid','gold').initial,'gold');
 assert.equal(exerciseTheme(null,null).initial,'default');
 console.log('PASS: preview default injection, theme override, manual selection and production preference isolation');
+
+const assembled=html.toString(),activePreview=JSON.parse(fs.readFileSync('package.json','utf8')).droidatlas.previewTheme;
+assert.ok(!/<meta\s+[^>]*\bname=["']droidatlas-preview-theme["'][^>]*>/i.test(assembled),'Normal CI build contains no preview override');
+assert.ok(assembled.includes('meta[name="droidatlas-preview-theme"]'),'Assembled app contains the reader that caused the original false positive');
+const injected=applyPreviewTheme(assembled,activePreview,{VERCEL_ENV:'preview'});
+const tags=injected.match(/<meta\s+[^>]*\bname=["']droidatlas-preview-theme["'][^>]*>/gi)||[];
+assert.deepEqual(tags,['<meta name="droidatlas-preview-theme" content="'+activePreview+'">']);
+assert.throws(()=>applyPreviewTheme(injected,activePreview,{VERCEL_ENV:'preview'}),/Duplicate preview configuration/);
+assert.equal(applyPreviewTheme(assembled,activePreview,{VERCEL_ENV:'production'}),assembled);
+console.log('PASS: exact assembled HTML preview injection and duplicate tag rejection');
