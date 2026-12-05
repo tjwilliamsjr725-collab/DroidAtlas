@@ -3956,14 +3956,14 @@
           }
         ],
         "requirementsStatus": "verified-ingame",
-        "creditsStatus": "community-preview",
+        "creditsStatus": "verified-ingame",
         "source": "player-screenshot-received-2026-12-04-path-4-rb-41",
-        "evidenceNote": "Credit text blurry; community 1.42 table reports 25Qa. Earlier tentative 28Qa photo reading is not verified. Confirm separately. Evidence: 1000017073.jpg. Path identification: visible.",
+        "evidenceNote": "Path 4, Rank 41 visible in player screenshot 1000017073.jpg (resubmitted as 20261204_154449.jpg; identical SHA-256). On December 4, 2026, project owner directly confirmed the displayed credit gate is 25.00Qa (canonical 25Qa). Requirements and credits verified in-game; checkmarks do not establish historical acquisition.",
         "rewardEvidenceNote": "2.5T credits; +420% multiplier; +300% EXP; offline +10%; 350 Nova",
         "evidenceFiles": [
           "1000017073.jpg"
         ],
-        "creditSource": "community-v142-srbcontrol-path-4"
+        "creditSource": "player-confirmation-2026-12-04-path-4-rb-41"
       },
       "42": {
         "credits": "42Qa",

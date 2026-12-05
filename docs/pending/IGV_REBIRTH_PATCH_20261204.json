@@ -7,10 +7,10 @@
   "summary": {
     "existingPromotions": 15,
     "newRanks": 2,
-    "newFullyVerified": 16,
-    "newPartiallyVerified": 1,
-    "projectedFullyVerified": 20,
-    "projectedPartiallyVerified": 1,
+    "newFullyVerified": 17,
+    "newPartiallyVerified": 0,
+    "projectedFullyVerified": 21,
+    "projectedPartiallyVerified": 0,
     "existingDatabaseRows": 240,
     "photoSupportedRowsAfterIntegration": 242,
     "communityReportedTotalRows": 300
@@ -472,14 +472,15 @@
         }
       ],
       "requirementsStatus": "verified-ingame",
-      "creditsStatus": "community-preview",
+      "creditsStatus": "verified-ingame",
       "source": "player-screenshot-received-2026-12-04-path-4-rb-41",
       "evidenceFiles": [
         "1000017073.jpg"
       ],
       "pathIdentification": "visible",
-      "evidenceNote": "Credit text blurry; community 1.42 table reports 25Qa. Earlier tentative 28Qa photo reading is not verified. Confirm separately.",
-      "rewardEvidenceNote": "2.5T credits; +420% multiplier; +300% EXP; offline +10%; 350 Nova"
+      "evidenceNote": "Path 4, Rank 41 visible in player screenshot 1000017073.jpg (resubmitted as 20261204_154449.jpg; identical SHA-256). On December 4, 2026, project owner directly confirmed the displayed credit gate is 25.00Qa (canonical 25Qa). Requirements and credits verified in-game; checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "2.5T credits; +420% multiplier; +300% EXP; offline +10%; 350 Nova",
+      "creditSource": "player-confirmation-2026-12-04-path-4-rb-41"
     },
     {
       "path": 4,
@@ -529,7 +530,7 @@
   ],
   "integrationNotes": [
     "Do not apply until next approved update. Compare against then-current main; preserve existing IGV and exact acquisition semantics.",
-    "Rank 41 cost 25Qa is community-only pending clear in-game evidence.",
+    "Rank 41 cost 25.00Qa (canonical 25Qa) confirmed directly by project owner on December 4, 2026; same screenshot already archived.",
     "Rank 9 and other cropped path labels inferred from uniquely matching existing records; maintain evidence notes.",
     "Filename references are screenshot identifiers from chat, not archived repository files; archive originals separately if needed.",
     "Expand selector/navigation and all fixed 40/240/720 test assumptions before importing new ranks; check storage migration, sell/last-need logic and missing ranks handling.",

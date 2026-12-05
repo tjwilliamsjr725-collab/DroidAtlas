@@ -78,6 +78,11 @@ const server=http.createServer((req,res)=>{
  assert.match(path439,/B2-RP/);
  assert.match(path439,/Snow Mouse/);
  await verifyRow(39);
+ await page.locator('#rebirthSelect').selectOption('41');
+ const path441=await page.locator('#answer').innerText();
+ assert.match(path441,/25Qa/);
+ for(const name of ['LUG-G','PZ','LNG-Shot'])assert.ok(path441.includes(name));
+ await verifyRow(41);
  const integrity=await page.evaluate(()=>{
   let n=0;const order=['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber','Kyber Blue','Kyber Purple','Kyber Yellow'];
   for(let c=1;c<=6;c++)for(let rb=1;rb<=50;rb++)for(const req of DATA[c][rb].requirements){
