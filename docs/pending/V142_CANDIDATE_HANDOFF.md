@@ -15,3 +15,7 @@ First exact candidate `f1a934fdde8fc579014579a745b0047bb76ed768`: Vercel deploye
 ## Beskar Phase 1 — approved December 4, 2026 EST
 
 Shared cape background locked; see [theme README](../../themes/beskar/README.md). All three tabs share this exact embedded artwork. Header, tabs and cards remain unmodified; Beskar (Preview) selectable on candidate only. Full CI and owner visual review pending.
+
+## Beskar Phase 2 — shared header/navigation preview
+
+Shared chrome and Information dialog now use the existing Beskar layered plate material. Owner visual review and full CI remain required. Background asset unchanged; all tab-specific heroes, filter and requirement cards await separate refinement.

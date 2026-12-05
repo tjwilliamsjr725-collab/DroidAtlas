@@ -29,15 +29,15 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     return {border:s.borderTopColor,background:s.backgroundImage,active:active.backgroundImage,inactive:inactive.backgroundImage,exportBg:exportButton.backgroundImage,choice:choice.backgroundImage,mainActive:getComputedStyle(document.querySelector('.tabs .tabBtn.active')).backgroundImage,paintLine:root.getPropertyValue('--wp-line').trim(),fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,close:style('closeInfo').width};
    });
    assert.ok(menu.fit,'Information dialog viewport '+theme+' '+menuWidth);assert.equal(menu.close,'44px');
-   if(theme!=='default'&&theme!=='beskar'){ // Phase 1 background-only; dialog styling deferred.
+   if(theme!=='default'){
     assert.notEqual(menu.active,menu.inactive,'Visible selected Information tab '+theme);
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
     assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
-    const expected={'gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const expected={'beskar':'rgb(157, 167, 177)','gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
-    const seasonalArt={'christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
+    const seasonalArt={'beskar':'728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5','christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
     if(seasonalArt[theme]){
      const art=menu.background.match(/base64,([A-Za-z0-9+/=]+)/);
      assert.ok(art,'Original seasonal backdrop in Information dialog '+theme);
@@ -82,6 +82,15 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(cape.data,'base64')).digest('hex'),'728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5','Exact approved Beskar asset across tabs');
      assert.deepEqual(cape.natural,[1672,941]);assert.equal(cape.position,'fixed');assert.equal(cape.pointer,'none');assert.equal(cape.body,'rgba(0, 0, 0, 0)');assert.equal(cape.bodyArt,'none');
      if(cape.narrow){assert.ok(cape.topArt.includes('data:image/webp;base64,'));assert.equal(cape.topSize,'100% auto');assert.ok(cape.topMask.includes('linear-gradient'));}
+     const chrome=await page.evaluate(()=>{
+       const root=document.documentElement,sel=['.commandHeader','.tabs','.tabs .tabBtn.active','.commandHeader #infoBtn'],snap=()=>sel.map(q=>{const el=document.querySelector(q),s=getComputedStyle(el),r=el.getBoundingClientRect();return {w:r.width,h:r.height,padding:s.padding,radius:s.borderRadius,background:s.backgroundImage}});
+       const active=snap();root.setAttribute('data-da-theme','default');const baseline=snap();root.setAttribute('data-da-theme','beskar');
+       return {active,baseline};
+     });
+     const {active,baseline}=chrome;
+     for(let i=0;i<active.length;i++){const {background,...geometry}=active[i],{background:base,...expectedGeometry}=baseline[i];assert.deepEqual(geometry,expectedGeometry,'Beskar preserves shared chrome geometry');assert.notEqual(background,base,'Beskar shared chrome differs from Default');}
+     for(const i of [0,2]){const m=active[i].background.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(m,'Layered Beskar artwork on header and active tab');assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(m[1],'base64')).digest('hex'),'ca96053bc49529fee338d083dbf5bf917011aa2eb2334da4014d9b67ee77c528');}
+
     }
     if(Object.hasOwn(paintPalettes,theme)){
      const comparison=await page.evaluate(({tab,theme})=>{

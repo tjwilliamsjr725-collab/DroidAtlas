@@ -390,6 +390,12 @@
       "path": "themes/beskar/66-da-beskar-background.css",
       "tag": "style",
       "id": "da-beskar-background"
+    },
+    {
+      "token": "@@DA_BLOCK_67@@",
+      "path": "themes/beskar/67-da-beskar-shared-chrome.css",
+      "tag": "style",
+      "id": "da-beskar-shared-chrome"
     }
   ],
   "assets": {

@@ -1,0 +1,61 @@
+/* Beskar Phase 2 — shared chrome preview, not yet owner approved.
+   Existing plate artwork reused; preserve geometry, logo and semantic colors.
+   Scope: header, main tabs, Information dialog only. */
+html[data-da-theme="beskar"]{
+ --bk-line:#9da7b1;--bk-highlight:#e1e5e9;--bk-muted:#bec5ce;
+ --bk-metal:url("@@DA_ASSET_ca96053bc49529fee338d083dbf5bf917011aa2eb2334da4014d9b67ee77c528_webp@@");
+ --bk-shell:linear-gradient(180deg,rgba(23,27,32,.68),rgba(14,17,21,.89)),var(--bk-metal);
+ --bk-control:linear-gradient(180deg,#454b52,#23272c 18%,#181b1f 78%,#34393e);
+ --bk-active:linear-gradient(180deg,#1b20265e 0%,#171b21b3 28%,#15191fbd 68%,#181d2480 100%),var(--bk-metal);
+ --bk-edge:inset 0 1px 0 #e1e5e966,inset 0 -1px 0 #080a0d,0 2px 6px #0009;
+ --bk-focus:#f0e9dc;
+}
+html[data-da-theme="beskar"] .commandHeader{
+ background:var(--bk-shell) center / cover no-repeat!important;
+ border-color:var(--bk-line)!important;box-shadow:var(--bk-edge)!important;
+}
+html[data-da-theme="beskar"] .commandHeader::before{
+ background:linear-gradient(180deg,#e1e5e9,#6f7882 35%,#272c33 65%,#b4bcc5)!important;
+ pointer-events:none;
+}
+html[data-da-theme="beskar"] .commandHeader::after{
+ background:linear-gradient(90deg,#6b625a,#d7dce2 28%,#6f7882 70%,transparent)!important;
+ pointer-events:none;
+}
+html[data-da-theme="beskar"] .commandWordmark{color:#f3f5f7!important;text-shadow:0 1px 3px #000}
+html[data-da-theme="beskar"] .commandWordmark span{color:#bec5ce!important}
+html[data-da-theme="beskar"] :is(.commandSub,.commandMeta){color:var(--bk-highlight)!important;text-shadow:0 1px 2px #000}
+html[data-da-theme="beskar"] .tabs{
+ background:linear-gradient(180deg,#525a62,#262a30 10%,#15181b 45%,#282c31 90%,#5f6871)!important;
+ border-color:var(--bk-line)!important;box-shadow:var(--bk-edge)!important;
+}
+html[data-da-theme="beskar"] .tabs .tabBtn,
+html[data-da-theme="beskar"] .commandHeader #infoBtn,
+html[data-da-theme="beskar"] #info :is(.da-info-tab,#closeInfo,select,#exportCollection){
+ background:var(--bk-control)!important;color:#e1e5e9!important;border-color:#747e89!important;
+ box-shadow:inset 0 1px 0 #d7dce233,inset 0 -2px 3px #0007!important;
+ text-shadow:0 1px 2px #000;filter:none!important;
+}
+html[data-da-theme="beskar"] .tabs :is(#rebirthTab,#fusionTab,#droidexTab).active,
+html[data-da-theme="beskar"] #info :is(.da-info-tab[aria-selected="true"],#exportCollection){
+ background:var(--bk-active)!important;background-position:center!important;background-size:cover!important;
+ border-color:#e1e5e9!important;color:#fff!important;
+ box-shadow:inset 0 1px 1px #f2f5f8aa,inset 0 -2px 3px #0009,0 0 5px #bec5ce35!important;
+ text-shadow:0 1px 3px #000,0 0 4px #000;
+}
+html[data-da-theme="beskar"] .tabs .tabBtn.active::after{
+ background:linear-gradient(90deg,transparent,#e1e5e9 35%,#e1e5e9 65%,transparent)!important;
+ box-shadow:none!important;pointer-events:none;
+}
+html[data-da-theme="beskar"] #info{
+ background:linear-gradient(180deg,#14171bdd,#14171bee),url("@@DA_ASSET_728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5_webp@@") center / cover no-repeat,#101010!important;
+ border-color:var(--bk-line)!important;box-shadow:var(--bk-edge),0 10px 32px #000a!important;
+ color:#e1e5e9!important;color-scheme:dark;
+}
+html[data-da-theme="beskar"] #info .da-info-tabs{background:linear-gradient(180deg,#32373d,#171a1e);border-radius:8px;box-shadow:inset 0 0 0 1px #747e89}
+html[data-da-theme="beskar"] #info select option{background:#23272c;color:#e1e5e9}
+html[data-da-theme="beskar"] #info :is(h3,h4,.da-theme-setting label){color:#e1e5e9!important}
+html[data-da-theme="beskar"] #info :is(p,.da-row-status){color:var(--bk-muted)!important}
+html[data-da-theme="beskar"] #info .da-info-panel a{color:#d7dce2!important}
+html[data-da-theme="beskar"] #info :is(.da-theme-setting,.da-verify-section,.da-verify-selected,details){border-color:#747e89!important}
+html[data-da-theme="beskar"] :is(.tabs .tabBtn,.commandHeader #infoBtn,#info button,#info select,#info a,#info summary):focus-visible{outline:2px solid var(--bk-focus);outline-offset:2px}

@@ -7,3 +7,7 @@ Approved December 4, 2026 (EST). Original PNG is archived in Library /Project VD
 - Approved tab concepts, not yet implemented: RBP — Living Waters; Fusion — Armorer's Forge; Droidex — Razor Crest Armory.
 - No new UI overlays baked into the background. Existing header, tabs, heroes, filter and requirement cards, dialog, data and collection tracking remain unchanged. Refine tabs one at a time after background preview.
 - Appearance > Beskar (Preview) on candidate branch only. Do not merge to production until complete release approval.
+
+## Phase 2 — shared chrome preview (pending owner review)
+
+Header, navigation and Information dialog use restrained silver/gunmetal laminated-metal finishes, reusing the existing Beskar plate artwork (`ca96053bc49529fee338d083dbf5bf917011aa2eb2334da4014d9b67ee77c528.webp`). Active tabs have layered silver grain, inactive controls have darker recessed finishes. The approved cape, canonical logo, geometry, semantic status colors and tab-specific cards remain unchanged. No new artwork or changes to data. No production merge.
