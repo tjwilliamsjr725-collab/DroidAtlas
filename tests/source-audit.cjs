@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(p,'utf8'),hash=b=>crypto.createHash('sha256').upda
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.posix.join(p,e.name)):[path.posix.join(p,e.name)]);
 const manifest=JSON.parse(read('src/source-manifest.json')),blocks=manifest.blocks,assets=manifest.assets;
 const files=[...walk('src'),...walk('themes'),...walk('data'),...walk('assets')];
-const expected=new Set(['data/fusion-recipes.json','src/app.html','src/source-manifest.json','src/service-worker.js','assets/pwa/manifest.webmanifest','assets/pwa/icon-192.png','assets/pwa/icon-512.png','themes/default/README.md','themes/christmas-command/README.md','themes/midnight-celebration/README.md','themes/cupids-cantina/README.md',...blocks.map(b=>b.path),...Object.values(assets).map(a=>a.path)]);
+const expected=new Set(['data/fusion-recipes.json','src/app.html','src/source-manifest.json','src/service-worker.js','assets/pwa/manifest.webmanifest','assets/pwa/icon-192.png','assets/pwa/icon-512.png','themes/default/README.md','themes/christmas-command/README.md','themes/midnight-celebration/README.md','themes/cupids-cantina/README.md','themes/beskar/README.md',...blocks.map(b=>b.path),...Object.values(assets).map(a=>a.path)]);
 assert.deepEqual(files.sort(),[...expected].sort(),'Unreferenced or missing source/asset file');
 assert.equal(new Set(blocks.map(b=>b.path)).size,blocks.length,'Duplicate source block paths');
 assert.equal(new Set(Object.values(assets).map(a=>a.path)).size,Object.keys(assets).length,'Duplicate asset paths');

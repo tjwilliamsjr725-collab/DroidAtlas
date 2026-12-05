@@ -384,6 +384,12 @@
       "path": "themes/workshop-paint/65-da-gold-material.css",
       "tag": "style",
       "id": "da-gold-material"
+    },
+    {
+      "token": "@@DA_BLOCK_66@@",
+      "path": "themes/beskar/66-da-beskar-background.css",
+      "tag": "style",
+      "id": "da-beskar-background"
     }
   ],
   "assets": {
@@ -1017,6 +1023,10 @@
     },
     "@@DA_ASSET_f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658_webp@@": {
       "path": "assets/embedded/f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5_webp@@": {
+      "path": "assets/embedded/728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5.webp",
       "mime": "image/webp"
     }
   }

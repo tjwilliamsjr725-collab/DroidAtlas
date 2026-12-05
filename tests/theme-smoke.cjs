@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
- assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
+ assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","beskar","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
@@ -29,7 +29,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     return {border:s.borderTopColor,background:s.backgroundImage,active:active.backgroundImage,inactive:inactive.backgroundImage,exportBg:exportButton.backgroundImage,choice:choice.backgroundImage,mainActive:getComputedStyle(document.querySelector('.tabs .tabBtn.active')).backgroundImage,paintLine:root.getPropertyValue('--wp-line').trim(),fit:r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1,close:style('closeInfo').width};
    });
    assert.ok(menu.fit,'Information dialog viewport '+theme+' '+menuWidth);assert.equal(menu.close,'44px');
-   if(theme!=='default'){
+   if(theme!=='default'&&theme!=='beskar'){ // Phase 1 background-only; dialog styling deferred.
     assert.notEqual(menu.active,menu.inactive,'Visible selected Information tab '+theme);
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
@@ -71,6 +71,18 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
+    if(theme==='beskar'){
+     const cape=await page.evaluate(async()=>{
+      const root=document.documentElement,s=getComputedStyle(root,'::before'),top=getComputedStyle(root,'::after'),m=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);
+      if(!m)throw Error('Missing approved Beskar cape');
+      const img=new Image();img.src='data:image/webp;base64,'+m[1];await img.decode();
+      const body=getComputedStyle(document.body);
+      return {data:m[1],natural:[img.naturalWidth,img.naturalHeight],position:s.position,pointer:s.pointerEvents,body:body.backgroundColor,bodyArt:body.backgroundImage,topArt:top.backgroundImage,topSize:top.backgroundSize,topMask:top.maskImage,narrow:matchMedia('(max-aspect-ratio:4/3)').matches};
+     });
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(cape.data,'base64')).digest('hex'),'728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5','Exact approved Beskar asset across tabs');
+     assert.deepEqual(cape.natural,[1672,941]);assert.equal(cape.position,'fixed');assert.equal(cape.pointer,'none');assert.equal(cape.body,'rgba(0, 0, 0, 0)');assert.equal(cape.bodyArt,'none');
+     if(cape.narrow){assert.ok(cape.topArt.includes('data:image/webp;base64,'));assert.equal(cape.topSize,'100% auto');assert.ok(cape.topMask.includes('linear-gradient'));}
+    }
     if(Object.hasOwn(paintPalettes,theme)){
      const comparison=await page.evaluate(({tab,theme})=>{
        const root=document.documentElement,style=n=>getComputedStyle(n),selectors=['.commandHeader','.tabs','#'+tab+'Tab',...(tab==='rebirth'?['#rebirthView .hero','#rebirthView .card','#rebirthSelect','#cycleButtons .cycle.active']:tab==='fusion'?['#fusionView .fusionIntro','#fusionView .fusionCard','#fusionView .ingredient']:['#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard','#dxSearch'])];

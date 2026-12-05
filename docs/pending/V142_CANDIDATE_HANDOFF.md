@@ -11,3 +11,7 @@ Candidate for the next combined Beskar release; no production merge or generated
 Sources: https://droidex.dubtrackr.win/updates/droid-tycoon-v1-42/; https://www.reddit.com/r/StarWarsDroidTycoon/comments/1ycqypp/star_wars_droid_tycoon_patch_notes_v1420/; https://droidex.dubtrackr.win/droid-tycoon-tools/rebirth-cycles/; https://srbcontrol.com/super-rebirth-path-1 through path-6; https://droidex.dubtrackr.win/droid-tycoon-droidex/; https://droidex.dubtrackr.win/updates/droid-tycoon-v1-40/.
 
 First exact candidate `f1a934fdde8fc579014579a745b0047bb76ed768`: Vercel deployed; integrity, storage (900 plaque checks), migration (historical records/offline) passed on [run 47465822941](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47465822941). Browser stopped at prior fixed-order assertion; updated oracle sorts original independent baseline recipes by reported default income, then compares full recipe/ingredient content. No original recipe or other browser assertion removed. Rerun full CI before marking ready.
+
+## Beskar Phase 1 — approved December 4, 2026 EST
+
+Shared cape background locked; see [theme README](../../themes/beskar/README.md). All three tabs share this exact embedded artwork. Header, tabs and cards remain unmodified; Beskar (Preview) selectable on candidate only. Full CI and owner visual review pending.

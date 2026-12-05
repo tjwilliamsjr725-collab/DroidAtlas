@@ -1,0 +1,9 @@
+# Beskar — Phase 1 approved background
+
+Approved December 4, 2026 (EST). Original PNG is archived in Library /Project VDAX/Development/Beskar/Beskar_Shared_Cape_Approved.png (SHA-256 07a0310be69acf93b2593c5725c03641be7c88ff28a77ffdde70fa5441f4344d). Runtime uses full-resolution 1672×941 WebP, quality 90, SHA-256 728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5; no artwork redesign.
+
+- One stationary shared backdrop for RBP, Fusion and Droidex: flowing worn charcoal cape, layered metallic shoulder armor, Atlas ring in place of skulls, bottom-edge fade.
+- Narrow screens use original top at its native aspect ratio composited with a lower fabric crop to retain both shoulders and the bottom fade. Verify on actual mobile preview; framing is an implementation decision, not separately approved artwork.
+- Approved tab concepts, not yet implemented: RBP — Living Waters; Fusion — Armorer's Forge; Droidex — Razor Crest Armory.
+- No new UI overlays baked into the background. Existing header, tabs, heroes, filter and requirement cards, dialog, data and collection tracking remain unchanged. Refine tabs one at a time after background preview.
+- Appearance > Beskar (Preview) on candidate branch only. Do not merge to production until complete release approval.

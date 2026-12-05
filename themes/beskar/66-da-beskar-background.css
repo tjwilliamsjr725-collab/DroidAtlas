@@ -1,0 +1,34 @@
+/* Beskar Phase 1 — owner-approved shared cape, December 4, 2026 EST.
+   Global viewport only. No header, tab, card, or shared behavior changes. */
+html[data-da-theme="beskar"]{background:#101010!important}
+html[data-da-theme="beskar"]::before{
+ content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;
+ z-index:-1;pointer-events:none;
+ background:#101010 url("@@DA_ASSET_728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5_webp@@") center top / 100% 100% no-repeat;
+}
+html[data-da-theme="beskar"] body,
+html[data-da-theme="beskar"] body:has(#rebirthView:not([hidden])),
+html[data-da-theme="beskar"] body:has(#fusionView:not([hidden])),
+html[data-da-theme="beskar"] body:has(#droidexView:not([hidden])),
+html[data-da-theme="beskar"] :is(.wrap,#rebirthView,#fusionView,#droidexView){background:transparent!important}
+html[data-da-theme="beskar"] body::before,
+html[data-da-theme="beskar"] body::after,
+html[data-da-theme="beskar"] body:has(#rebirthView:not([hidden]))::before,
+html[data-da-theme="beskar"] body:has(#rebirthView:not([hidden]))::after,
+html[data-da-theme="beskar"] body:has(#fusionView:not([hidden]))::before,
+html[data-da-theme="beskar"] body:has(#fusionView:not([hidden]))::after,
+html[data-da-theme="beskar"] body:has(#droidexView:not([hidden]))::before,
+html[data-da-theme="beskar"] body:has(#droidexView:not([hidden]))::after,
+html[data-da-theme="beskar"] #app::before,
+html[data-da-theme="beskar"] #app::after{content:none!important}
+/* On narrow screens preserve both shoulders at their native proportions:
+   composite the original top over its lower fabric crop; fade remains at viewport bottom. */
+@media(max-aspect-ratio:4/3){
+ html[data-da-theme="beskar"]::before{background-size:auto 135%;background-position:center bottom}
+ html[data-da-theme="beskar"]::after{
+  content:"";position:fixed;top:0;left:0;right:0;height:56.28vw;
+  z-index:-1;pointer-events:none;
+  background:url("@@DA_ASSET_728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5_webp@@") center top / 100% auto no-repeat;
+  mask-image:linear-gradient(to bottom,#000 0 58%,transparent 100%);
+ }
+}
