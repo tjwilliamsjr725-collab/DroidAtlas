@@ -13,8 +13,8 @@ try{
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY+'-backup-1.2-data-update'))),original);
  await p.evaluate(()=>localStorage.setItem(DX_KEY,'{broken'));await p.reload();await p.locator('#droidexTab').click();await p.locator('#dxSearch').fill('Mouse');await p.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]').click();
  assert.equal(await p.evaluate(()=>localStorage.getItem(DX_KEY)),'{broken','Corrupt saved collection must not be overwritten');
- const plaques=await p.evaluate(()=>{let n=0,bad=[];for(cycle=1;cycle<=6;cycle++)for(rb=1;rb<=40;rb++){render();for(const el of document.querySelectorAll('#answer .sellPlate')){n++;if(getComputedStyle(el).backgroundImage==='none')bad.push([cycle,rb,el.className]);}}cycle=1;rb=1;render();return {n,bad};});
- assert.equal(plaques.n,720);assert.deepEqual(plaques.bad,[]);assert.deepEqual(errors,[]);
+ const plaques=await p.evaluate(()=>{let n=0,bad=[];for(cycle=1;cycle<=6;cycle++)for(rb=1;rb<=50;rb++){render();for(const el of document.querySelectorAll('#answer .sellPlate')){n++;if(getComputedStyle(el).backgroundImage==='none')bad.push([cycle,rb,el.className]);}}cycle=1;rb=1;render();return {n,bad};});
+ assert.equal(plaques.n,900);assert.deepEqual(plaques.bad,[]);assert.deepEqual(errors,[]);
  fs.writeFileSync(path.resolve(__dirname,'../midnight-preview/storage-safety.json'),JSON.stringify({historicalAliases:true,unknownKeys:true,firstEditBackup:true,corruptSaveProtected:true,plaques:plaques.n},null,2));
- console.log('PASS: historical alias, unknown keys, first-edit backup, corrupt-save protection and 720 plaque backgrounds.');
+ console.log('PASS: historical alias, unknown keys, first-edit backup, corrupt-save protection and 900 plaque backgrounds.');
 }finally{await b.close();}})().catch(e=>{console.error(e);process.exitCode=1});

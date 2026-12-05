@@ -39,7 +39,7 @@ const server=http.createServer((req,res)=>{
  assert.match(await page.locator('.commandMeta').innerText(),/1.2.6/);
  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem(DX_KEY))),historic,'301 historical entries survive upgrade');
  assert.equal(await page.locator('#droidexView').isVisible(),true,'Active tab survives');
- assert.match(await page.locator('#dxCount').innerText(),/^301 \/ 1324$/);
+ assert.match(await page.locator('#dxCount').innerText(),/^301 \/ 1326$/);
  assert(await page.evaluate(async()=> (await caches.keys()).includes('unrelated-app-cache')),'Unrelated caches survive');
  assert(!(await page.evaluate(async()=>await caches.keys())).includes('droidatlas-1.2-cache-v1'));
  await page.locator('#rebirthTab').click();
@@ -79,8 +79,8 @@ const server=http.createServer((req,res)=>{
  assert.match(path439,/Snow Mouse/);
  await verifyRow(39);
  const integrity=await page.evaluate(()=>{
-  let n=0;const order=['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber'];
-  for(let c=1;c<=6;c++)for(let rb=1;rb<=40;rb++)for(const req of DATA[c][rb].requirements){
+  let n=0;const order=['Default','Gold','Diamond','Rainbow','Beskar','Galactic','Stellar','Kyber','Kyber Blue','Kyber Purple','Kyber Yellow'];
+  for(let c=1;c<=6;c++)for(let rb=1;rb<=50;rb++)for(const req of DATA[c][rb].requirements){
    // Independent flat-list oracle, rather than duplicating the app's forward loop.
    const uses=Object.entries(DATA[c]).filter(([level,row])=>+level>=rb&&row.requirements.some(x=>x.droid===req.droid));
    const last=Math.max(...uses.map(([level])=>+level));
@@ -89,14 +89,14 @@ const server=http.createServer((req,res)=>{
    // rb is shadowed in this loop; evaluate the pure expected values below using global assignment separately.
    n++;if(!order.includes(variant))throw Error('Bad variant');
   }
-  const results=[];for(cycle=1;cycle<=6;cycle++)for(rb=1;rb<=40;rb++)for(const req of DATA[cycle][rb].requirements){
+  const results=[];for(cycle=1;cycle<=6;cycle++)for(rb=1;rb<=50;rb++)for(const req of DATA[cycle][rb].requirements){
    const uses=Object.entries(DATA[cycle]).filter(([level,row])=>+level>=rb&&row.requirements.some(x=>x.droid===req.droid));
    const last=Math.max(...uses.map(([level])=>+level)),variant=DATA[cycle][last].requirements.find(x=>x.droid===req.droid).variant;
    const actual=sellStatus(req.droid,req.variant);if(actual.last!==last||actual.variant!==variant)results.push({cycle,rb,droid:req.droid});
   }
   cycle=1;rb=2;render();return {n,results};
  });
- assert.equal(integrity.n,720);assert.deepEqual(integrity.results,[]);
+ assert.equal(integrity.n,900);assert.deepEqual(integrity.results,[]);
  await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();const download=page.waitForEvent('download');await page.locator('#exportCollection').click();
  const file=await (await download).path();assert.deepEqual(JSON.parse(JSON.parse(fs.readFileSync(file,'utf8')).collectionRaw),historic);
  await page.locator('#closeInfo').click();
@@ -107,7 +107,7 @@ const server=http.createServer((req,res)=>{
  await page.evaluate(()=>{localStorage.setItem('daCycle','bad');localStorage.setItem('daRb','NaN')});await page.reload();
  assert.match(await page.locator('#answer').innerText(),/Cycle 1 · RB 1/);
  assert.deepEqual(errors,[]);
- fs.writeFileSync(path.join(root,'midnight-preview/legacy-upgrade-validation.json'),JSON.stringify({version:'1.2.6',passed:true,rows:240,lastNeedPositions:720,historicalEntriesPreserved:301,export:true,installedUpgrade:true,offline:true,unrelatedCachesPreserved:true,invalidNavigationRecovered:true,indexSha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'release/index.html'))).digest('hex')},null,2));
- console.log('PASS: installed 1.2 → 1.2.6 upgrade, 301 exact history entries preserved, export, offline, 720 independently checked last-need results, invalid navigation recovery; no script errors.');
+ fs.writeFileSync(path.join(root,'midnight-preview/legacy-upgrade-validation.json'),JSON.stringify({version:'1.2.6',passed:true,rows:300,lastNeedPositions:900,historicalEntriesPreserved:301,export:true,installedUpgrade:true,offline:true,unrelatedCachesPreserved:true,invalidNavigationRecovered:true,indexSha256:crypto.createHash('sha256').update(fs.readFileSync(path.join(root,'release/index.html'))).digest('hex')},null,2));
+ console.log('PASS: installed 1.2 → 1.2.6 upgrade, 301 exact history entries preserved, export, offline, 900 independently checked last-need results, invalid navigation recovery; no script errors.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

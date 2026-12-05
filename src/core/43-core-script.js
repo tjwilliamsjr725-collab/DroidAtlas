@@ -1,6 +1,7 @@
 
 const GAME_DATA=JSON.parse(document.getElementById("game-data").textContent);
 const DATA=GAME_DATA.rebirths;
+const MAX_REBIRTH=Math.max(...Object.values(DATA).flatMap(rows=>Object.keys(rows).map(Number)));
 const cycleButtons=document.getElementById('cycleButtons');
 const select=document.getElementById('rebirthSelect');
 const answer=document.getElementById('answer');
@@ -8,7 +9,7 @@ const prev=document.getElementById('prevBtn'), next=document.getElementById('nex
 let cycle=Number(localStorage.getItem('daCycle')||1);
 let rb=Number(localStorage.getItem('daRb')||1);
 if(!Number.isInteger(cycle)||cycle<1||cycle>6) cycle=1;
-if(!Number.isInteger(rb)||rb<1||rb>40) rb=1;
+if(!Number.isInteger(rb)||rb<1||rb>MAX_REBIRTH) rb=1;
 
 for(let c=1;c<=6;c++){
   const b=document.createElement('button');
@@ -16,13 +17,13 @@ for(let c=1;c<=6;c++){
   b.onclick=()=>{cycle=c;localStorage.setItem('daCycle',cycle);render();};
   cycleButtons.appendChild(b);
 }
-for(let n=1;n<=40;n++){
+for(let n=1;n<=MAX_REBIRTH;n++){
   const o=document.createElement('option'); o.value=n; o.textContent=`Rebirth ${n}`;
   select.appendChild(o);
 }
 select.onchange=()=>{rb=Number(select.value);localStorage.setItem('daRb',rb);render();};
 prev.onclick=()=>{if(rb>1){rb--;localStorage.setItem('daRb',rb);render();}};
-next.onclick=()=>{if(rb<40){rb++;localStorage.setItem('daRb',rb);render();}};
+next.onclick=()=>{if(rb<MAX_REBIRTH){rb++;localStorage.setItem('daRb',rb);render();}};
 
 function verificationStatus(state){return state==='verified-ingame'?'Verified in-game':state==='conflicting-community'?'Unresolved':'Pending verification';}
 function verificationSymbol(state){return state==='verified-ingame'?'✓':state==='conflicting-community'?'!':'◷';}
@@ -34,12 +35,12 @@ function createVerificationButton(label,state,section,compact=false){
  return btn;
 }
 function variantClass(variant){
-  return 'v-'+variant.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  return variant.startsWith('Kyber ')?'v-kyber':'v-'+variant.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 }
 function sellStatus(droid,currentVariant){
   let last=rb;
   let finalVariant=currentVariant;
-  for(let n=rb+1;n<=40;n++){
+  for(let n=rb+1;n<=MAX_REBIRTH;n++){
     const future=DATA[String(cycle)][String(n)];
     if(!future) continue;
     const hit=future.requirements.find(x=>x.droid===droid);
@@ -57,7 +58,7 @@ function sellStatus(droid,currentVariant){
 function render(){
   document.querySelectorAll('.cycle').forEach(b=>b.classList.toggle('active',Number(b.dataset.cycle)===cycle));
   select.value=rb;
-  prev.disabled=rb===1; next.disabled=rb===40;
+  prev.disabled=rb===1; next.disabled=rb===MAX_REBIRTH;
   const row=DATA[String(cycle)][String(rb)];
   const reqs=row.requirements.map((r,i)=>{
     const sell=sellStatus(r.droid,r.variant);
@@ -67,7 +68,7 @@ function render(){
         <div class="droid">${i+1}. ${r.droid}</div>
         <div class="variant">${r.variant}+</div>
       </div>
-      <div class="sell ${sell.cls}" aria-label="Reported last need at Rebirth ${sell.last}; verify before selling; final required variant ${sell.variant}"><span class="sellLabel">${sell.label}</span><span class="sellPlate ${sell.variantClass}" title="${sell.variant} minimum at RB ${sell.last}">${sell.last}</span></div>
+      <div class="sell ${sell.cls}${sell.variant.startsWith('Kyber ')?' has-kyber-min':''}" aria-label="Reported last need at Rebirth ${sell.last}; verify before selling; final required variant ${sell.variant}"><span class="sellLabel">${sell.label}</span><span class="sellPlate ${sell.variantClass}" title="${sell.variant} minimum at RB ${sell.last}">${sell.last}</span>${sell.variant.startsWith("Kyber ")?`<span class="sellMin">${sell.variant}+</span>`:""}</div>
     </section>`;
   }).join('');
 

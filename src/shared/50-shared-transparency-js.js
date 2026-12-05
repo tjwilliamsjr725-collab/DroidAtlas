@@ -42,7 +42,7 @@
  para(general,'Industrial Droid Command Terminal · Version 1.2.6');
  title(general,'Rebirth Planner');
  para(general,'Choose your Super Rebirth cycle and Rebirth level to see required droids, minimum variants, Credits and the reported last requirement in that cycle.');
- title(general,'Fusion Recipes');para(general,'Browse all 28 recipes by resulting rarity.');
+ title(general,'Fusion Recipes');para(general,'Browse all 28 recipes, ordered from lowest to highest reported Default income. Equal incomes keep their previous order. Recipe combinations are IGV; income is community reported.');
  title(general,'Droidex');para(general,'Search, filter and record acquired droids and exact variants.');
  title(settings,'Appearance');settings.append(appearance);title(settings,'Collection backup');para(settings,'Export your saved collection and recovery backup.');settings.append(exportButton);
  const legend=el('div',undefined,'da-verify-legend');
@@ -53,13 +53,13 @@
  para(verify,'Verification refers to game data, not your current inventory or historical acquisitions.');
  const fusion=el('section',undefined,'da-verify-section');fusion.id='da-verify-fusion';title(fusion,'Fusion Recipes');
  fusion.append(el('div','✓ 28 of 28 recipes verified in-game','da-verify-callout is-verified'));
- para(fusion,'All recipes were confirmed accurate and complete in-game on November 28, 2026. Previously, 17 were legacy recipes and 11 additions were community reported for v1.40. This confirmation covers recipe combinations; unrelated roster and variant eligibility claims remain separately tracked.');
+ para(fusion,'All recipe combinations were confirmed accurate in-game on November 28, 2026. Default credits per second are separately community reported; Fusion droids can now be upgraded and may result from random fusion. Previously, 17 were legacy recipes and 11 additions were community reported for v1.40. This confirmation covers recipe combinations; unrelated roster and variant eligibility claims remain separately tracked.');
  const recipeDetails=el('details'),recipeSummary=el('summary','View all verified recipe names');recipeDetails.append(recipeSummary);
- const recipeList=el('ul');for(const c of document.querySelectorAll('#fusionView .fusionResult'))recipeList.append(el('li',c.textContent));recipeDetails.append(recipeList);fusion.append(recipeDetails);verify.append(fusion);
+ const recipeList=el('ul');for(const c of document.querySelectorAll('#fusionView .fusionResult'))recipeList.append(el('li',c.textContent+' — '+(data.fusionIncome[c.textContent]?.defaultCreditsPerSecond??'Pending')+' credits/s (community)'));recipeDetails.append(recipeList);fusion.append(recipeDetails);verify.append(fusion);
  const rb=el('section',undefined,'da-verify-section');rb.id='da-verify-rebirth';title(rb,'Rebirth Planner');
  const rows=Object.values(data.rebirths).flatMap(Object.values);
  const reqVerified=rows.filter(r=>r.requirementsStatus==='verified-ingame').length,creditVerified=rows.filter(r=>r.creditsStatus==='verified-ingame').length,unresolved=rows.filter(r=>r.creditsStatus==='conflicting-community').length;
- para(rb,'Row-level verification: '+reqVerified+' of '+rows.length+' requirements rows and '+creditVerified+' of '+rows.length+' credit rows have direct in-game verification. '+unresolved+' credit rows are unresolved; the other rows remain community reported. Cycle 4 RB36–39 have direct in-game evidence.');
+ para(rb,'Row-level verification: '+reqVerified+' of '+rows.length+' requirements rows and '+creditVerified+' of '+rows.length+' credit rows have direct in-game verification. '+unresolved+' credit rows are unresolved; the other rows remain community reported. Player screenshots confirm Path 1 RB8–12, 14–17 and 22–26; Path 4 RB36–40 and RB42. Path 4 RB41 requirements are verified but its exact credit gate remains community reported.');
  para(rb,'Earlier confirmation: credit values through RB27 were reported unchanged in-game. The individual rows are still marked pending in the structured dataset; the narrative and row-level records are retained separately until reconciled.');
  const pending=el('div','! RB36 exact credits remain unresolved for cycles 1, 2, 3, 5 and 6 (reported values: 1.19Qa / 1.2Qa). Cycle 4 is verified at 1.19Qa.','da-verify-callout is-unresolved');rb.append(pending);
  const selectedInfo=el('div',undefined,'da-verify-selected');selectedInfo.id='da-selected-verification';rb.append(selectedInfo);
@@ -90,15 +90,15 @@
    cycleSelect.value=c;renderRows();
  }
  const rules=el('details');rules.append(el('summary','Requirements, selling and Kyber guidance'));
- para(rules,'Minimum variant means that variant or any higher variant. Stellar is currently the highest standard variant. Scourge also satisfies all Rebirth variants (FOAD v1.36). Kyber activation requirements and costs need direct confirmation.');
+ para(rules,'Minimum variant means that variant or any higher variant. Activated Kyber ranks above Stellar. Minimum color order is Green, Blue, Purple, Yellow; higher colors satisfy lower minimum colors. Scourge satisfies ordinary tier requirements including generic Kyber, but not a specific color (v1.42 community guidance). Inactive Kyber does not satisfy activated Kyber. Confirm in-game before selling.');
  para(rules,'The reported last need covers the selected cycle only. The sell badge number is the last Rebirth where that droid is required; the badge material/color is the minimum variant at that final Rebirth. Sell after completing the number shown, and confirm the next requirement in-game before selling. Consider fusion, income and Scourgedex turn-ins.');
  rb.append(rules);verify.append(rb);
  const dx=el('section',undefined,'da-verify-section');dx.id='da-verify-droidex';title(dx,'Droidex');
- para(dx,'Roster: '+data.roster.length+' entries. Proto-Roller is Legendary. Scourge Prime is Iconic; its class is unknown. Roster completeness and per-droid Scourge eligibility still require in-game verification. Roster additions and Kyber states are reported in the later local build; verified Fusion combinations do not establish unrelated roster claims.');
+ para(dx,'Roster: '+data.roster.length+' entries. Proto-Roller is Legendary. Scourge Prime is Iconic; its class is unknown. Roster completeness and per-droid Scourge eligibility still require in-game verification. B2EMO and B1 Mercenary are community-reported Iconic additions; verified Fusion combinations do not establish unrelated roster claims.');
  para(dx,'Check an entry only after acquiring that exact droid and exact variant. This records historical collection, not current inventory or Scourgedex turn-ins. Higher variants do not imply lower variants. Selling does not clear acquisition history. Scourge is not inferred as acquisition of other variants.');
  if(data.variantStatus)para(dx,data.variantStatus);verify.append(dx);
  const sources=el('section',undefined,'da-verify-section');title(sources,'Sources and provenance');
- para(sources,'Data review 2026-11-26; Fusion update v1.40; community tables and official changes separately sourced. Structured dataset: '+data.version+'.');
+ para(sources,'Data review 2026-12-04; game update v1.42; community tables and official changes separately sourced. Structured dataset: '+data.version+'.');
  if(sourceLinks)sources.append(sourceLinks);
  const knownLinks=new Set([...sources.querySelectorAll('a')].map(a=>a.href));
  const sourceNames={official135:'Official Cycle 6 rework',official136:'Official Scourge rule',official137:'Official Scourge Prime',official140:'Official v1.40 Fusion update',community:'Reported rebirth tables',community140:'Community v1.40 Fusion report'};

@@ -29,7 +29,7 @@ const {chromium}=require('./playwright.cjs');
  await choose('midnight-celebration');assert.equal(await rootTheme(),'midnight-celebration');assert.equal(await page.locator('#da-pp2-snow').isVisible(),false);
  await page.reload();assert.equal(await rootTheme(),'midnight-celebration');
  await page.locator('#fusionTab').click();assert.equal(await page.locator('.fusionCard').count(),28);
- await page.locator('#droidexTab').click();assert.equal(await page.locator('.dxCard').count(),112);assert.equal(await page.locator('.dxVariant').count(),1324);
+ await page.locator('#droidexTab').click();assert.equal(await page.locator('.dxCard').count(),114);assert.equal(await page.locator('.dxVariant').count(),1326);
  await page.locator('#dxSearch').fill('Mouse');await page.locator('.dxVariant[data-droid="Mouse"][data-variant="Stellar"]').click();assert.equal(await page.locator('.dxVariant.filled').count(),1);
  await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await page.locator('.dxVariant.filled').count(),1);
  await page.locator('#rebirthTab').click();await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('40');
@@ -194,8 +194,8 @@ const {chromium}=require('./playwright.cjs');
    assert.equal(await page.locator('#answer .note,#answer .minimum').count(),0);
    await page.locator('#answer .da-verify-chip[data-verify-state="conflicting-community"]').click();
    assert.match(await page.locator('#da-selected-verification').innerText(),/Cycle 1 · RB 36.*Unresolved/);
-   assert.equal(await page.locator('#da-verify-rows .da-verify-row').count(),40);
-   await page.locator('#da-verify-cycle').selectOption('4');assert.equal(await page.locator('#da-verify-rows .da-verify-row').count(),40);
+   assert.equal(await page.locator('#da-verify-rows .da-verify-row').count(),50);
+   await page.locator('#da-verify-cycle').selectOption('4');assert.equal(await page.locator('#da-verify-rows .da-verify-row').count(),50);
    await page.locator('#da-verify-rows .da-verify-row').nth(35).locator('summary').click();
    assert.match(await page.locator('#da-verify-rows .da-verify-row').nth(35).innerText(),/1.19Qa.*Verified in-game/s);
    await page.locator('#closeInfo').click();
@@ -213,8 +213,8 @@ const {chromium}=require('./playwright.cjs');
  await page.locator('#closeInfo').click();
  }else{
    await page.locator('#droidexTab').click();
-   assert.equal(await page.locator('.dxCard').count(),112);
-   assert.equal(await page.locator('.dxVariant').count(),1324);
+   assert.equal(await page.locator('.dxCard').count(),114);
+   assert.equal(await page.locator('.dxVariant').count(),1326);
    await page.locator('#dxSearch').fill('Mouse');
    await page.locator('.dxVariant[data-droid="Mouse"][data-variant="Stellar"]').click();
    await page.reload();await page.locator('#droidexTab').click();
@@ -226,7 +226,7 @@ const {chromium}=require('./playwright.cjs');
  await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('');
  const mouse=page.locator('.dxCard').filter({has:page.locator('.dxVariant[data-droid="Mouse"]')});
  const roster=()=>page.locator('#droidexView .dxVariant').evaluateAll(es=>es.map(e=>[e.dataset.droid,e.dataset.variant,e.classList.contains('filled')]));
- await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1324);
+ await choose('default');const dxBaseline=await roster();assert.equal(dxBaseline.length,1326);
  const baseStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
  for(const theme of ['default','christmas-command','midnight-celebration']){
    await choose(theme);assert.deepEqual(await roster(),dxBaseline);
@@ -247,7 +247,7 @@ const {chromium}=require('./playwright.cjs');
    const keyboard=page.locator('#da-dx-class');await keyboard.focus();await keyboard.press('Home');await keyboard.press('ArrowDown');assert.equal(await keyboard.inputValue(),'Worker');await keyboard.selectOption('All');
    await page.locator('#dxSearch').fill('no-match-zzzz-000');assert.equal(await page.locator('.dxEmpty').count(),1);await page.locator('#dxSearch').fill('');
    assert.equal(await page.locator('.dxFilters,.dxFilter,.da-dx-legacy-filters,[data-selection]').count(),0);
-assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equal(await mouse.count(),1);
+assert.equal(await page.locator('#droidexView .dxCard').count(),114);assert.equal(await mouse.count(),1);
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
    const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e);return {image:c.backgroundImage,after:getComputedStyle(e,'::after').content,search:getComputedStyle(e.querySelector('#dxSearch')).backgroundImage}});
    if(theme==='midnight-celebration'){assert.match(filterArt.image,/data:image\/webp;base64,/,'Full gala artwork missing from card background');assert.equal(filterArt.after,'none');assert.match(filterArt.search,/rgba\(/,'Search field must reveal background artwork');}
@@ -329,7 +329,7 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),112);assert.equa
  assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
  await page.reload();await page.locator('#droidexTab').click();await page.locator('#dxSearch').fill('Mouse');assert.equal(await mouse.locator('.dxVariant.filled').count(),1);
  await page.locator('#dxSearch').fill('');await page.evaluate(()=>window.scrollTo(0,0));
- console.log('Droidex exhibition isolation, 112 cards / 1324 variants, layout, filters, bulk operations and exact history passed.');
+ console.log('Droidex exhibition isolation, 114 cards / 1326 variants, layout, filters, bulk operations and exact history passed.');
 
  // Final integrated Kyber/atmosphere checks; use real browser storage and actual controls.
  await choose('midnight-celebration');await page.locator('#dxSearch').fill('Mouse');
