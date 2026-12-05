@@ -78,7 +78,9 @@ const {chromium}=require('./playwright.cjs');
  assert.ok(ingredients.every(row=>row.length===3));
  const baseline=await browser.newPage();await baseline.goto(pathToFileURL(path.join(root,'baseline/pre-midnight-1.2.6.html')).href);
  const recipeSnapshot=p=>p.locator('#fusionView .fusionCard').evaluateAll(es=>es.map(e=>[e.querySelector('.fusionResult').textContent,e.querySelector('.rarity').textContent,...[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)]));
- assert.deepEqual(await recipeSnapshot(page),await recipeSnapshot(baseline),'Original recipe data/order preserved');await baseline.close();
+ const original=await recipeSnapshot(baseline),actual=await recipeSnapshot(page),income=await page.evaluate(()=>GAME_DATA.fusionIncome);
+ const expected=[...original].sort((a,b)=>income[a[0]].defaultCreditsPerSecond-income[b[0]].defaultCreditsPerSecond);
+ assert.deepEqual(actual,expected,'Every original recipe and its ordered ingredients preserved in ascending Default income order');await baseline.close();
  assert.equal(await cards.locator('.fusionArrow').count(),0);
  const checkChips=async()=>{
    assert.deepEqual(await cards.evaluateAll(es=>es.map(e=>[...e.querySelectorAll('.ingredient')].map(n=>n.textContent))),ingredients);
