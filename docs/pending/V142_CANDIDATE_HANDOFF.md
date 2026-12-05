@@ -21,3 +21,11 @@ Shared cape background locked; see [theme README](../../themes/beskar/README.md)
 Shared chrome and Information dialog now use the existing Beskar layered plate material. Owner approved December 4, 2026 EST. Full CI remains required. Background asset unchanged; all tab-specific heroes, filter and requirement cards await separate refinement.
 
 Preview startup: owner requested automatic selection of the active development theme; Vercel preview builds now open Beskar directly. Production/local default and saved preference behavior are unchanged. Next: RBP Living Waters.
+
+## Session checkpoint — December 4, 2026, 10:20 PM EST
+
+- Approved and locked: shared cape background (Atlas ring, both shoulder plates, bottom fade), global header, navigation, and Information styling.
+- Preview startup defaults to active development theme (Beskar), without overwriting stored preferences; reusable workflow recorded in SOG. Fixed false duplicate detection in assembled HTML.
+- Exact corrected candidate `67778a9ccbd533e1b40a76102e4f24b4198733a1`: Vercel deployment succeeded ([deployment](https://vercel.com/vdax/droidatlas-preview/Bjv7CfnZc9h5EV6rzvPoML6QN5UR)); GitHub validation completed successfully ([run 47472299007](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47472299007)). Owner acknowledged the correction and requested save/checkpoint.
+- Next: RBP Living Waters hero and controls, then requirements; Fusion Forge and Droidex Armory follow. Keep shared background and approved chrome unchanged. No production merge or generated release staging authorized.
+- Pending release retains v1.42 data, 21 fully IGV rebirth records (including Path 4 RB41 at 25Qa), and ascending default fusion income ordering. Preserve collection history.
