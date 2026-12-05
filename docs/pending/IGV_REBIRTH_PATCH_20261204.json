@@ -1,0 +1,539 @@
+{
+  "schemaVersion": 1,
+  "kind": "pending-data-patch-not-runtime",
+  "baseCommit": "c9f6aac553c0193b2e22aa138f0f71e90a4f35e2",
+  "receivedLocalDate": "2026-12-04",
+  "gameVersion": "1.42.0",
+  "summary": {
+    "existingPromotions": 15,
+    "newRanks": 2,
+    "newFullyVerified": 16,
+    "newPartiallyVerified": 1,
+    "projectedFullyVerified": 20,
+    "projectedPartiallyVerified": 1,
+    "existingDatabaseRows": 240,
+    "photoSupportedRowsAfterIntegration": 242,
+    "communityReportedTotalRows": 300
+  },
+  "records": [
+    {
+      "path": 1,
+      "rank": 8,
+      "operation": "promote-existing",
+      "credits": "36M",
+      "requirements": [
+        {
+          "droid": "Util-Tec",
+          "variant": "Gold"
+        },
+        {
+          "droid": "LO",
+          "variant": "Gold"
+        },
+        {
+          "droid": "HOV-R",
+          "variant": "Diamond"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-8",
+      "evidenceFiles": [
+        "1000016833.jpg",
+        "1000016834.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "60K credits; +60% multiplier; +50% EXP; offline +5%; Astromech slot"
+    },
+    {
+      "path": 1,
+      "rank": 9,
+      "operation": "promote-existing",
+      "credits": "89M",
+      "requirements": [
+        {
+          "droid": "Groundmech",
+          "variant": "Rainbow"
+        },
+        {
+          "droid": "R6",
+          "variant": "Gold"
+        },
+        {
+          "droid": "TRAK-R",
+          "variant": "Gold"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-9",
+      "evidenceFiles": [
+        "1000016835.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "70K credits; +65% multiplier; Battle slot; offline +60:00"
+    },
+    {
+      "path": 1,
+      "rank": 10,
+      "operation": "promote-existing",
+      "credits": "220M",
+      "requirements": [
+        {
+          "droid": "LO",
+          "variant": "Rainbow"
+        },
+        {
+          "droid": "Haul-R",
+          "variant": "Rainbow"
+        },
+        {
+          "droid": "Strike-Orb",
+          "variant": "Gold"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-10",
+      "evidenceFiles": [
+        "1000016836.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "80K credits; +65% multiplier; +50% EXP; Worker and Protocol slots; Force Pull"
+    },
+    {
+      "path": 1,
+      "rank": 11,
+      "operation": "promote-existing",
+      "credits": "550M",
+      "requirements": [
+        {
+          "droid": "AMP Walker",
+          "variant": "Rainbow"
+        },
+        {
+          "droid": "B1 Heavy",
+          "variant": "Rainbow"
+        },
+        {
+          "droid": "BB9",
+          "variant": "Default"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-11",
+      "evidenceFiles": [
+        "1000017076.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "90K credits; +65% multiplier; offline +60:00; Astromech slot"
+    },
+    {
+      "path": 1,
+      "rank": 12,
+      "operation": "promote-existing",
+      "credits": "1.36B",
+      "requirements": [
+        {
+          "droid": "Proto-Roller",
+          "variant": "Gold"
+        },
+        {
+          "droid": "Mecha-Droid",
+          "variant": "Default"
+        },
+        {
+          "droid": "Mono-WLKR",
+          "variant": "Default"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-12",
+      "evidenceFiles": [
+        "1000017077.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "105K credits; +70% multiplier; +50% EXP; Worker slot"
+    },
+    {
+      "path": 1,
+      "rank": 14,
+      "operation": "promote-existing",
+      "credits": "8.45B",
+      "requirements": [
+        {
+          "droid": "Opti-STRK",
+          "variant": "Default"
+        },
+        {
+          "droid": "Mono-WLKR",
+          "variant": "Gold"
+        },
+        {
+          "droid": "Mecha-Droid",
+          "variant": "Gold"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-14",
+      "evidenceFiles": [
+        "1000017078.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "140K credits; +75% multiplier; +50% EXP; Worker and Protocol slots"
+    },
+    {
+      "path": 1,
+      "rank": 15,
+      "operation": "promote-existing",
+      "credits": "21B",
+      "requirements": [
+        {
+          "droid": "B2-RP",
+          "variant": "Gold"
+        },
+        {
+          "droid": "BB9",
+          "variant": "Gold"
+        },
+        {
+          "droid": "R7",
+          "variant": "Gold"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-15",
+      "evidenceFiles": [
+        "1000017079.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "160K credits; +75% multiplier; Astromech slot; offline +60:00; partially cropped Force reward"
+    },
+    {
+      "path": 1,
+      "rank": 16,
+      "operation": "promote-existing",
+      "credits": "52B",
+      "requirements": [
+        {
+          "droid": "Opti-STRK",
+          "variant": "Gold"
+        },
+        {
+          "droid": "Mono-WLKR",
+          "variant": "Diamond"
+        },
+        {
+          "droid": "Proto-Roller",
+          "variant": "Diamond"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-16",
+      "evidenceFiles": [
+        "1000017080.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "185K credits; +75% multiplier; +50% EXP; Worker slot"
+    },
+    {
+      "path": 1,
+      "rank": 17,
+      "operation": "promote-existing",
+      "credits": "130B",
+      "requirements": [
+        {
+          "droid": "B2-RP",
+          "variant": "Diamond"
+        },
+        {
+          "droid": "Cyclo-Grav",
+          "variant": "Diamond"
+        },
+        {
+          "droid": "Mecha-Droid",
+          "variant": "Diamond"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-17",
+      "evidenceFiles": [
+        "1000017081.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "210K credits; +80% multiplier; offline +5%; Lounge and Battle slots"
+    },
+    {
+      "path": 1,
+      "rank": 22,
+      "operation": "promote-existing",
+      "credits": "4.5T",
+      "requirements": [
+        {
+          "droid": "AMP Walker",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "B1 Heavy",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "Proto-Roller",
+          "variant": "Beskar"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-22",
+      "evidenceFiles": [
+        "1000017085.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "400K credits; +90% multiplier; +50% EXP; Battle and Protocol slots; 15 Nova; Super Rebirth 92 Nova"
+    },
+    {
+      "path": 1,
+      "rank": 23,
+      "operation": "promote-existing",
+      "credits": "6T",
+      "requirements": [
+        {
+          "droid": "Opti-STRK",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "Mono-WLKR",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "R7",
+          "variant": "Beskar"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-23",
+      "evidenceFiles": [
+        "1000017086.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "450K credits; +95% multiplier; +50% EXP; crit chance +5%; 20 Nova; Super Rebirth 106 Nova"
+    },
+    {
+      "path": 1,
+      "rank": 24,
+      "operation": "promote-existing",
+      "credits": "9T",
+      "requirements": [
+        {
+          "droid": "BB9",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "Cyclo-Grav",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "MO-TRAK",
+          "variant": "Default"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-24",
+      "evidenceFiles": [
+        "1000017087.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "600K credits; +100% multiplier; +100% EXP; crit amount +10%; 25 Nova; Super Rebirth 121 Nova"
+    },
+    {
+      "path": 1,
+      "rank": 25,
+      "operation": "promote-existing",
+      "credits": "13.5T",
+      "requirements": [
+        {
+          "droid": "B2-RP",
+          "variant": "Beskar"
+        },
+        {
+          "droid": "IG",
+          "variant": "Default"
+        },
+        {
+          "droid": "DRFT-R",
+          "variant": "Gold"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-25",
+      "evidenceFiles": [
+        "1000017088.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "700K credits; +110% multiplier; +100% EXP; offline +10% and +60:00; 40 Nova; Super Rebirth 137 Nova"
+    },
+    {
+      "path": 1,
+      "rank": 26,
+      "operation": "promote-existing",
+      "credits": "21T",
+      "requirements": [
+        {
+          "droid": "Cyclens",
+          "variant": "Gold"
+        },
+        {
+          "droid": "Loadlifter",
+          "variant": "Diamond"
+        },
+        {
+          "droid": "RIC-1200",
+          "variant": "Rainbow"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-1-rb-26",
+      "evidenceFiles": [
+        "1000017089.jpg"
+      ],
+      "pathIdentification": "unique match to all six canonical paths; path label cropped",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "800K credits; +120% multiplier; +100% EXP; crit chance +5%; 50 Nova; Super Rebirth 154 Nova"
+    },
+    {
+      "path": 4,
+      "rank": 40,
+      "operation": "promote-existing",
+      "credits": "15Qa",
+      "requirements": [
+        {
+          "droid": "DRFT-R",
+          "variant": "Kyber"
+        },
+        {
+          "droid": "Cyclens",
+          "variant": "Kyber"
+        },
+        {
+          "droid": "KX",
+          "variant": "Kyber"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-4-rb-40",
+      "evidenceFiles": [
+        "1000016512.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "1T credits; +400% multiplier; +300% EXP; crit amount +20%; 300 Nova"
+    },
+    {
+      "path": 4,
+      "rank": 41,
+      "operation": "add-rank",
+      "credits": "25Qa",
+      "requirements": [
+        {
+          "droid": "LUG-G",
+          "variant": "Galactic"
+        },
+        {
+          "droid": "PZ",
+          "variant": "Stellar"
+        },
+        {
+          "droid": "LNG-Shot",
+          "variant": "Kyber"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "community-preview",
+      "source": "player-screenshot-received-2026-12-04-path-4-rb-41",
+      "evidenceFiles": [
+        "1000017073.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit text blurry; community 1.42 table reports 25Qa. Earlier tentative 28Qa photo reading is not verified. Confirm separately.",
+      "rewardEvidenceNote": "2.5T credits; +420% multiplier; +300% EXP; offline +10%; 350 Nova"
+    },
+    {
+      "path": 4,
+      "rank": 42,
+      "operation": "add-rank",
+      "credits": "42Qa",
+      "requirements": [
+        {
+          "droid": "ORB-XL",
+          "variant": "Stellar"
+        },
+        {
+          "droid": "ORB-Walker",
+          "variant": "Kyber"
+        },
+        {
+          "droid": "Util-Tec",
+          "variant": "Kyber"
+        }
+      ],
+      "requirementsStatus": "verified-ingame",
+      "creditsStatus": "verified-ingame",
+      "source": "player-screenshot-received-2026-12-04-path-4-rb-42",
+      "evidenceFiles": [
+        "1000017075.jpg"
+      ],
+      "pathIdentification": "visible",
+      "evidenceNote": "Credit cost and named minimum requirements observed; preserve original requirement ordering for existing records. Checkmarks do not establish historical acquisition.",
+      "rewardEvidenceNote": "5T credits; +440% multiplier; +300% EXP; crit amount +20%; 350 Nova"
+    }
+  ],
+  "reconfirmed": [
+    {
+      "path": 4,
+      "ranks": [
+        37,
+        38,
+        39
+      ],
+      "action": "retain existing verified data"
+    }
+  ],
+  "communitySources": [
+    "https://droidex.dubtrackr.win/droid-tycoon-tools/rebirth-cycles/",
+    "https://www.reddit.com/r/StarWarsDroidTycoon/comments/1ycqypp/star_wars_droid_tycoon_patch_notes_v1420/",
+    "https://droidex.dubtrackr.win/updates/droid-tycoon-v1-42/"
+  ],
+  "integrationNotes": [
+    "Do not apply until next approved update. Compare against then-current main; preserve existing IGV and exact acquisition semantics.",
+    "Rank 41 cost 25Qa is community-only pending clear in-game evidence.",
+    "Rank 9 and other cropped path labels inferred from uniquely matching existing records; maintain evidence notes.",
+    "Filename references are screenshot identifiers from chat, not archived repository files; archive originals separately if needed.",
+    "Expand selector/navigation and all fixed 40/240/720 test assumptions before importing new ranks; check storage migration, sell/last-need logic and missing ranks handling.",
+    "Community reports all six paths now extend through 50. Pull and reconcile remaining 58 new rows separately, retaining community-preview status. Do not infer specific Kyber color requirements from generic Kyber rows.",
+    "No changes to historical Droidex ownership/acquisition."
+  ]
+}
