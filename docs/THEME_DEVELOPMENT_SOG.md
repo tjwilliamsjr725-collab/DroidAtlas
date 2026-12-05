@@ -51,6 +51,10 @@ Ask: What component changes? What else depends on it? Does this affect user data
 - **Deferred:** Add a short idea to the [refinement backlog](THEME_REFINEMENT_BACKLOG.md) with theme/component and rationale. A suggestion is not implementation or release approval.
 - **Experiment:** Freestyle within safe scope. Compare the result with our known method, keep what works, revert what does not. Capture reusable findings in the AAR, not a new policy on every iteration.
 
+### Preview startup theme (owner-directed December 4, 2026)
+
+Set `droidatlas.previewTheme` in `package.json` to the registered theme under active development. The Vercel preview build injects that theme as its startup selection; every fresh load opens the active work directly, regardless of prior saved preferences. The owner can switch themes for comparison without overwriting saved preferences. Production and ordinary local/CI builds do not inject the preview override and retain normal preference behavior. Verify the preview opens the correct theme and provide the exact deployment link. Update the configured ID at the start of subsequent theme work.
+
 ### Appearance list order
 
 Default first, then the basic colors, then material themes in ascending in-game rarity, then seasonal themes in calendar order beginning with New Year. Do not reorder saved identifiers or change existing preferences. Add new materials at their confirmed rarity position; use calendar date for future seasonal themes. Owner direction December 2, 2026, 21:44 EST.

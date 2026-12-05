@@ -15,5 +15,8 @@
   },
   "devDependencies": {
     "playwright": "1.62.1"
+  },
+  "droidatlas": {
+    "previewTheme": "beskar"
   }
 }

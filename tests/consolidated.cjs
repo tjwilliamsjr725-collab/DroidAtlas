@@ -6,3 +6,25 @@ const data=JSON.parse(fs.readFileSync('data/game-data.json'));assert.deepEqual(J
 assert.equal(data.variants.filter(v=>v==='Kyber Yellow').length,1);
 const m=JSON.parse(fs.readFileSync('src/source-manifest.json'));for(const a of Object.values(m.assets))assert.ok(!a.path.startsWith('review-before-deletion/'));for(const b of m.blocks)assert.ok(!b.path.startsWith('review-before-deletion/'));
 console.log('PASS: standalone build parity, canonical data, quarantine isolation, SHA256 '+hash(html));
+
+/* Preview startup is isolated from production preferences. Test the real engine in a minimal DOM. */
+const {applyPreviewTheme}=require('../tools/preview-theme.cjs'),vm=require('node:vm');
+const raw='<html><head></head><body><select><option value="default">Default</option><option value="beskar">Beskar</option><option value="gold">Gold</option></select></body></html>';
+assert.equal(applyPreviewTheme(raw,'beskar',{}),raw);
+assert.equal(applyPreviewTheme(raw,'beskar',{VERCEL_ENV:'production'}),raw);
+assert.match(applyPreviewTheme(raw,'beskar',{VERCEL_ENV:'preview'}),/<meta name="droidatlas-preview-theme" content="beskar">/);
+assert.throws(()=>applyPreviewTheme(raw,'not-registered',{VERCEL_ENV:'preview'}));
+const source=fs.readFileSync('src/shared/46-da-theme-engine.js','utf8');
+function exerciseTheme(preview,saved){
+ let stored=saved,current,change;
+ const choice={options:['default','beskar','gold'].map(value=>({value,hasAttribute:()=>false})),value:'',addEventListener:(event,fn)=>{assert.equal(event,'change');change=fn;}};
+ const document={documentElement:{toggleAttribute(){},setAttribute(name,v){if(name==='data-da-theme')current=v;}},getElementById:()=>choice,querySelector:()=>preview?{content:preview}:null};
+ const localStorage={getItem:()=>stored,setItem:(k,v)=>{assert.equal(k,'droidatlas-theme-v1');stored=v;}};
+ vm.runInNewContext(source,{document,localStorage});
+ return {initial:current,switchTo(id){choice.value=id;change();return {current,stored}}};
+}
+let preview=exerciseTheme('beskar','gold');assert.equal(preview.initial,'beskar');assert.deepEqual(preview.switchTo('default'),{current:'default',stored:'gold'});
+let live=exerciseTheme(null,'gold');assert.equal(live.initial,'gold');assert.deepEqual(live.switchTo('beskar'),{current:'beskar',stored:'beskar'});
+assert.equal(exerciseTheme('invalid','gold').initial,'gold');
+assert.equal(exerciseTheme(null,null).initial,'default');
+console.log('PASS: preview default injection, theme override, manual selection and production preference isolation');

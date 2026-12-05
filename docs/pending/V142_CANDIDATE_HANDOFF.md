@@ -16,6 +16,8 @@ First exact candidate `f1a934fdde8fc579014579a745b0047bb76ed768`: Vercel deploye
 
 Shared cape background locked; see [theme README](../../themes/beskar/README.md). All three tabs share this exact embedded artwork. Header, tabs and cards remain unmodified; Beskar (Preview) selectable on candidate only. Full CI and owner visual review pending.
 
-## Beskar Phase 2 — shared header/navigation preview
+## Beskar Phase 2 — shared header/navigation approved
 
-Shared chrome and Information dialog now use the existing Beskar layered plate material. Owner visual review and full CI remain required. Background asset unchanged; all tab-specific heroes, filter and requirement cards await separate refinement.
+Shared chrome and Information dialog now use the existing Beskar layered plate material. Owner approved December 4, 2026 EST. Full CI remains required. Background asset unchanged; all tab-specific heroes, filter and requirement cards await separate refinement.
+
+Preview startup: owner requested automatic selection of the active development theme; Vercel preview builds now open Beskar directly. Production/local default and saved preference behavior are unchanged. Next: RBP Living Waters.
