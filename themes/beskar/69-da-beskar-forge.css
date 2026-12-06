@@ -94,3 +94,28 @@ html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{
  background:url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat;
 }
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > *{position:relative;z-index:1}
+
+/* Compact filter seam correction. Original 1774x887 perimeter has a 184px
+   central opening at x=795..979. Match that opening to the existing 24px
+   proportional crest, rather than stretching the opening with the card width.
+   Upper 150 source pixels map to the 184:150 crest's rendered height. */
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{--bk-filter-cap:24px;--bk-filter-rail-h:19.5652174px}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
+ clip-path:inset(var(--bk-filter-rail-h) 0 0 0);
+ background-position:center bottom;
+ background-size:100% calc((100% - var(--bk-filter-rail-h)) * 1.203527815);
+}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{width:var(--bk-filter-cap);z-index:1}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail[hidden]{
+ display:block!important;position:absolute;inset:0 0 auto;height:var(--bk-filter-rail-h);
+ pointer-events:none;z-index:0;overflow:hidden;
+}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::before,
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::after{
+ content:"";position:absolute;top:0;bottom:0;
+ width:calc((100% - var(--bk-filter-cap)) / 2);
+ background-image:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@");
+ background-size:223.144654% 591.333333%;background-repeat:no-repeat;
+}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::before{left:0;background-position:left top}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::after{right:0;background-position:right top}
