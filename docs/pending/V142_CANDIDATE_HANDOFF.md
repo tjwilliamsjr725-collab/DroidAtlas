@@ -66,3 +66,7 @@ Owner accepted cycle selector styling on `7271604561cacea595bf85d7ddf9a88353ef73
 ## December 6 — hero frame crest correction preview
 
 Replace remaining stylized A with localized Atlas-head compass crest while retaining all other approved artwork and controls. See [Beskar README](../../themes/beskar/README.md). Crest preview pending visual approval; standalone master logo and full cross-theme migration still pending. No production merge.
+
+## December 6 — hero crest approved; requirement cards preview
+
+Owner approved corrected crest at `d782109c3a6d70429da650f5021a2d87dc9e4143`. Reuse the actual hero perimeter and Atlas crest on all RBP requirement cards with shared Beskar textured interiors, retaining semantic badges, data and logic. See [theme README](../../themes/beskar/README.md). Requirement card styling pending visual review. No production merge.

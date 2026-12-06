@@ -33,3 +33,7 @@ Owner approved the six-cycle selector on December 6, 2026 EST (preview commit `7
 ### Phase 3d — RBP frame crest correction
 
 Owner identified the remaining stylized A at the top of the hero frame on December 6, 2026 EST. Replace it with an Atlas-head compass medallion using a localized transparent 130×126 PNG at source-art coordinates (822,12) on the 1774×887 approved background. Retain original metallic housing and all other artwork, styling and live controls. New emblem is an illustrative Atlas-head treatment pending visual approval, not a replacement for the future exact-geometry canonical master logo. All-theme branding migration remains a release requirement. No production merge.
+
+### Phase 3e — RBP requirement cards
+
+Owner approved the corrected hero crest on December 6, 2026 EST, preview commit `d782109c3a6d70429da650f5021a2d87dc9e4143`. Lock the hero frame/crest. Apply its actual metallic perimeter and corrected Atlas medallion to every dynamically rendered RBP requirement card, with the existing shared Beskar plate material in the interior. Isolate the frame by clipping away the Living Waters scene; no new art generation. Preserve droid names, variant badges, reported-last-need colors and plaques, all game data and logic. Padding is adjusted to clear the crest. Requirement cards pending owner visual review. No other tab or theme changes; no production merge.
