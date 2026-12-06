@@ -85,3 +85,7 @@ After each completed build, conduct a detailed, accessible AAR, even during hobb
 ## 8. Project plan
 
 A short living checkpoint for an individual build is enough: objective, theme/working branch, agreed scheme, components/current focus, significant decisions or changes, next step, test status and deferred ideas. Use a single project log or small plan instead of creating overlapping documents. No formal project charter or per-edit change requests during the hobby stage.
+
+### Independent card frames and branding (owner directive December 6, 2026)
+
+All card borders/frames must be independent reusable UI objects or transparent frame assets, never baked into the card's environmental artwork or material background. Keep frame, interior artwork/texture, branding medallion and live content as separately addressable layers. Logos, medallions and corner ornaments must retain their intrinsic aspect ratios at every card size; use nine-slice frames, separate ornaments or equivalent responsive CSS, never nonuniformly stretch a logo with a card. Provide sufficient padding for ornaments and verify short/tall cards, mobile/desktop widths and text wrapping. Apply to every future theme and card refinement. Migrate existing baked-in frames without changing approved appearance; include remaining legacy Beskar hero source separation in the pending combined release. The requirement-card crest correction is approved as a visual reference; actual deployment must be verified separately.

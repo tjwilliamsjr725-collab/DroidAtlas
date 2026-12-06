@@ -37,3 +37,7 @@ Owner identified the remaining stylized A at the top of the hero frame on Decemb
 ### Phase 3e — RBP requirement cards
 
 Owner approved the corrected hero crest on December 6, 2026 EST, preview commit `d782109c3a6d70429da650f5021a2d87dc9e4143`. Lock the hero frame/crest. Apply its actual metallic perimeter and corrected Atlas medallion to every dynamically rendered RBP requirement card, with the existing shared Beskar plate material in the interior. Isolate the frame by clipping away the Living Waters scene; no new art generation. Preserve droid names, variant badges, reported-last-need colors and plaques, all game data and logic. Padding is adjusted to clear the crest. Requirement cards pending owner visual review. No other tab or theme changes; no production merge.
+
+### Phase 3f — independent frame and proportional crest
+
+Owner approved the corrected circular-crest requirement-card mockup on December 6, 2026 EST and mandated independent frame objects for all cards. Actual earlier build still stretched the embedded medallion; this implementation replaces its clipped scene layer with a transparent independent perimeter extracted from the approved artwork, plus a separate 184×150 crest cap with intrinsic aspect ratio. Interior Beskar material and live data remain separate. Top padding scales with width to clear the cap. The approved hero remains visually unchanged; separating its legacy baked frame source is still required for the combined release. Actual preview pending visual confirmation; no production merge.

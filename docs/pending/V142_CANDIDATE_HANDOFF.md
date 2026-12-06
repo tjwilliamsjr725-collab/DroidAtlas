@@ -70,3 +70,7 @@ Replace remaining stylized A with localized Atlas-head compass crest while retai
 ## December 6 — hero crest approved; requirement cards preview
 
 Owner approved corrected crest at `d782109c3a6d70429da650f5021a2d87dc9e4143`. Reuse the actual hero perimeter and Atlas crest on all RBP requirement cards with shared Beskar textured interiors, retaining semantic badges, data and logic. See [theme README](../../themes/beskar/README.md). Requirement card styling pending visual review. No production merge.
+
+## December 6 — requirement-card correction approved; independent-frame standard locked
+
+Owner accepted the circular crest mockup and directed independent card frames for all themes. Requirement cards now use standalone transparent perimeter and proportion-preserving crest cap; live controls/data unchanged. See [Beskar README](../../themes/beskar/README.md) and [SOG](../THEME_DEVELOPMENT_SOG.md). Verify actual deployed appearance, and migrate legacy baked-in hero frame without altering approved composition before combined release. No production merge.

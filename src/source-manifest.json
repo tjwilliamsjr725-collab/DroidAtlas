@@ -1048,6 +1048,14 @@
     "@@DA_ASSET_b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b_png@@": {
       "path": "assets/embedded/b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b.png",
       "mime": "image/png"
+    },
+    "@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@": {
+      "path": "assets/embedded/0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@": {
+      "path": "assets/embedded/759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e.webp",
+      "mime": "image/webp"
     }
   }
 }

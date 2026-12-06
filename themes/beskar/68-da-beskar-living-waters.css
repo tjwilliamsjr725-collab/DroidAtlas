@@ -56,27 +56,30 @@ html[data-da-theme="beskar"] #rebirthView #rebirthSelect:focus-visible{
  outline:2px solid var(--bk-focus);outline-offset:2px;
 }
 
-/* Phase 3e — RBP requirement cards: reuse exact approved hero frame and crest.
-   The polygon exposes only the original metallic perimeter, not the cavern.
-   The interior uses the shared laminated Beskar material. */
+/* Phase 3e — approved requirement-card appearance, with independent frame and crest.
+   The transparent perimeter is separate from the Beskar interior.
+   Crest cap has intrinsic aspect ratio and never stretches with card height. */
 html[data-da-theme="beskar"] #rebirthView .req > .card{
  position:relative!important;isolation:isolate;overflow:hidden;
  border:1px solid #a6afb5!important;border-radius:5px!important;
  background:var(--bk-active) center / cover no-repeat!important;
  box-shadow:0 0 0 1px #252b30,0 3px 12px #000b!important;
- padding:25px 16px 15px!important;
+ padding:max(28px,9%) 16px 15px!important;
 }
 html[data-da-theme="beskar"] #rebirthView .req > .card::before{
  content:""!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;
  border-radius:inherit;
- background-image:url("@@DA_ASSET_b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b_png@@"),url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
- background-size:7.32807215% 14.20518602%,100% 100%!important;
- background-position:50% 1.57687254%,center!important;background-repeat:no-repeat!important;
- clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,2.5% 16%,8.3% 6%,33.3% 6%,34.3% 8%,37.9% 8%,41.3% 11.6%,46% 11.6%,46.6% 13.8%,48% 15.8%,50% 16.4%,52% 15.8%,53.4% 13.8%,54% 11.6%,58.5% 11.6%,60.6% 8%,66% 8%,67.1% 6%,91.7% 6%,97.7% 16%,97.7% 36%,99% 41%,99% 79%,93.5% 92%,84% 92%,82.5% 94.6%,59.4% 94.6%,57.9% 92%,42% 92%,40.5% 94.6%,17.5% 94.6%,16% 92%,6.5% 92%,1% 79%,1% 41%,2.4% 36.6%,2.5% 16%,0 0);
+ background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat!important;
 }
-html[data-da-theme="beskar"] #rebirthView .req > .card::after{content:none!important}
+html[data-da-theme="beskar"] #rebirthView .req > .card::after{
+ content:""!important;position:absolute!important;inset:0 auto auto 50%!important;
+ width:10.3729425%!important;height:auto!important;aspect-ratio:184/150;
+ transform:translateX(-50%)!important;pointer-events:none;z-index:0;
+ opacity:1!important;box-shadow:none!important;
+ background:url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat!important;
+}
 html[data-da-theme="beskar"] #rebirthView .req > .card > *{position:relative;z-index:1}
 html[data-da-theme="beskar"] #rebirthView .req > .card .droid{
  min-width:0;overflow-wrap:anywhere;color:#f2f5f7;
@@ -85,7 +88,4 @@ html[data-da-theme="beskar"] #rebirthView .req > .card .droid{
 html[data-da-theme="beskar"] #rebirthView .req > .card .sellLabel,
 html[data-da-theme="beskar"] #rebirthView .req > .card .sellMin{
  text-shadow:0 1px 3px #000,0 0 5px #000;
-}
-@supports not (clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%)){
- html[data-da-theme="beskar"] #rebirthView .req > .card::before{content:none!important}
 }
