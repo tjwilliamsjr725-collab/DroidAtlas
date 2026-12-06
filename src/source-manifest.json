@@ -1044,6 +1044,10 @@
     "@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@": {
       "path": "assets/embedded/98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b_png@@": {
+      "path": "assets/embedded/b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b.png",
+      "mime": "image/png"
     }
   }
 }

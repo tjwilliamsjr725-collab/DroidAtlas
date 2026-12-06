@@ -8,9 +8,10 @@ html[data-da-theme="beskar"] #rebirthView .hero{
  border:1px solid #a6afb5!important;border-radius:5px!important;
  padding:clamp(12px,3vw,22px)!important;
  background-color:#0b1419!important;
- background-image:url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
- background-size:100% 100%!important;
- background-position:center!important;background-repeat:no-repeat!important;
+ /* Local AT145 crest overlay: exact source-art coordinates (822,12), 130x126 of 1774x887. */
+ background-image:url("@@DA_ASSET_b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b_png@@"),url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
+ background-size:7.32807215% 14.20518602%,100% 100%!important;
+ background-position:50% 1.57687254%,center!important;background-repeat:no-repeat!important;
  background-origin:border-box!important;background-clip:border-box!important;
  box-shadow:0 0 0 1px #252b30,0 3px 12px #000b!important;
 }

@@ -62,3 +62,7 @@ Owner accepted full-brightness hero frame on commit `a5137d17221916e4a733d5de84c
 ## December 6 — cycle selector approved; rebirth level dropdown preview
 
 Owner accepted cycle selector styling on `7271604561cacea595bf85d7ddf9a88353ef73bf`. Lock the hero and six cycle buttons; add matching Beskar treatment to the rebirth level dropdown, preserving all 50 options and existing behavior. See [theme README](../../themes/beskar/README.md). Dropdown pending visual approval; no production merge or game-data changes.
+
+## December 6 — hero frame crest correction preview
+
+Replace remaining stylized A with localized Atlas-head compass crest while retaining all other approved artwork and controls. See [Beskar README](../../themes/beskar/README.md). Crest preview pending visual approval; standalone master logo and full cross-theme migration still pending. No production merge.

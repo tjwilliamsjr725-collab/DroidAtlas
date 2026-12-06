@@ -29,3 +29,7 @@ Owner requested Beskar treatment for all six cycle buttons. Reuse shared laminat
 ### Phase 3c — rebirth level dropdown
 
 Owner approved the six-cycle selector on December 6, 2026 EST (preview commit `7271604561cacea595bf85d7ddf9a88353ef73bf`). Lock its visual treatment. Apply the same laminated Beskar finish and silver edges to the rebirth level dropdown only. Preserve native selection behavior, dimensions, focus visibility and all 50 dynamic options. Native expanded menus may vary with the device/browser. Dropdown pending owner visual approval. Hero and cycle styling unchanged; previous/next controls, requirements and water animation remain pending.
+
+### Phase 3d — RBP frame crest correction
+
+Owner identified the remaining stylized A at the top of the hero frame on December 6, 2026 EST. Replace it with an Atlas-head compass medallion using a localized transparent 130×126 PNG at source-art coordinates (822,12) on the 1774×887 approved background. Retain original metallic housing and all other artwork, styling and live controls. New emblem is an illustrative Atlas-head treatment pending visual approval, not a replacement for the future exact-geometry canonical master logo. All-theme branding migration remains a release requirement. No production merge.
