@@ -31,3 +31,46 @@ html[data-da-theme="christmas-command"] #fusionView .da-standard-recipe .da-reci
  #fusionView .da-standard-recipe .fusionTop{grid-template-columns:minmax(0,1fr)}
 }
 
+
+/* Approved compact Fusion filter. Shared geometry, theme-owned surfaces.
+   Deliberately no artwork slot, extra controls or new animation. */
+#fusionView .da-fusion-rarity-card[hidden],#fusionView .fusionGroup[hidden]{display:none!important}
+html[data-da-theme] #fusionView .da-fusion-rarity-card:not([hidden]){
+ display:flex;align-items:center;justify-content:space-between;gap:12px;box-sizing:border-box;
+ border:1px solid var(--fr-line,#2f5275);border-radius:8px;padding:10px 14px;margin:0 0 12px;
+ background:var(--fr-face,linear-gradient(145deg,rgba(45,140,255,.055),transparent 25%),linear-gradient(180deg,#0c1723,#09131e));
+ box-shadow:var(--fr-shadow,0 12px 28px rgba(0,0,0,.19),inset 0 1px rgba(255,255,255,.018));
+}
+#fusionView .da-fusion-rarity-card label{font-size:13px;line-height:1.2;font-weight:850;color:var(--fr-label,var(--cmd-blue2));min-width:0;margin:0}
+#fusionView #da-fusion-rarity{font:inherit;font-size:13px;font-weight:800;line-height:1.15;min-width:0;width:46%;max-width:180px;height:34px;min-height:34px;max-height:34px;box-sizing:border-box;border:1px solid var(--fr-control-line,#3473ad);border-radius:6px;padding:5px 8px;margin:0;background:var(--fr-control,#07121b);color:var(--fr-text,var(--text));color-scheme:dark}
+#fusionView #da-fusion-rarity option{background:var(--fr-option,#07121b);color:var(--fr-text,var(--text))}
+#fusionView #da-fusion-rarity:focus-visible{outline:2px solid var(--fr-focus,var(--cmd-blue2));outline-offset:2px}
+/* Six basic colors inherit the same approved paint and wear treatment. */
+html[data-da-paint] #fusionView .da-fusion-rarity-card{
+ --fr-line:var(--wp-line);--fr-face:var(--wp-wear) left top/211px 8px repeat-x,var(--wp-wear-bottom) right bottom/193px 8px repeat-x,var(--wp-surface);
+ --fr-shadow:var(--wp-edges);--fr-label:var(--wp-text);--fr-control-line:var(--wp-line);--fr-control:linear-gradient(180deg,var(--wp-panel-dark),var(--wp-recess));--fr-option:var(--wp-panel-dark);--fr-text:var(--wp-text);--fr-focus:var(--wp-dust);
+}
+/* Gold and Diamond reuse their existing card-frame selectors below. */
+html[data-da-theme="gold"] #fusionView .da-fusion-rarity-card{
+ --fr-line:var(--gold-line);--fr-face:linear-gradient(165deg,#F4CC71 0%,#D99A35 23%,#C68A2E 54%,#E6B551 79%,#AF6818 100%);
+ --fr-shadow:inset 0 1px 0 #FFE7A3,inset 0 -3px 6px #8B4A1066,0 5px 12px #0005;--fr-label:#30200E;--fr-control-line:#8B4A10;--fr-control:linear-gradient(180deg,#A8671D,#D99A35 16%,#E7B961 78%,#F4CC71);--fr-option:#F4CC71;--fr-text:#30200E;--fr-focus:#30200E;
+}
+html[data-da-theme="diamond"] #fusionView .da-fusion-rarity-card{
+ --fr-line:var(--diamond-line);--fr-face:linear-gradient(112deg,#10294BE8 0%,#10294BE0 54%,#10294B91 100%),var(--da-diamond-facet-texture,linear-gradient(145deg,#73C6F1,#164B80)) center/cover;
+ --fr-shadow:var(--diamond-frame);--fr-label:var(--diamond-text);--fr-control-line:#73C6F1A0;--fr-control:linear-gradient(170deg,#B9DDF536,#73C6F124 26%,#174B9166 80%,#CFF4FF26),#10294B;--fr-option:#10294B;--fr-text:var(--diamond-text);--fr-focus:var(--diamond-highlight);
+}
+/* Same approved seasonal material assets, scaled to the compact card only. */
+html[data-da-theme="christmas-command"] #fusionView .da-fusion-rarity-card{
+ --fr-line:#8B6236;--fr-face:url("@@DA_ASSET_05e630339be0d524939dbd595d92ba01b8fff101bdc79a18c70e31f7e139f3b9_webp@@") top center/100% 6px no-repeat,url("@@DA_ASSET_16cf0fae7e2e768aee8f36df913d80d321e31986e1504a95b288755ef1f96c53_webp@@") bottom center/100% 6px no-repeat,url("@@DA_ASSET_c7fe7a61ed5565fe36a50b1e9a9151880f6b9f0df74cea5ee673a3aa0b66d2e1_webp@@") left center/6px 100% no-repeat,url("@@DA_ASSET_50fa872ac358fae4b1493b3c63b9fd2844281d31f9aa6c96dcbc273bf5f5a034_webp@@") right center/6px 100% no-repeat,radial-gradient(ellipse at 43% 22%,#153c50,#0c2c3d 55%,#081f2e);
+ --fr-shadow:0 5px 12px #0008;--fr-label:#f4ce80;--fr-control-line:#b7945a;--fr-control:linear-gradient(180deg,#153c50,#081f2e);--fr-option:#0c2a3b;--fr-text:#f6ead2;--fr-focus:#ffe1a1;
+}
+html[data-da-theme="midnight-celebration"] #fusionView .da-fusion-rarity-card{
+ --fr-line:#8d9cac;--fr-face:repeating-linear-gradient(135deg,#abc4de09 0px,#abc4de09 .65px,transparent 1px,transparent 3px),linear-gradient(125deg,#142942,#07182b 51%,#071122);
+ --fr-shadow:inset 0 0 20px #24456c66;--fr-label:#f5f8ff;--fr-control-line:#8d9cac;--fr-control:linear-gradient(180deg,#26384a,#101e2e 25%,#07121f 56%,#0d1b2c 86%,#17293d);--fr-option:#101e2e;--fr-text:#f5f8ff;--fr-focus:#ffe1a1;
+ border-image:url("@@DA_ASSET_41769fd1f738595ec84c2822c90a1dbce35fd96a7fe246385571376d0a89e0ef_webp@@") 48 / 10px / 0 stretch!important;
+}
+html[data-da-theme="cupids-cantina"] #fusionView .da-fusion-rarity-card{
+ --fr-line:#a27735;--fr-face:url("@@DA_ASSET_6ef5c0fb3517f614d8a3b26c42c2c0c984953960d0a7172d056c83f898b214c3_webp@@") left 2px top 2px/24px auto no-repeat,url("@@DA_ASSET_a5c4dbbb47106de4c30f05a9b95b91fdb4fc0d09d71dca226540ff4272ad09d3_webp@@") right 2px bottom 2px/24px auto no-repeat,url("@@DA_ASSET_4bab21f429905fb38bb310f6b83c0aee8af08ef19ec17ea16d1de1a6aa62add8_webp@@") center/auto repeat,#fafafa;
+ --fr-shadow:inset 0 0 0 2px #f4d394,inset 0 0 0 4px #771b37,inset 0 0 0 5px #d3aa55,0 4px 10px #180d0c9c;
+ --fr-label:#641c32;--fr-control-line:#cda56c;--fr-control:#321722;--fr-option:#321722;--fr-text:#fff4e2;--fr-focus:#641c32;
+}

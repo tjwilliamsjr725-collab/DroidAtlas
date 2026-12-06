@@ -74,3 +74,23 @@ html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe .ingredi
 }
 html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe .ingredient::before{background:#bec5ce!important;box-shadow:none!important}
 html[data-da-theme="beskar"] #fusionView .fusionGroup h2{color:#e1e5e9!important;border-left-color:#9da7b1!important;text-shadow:0 1px 3px #000}
+
+/* Restored shared rarity filter: compact Beskar plate, independent perimeter and scaled proportional crest. */
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{
+ --fr-line:#a6afb5;--fr-face:var(--bk-active) center / cover no-repeat;
+ --fr-shadow:0 0 0 1px #252b30,0 3px 12px #000b;--fr-label:#f2f5f7;
+ --fr-control-line:#9da7b1;--fr-control:var(--bk-shell) center / cover no-repeat;
+ --fr-option:#23272c;--fr-text:#f2f5f7;--fr-focus:var(--bk-focus);
+ position:relative;isolation:isolate;overflow:hidden;border-radius:5px!important;
+}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card:not([hidden]){padding:23px 14px 7px;}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat;
+}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{
+ content:"";position:absolute;top:0;left:50%;width:min(10.3729425%,24px);aspect-ratio:184/150;
+ transform:translateX(-50%);pointer-events:none;z-index:0;
+ background:url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat;
+}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > *{position:relative;z-index:1}

@@ -69,6 +69,32 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     await page.locator('#'+tab+'Tab').click();
     if(tab==='rebirth'){assert.equal(await page.locator('#rebirthSelect option').count(),50);await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('50');assert.ok(await page.locator('#nextBtn').isDisabled());assert.equal(await page.locator('#answer .card').count(),3);assert.ok((await page.locator('#answer').innerText()).includes('Kyber Yellow+'));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'RB50 overflow '+theme+' '+width);await page.locator('#prevBtn').click();assert.equal(await page.locator('#rebirthSelect').inputValue(),'49');await page.locator('#rebirthSelect').selectOption('39');assert.equal(await page.locator('#answer .card').count(),3);assert.equal(await page.locator('#answer .status .da-verify-chip').count(),2);}
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
+    if(tab==='fusion'){
+     const filter=page.locator('#da-fusion-rarity');
+     assert.ok(await filter.isVisible(),'Shared Fusion filter visible '+theme);
+     {
+      const rarities=[...new Set(recipes.map(x=>x.rarity))];
+      assert.deepEqual(await filter.locator('option').evaluateAll(es=>es.map(e=>e.value)),['All',...rarities]);
+      for(const rarity of rarities){
+       await filter.selectOption(rarity);
+       assert.equal(await page.locator('.fusionCard:visible').count(),recipes.filter(r=>r.rarity===rarity).length);
+       assert.deepEqual(await page.locator('.fusionCard:visible .fusionResult').allTextContents(),recipes.filter(r=>r.rarity===rarity).map(r=>r.name),'Filtering preserves recipe order');
+       assert.deepEqual(await page.locator('.fusionGroup:visible h2').allTextContents(),[rarity]);
+       assert.ok((await page.locator('.fusionCount').textContent()).includes(recipes.filter(r=>r.rarity===rarity).length+' of '+recipes.length+' recipes'));
+       assert.equal(await page.locator('.fusionCount .da-verify-chip').count(),1);
+      }
+      await filter.selectOption('All');
+      assert.equal(await page.locator('.fusionCard:visible').count(),recipes.length);
+      assert.ok((await page.locator('.fusionCount').textContent()).includes(recipes.length+' known recipes'));
+      const compact=await filter.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect(),s=getComputedStyle(el),panel=getComputedStyle(el.parentElement),label=getComputedStyle(el.parentElement.querySelector('label'));return {height:r.height,panelHeight:p.height,fit:r.left>=p.left&&r.right<=p.right,face:panel.backgroundImage,border:panel.borderTopColor,frame:panel.borderImageSource,control:s.backgroundImage,color:s.color,label:label.color,focus:s.outlineColor};});
+      assert.ok(compact.fit&&compact.height===34&&compact.panelHeight<=(theme==='beskar'?68:64),'Compact filter fits '+theme+' '+width+' '+JSON.stringify(compact));
+      assert.notEqual(compact.face,'none','Theme card finish '+theme);
+      const expectedBorder={default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',beskar:'rgb(166, 175, 181)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
+      if(expectedBorder[theme])assert.equal(compact.border,expectedBorder[theme]);else assert.equal(compact.border,await filter.evaluate(e=>{const probe=document.createElement('span');probe.style.color='var(--wp-line)';e.parentElement.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color;}),'Paint palette border');
+      if(theme==='gold'||theme==='diamond')assert.equal(compact.frame,await page.locator('#fusionView .fusionCard').first().evaluate(e=>getComputedStyle(e).borderImageSource),'Exact approved premium frame');
+      if(['christmas-command','cupids-cantina','midnight-celebration'].includes(theme))assert.ok(compact.face.includes('gradient')||compact.face.includes('base64'));
+     }
+    }
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
     if(theme==='beskar'){

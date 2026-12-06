@@ -91,3 +91,8 @@ Owner approved the Fusion hero preview and directed formal lock of the approved 
 ## December 6 — Beskar recipe cards, filter and RBP navigation preview
 
 Apply locked Beskar frame/crest and approved interior plate to all Fusion subordinate recipes and Droidex filter card; matching metallic search/select controls and RBP Previous/Next buttons. Preserve live data, layout, semantic rarity badges, navigation behavior and historical tracking. Filter art field reserved for later Armory pass. Locked hero unchanged. Pending owner visual review and full combined release checks. No production merge.
+
+
+### Restore shared Fusion rarity filter — December 6, 2026 EST
+
+Owner directed restoration after discovering the approved filter missing from main and the combined candidate. Recovered original markup, all-theme compact style, Gold frame and shared filtering logic from owner-lock commit `f6d737cdcfae57d4f34b6294376f5f65f6ac00e9`; retain candidate theme preview handling and current recipe data/order. Beskar uses existing approved plate, independent perimeter and a compact proportion-preserving crest; no artwork generation. Filter appears on every currently registered theme, dynamically derives options from rarity groups, updates visible count while retaining verification chip, and All restores full list. Restore original all-theme browser tests and add filtered-order assertions; no changes to recipe data, acquisition state, or locked hero. Diamond/Rainbow are not currently registered on this candidate; their separate theme branch content is not merged by this repair. Pending exact-commit validation and visual approval. No production merge.
