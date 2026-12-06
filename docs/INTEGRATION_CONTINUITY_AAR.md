@@ -31,3 +31,8 @@ The cumulative build should retain every approved theme, shared function and new
 
 ## Sustain
 Preserve approved assets, independent frames, semantic data/collection states, exact-commit evidence and explicit production approval. Use one integration branch, avoid overwriting newer data with old snapshots, retain historical approval docs. Review unintended Droidex filter styling at later visual approval; do not quietly lock it. No production changes in recovery.
+
+
+### December 6 follow-up — Fusion visual approval
+
+Owner approved corrected Fusion filter frame on deployed candidate `936bc68d9aac03bca1e29716e196654a531d895c`, and directed progression to Droidex. Fusion visual scope locked; integrated technical validation and 320px overflow resolution remain separate gates. No approval of Diamond/Rainbow visual reconciliation or production promotion inferred. Continue cumulative candidate only; AAR remains open.
