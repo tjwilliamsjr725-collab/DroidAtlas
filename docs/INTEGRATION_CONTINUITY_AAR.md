@@ -36,3 +36,8 @@ Preserve approved assets, independent frames, semantic data/collection states, e
 ### December 6 follow-up — Fusion visual approval
 
 Owner approved corrected Fusion filter frame on deployed candidate `936bc68d9aac03bca1e29716e196654a531d895c`, and directed progression to Droidex. Fusion visual scope locked; integrated technical validation and 320px overflow resolution remain separate gates. No approval of Diamond/Rainbow visual reconciliation or production promotion inferred. Continue cumulative candidate only; AAR remains open.
+
+
+### Responsive validation recovery — December 6, 2026 EST
+
+Owner directed resolution before further Droidex design. Last successful run 47719035756 was documentation-only; previous application run 47718857037 was cancelled in browser while integrity/storage/migration passed. Prior confirmed Fusion 320px overflow (47718230690) remains open. Apply explicit width and max-width/min-width containment to Fusion hero/filter/recipe cards and allow grid tracks to shrink, without changing locked art, crest, controls, data or palette. Aspect-ratio/min-height width transfer is a suspected cause, not proven by previous logs. Add actual viewport overflow diagnostics and card-in-view assertions, preserving original checks. Tests changed so push invokes all four full validation groups. Do not advance design or commit a docs-only follow-up while application CI is active (push concurrency cancels prior runs). Record actual green checkpoint only after full exact-commit evidence. No production promotion or generated artifact staging.

@@ -96,7 +96,12 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      }
     }
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow '+theme+' '+tab+' '+width);
+    const overflow=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:document.documentElement.scrollWidth>innerWidth+1?[...document.querySelectorAll('body *')].filter(e=>e.getClientRects().length&&!e.closest('[hidden],dialog:not([open])')).map(e=>{const r=e.getBoundingClientRect();return {element:e.tagName,id:e.id,classes:typeof e.className==='string'?e.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),scroll:e.scrollWidth,client:e.clientWidth};}).filter(r=>r.right>innerWidth+1||r.left< -1).slice(0,15):[]}));
+    assert.ok(overflow.scroll<=overflow.width+1,'Horizontal overflow '+theme+' '+tab+' '+width+' '+JSON.stringify(overflow));
+    if(theme==='beskar'&&tab==='fusion'){
+     const bounds=await page.locator('#fusionView').evaluate(view=>{const outer=view.getBoundingClientRect();return [...view.querySelectorAll('.fusionIntro,.da-fusion-rarity-card,.fusionCard')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return {component:e.className,within:r.left>=outer.left-1&&r.right<=outer.right+1};});});
+     assert.ok(bounds.every(b=>b.within),'Beskar cards fit actual Fusion view '+width+' '+JSON.stringify(bounds.filter(b=>!b.within)));
+    }
     if(theme==='beskar'){
      const cape=await page.evaluate(async()=>{
       const root=document.documentElement,s=getComputedStyle(root,'::before'),top=getComputedStyle(root,'::after'),m=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);

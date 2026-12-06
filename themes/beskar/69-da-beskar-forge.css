@@ -119,3 +119,11 @@ html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top
 }
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::before{left:0;background-position:left top}
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::after{right:0;background-position:right top}
+
+/* Responsive containment: at 320px the hero's 2:1 aspect ratio plus 168px
+   minimum height can transfer a minimum width larger than its parent.
+   Explicit inline size keeps the approved artwork and independent frame inside
+   the viewport. Grid tracks may shrink rather than expanding for long names. */
+html[data-da-theme="beskar"] #fusionView :is(.fusionIntro,.da-fusion-rarity-card,.fusionGroup,.fusionGrid,.fusionCard.da-standard-recipe){min-width:0;max-width:100%;box-sizing:border-box}
+html[data-da-theme="beskar"] #fusionView .fusionIntro{width:100%;}
+html[data-da-theme="beskar"] #fusionView .fusionGrid{grid-template-columns:minmax(0,1fr)}
