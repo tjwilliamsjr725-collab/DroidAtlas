@@ -50,3 +50,7 @@ Include the permanent AT145 logo migration in this release, not a later release.
 - [ ] Verify all selectable themes and three tabs on mobile/desktop, installed app icons, navigation, preference persistence, offline/cache refresh and historical collection-state preservation. Run full combined CI and Vercel preview validation for the exact candidate; obtain owner visual approval before production merge.
 
 Status: scope approved, implementation and verification pending. This is bundled with the Beskar theme and pending v1.42 data/fusion income changes. Do not ship the combined release until the logo migration acceptance checks are satisfied or the owner explicitly changes scope. No production push authorized by this scope change.
+
+## December 6 — RBP Living Waters artwork locked
+
+Exact owner-approved revised pillar artwork archived and added to the candidate RBP hero; see [Beskar README](../../themes/beskar/README.md). Top emblem retained as expressly approved in this artwork pass; final cross-theme branding migration remains required. Preview only. RBP hero layout/contrast pending owner review, controls/requirements/animation pending; no data or other theme changes.
