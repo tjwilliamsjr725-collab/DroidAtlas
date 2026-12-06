@@ -86,3 +86,8 @@ Use exact approved unframed Forge Keeper Atlas scene with existing approved inde
 ### Fusion hero accepted and locked — December 6, 2026 EST
 
 Owner approved the Fusion hero preview and directed formal lock of the approved artwork and border. Verified exact runtime CSS on preview commit `342335cde1308464efa17a0f7c810a84e476ac1f`: Forge Keeper scene `e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107`, independent perimeter `0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898`, and separate crest cap `759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e` (184:150) match the approved sources. [Accepted Vercel preview](https://vercel.com/vdax/droidatlas-preview/uUvUEz2yketUwvfnf19deTBuAPBu). Preserve exact artwork, independent frame, crest proportions, responsive composition and live text. No runtime edits necessary. Fusion subordinate recipe-card treatment remains next: reuse the approved independent frame and approved Beskar interior texture; preserve ingredient layout, rarity groups, data and income ordering. No production merge authorized; outstanding combined release checks remain.
+
+
+## December 6 — Beskar recipe cards, filter and RBP navigation preview
+
+Apply locked Beskar frame/crest and approved interior plate to all Fusion subordinate recipes and Droidex filter card; matching metallic search/select controls and RBP Previous/Next buttons. Preserve live data, layout, semantic rarity badges, navigation behavior and historical tracking. Filter art field reserved for later Armory pass. Locked hero unchanged. Pending owner visual review and full combined release checks. No production merge.
