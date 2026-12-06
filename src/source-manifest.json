@@ -402,6 +402,12 @@
       "path": "themes/beskar/68-da-beskar-living-waters.css",
       "tag": "style",
       "id": "da-beskar-living-waters"
+    },
+    {
+      "token": "@@DA_BLOCK_69@@",
+      "path": "themes/beskar/69-da-beskar-forge.css",
+      "tag": "style",
+      "id": "da-beskar-forge"
     }
   ],
   "assets": {
@@ -1055,6 +1061,10 @@
     },
     "@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@": {
       "path": "assets/embedded/759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107_webp@@": {
+      "path": "assets/embedded/e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107.webp",
       "mime": "image/webp"
     }
   }

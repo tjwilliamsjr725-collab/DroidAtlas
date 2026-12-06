@@ -78,3 +78,7 @@ Owner accepted the circular crest mockup and directed independent card frames fo
 ## December 6 — requirement cards visually approved; move to Fusion
 
 Owner accepted live Vercel independent-frame correction at `98152a556751285c8cb5d1d67188c2c1de1e16c6`. Lock RBP requirement cards. Begin Fusion Armorer's Forge hero artwork with independently layered scene, frame, crest and live content; recipe cards follow. Preserve data and approved RBP presentation. Previous/next controls, water animation, legacy hero frame separation, branding migration and combined verification remain pending. See [Beskar README](../../themes/beskar/README.md). No production merge.
+
+## December 6 — Forge Keeper artwork approved; Fusion hero preview
+
+Use exact approved unframed Forge Keeper Atlas scene with existing approved independent Beskar frame and proportional crest. Reject regenerated border mockup. Live Fusion hero text remains on left. See [Beskar README](../../themes/beskar/README.md). Hero presentation pending owner visual review; recipe cards and other remaining release work unchanged. No production merge.

@@ -49,3 +49,7 @@ Owner visually approved the deployed independent-frame/proportional-crest requir
 ## Phase 4 — Fusion: Armorer's Forge
 
 Begin with independent environmental artwork for the Fusion hero. Direction: dark industrial forge, layered Beskar surfaces, warm molten-metal glow against cool steel, restrained teal accents. No franchise symbols, baked text, card borders or logos in the base scene. Reuse independently layered approved frame and proportional crest. Preserve live Fusion title, recipe count, rarity groups, ingredient layout and ascending default-income recipe ordering. Develop hero first, then subordinate recipe cards. Artwork and applied preview require separate review. No production merge.
+
+### Phase 4a — Forge Keeper hero artwork approved December 6, 2026 EST
+
+Owner approved the unframed AT145 Forge Keeper artwork (fur shoulders, generic blacksmith apron, tongs and heated billet, Atlas positioned right with left text-safe area). Full-resolution original archived at /Project VDAX/Development/Beskar/Beskar_Forge_Keeper_Approved.png; runtime 1774×887 WebP quality 90 SHA-256 `e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107`. The subsequently regenerated framed concept was rejected; reuse the exact independent frame and crest cap approved in Phase 3f instead. The live Fusion hero title/count and existing module label occupy the left area. Scene, frame, proportion-preserving crest and text remain separate; responsive crop and text placement pending visual approval. No recipe card, sorting, data, other tab, or production changes.
