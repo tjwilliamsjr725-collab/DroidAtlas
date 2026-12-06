@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
- assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","beskar","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
+ assert.deepEqual(all,["default","red","yellow","blue","worker-green","battle-orange","astromech-purple","gold","diamond","rainbow","beskar","midnight-celebration","cupids-cantina","christmas-command"],'Appearance ordering: Default, basic colors, materials when added, calendar seasons');
  const only=process.env.DA_FOCUSED_THEME;assert.ok(all.length>0&&all.includes('default'));
  if(only)assert.ok(all.includes(only),'Focused theme is not registered: '+only);
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
@@ -34,7 +34,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     assert.notEqual(menu.choice,'none','Theme-owned dropdown finish '+theme);
     assert.notEqual(menu.exportBg,'none','Theme-owned backup button '+theme);
     assert.notEqual(menu.background,'none','Theme-owned dialog shell '+theme);
-    const expected={'beskar':'rgb(157, 167, 177)','gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
+    const expected={'rainbow':'rgb(141, 137, 182)','diamond':'rgb(89, 158, 209)','beskar':'rgb(157, 167, 177)','gold':'rgb(185, 132, 57)','christmas-command':'rgb(213, 183, 116)','midnight-celebration':'rgb(200, 163, 82)','cupids-cantina':'rgb(184, 139, 83)'};
     const line=menu.paintLine?('rgb('+menu.paintLine.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')'):expected[theme];
     assert.equal(menu.border,line,'Information dialog matches active theme '+theme);
     const seasonalArt={'beskar':'728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5','christmas-command':'4017d0e8b33e2825348c49d0befb679a1a63bf3bcec44d4621480b7cd84a9be6','midnight-celebration':'d63d4340a11caa1522724f87d7d9579db31c16dbaa2c9f733e5db6efbf0f6c53','cupids-cantina':cantinaAssetHash};
@@ -89,7 +89,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const compact=await filter.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect(),s=getComputedStyle(el),panel=getComputedStyle(el.parentElement),label=getComputedStyle(el.parentElement.querySelector('label'));return {height:r.height,panelHeight:p.height,fit:r.left>=p.left&&r.right<=p.right,face:panel.backgroundImage,border:panel.borderTopColor,frame:panel.borderImageSource,control:s.backgroundImage,color:s.color,label:label.color,focus:s.outlineColor};});
       assert.ok(compact.fit&&compact.height===34&&compact.panelHeight<=(theme==='beskar'?68:64),'Compact filter fits '+theme+' '+width+' '+JSON.stringify(compact));
       assert.notEqual(compact.face,'none','Theme card finish '+theme);
-      const expectedBorder={default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',beskar:'rgb(166, 175, 181)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
+      const expectedBorder={rainbow:'rgb(141, 137, 182)',default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',beskar:'rgb(166, 175, 181)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
       if(expectedBorder[theme])assert.equal(compact.border,expectedBorder[theme]);else assert.equal(compact.border,await filter.evaluate(e=>{const probe=document.createElement('span');probe.style.color='var(--wp-line)';e.parentElement.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color;}),'Paint palette border');
       if(theme==='gold'||theme==='diamond')assert.equal(compact.frame,await page.locator('#fusionView .fusionCard').first().evaluate(e=>getComputedStyle(e).borderImageSource),'Exact approved premium frame');
       if(['christmas-command','cupids-cantina','midnight-celebration'].includes(theme))assert.ok(compact.face.includes('gradient')||compact.face.includes('base64'));
@@ -133,6 +133,131 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.deepEqual(comparison.redSemantic,comparison.baseSemantic,'Preserve semantic materials and colors '+tab);
      assert.ok(comparison.red[0].background.includes('data:image/svg+xml'),'Paint chip texture missing');
      assert.notEqual(comparison.red[2].background,comparison.base[2].background,'Workshop Paint active tab not recolored: '+theme);
+    }
+    if(theme==='rainbow'){
+     const selectors={rebirth:['.commandHeader','#rebirthView .hero','#rebirthView .card','#rebirthTab'],fusion:['.commandHeader','#fusionView .fusionIntro','#fusionView .fusionCard','#fusionView .da-fusion-rarity-card','#da-fusion-rarity','#fusionTab'],droidex:['.commandHeader','#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard','#droidexTab']}[tab];
+     const capture=()=>page.evaluate(selectors=>{const root=document.documentElement,s=getComputedStyle(root);return {phase:s.getPropertyValue('--da-rainbow-phase').trim(),animation:s.animationName,duration:s.animationDuration,gradient:s.getPropertyValue('--rainbow-spectrum'),body:getComputedStyle(document.body).backgroundPosition,nodes:selectors.map(q=>{const c=getComputedStyle(document.querySelector(q));return {q,phase:c.getPropertyValue('--da-rainbow-phase').trim(),position:c.backgroundPosition,animation:c.animationName}})}},selectors);
+     const heroSelector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];
+     const heroHash={rebirth:'391884bcfe0b8886cdd97c7f17a8b16fd4a67fe884e0df38056b4f60cb902feb',fusion:'d19198b5b4588a2a072cd6f9a09d8921b141f9d1d51416bc2ae3e82ca398d202',droidex:'7ab214e04e75d452cc681e552c1060c6d542d5b6a7072144d1b9fc7beb0e7e4a'}[tab];
+     const hero=page.locator(heroSelector),art=hero.locator('.da-rainbow-hero-art'),image=art.locator('img'),overlay=art.locator('.da-rainbow-hero-spectrum');
+     const heroArt=await image.evaluate(async img=>{await img.decode();const holder=img.parentElement,card=holder.parentElement,hs=getComputedStyle(holder),s=getComputedStyle(img),r=img.getBoundingClientRect(),c=card.getBoundingClientRect(),os=getComputedStyle(holder.querySelector('.da-rainbow-hero-spectrum'));return {bytes:img.src.split(',')[1],natural:[img.naturalWidth,img.naturalHeight],shown:hs.display!=='none'&&s.display!=='none'&&s.opacity==='1'&&r.width>0&&r.height>0,inside:r.left>=c.left-1&&r.right<=c.right+1&&r.top>=c.top-1&&r.bottom<=c.bottom+1,blend:os.mixBlendMode,fit:s.objectFit,phase:os.getPropertyValue('--da-rainbow-phase').trim(),pointer:hs.pointerEvents};});
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(heroArt.bytes,'base64')).digest('hex'),heroHash,'Exact approved mechanical Hero image');
+     assert.ok(heroArt.shown&&heroArt.inside&&heroArt.natural.every(n=>n>0),'Decoded artwork has a visible nonzero in-card region '+tab+' '+width);
+     assert.equal(heroArt.fit,'cover');assert.equal(heroArt.blend,'color');assert.equal(heroArt.phase,'25%');assert.equal(heroArt.pointer,'none');
+     const frame=()=>hero.evaluate(e=>{const s=getComputedStyle(e,'::after');return {content:s.content,display:s.display,padding:s.padding,position:s.backgroundPosition,mask:s.maskComposite,phase:s.getPropertyValue('--da-rainbow-phase').trim(),pointer:s.pointerEvents,z:s.zIndex,animation:s.animationName};});
+     const stillFrame=await frame();assert.equal(stillFrame.display,'block');assert.equal(stillFrame.padding,'3px');assert.ok(stillFrame.mask.split(',').every(mode=>mode.trim()==='exclude'),'Frame masks subtract the center');assert.equal(stillFrame.phase,'25%');assert.equal(stillFrame.pointer,'none');assert.equal(stillFrame.z,'2');assert.equal(stillFrame.animation,'none');
+     if(width===393){
+      const withFrame=await hero.screenshot({animations:'disabled'});
+      await hero.evaluate(e=>{e.dataset.testFrame='off';const style=document.createElement('style');style.id='test-rainbow-frame';style.textContent='html[data-da-theme="rainbow"] [data-test-frame="off"]::after{visibility:hidden!important}';document.head.append(style);});
+      const withoutFrame=await hero.screenshot({animations:'disabled'});
+      await hero.evaluate(e=>{delete e.dataset.testFrame;document.getElementById('test-rainbow-frame').remove();});
+      assert.ok(!withFrame.equals(withoutFrame),'Rainbow border changes rendered pixels '+tab);
+      const withArt=await hero.screenshot({animations:'disabled'});
+      await art.evaluate(e=>e.style.setProperty('visibility','hidden','important'));
+      const withoutArt=await hero.screenshot({animations:'disabled'});
+      await art.evaluate(e=>e.style.removeProperty('visibility'));
+      assert.ok(!withArt.equals(withoutArt),'Artwork must change actual rendered pixels '+tab);
+     }
+     let recipeMotion=null;
+     if(tab==='fusion'){
+      const medallions=page.locator('#fusionView .da-standard-recipe .da-recipe-art');
+      assert.equal(await medallions.count(),recipes.length);
+      const allArt=await medallions.evaluateAll(async es=>Promise.all(es.map(async e=>{
+       const a=getComputedStyle(e,'::before'),b=getComputedStyle(e,'::after'),rect=e.getBoundingClientRect();
+       const match=a.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);if(!match)throw Error('Missing approved medallion');
+       const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();
+       return {bytes:match[1],natural:[img.naturalWidth,img.naturalHeight],visible:a.display==='block'&&a.opacity==='1'&&rect.width>0&&rect.height>0,mask:b.maskImage,phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
+      })));
+      for(const art of allArt){assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.bytes,'base64')).digest('hex'),'a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6');assert.deepEqual(art.natural,[320,320]);assert.ok(art.visible);assert.ok(art.mask.includes(art.bytes));assert.equal(art.phase,'25%');assert.equal(art.animation,'none');assert.equal(art.blend,'color');}
+      recipeMotion=()=>medallions.first().evaluate(e=>getComputedStyle(e,'::after').backgroundPosition);
+      if(width===393){
+       const slot=medallions.first(),withMedallion=await slot.screenshot({animations:'disabled'});
+       await slot.evaluate(e=>{e.dataset.testMedallion='off';const s=document.createElement('style');s.id='test-medallion';s.textContent='[data-test-medallion="off"]::before,[data-test-medallion="off"]::after{visibility:hidden!important}';document.head.append(s);});
+       const withoutMedallion=await slot.screenshot({animations:'disabled'});
+       await slot.evaluate(e=>{delete e.dataset.testMedallion;document.getElementById('test-medallion').remove();});
+       assert.ok(!withMedallion.equals(withoutMedallion),'Approved glass artwork visibly paints pixels');
+      }
+     }
+     let filterMotion=null;
+     if(tab==='droidex'){
+      const filter=page.locator('#droidexView .dxTools');
+      const layers=await filter.evaluate(async e=>{
+       const a=getComputedStyle(e,'::before'),b=getComputedStyle(e,'::after');
+       const decode=async value=>{const url=value.match(/url\("?(data:[^")]+)"?\)/)?.[1];if(!url)throw Error('Missing filter artwork or mask');const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight];};
+       return {art:await decode(a.backgroundImage),mask:await decode(b.maskImage),fit:a.backgroundSize,maskFit:b.maskSize,insets:[a.top,a.right,a.bottom,a.left,b.top,b.right,b.bottom,b.left],pointer:[a.pointerEvents,b.pointerEvents],shown:a.display==='block'&&b.display==='block',phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
+      });
+      assert.deepEqual(layers.art,layers.mask,'Full filter artwork and mask align');assert.equal(layers.fit,'cover');assert.equal(layers.maskFit,'cover');
+      assert.ok(layers.insets.every(v=>v==='3px')&&layers.shown,'Full-card art and mask cover the card interior');
+      assert.deepEqual(layers.pointer,['none','none']);assert.equal(layers.phase,'25%');assert.equal(layers.animation,'none');assert.equal(layers.blend,'color');
+      filterMotion=()=>filter.evaluate(e=>getComputedStyle(e,'::after').backgroundPosition);
+      if(width===393){
+       const painted=await filter.screenshot({animations:'disabled'});
+       await filter.evaluate(e=>{e.dataset.testFilterArt='off';const s=document.createElement('style');s.id='test-filter-art';s.textContent='[data-test-filter-art="off"]::before,[data-test-filter-art="off"]::after{visibility:hidden!important}';document.head.append(s);});
+       const blank=await filter.screenshot({animations:'disabled'});
+       await filter.evaluate(e=>{delete e.dataset.testFilterArt;document.getElementById('test-filter-art').remove();});
+       assert.ok(!painted.equals(blank),'Full-card filter artwork must paint visible pixels');
+      }
+     }
+     const still=await capture();assert.equal(still.phase,'25%');assert.equal(still.animation,'none');assert.ok(still.gradient.includes('#953eff')&&still.gradient.includes('#ff2977'));
+     await page.emulateMedia({reducedMotion:'no-preference'});await page.waitForTimeout(120);const moving=await capture(),frameMoving=await frame(),medallionMoving=recipeMotion?await recipeMotion():null,filterMoving=filterMotion?await filterMotion():null,artMoving=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageMoving=await image.boundingBox();await page.waitForTimeout(180);const later=await capture(),frameLater=await frame(),medallionLater=recipeMotion?await recipeMotion():null,filterLater=filterMotion?await filterMotion():null,artLater=await overlay.evaluate(e=>getComputedStyle(e).backgroundPosition),imageLater=await image.boundingBox();
+     assert.equal(moving.animation,'da-rainbow-master');assert.equal(moving.duration,'12s');assert.notEqual(moving.phase,later.phase);
+     assert.ok(later.nodes.every(n=>n.phase===later.phase&&n.animation!=='daRainbowFlow'&&n.animation!=='da-rainbow-master'),'Shared phase only');
+     assert.ok(later.nodes.every((n,i)=>n.position!==moving.nodes[i].position),'Every surface actually pans');assert.notEqual(later.body,moving.body);
+     if(filterMotion)assert.notEqual(filterMoving,filterLater,'Filter lava and tubes use global clock');if(recipeMotion)assert.notEqual(medallionMoving,medallionLater,'Recipe glass moves with global clock');assert.notEqual(frameMoving.position,frameLater.position,'Hero rim pans with global clock');assert.equal(frameLater.animation,'none');assert.notEqual(artMoving,artLater,'Hero overlay pans with global clock');assert.deepEqual(imageMoving,imageLater,'Original artwork remains stationary');
+     await page.emulateMedia({reducedMotion:'reduce'});assert.equal((await capture()).phase,'25%');
+    }
+    if(theme==='diamond'){
+     const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];
+     const material=await page.locator(selector).evaluate(el=>{const root=document.documentElement,s=getComputedStyle(el),r=el.getBoundingClientRect(),geometry=[r.width,r.height,s.padding,s.borderRadius],art=s.getPropertyValue('--diamond-art'),texture=root.style.getPropertyValue('--da-diamond-facet-texture'),blend=s.backgroundBlendMode,frame=s.borderImageSource,animation=s.animationName;root.dataset.daTheme='gold';const b=el.getBoundingClientRect(),bs=getComputedStyle(el),baseline=[b.width,b.height,bs.padding,bs.borderRadius],goldArt=bs.getPropertyValue('--gold-art');root.dataset.daTheme='diamond';return {geometry,baseline,art,goldArt,texture,blend,frame,animation};});
+     assert.deepEqual(material.geometry,material.baseline,'Diamond preserves Gold Hero geometry '+tab);
+     assert.equal(material.art,material.goldArt,'Diamond reuses approved mechanical subject '+tab);
+     assert.ok(material.texture.includes('data:image/png;base64,'),'Shared exact procedural Diamond material');
+     assert.ok(material.blend.includes('color')&&material.blend.includes('soft-light'),'Refractive hero material');
+     assert.ok(material.frame.includes('data:image/svg+xml'),'Diamond frame');
+     const crystal=await page.evaluate(tab=>{
+      const selectors={rebirth:'#rebirthView .hero,#rebirthView .card',fusion:'#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe',droidex:'#droidexView .dxIntro,#droidexView .dxTools,#droidexView .dxCard'};
+      const root=document.documentElement,nodes=[...document.querySelectorAll(selectors[tab])],snapshot=()=>nodes.map(e=>{const s=getComputedStyle(e),r=e.getBoundingClientRect();return {source:s.borderImageSource,slice:s.borderImageSlice,width:s.borderImageWidth,repeat:s.borderImageRepeat,outset:s.borderImageOutset,geometry:[r.width,r.height,s.padding,s.borderRadius]}});
+      const diamond=snapshot();root.dataset.daTheme='gold';const gold=snapshot();root.dataset.daTheme='diamond';return {diamond,gold};
+     },tab);
+     assert.ok(crystal.diamond.length>=2,'Crystal border coverage '+tab);
+     for(const [i,c] of crystal.diamond.entries()){
+      assert.equal(c.source,material.frame,'Identical Diamond frame on every card');
+      assert.ok(c.source.includes('crystalCorner')&&c.source.includes('crystalRail')&&!c.source.includes('%3Ccircle'),'Cut crystal planes, not bolts');
+      assert.equal(c.slice,'24');assert.equal(c.width,'18px');assert.equal(c.repeat,'round');assert.equal(c.outset,'0');
+      assert.deepEqual(c.geometry,crystal.gold[i].geometry,'Preserve Gold card geometry '+tab+' '+i);
+      assert.notEqual(c.source,crystal.gold[i].source,'Gold frame unaffected');
+     }
+     assert.equal(material.animation,'none','Diamond reduced motion');
+     assert.equal(await page.locator('html').getAttribute('data-da-paint'),null);
+     if(tab==='droidex'){
+      const filter=await page.locator('#droidexView .dxTools').evaluate(e=>({art:getComputedStyle(e,'::after').backgroundImage,fit:getComputedStyle(e,'::after').backgroundSize,pointer:getComputedStyle(e,'::after').pointerEvents,frame:getComputedStyle(e).borderImageSource}));
+      const emblem=filter.art.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(emblem,'Approved Diamond emblem present');
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(emblem[1],'base64')).digest('hex'),'e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc','Exact approved artwork');
+      assert.equal(filter.fit,'contain');assert.equal(filter.pointer,'none');
+      assert.equal(filter.frame,material.frame,'Filter uses approved common crystal border');
+      const internals=await page.locator('#droidexView .dxTools').evaluate(e=>{const root=document.documentElement,controls=[...e.querySelectorAll('#dxSearch,.da-dx-filter-select')],snap=()=>[e,...controls].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return {geometry:[r.width,r.height,s.padding,s.borderRadius],border:s.borderTopColor,background:s.backgroundImage,color:s.color}});const diamond=snap(),accent=getComputedStyle(e.querySelector('#dxMissingOnly')).accentColor;root.dataset.daTheme='gold';const gold=snap();root.dataset.daTheme='diamond';return {diamond,gold,accent};});
+      assert.equal(internals.diamond.length,5);
+      for(const [i,n] of internals.diamond.entries()){assert.equal(n.border,'rgb(89, 158, 209)');assert.ok(n.background.includes('gradient'));assert.deepEqual(n.geometry,internals.gold[i].geometry,'Filter geometry preserved');if(i>0)assert.equal(n.color,'rgb(232, 250, 255)');}
+      assert.equal(internals.accent,'rgb(23, 105, 231)');
+     }
+     if(tab==='fusion'){
+      const plaques=await page.locator('#fusionView .da-standard-recipe').evaluateAll(es=>es.map(e=>{const art=e.querySelector('.da-recipe-art'),s=getComputedStyle(e),a=getComputedStyle(art),etch=getComputedStyle(art,'::before'),sheen=getComputedStyle(art,'::after');return {face:s.backgroundImage,jewel:a.backgroundImage,logo:etch.maskImage,mode:etch.maskMode,etchSize:etch.maskSize,etchOpacity:etch.opacity,etchFace:etch.backgroundImage,etchLayer:etch.zIndex,motion:sheen.animationName,cardMotion:s.animationName,pointer:sheen.pointerEvents,ingredient:getComputedStyle(e.querySelector('.ingredient')).backgroundImage};}));
+      assert.equal(plaques.length,recipes.length);
+      for(const plaque of plaques){
+       assert.ok(plaque.face.includes('data:image/png;base64,'),'Crystal plaque uses shared material');
+       assert.ok(plaque.jewel.includes('Brilliant-cut'),'Original cut jewel');
+       assert.equal(plaque.jewel,plaques[0].jewel,'Same jewel artwork across recipes');
+       const logo=plaque.logo.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(logo,'Laser etched canonical insignia');
+       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+       assert.equal(plaque.mode,'luminance');assert.equal(plaque.etchOpacity,'1');assert.ok(plaque.etchSize.includes('58%')&&plaque.etchSize.includes('54px'),'Larger mobile-readable engraving');assert.ok(plaque.etchFace.includes('rgb(3, 20, 47)'),'Deep sapphire engraved contrast');assert.equal(plaque.etchLayer,'2','Engraving remains above the refractive sweep');assert.equal(plaque.motion,'none');assert.equal(plaque.cardMotion,'none');assert.equal(plaque.pointer,'none');assert.ok(plaque.ingredient.includes('gradient'));
+      }
+      await page.emulateMedia({reducedMotion:'no-preference'});
+      assert.equal(await page.locator('#fusionView .da-recipe-art').first().evaluate(e=>getComputedStyle(e,'::after').animationName),'da-diamond-jewel-refraction');
+      await page.emulateMedia({reducedMotion:'reduce'});
+     }
+     await page.emulateMedia({reducedMotion:'no-preference'});
+     assert.equal(await page.locator(selector).evaluate(el=>getComputedStyle(el).animationName),'da-diamond-hero-reflection');
+     await page.emulateMedia({reducedMotion:'reduce'});
     }
     if(theme==='gold'){
      const selector={rebirth:'#rebirthView .hero',fusion:'#fusionView .fusionIntro',droidex:'#droidexView .dxIntro'}[tab];

@@ -28,3 +28,8 @@
 
 ## Quick rules
 Work on the request, use the SOG when helpful, check affected scope, preserve data and security, get approval for production application releases, and capture significant learning at the AAR. No requirement to reread all docs before a routine tweak.
+
+
+## Current integration recovery
+- [Integration continuity AAR and corrective actions](INTEGRATION_CONTINUITY_AAR.md) — Diamond, Rainbow and shared Fusion filter omissions; candidate reconciliation, vocabulary and prevention.
+- [Diamond approval history](WORKSHOP_PAINT_DIAMOND.md), [Rainbow approval history](WORKSHOP_PAINT_RAINBOW.md), [Fusion filter approval](FUSION_RARITY_FILTER_PREVIEW.md).

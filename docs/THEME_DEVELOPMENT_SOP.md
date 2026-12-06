@@ -24,3 +24,8 @@ Protect the application, its users and the integrity of its data while keeping d
 The owner and assistant may adapt the method or sequence when a better approach appears. Identify consequential downstream effects and agree whether to incorporate or defer a material change. Routine refinements are delegated; significant changes to data, shared behavior or accepted design require a clear owner decision. Do not treat brainstorming as permission to release. The AAR evaluates experiments and updates guidance when worthwhile, rather than requiring policy edits mid-build.
 
 Previous detailed rules are historical evidence: [v1.2 at the completed production checkpoint](https://github.com/tjwilliamsjr725-collab/DroidAtlas/blob/8917ec62bdb32062092bf0e08da7df54747ba065/docs/THEME_DEVELOPMENT_SOP.md). This revision replaces them as current operating guidance; no historical decisions or evidence are erased.
+
+
+## Cumulative release safeguard (December 6, 2026)
+
+An approved feature or theme must survive subsequent branches unless explicitly retired by the owner. Check the active integration candidate and all outstanding approvals before branching or promoting; reconcile unmerged approved work. Exact-commit full validation and an approved-capability inventory are mandatory release gates. Do not remove prior regression assertions to pass newer work. See the SOG continuity and component-identification procedure and [integration AAR](INTEGRATION_CONTINUITY_AAR.md).

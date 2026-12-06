@@ -1,0 +1,33 @@
+# Integration continuity — interim AAR
+
+December 6, 2026. Owner requested corrective action before further Beskar design. Close after exact-commit validation and production/live verification under normal approval gates.
+
+## Intended vs actual
+The cumulative build should retain every approved theme, shared function and newer game-data record. Diamond and Rainbow, along with the shared Fusion rarity filter, were approved December 3 but not carried into the Beskar batch derived from main `c9f6aac`. Rainbow lock documentation explicitly says production staging and promotion remained required despite approval and green CI. Main and candidate omitted the two skins and filter; filter restored on `495f47e`. A later request for “filter” was interpreted as Droidex instead of the existing Fusion rarity filter. This added unintended scope and delayed detecting the regression. The owner noted that informal terminology can be ambiguous; responsibility for verifying target and cumulative source belongs to the assistant/development process, not the owner's vocabulary.
+
+## Evidence and impact
+- [Accepted Rainbow branch](https://github.com/tjwilliamsjr725-collab/DroidAtlas/commit/49553a30ae6b0915c4fd83ff811846fa5a965b14); accepted application commit `155b903a16e894e9591a6557e6047f0101e5e556`; [prior green CI](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47181657489).
+- [Filter restoration](https://github.com/tjwilliamsjr725-collab/DroidAtlas/commit/495f47e7f495ccf2d4e22cb12d7682db5d438c4b) deployed to Vercel, but [validation 47717199823](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47717199823) failed integrity (`select.closest` absent in test mock) and browser (Beskar RB50 at 320px overflow). Storage and migration passed. No loss of acquisition data demonstrated. No production deployment claimed.
+- Root cause: approval/promotion gap and candidate based on incomplete main, with theme inventory test narrowed to that branch's options. Exact reason promotion was not completed remains unverified. Ambiguous naming was a separate contributing factor to wrong-component styling, not cause of missing branches.
+
+## Corrective action tracker
+| Action | Responsible | Verification / status |
+|---|---|---|
+| Restore approved Diamond/Rainbow source/assets/hero markup and original tests into cumulative candidate | Assistant | Implemented in recovery commit; CI and visual review pending |
+| Keep all 14 expected theme options and Fusion filter in source audit and all-theme browser checks | Assistant | Implemented; omission now fails inventory assertion |
+| Repair integrity mock and narrow RBP overflow without removing checks | Assistant | Candidate fixes; rerun required |
+| Require branch reconciliation and approval-to-live promotion ledger/checkpoint | Assistant | SOP/SOG updated; use every branch/resume/release |
+| Identify tab + component + action; interpret aliases and confirm meaningful ambiguity | Assistant | SOG vocabulary table added |
+| Review preview, explicitly approve eventual production promotion | Owner | Pending; no new design until reconciliation reviewed |
+| Verify exact-commit CI, staging, PR and live production; close AAR | Assistant | Pending |
+
+## Current release ledger
+| Approved feature | Accepted evidence | Integrated state | Production |
+|---|---|---|---|
+| Diamond and shared Fusion filter | `f6d737c`, `49553a3`; December 3 approval docs | Restored in candidate | Not promoted; verify after eventual release |
+| Rainbow | `155b903`, CI 47181657489 | Restored exact material sources and artwork | Not promoted |
+| Beskar | `0654e50` hero lock, `021a8c6` refinements | Candidate, visual approval outstanding for refinements | Not authorized |
+| v1.42 data | Existing candidate handoff | Retained unchanged | Pending combined release |
+
+## Sustain
+Preserve approved assets, independent frames, semantic data/collection states, exact-commit evidence and explicit production approval. Use one integration branch, avoid overwriting newer data with old snapshots, retain historical approval docs. Review unintended Droidex filter styling at later visual approval; do not quietly lock it. No production changes in recovery.

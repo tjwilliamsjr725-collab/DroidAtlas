@@ -386,6 +386,18 @@
       "id": "da-gold-material"
     },
     {
+      "token": "@@DA_BLOCK_70@@",
+      "path": "themes/workshop-paint/66-da-diamond-material.css",
+      "tag": "style",
+      "id": "da-diamond-material"
+    },
+    {
+      "token": "@@DA_BLOCK_71@@",
+      "path": "themes/workshop-paint/67-da-rainbow-material.css",
+      "tag": "style",
+      "id": "da-rainbow-material"
+    },
+    {
       "token": "@@DA_BLOCK_66@@",
       "path": "themes/beskar/66-da-beskar-background.css",
       "tag": "style",
@@ -1066,6 +1078,22 @@
     "@@DA_ASSET_e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107_webp@@": {
       "path": "assets/embedded/e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc_webp@@": {
+      "path": "assets/embedded/e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6_webp@@": {
+      "path": "assets/embedded/a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_cdf93016cb5057e4e3f2790b75dc8d0b02e8fb24b17b08b468b59f01b2200fc6_webp@@": {
+      "path": "assets/embedded/cdf93016cb5057e4e3f2790b75dc8d0b02e8fb24b17b08b468b59f01b2200fc6.webp",
+      "mime": "image/webp"
+    },
+    "@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@": {
+      "path": "assets/embedded/afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a.png",
+      "mime": "image/png"
     }
   }
 }

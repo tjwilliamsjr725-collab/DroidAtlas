@@ -18,9 +18,13 @@ const source=fs.readFileSync('src/shared/46-da-theme-engine.js','utf8');
 function exerciseTheme(preview,saved){
  let stored=saved,current,change;
  const choice={options:['default','beskar','gold'].map(value=>({value,hasAttribute:()=>false})),value:'',addEventListener:(event,fn)=>{assert.equal(event,'change');change=fn;}};
- const document={documentElement:{toggleAttribute(){},setAttribute(name,v){if(name==='data-da-theme')current=v;}},getElementById:()=>choice,querySelector:()=>preview?{content:preview}:null};
+ const panel={hidden:true},count={firstChild:{textContent:''}},filter={value:'All',closest:()=>panel,append(){},addEventListener(event,fn){assert.equal(event,'change');this.apply=fn;}};
+ const group={hidden:false,querySelector:()=>({textContent:'Common'}),querySelectorAll:()=>[{}]};
+ const fusion={querySelector:()=>count,querySelectorAll:()=>[group]};
+ const document={documentElement:{toggleAttribute(){},setAttribute(name,v){if(name==='data-da-theme')current=v;}},getElementById:id=>({'da-theme-choice':choice,'fusionView':fusion,'da-fusion-rarity':filter}[id]||null),querySelector:()=>preview?{content:preview}:null,createElement:()=>({})};
  const localStorage={getItem:()=>stored,setItem:(k,v)=>{assert.equal(k,'droidatlas-theme-v1');stored=v;}};
  vm.runInNewContext(source,{document,localStorage});
+ assert.equal(panel.hidden,false);assert.equal(count.firstChild.textContent,'1 known recipes');filter.value='Common';filter.apply();assert.equal(group.hidden,false);assert.equal(count.firstChild.textContent,'1 of 1 recipes');
  return {initial:current,switchTo(id){choice.value=id;change();return {current,stored}}};
 }
 let preview=exerciseTheme('beskar','gold');assert.equal(preview.initial,'beskar');assert.deepEqual(preview.switchTo('default'),{current:'default',stored:'gold'});

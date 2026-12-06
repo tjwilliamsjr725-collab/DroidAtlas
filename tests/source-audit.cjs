@@ -28,3 +28,9 @@ for(const f of walk('baseline'))assert.ok(fixtureTests.includes(f),'Unreferenced
 const report={sourceBlocks:blocks.length,embeddedAssets:found.size,unreferencedSourceAssets:0,previousDisposalRecordsChecked:disposed.length,verifiedFusionRecords:cards.length,rebirthRows:300,roster:114,variantTypes:13,compatibilityFixtures:walk('baseline'),runtimeRefactor:['Direct dropdown state','Direct Rebirth verification rendering','Canonical Fusion recipe data','Retired selectors removed'],protected:['Historical storage keys, alias mappings, backup and corrupt-state logic','Evidence fields, source citations, verified and unresolved data','Approved original artwork and migration fixtures']};
 fs.mkdirSync('midnight-preview',{recursive:true});fs.writeFileSync('midnight-preview/source-audit.json',JSON.stringify(report,null,2)+'\n');
 console.log('PASS: source/asset reference audit, embedded hashes, all 28 canonical Fusion records agree, disposed file versions absent, migration fixtures referenced.');
+
+/* Approved-capability floor: removal requires explicit owner authorization. */
+const approvedThemes=['default','red','yellow','blue','worker-green','battle-orange','astromech-purple','gold','diamond','rainbow','beskar','midnight-celebration','cupids-cantina','christmas-command'];
+const themeSelect=generated.match(/<select id="da-theme-choice"[^>]*>([\s\S]*?)<\/select>/);assert.ok(themeSelect,'Appearance selector missing');assert.deepEqual([...themeSelect[1].matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),approvedThemes,'Approved theme inventory changed');
+for(const id of ['da-diamond-material','da-rainbow-material','da-beskar-forge'])assert.ok(blocks.some(b=>b.id===id),'Approved theme source missing '+id);
+assert.equal((generated.match(/id="da-fusion-rarity"/g)||[]).length,1,'Approved shared Fusion filter missing or duplicated');

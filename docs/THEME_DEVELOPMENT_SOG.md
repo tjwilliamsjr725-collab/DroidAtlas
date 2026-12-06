@@ -89,3 +89,21 @@ A short living checkpoint for an individual build is enough: objective, theme/wo
 ### Independent card frames and branding (owner directive December 6, 2026)
 
 All card borders/frames must be independent reusable UI objects or transparent frame assets, never baked into the card's environmental artwork or material background. Keep frame, interior artwork/texture, branding medallion and live content as separately addressable layers. Logos, medallions and corner ornaments must retain their intrinsic aspect ratios at every card size; use nine-slice frames, separate ornaments or equivalent responsive CSS, never nonuniformly stretch a logo with a card. Provide sufficient padding for ornaments and verify short/tall cards, mobile/desktop widths and text wrapping. Apply to every future theme and card refinement. Migrate existing baked-in frames without changing approved appearance; include remaining legacy Beskar hero source separation in the pending combined release. The requirement-card crest correction is approved as a visual reference; actual deployment must be verified separately.
+
+
+## Approved capability continuity and component identification — December 6, 2026
+
+- Maintain one cumulative integration candidate. Before branching or resuming, reconcile main, active candidate, outstanding approved branch heads, exact commit approvals, staged artifacts and actual production promotion. If an approved release is not yet in main, integrate its source/assets/tests without rolling back newer game data. Use branch update leases. Never equate owner approval, preview deployment, successful CI or staging with production promotion.
+- Maintain a release ledger with feature/theme, accepted commit, integrated candidate, CI run, staged artifact, production commit and live review status. Every approval must be present, explicitly deferred by owner, or blocked with explanation. Check the ledger at session start and before each release; do not close an approval until live promotion is verified.
+- Preserve a machine-checked minimum inventory of approved themes and shared functions. Run source audit plus all-theme browser checks at 320/393/1024 widths; new work adds coverage, not replaces previously approved coverage. Restore original tests with implementation. Removal requires explicit owner decision. Verify actual artwork, motion, filter choices, counts, recipe order, migrations and acquisition history.
+- Restate each material edit as tab + canonical component + action (Fusion / rarity filter / restyle). Interpret synonyms and typos naturally. If multiple plausible targets remain and a mistaken choice matters, identify the ambiguity and ask one focused question before modifying. The owner need not memorize CSS names. Show the actual affected component in the preview.
+- After changes inspect branch head/diff, check capability inventory, report exact-commit CI and Vercel separately. Before release require cumulative inventory, exact-commit full regression, staging, PR validation, explicit release authorization and live review. Failed tests block production. Record significant failures and lessons in AAR.
+
+### Component vocabulary
+
+| Tab | Canonical component | Common aliases |
+|---|---|---|
+| RBP | Living Waters hero; cycle selector; rebirth-level dropdown; requirement cards; Previous/Next buttons | top/title card; path; level filter; lower/subordinate cards; arrows |
+| Fusion | Forge hero; rarity filter below hero; recipe cards; ingredient pills | title card; filter/dropdown; subordinate cards; ingredient bubbles |
+| Droidex | Armory hero; search/filter card (search, class, rarity, type, Missing only); droid cards; variant buttons | title; search card/filter; collection cards; plaques |
+| All tabs | independent frame; crest/medallion; interior material/artwork; live content | border/boarder; logo; texture/background; text |

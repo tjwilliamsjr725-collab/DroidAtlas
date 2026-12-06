@@ -18,6 +18,11 @@ for(let k=0;k<rows.length-1;k++){let a=rows[k],b=rows[k+1],i=0,j=0;while(i<a.len
 for(const [x,y,dx,dy] of [[80,0,50,31],[166,76,222,25],[309,43,352,79],[263,101,327,152],[50,31,83,96]]){let g=c.createLinearGradient(x,y,dx,dy);g.addColorStop(0,'#fff0');g.addColorStop(.4,'#d7faffb0');g.addColorStop(.65,'#fff2c999');g.addColorStop(1,'#fff0');c.strokeStyle=g;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(dx,dy);c.stroke();}
 // Low-roughness polished table reflection, deliberately directional rather than matte Kyber.
 let gloss=c.createLinearGradient(0,0,0,H);gloss.addColorStop(0,'#ffffffa8');gloss.addColorStop(.12,'#ffffff24');gloss.addColorStop(.33,'#ffffff00');gloss.addColorStop(.75,'#ffffff00');gloss.addColorStop(1,'#c8edff60');c.fillStyle=gloss;c.fillRect(0,0,W,H);
+// Reuse the exact already-rendered plate for the premium Diamond skin.
+// Serialize lazily on first Diamond selection; no new canvas or animation loop.
+const materialRoot=document.documentElement;
+function exposeDiamondPlate(){if(materialRoot.dataset.daTheme==='diamond'&&!materialRoot.style.getPropertyValue('--da-diamond-facet-texture'))materialRoot.style.setProperty('--da-diamond-facet-texture','url("'+plate.toDataURL('image/png')+'")');}
+new MutationObserver(exposeDiamondPlate).observe(materialRoot,{attributes:true,attributeFilter:['data-da-theme']});exposeDiamondPlate();
 const states=new Map(),visible=new Set();
 function update(e){e.classList.toggle('dxDiamondVisible',visible.has(e)&&!document.hidden);}
 const io=new IntersectionObserver(entries=>{for(const en of entries){if(!states.has(en.target))continue;if(en.isIntersecting)visible.add(en.target);else visible.delete(en.target);update(en.target);}});

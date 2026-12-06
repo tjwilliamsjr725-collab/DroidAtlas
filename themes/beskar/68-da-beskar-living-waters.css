@@ -100,3 +100,9 @@ html[data-da-theme="beskar"] #rebirthView .nav :is(#prevBtn,#nextBtn){
 html[data-da-theme="beskar"] #rebirthView .nav :is(#prevBtn,#nextBtn):disabled{opacity:.35;cursor:default}
 html[data-da-theme="beskar"] #rebirthView .nav :is(#prevBtn,#nextBtn):active:not(:disabled){border-color:#fff!important;box-shadow:inset 0 2px 5px #000b!important}
 html[data-da-theme="beskar"] #rebirthView .nav :is(#prevBtn,#nextBtn):focus-visible{outline:2px solid var(--bk-focus);outline-offset:2px}
+
+/* Narrow RBP containment: preserve live text and wrap rather than clip. */
+html[data-da-theme="beskar"] #rebirthView :is(.answer,.req,.hero,.req > .card){min-width:0;max-width:100%;box-sizing:border-box}
+html[data-da-theme="beskar"] #rebirthView .req{grid-template-columns:minmax(0,1fr)}
+html[data-da-theme="beskar"] #rebirthView .heroTop > :first-child{min-width:0;overflow-wrap:anywhere}
+@media(max-width:360px){html[data-da-theme="beskar"] #rebirthView .heroTop{flex-wrap:wrap}html[data-da-theme="beskar"] #rebirthView .req > .card .cardTop{flex-wrap:wrap}html[data-da-theme="beskar"] #rebirthView .req > .card .sell{flex-wrap:wrap}}
