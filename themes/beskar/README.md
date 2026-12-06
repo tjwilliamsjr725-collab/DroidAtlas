@@ -25,3 +25,7 @@ Owner accepted the restored full-brightness metal border on preview commit `a513
 ### Phase 3b — rebirth cycle selector
 
 Owner requested Beskar treatment for all six cycle buttons. Reuse shared laminated-metal material with dark recessed inactive plates and brighter silver active plate, preserve geometry, numeric labels, focus and selection logic. Preview pending visual approval. Hero unchanged; rebirth-level dropdown, previous/next controls, requirement cards and water animation remain pending.
+
+### Phase 3c — rebirth level dropdown
+
+Owner approved the six-cycle selector on December 6, 2026 EST (preview commit `7271604561cacea595bf85d7ddf9a88353ef73bf`). Lock its visual treatment. Apply the same laminated Beskar finish and silver edges to the rebirth level dropdown only. Preserve native selection behavior, dimensions, focus visibility and all 50 dynamic options. Native expanded menus may vary with the device/browser. Dropdown pending owner visual approval. Hero and cycle styling unchanged; previous/next controls, requirements and water animation remain pending.

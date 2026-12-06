@@ -58,3 +58,7 @@ Exact owner-approved revised pillar artwork archived and added to the candidate 
 ## December 6 — Living Waters hero presentation approved; cycle selector preview
 
 Owner accepted full-brightness hero frame on commit `a5137d17221916e4a733d5de84c03616bbe6aed9`; preserve this styling. Apply existing Beskar plate material to all six cycle buttons only, with a visibly distinct active state. See [theme README](../../themes/beskar/README.md). Cycle selector pending visual approval. No changes to data, shared artwork, other controls or production.
+
+## December 6 — cycle selector approved; rebirth level dropdown preview
+
+Owner accepted cycle selector styling on `7271604561cacea595bf85d7ddf9a88353ef73bf`. Lock the hero and six cycle buttons; add matching Beskar treatment to the rebirth level dropdown, preserving all 50 options and existing behavior. See [theme README](../../themes/beskar/README.md). Dropdown pending visual approval; no production merge or game-data changes.

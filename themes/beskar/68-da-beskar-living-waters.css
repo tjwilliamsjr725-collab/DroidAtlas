@@ -1,5 +1,5 @@
 /* Beskar Phase 3 — owner-approved Living Waters artwork, Dec 6, 2026.
-   RBP hero and cycle selector. Preserve complete 2:1 framed scene and live controls.
+   RBP hero, cycle selector and rebirth level dropdown. Preserve complete 2:1 framed scene and live controls.
    No edits to requirement cards, other themes, shared cape or navigation. */
 html[data-da-theme="beskar"] #rebirthView .hero{
  position:relative!important;isolation:isolate;overflow:hidden;
@@ -22,7 +22,7 @@ html[data-da-theme="beskar"] #rebirthView .hero .credits{color:#d9f2f5!important
 html[data-da-theme="beskar"] #rebirthView .hero .sub{color:#e0e8eb!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
 html[data-da-theme="beskar"] #rebirthView .hero .status{margin-top:auto;padding-top:12px}
 
-/* Phase 3b — cycle selector preview: reuse approved shared Beskar plate material.
+/* Phase 3b — owner-approved cycle selector: reuse approved shared Beskar plate material.
    All six buttons retain existing layout, labels and selection behavior. */
 html[data-da-theme="beskar"] #rebirthView #cycleButtons .cycle{
  background:var(--bk-shell) center / cover no-repeat!important;
@@ -36,5 +36,21 @@ html[data-da-theme="beskar"] #rebirthView #cycleButtons .cycle.active{
  box-shadow:inset 0 1px 1px #f2f5f8bb,inset 0 -2px 3px #0009,0 0 0 1px #b4bdc366,0 0 7px #bec5ce55!important;
 }
 html[data-da-theme="beskar"] #rebirthView #cycleButtons .cycle:focus-visible{
+ outline:2px solid var(--bk-focus);outline-offset:2px;
+}
+
+/* Phase 3c — rebirth level dropdown preview. Keep native select behavior,
+   existing dimensions, accessible name and all dynamic rebirth options. */
+html[data-da-theme="beskar"] #rebirthView #rebirthSelect{
+ background:var(--bk-active) center / cover no-repeat!important;
+ border-color:var(--bk-highlight)!important;color:#fff!important;
+ box-shadow:inset 0 1px 1px #f2f5f899,inset 0 -2px 3px #0009,0 2px 4px #0007!important;
+ text-shadow:0 1px 3px #000,0 0 4px #000;
+ color-scheme:dark;
+}
+html[data-da-theme="beskar"] #rebirthView #rebirthSelect option{
+ background-color:#23272c;color:#e1e5e9;
+}
+html[data-da-theme="beskar"] #rebirthView #rebirthSelect:focus-visible{
  outline:2px solid var(--bk-focus);outline-offset:2px;
 }
