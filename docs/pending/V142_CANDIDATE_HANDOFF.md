@@ -74,3 +74,7 @@ Owner approved corrected crest at `d782109c3a6d70429da650f5021a2d87dc9e4143`. Re
 ## December 6 — requirement-card correction approved; independent-frame standard locked
 
 Owner accepted the circular crest mockup and directed independent card frames for all themes. Requirement cards now use standalone transparent perimeter and proportion-preserving crest cap; live controls/data unchanged. See [Beskar README](../../themes/beskar/README.md) and [SOG](../THEME_DEVELOPMENT_SOG.md). Verify actual deployed appearance, and migrate legacy baked-in hero frame without altering approved composition before combined release. No production merge.
+
+## December 6 — requirement cards visually approved; move to Fusion
+
+Owner accepted live Vercel independent-frame correction at `98152a556751285c8cb5d1d67188c2c1de1e16c6`. Lock RBP requirement cards. Begin Fusion Armorer's Forge hero artwork with independently layered scene, frame, crest and live content; recipe cards follow. Preserve data and approved RBP presentation. Previous/next controls, water animation, legacy hero frame separation, branding migration and combined verification remain pending. See [Beskar README](../../themes/beskar/README.md). No production merge.

@@ -41,3 +41,11 @@ Owner approved the corrected hero crest on December 6, 2026 EST, preview commit 
 ### Phase 3f — independent frame and proportional crest
 
 Owner approved the corrected circular-crest requirement-card mockup on December 6, 2026 EST and mandated independent frame objects for all cards. Actual earlier build still stretched the embedded medallion; this implementation replaces its clipped scene layer with a transparent independent perimeter extracted from the approved artwork, plus a separate 184×150 crest cap with intrinsic aspect ratio. Interior Beskar material and live data remain separate. Top padding scales with width to clear the cap. The approved hero remains visually unchanged; separating its legacy baked frame source is still required for the combined release. Actual preview pending visual confirmation; no production merge.
+
+### Phase 3f accepted — December 6, 2026 EST
+
+Owner visually approved the deployed independent-frame/proportional-crest requirement cards at commit `98152a556751285c8cb5d1d67188c2c1de1e16c6` ([Vercel preview](https://vercel.com/vdax/droidatlas-preview/7GXvq1nnrJB5yNrKqgeftf5Z8eDx)). Lock requirement-card styling, existing approved hero and cycle controls. Owner directed transition to Fusion. RBP previous/next control treatment, water animation, legacy hero frame separation and final master branding migration remain outstanding; do not imply full RBP release completion.
+
+## Phase 4 — Fusion: Armorer's Forge
+
+Begin with independent environmental artwork for the Fusion hero. Direction: dark industrial forge, layered Beskar surfaces, warm molten-metal glow against cool steel, restrained teal accents. No franchise symbols, baked text, card borders or logos in the base scene. Reuse independently layered approved frame and proportional crest. Preserve live Fusion title, recipe count, rarity groups, ingredient layout and ascending default-income recipe ordering. Develop hero first, then subordinate recipe cards. Artwork and applied preview require separate review. No production merge.
