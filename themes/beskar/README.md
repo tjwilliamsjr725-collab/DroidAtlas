@@ -17,3 +17,11 @@ Owner approved the deployed shared header and navigation. Preview startup now ta
 ## Phase 3 — Living Waters RBP hero artwork approved December 6, 2026 EST
 
 Owner approved the exact render with AT145 compass-head pillar insignia and the existing top frame emblem retained. Original PNG archived at /Project VDAX/Development/Beskar/Beskar_Living_Waters_Approved.png; runtime uses 1774×887 WebP quality 90, SHA-256 `98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c`. No new regeneration. Full-card artwork on RBP hero only, with responsive 2:1 framing and live text/verification controls above the scene. Text contrast overlay and responsive sizing are implementation decisions pending visual review. The remaining frame emblem is subject to the separately approved all-theme branding migration. Requirement cards, RBP controls, water animation, Fusion and Droidex refinements remain pending. No production merge.
+
+### Phase 3a — RBP hero presentation approved December 6, 2026 EST
+
+Owner accepted the restored full-brightness metal border on preview commit `a5137d17221916e4a733d5de84c03616bbe6aed9`. Lock artwork, frame, sizing and live-text shadow treatment; no full-card dark overlay. [Accepted Vercel deployment](https://vercel.com/vdax/droidatlas-preview/3o7vuw8nSJWWrPyPbuq9JxmimnpA).
+
+### Phase 3b — rebirth cycle selector
+
+Owner requested Beskar treatment for all six cycle buttons. Reuse shared laminated-metal material with dark recessed inactive plates and brighter silver active plate, preserve geometry, numeric labels, focus and selection logic. Preview pending visual approval. Hero unchanged; rebirth-level dropdown, previous/next controls, requirement cards and water animation remain pending.

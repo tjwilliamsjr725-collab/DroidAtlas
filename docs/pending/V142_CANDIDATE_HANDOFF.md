@@ -54,3 +54,7 @@ Status: scope approved, implementation and verification pending. This is bundled
 ## December 6 — RBP Living Waters artwork locked
 
 Exact owner-approved revised pillar artwork archived and added to the candidate RBP hero; see [Beskar README](../../themes/beskar/README.md). Top emblem retained as expressly approved in this artwork pass; final cross-theme branding migration remains required. Preview only. RBP hero layout/contrast pending owner review, controls/requirements/animation pending; no data or other theme changes.
+
+## December 6 — Living Waters hero presentation approved; cycle selector preview
+
+Owner accepted full-brightness hero frame on commit `a5137d17221916e4a733d5de84c03616bbe6aed9`; preserve this styling. Apply existing Beskar plate material to all six cycle buttons only, with a visibly distinct active state. See [theme README](../../themes/beskar/README.md). Cycle selector pending visual approval. No changes to data, shared artwork, other controls or production.
