@@ -5,18 +5,19 @@ html[data-da-theme="beskar"] #rebirthView .hero{
  position:relative!important;isolation:isolate;overflow:hidden;
  box-sizing:border-box;aspect-ratio:2/1;min-height:168px;
  display:flex;flex-direction:column;
- border:1px solid #68737b!important;border-radius:8px!important;
+ border:1px solid #a6afb5!important;border-radius:5px!important;
  padding:clamp(12px,3vw,22px)!important;
  background-color:#0b1419!important;
- background-image:linear-gradient(180deg,rgba(5,12,17,.68) 0%,rgba(5,12,17,.35) 28%,transparent 56%,rgba(5,12,17,.12) 76%,rgba(5,12,17,.65) 100%),url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
- background-size:100% 100%,contain!important;
+ background-image:url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
+ background-size:100% 100%!important;
  background-position:center!important;background-repeat:no-repeat!important;
  background-origin:border-box!important;background-clip:border-box!important;
- box-shadow:0 3px 12px #0009!important;
+ box-shadow:0 0 0 1px #252b30,0 3px 12px #000b!important;
 }
+/* Preserve the painted metal perimeter at original luminance. Only live text receives local shadow. */
 html[data-da-theme="beskar"] #rebirthView .hero::before,
 html[data-da-theme="beskar"] #rebirthView .hero::after{content:none!important}
-html[data-da-theme="beskar"] #rebirthView .hero h2{color:#f2f5f7!important;text-shadow:0 1px 3px #000,0 0 5px #000}
-html[data-da-theme="beskar"] #rebirthView .hero .credits{color:#d9f2f5!important;text-shadow:0 1px 3px #000,0 0 5px #000}
-html[data-da-theme="beskar"] #rebirthView .hero .sub{color:#e0e8eb!important;text-shadow:0 1px 3px #000,0 0 5px #000}
+html[data-da-theme="beskar"] #rebirthView .hero h2{color:#f2f5f7!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
+html[data-da-theme="beskar"] #rebirthView .hero .credits{color:#d9f2f5!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
+html[data-da-theme="beskar"] #rebirthView .hero .sub{color:#e0e8eb!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
 html[data-da-theme="beskar"] #rebirthView .hero .status{margin-top:auto;padding-top:12px}
