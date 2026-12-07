@@ -60,3 +60,7 @@ Full tests cover source integrity, reproducible generated artifacts, browser fun
 ## 6. Closeout and next work
 
 Theme is complete and frozen unless the owner directs further refinement. Preserve all selectable themes, existing data and recovery points. Update README, changelog, concept status and documentation index together. Existing data evidence gaps remain unchanged; no new game-data verification or app-store release is implied. Release automation and art pipeline recommendations are candidates for later discussion, not assigned tasks. No new application edits are required for this closeout.
+
+## December 7 cleanup follow-up — preview and asset pipeline
+
+Eight replacement recipe illustrations were owner-approved in isolated DEV after validation run 47913730550. Initial preview incorrectly served stale generated HTML; an upload link targeted main rather than the intended staging branch, and the binary connector could not accept a local file. Corrective measures: create the exact target branch before giving an upload link; verify uploaded blob identity and destination; transfer approved blobs within Git rather than regenerate or request repeat uploads; retain cumulative release branch as baseline; use explicit Vercel `npm run build` and `release` output configuration; require exact-commit CI and owner review of actual built preview. Vercel success alone is not evidence of correct visual content. Separate recipe art and previously approved directional tray assets remain independent. Combined validation pending; production merge not authorized.
