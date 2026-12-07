@@ -83,3 +83,8 @@ Owner requested saving the Diamond discrepancies and resuming tomorrow (December
 2. Droidex filter: existing approved crystal compass `assets/embedded/e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc.webp` visibly contains the legacy astromech. Retrieve exact source and render proposed AT145 replacement for artwork approval, then one-for-one asset swap retaining transparent envelope, centered contain placement, crystal facets, blue highlights, compass proportions, filter controls and original geometry. No app integration before artwork approval.
 
 Header already uses AT145; no other Diamond branding discrepancies identified in source audit. Preserve all non-branding designs, materials, effects and functionality. Default, six basic paints and Gold are locked (8/14). Resume Diamond Fusion first; no production promotion.
+
+
+## Diamond Fusion engraving review — December 7, 2026 EST
+
+Resume the saved Diamond Fusion task: increase the canonical luminance-mask engraving from min(58%,54px) to min(72%,68px), retaining center 43% placement and existing dark sapphire gradient. Reduce the highlight offset from 1px to .6px for a cleaner edge. Preserve the original jewel artwork, 18-second staggered refraction, reduced-motion behavior, recipe layout, data, other themes and approved Gold. Browser assertion updated to the new engraving size, retaining all previous artwork, provenance and animation checks. Preview startup set to Diamond only in Vercel preview. This is a proposed visual refinement pending exact-commit validation and owner approval, not a visual lock. Diamond Droidex compass is unchanged pending separate artwork approval. No production promotion.

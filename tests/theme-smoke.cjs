@@ -284,7 +284,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        assert.equal(plaque.jewel,plaques[0].jewel,'Same jewel artwork across recipes');
        const logo=plaque.logo.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(logo,'Laser etched canonical insignia');
        assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6');
-       assert.equal(plaque.mode,'luminance');assert.equal(plaque.etchOpacity,'1');assert.ok(plaque.etchSize.includes('58%')&&plaque.etchSize.includes('54px'),'Larger mobile-readable engraving');assert.ok(plaque.etchFace.includes('rgb(3, 20, 47)'),'Deep sapphire engraved contrast');assert.equal(plaque.etchLayer,'2','Engraving remains above the refractive sweep');assert.equal(plaque.motion,'none');assert.equal(plaque.cardMotion,'none');assert.equal(plaque.pointer,'none');assert.ok(plaque.ingredient.includes('gradient'));
+       assert.equal(plaque.mode,'luminance');assert.equal(plaque.etchOpacity,'1');assert.ok(plaque.etchSize.includes('72%')&&plaque.etchSize.includes('68px'),'Larger mobile-readable engraving');assert.ok(plaque.etchFace.includes('rgb(3, 20, 47)'),'Deep sapphire engraved contrast');assert.equal(plaque.etchLayer,'2','Engraving remains above the refractive sweep');assert.equal(plaque.motion,'none');assert.equal(plaque.cardMotion,'none');assert.equal(plaque.pointer,'none');assert.ok(plaque.ingredient.includes('gradient'));
       }
       await page.emulateMedia({reducedMotion:'no-preference'});
       assert.equal(await page.locator('#fusionView .da-recipe-art').first().evaluate(e=>getComputedStyle(e,'::after').animationName),'da-diamond-jewel-refraction');

@@ -166,8 +166,8 @@ html[data-da-theme="diamond"] #fusionView .da-recipe-art::before{
  /* Dark, high-contrast recessed engraving, rather than pale surface glare. */
  background:linear-gradient(165deg,#03142F 0%,#082650 48%,#164B80 86%,#DAF8FF 100%);
  mask-image:var(--diamond-etch);mask-mode:luminance;mask-repeat:no-repeat;mask-position:center 43%;
- mask-size:min(58%,54px) auto;
- opacity:1;filter:drop-shadow(0 1px 0 #E8FAFF);z-index:2;
+ mask-size:min(72%,68px) auto;
+ opacity:1;filter:drop-shadow(0 .6px 0 #E8FAFF);z-index:2;
 }
 html[data-da-theme="diamond"] #fusionView .da-recipe-art::after{
  background:linear-gradient(117deg,transparent 43%,#E8FAFFB0 49%,#73C6F155 51%,transparent 57%) 100% 0/260% 100% no-repeat;
