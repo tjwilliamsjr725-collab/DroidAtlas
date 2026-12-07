@@ -102,3 +102,8 @@ Owner approved the final engraved coin filter art and directed lock-in and produ
 ## AT145 Gold Fusion stamp refinement — December 6, 2026 EST
 
 Owner requested larger, cleaner engraved master emblem after reviewing the shared branding migration. Preserve exact master geometry and recessed gold-bar appearance; full art-slot width and 16px existing bottom padding used for stamp only, proportion-preserving contain, tighter opposing highlight/shadow offsets. No change to card dimensions, frame, hero, ingredient layout, rarity or income data, sorting, coin or other themes. Dev visual approval pending; no production promotion.
+
+
+## AT145 Gold branding coin — December 6, 2026 EST
+
+Refined Fusion stamp approved and locked at `3d8bc3e603ecefc0896e83ee861ecd855bcf76f3` (validation passed). Owner approved new antique gold coin art and one-for-one swap. Use only the approved transparent artwork in the exact existing 420x396 asset envelope, with unchanged center/contain placement, filter controls, borders and narrow-screen fallback. New asset `assets/embedded/f26d5460a3a1df65f3d9c59b64f763f06d14cb07245622a92cb38c224d88847f.webp`. No additional changes. Integrated visual approval pending; no production promotion.
