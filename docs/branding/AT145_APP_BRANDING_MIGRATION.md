@@ -1,0 +1,43 @@
+# AT145 application-wide branding migration — open
+
+Owner scope: every runtime appearance of the old brand/logo or inconsistent Atlas, across all themes and all three tabs, including embedded artwork. Gold, Diamond, and Rainbow require individual verification, not merely a shared header change. Production promotion is not authorized.
+
+## Master provenance
+
+- Approved brand board: SHA-256 `948b0f8f4a26e8f7530ba2b96cdb0ea906a3d20aaa00fa7472fbd59fa1a09da7`; see [canon](AT145_CANON.md) and [reference registry](AT145_REFERENCE_REGISTRY.md).
+- Proposed runtime master: [isolated emblem](../../assets/embedded/28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6.png), 290 × 290 PNG, SHA-256 `28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6`. Source-board pixels from the complete emblem (board crop region x872–1162, y605–895), alpha-isolated along the original emblem silhouette; transparent padding retained, no redraw, recolor or new mascot geometry. The extracted emblem must be visually checked at preview size. App-icon derivatives are proportionally resized on the existing dark PWA background; original header wordmark remains live text. The registered reference images are unchanged.
+- Header is unthemed and must never be stretched, tinted, masked, clipped or substituted. Intentional material effects on separately themed emblems may vary in finish only, while maintaining the master geometry. Atlas chest is ring-only, not full logo. No lower-body design authorized.
+
+## Surface-level inventory and work status
+
+| Surface | Source evidence | Status / corrective action |
+| --- | --- | --- |
+| All 14 themes — common header | src/app.html; shared brand CSS | Phase 1 source changed to master; visual/CI validation pending |
+| PWA/home-screen/favicons and generated release icon copies | assets/pwa/icon-192.png, icon-512.png; build-consolidated.cjs | Phase 1 source icons changed; verify generated copies, refresh/upgrade behavior, browser tab and installed app on release |
+| Gold Fusion recipe plaques (28) | 65-da-gold-material.css, old asset stamp | Phase 1 source changed to master, keep relief; visual/CI pending |
+| Diamond Fusion recipe plaques (28) | 66-da-diamond-material.css, old asset etch | Phase 1 source changed to master, keep laser engraving and sheen; visual/CI pending |
+| Gold Droidex filter coin | f01938a381a18c81d5760501494402b7c220a0d53c693046b31741c6d3aa6658.webp | Visually confirmed legacy astromech. Localized artwork correction; preserve doubloon, embossing, ornament and placement |
+| Diamond Droidex filter crystal compass | e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc.webp | Visually confirmed legacy astromech. Preserve crystalline material and geometry |
+| Rainbow Fusion medallion (28) | a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6.webp | Visually confirmed legacy astromech. Preserve glass relief, synchronized spectrum and reduced-motion behavior |
+| Rainbow Droidex full-card workshop | cdf93016cb5057e4e3f2790b75dc8d0b02e8fb24b17b08b468b59f01b2200fc6.webp and existing selective mask afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a.png | Inspect Atlas identity and embedded marks; preserve art and precise mask registration |
+| Gold/Diamond shared mechanical hero art; Rainbow hero crops | 391884bc…, d19198b5…, 7ab214e0… and Rainbow hero asset references | Gold/Diamond source crops inspected: generic wheel/arm/optical machinery, not established mascot depictions. Do not misclassify generic or gameplay droids; review in context. Rainbow still requires visual inspection |
+| Beskar RBP hero crest | b56e1be3… localized overlay on 98e31e40… scene | Correct to exact master while preserving environmental scene and independent frame rule |
+| Beskar common card crest | 759aaa3a… cap and 0f17f121… independent frame | Visually confirmed differing Atlas head; replace mark within cap, preserve 184:150 frame/cap geometry and compact rail seams across RBP/Fusion/Droidex |
+| Beskar Fusion Forge Keeper hero | e98e234f… | Compare exact head, chest and surrounding logos to canon; localized corrections only |
+| Beskar Droidex Armory hero | 07eccade… | Owner identified inconsistent head; check full pennants and ring-only chest, preserve scene and composition |
+| Beskar Droidex workshop/hologram | f61b2965… | Owner identified inconsistent holographic head; retain head-only cyan hologram and full pennants; no redesign |
+| Beskar cape/background and panels | 728c1e80… and other artwork | Inspect crest, ring and pillar details across all tabs; preserve locked material |
+| Default + six basic Workshop Paint themes | default, red, yellow, blue, worker-green, battle-orange, astromech-purple | Common header updated; audit every hero, filter, subordinate card, modal and embedded art for remaining brand/mascot marks |
+| Midnight Celebration | midnight-celebration | Common header updated; inspect all tabs, banners, art, effects and modal surfaces |
+| Cupid's Cantina | cupids-cantina | Common header updated; inspect Atlas/Cupid server, pendants, decorations, all cards and logos |
+| Christmas Command | christmas-command | Common header updated; inspect seasonal Atlas, fireplace, cards, banners, all ornaments and logo layers |
+| App settings, verification dialogs, empty/loading states, navigation and any other reachable surfaces | shared HTML/CSS/JS plus all theme overrides | Visual audit open; no blanket claim of absence |
+
+## Coverage and gates
+
+1. Inventory all 14 appearance choices × Rebirth, Fusion, Droidex; inspect header, every hero/filter, each card type, settings/dialogs, decorative baked marks and icon surfaces. For each, record selector, asset path/hash, old mark or confirmed canonical/non-brand, correction, and exact-commit screenshot. Inspect assets visually; hashed filenames and text scans alone cannot prove brand integrity.
+2. First pass: shared master/header, PWA source icons, Gold and Diamond Fusion masks. All 71 source blocks/shell inspected for the exact old header token: three occurrences only; removed old runtime asset and manifest entry. Historical fixtures remain immutable. Browser assertions updated to exact master hash and dimensions; no layout/functionality assertions waived. Source audit asserts old asset cannot return and PWA derivatives propagate into generated output. No generated production artifacts staged in this pass.
+3. Next: isolate material-specific emblem corrections (Gold coin, Diamond crystal, Rainbow medallion, Beskar caps), then baked mascot/brand corrections (Beskar, Rainbow and any other confirmed discrepancies). Compare actual source board and images; preserve independent layers, scene, palette, mask alignment and approved layout. No invented Atlas or wholesale regeneration of locked art.
+4. Full exact-commit integrity/browser/storage/migration checks; screenshots at 320, 393 and 1024 px, all 14 themes and three tabs. Inspect all visual surfaces and contrast, frame/crest proportions, no clipping, old-logo removal, live controls, game data, acquisition history and reduced-motion. Reconcile preview and installed icon behavior. Owner approval before final staging and authorized production push.
+
+**Status: OPEN.** Phase 1 is a source correction, not a visual approval or completed migration. Remaining assets require targeted correction and visual review. No game data, theme inventory, card layout, or storage changes intended.

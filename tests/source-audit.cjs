@@ -39,3 +39,10 @@ assert.equal((generated.match(/id="da-fusion-rarity"/g)||[]).length,1,'Approved 
 const incomeRows=[...generated.matchAll(/<div class="fusionIncome" data-credits-per-second="([^"]+)" data-income-status="([^"]+)"><span class="fusionIncomeLabel">([^<]+)<\/span><span class="fusionIncomeValue">([^<]+)<\/span><\/div>/g)];
 assert.equal(incomeRows.length,recipes.length,'One default income line per recipe');
 for(let i=0;i<recipes.length;i++){const expected=data.fusionIncome[recipes[i].name];assert.equal(Number(incomeRows[i][1]),expected.defaultCreditsPerSecond);assert.equal(incomeRows[i][2],expected.status);assert.equal(incomeRows[i][3],'Default');assert.equal(incomeRows[i][4],new Intl.NumberFormat('en-US',{maximumFractionDigits:20}).format(expected.defaultCreditsPerSecond)+' credits/s');}
+
+/* AT145 shared branding phase: exact master asset and installed-icon sources. */
+const at145Master='28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6';
+assert.ok(found.has('@@DA_ASSET_'+at145Master+'_png@@'),'AT145 master emblem missing');
+assert.ok(!found.has('@@DA_ASSET_4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe_png@@'),'Legacy astromech header/stamp asset returned');
+for(const p of ['src/app.html','themes/workshop-paint/65-da-gold-material.css','themes/workshop-paint/66-da-diamond-material.css'])assert.ok(read(p).includes('@@DA_ASSET_'+at145Master+'_png@@'),'Shared AT145 emblem missing in '+p);
+for(const [name,expectedHash] of [['icon-192.png','c34ce38fad1c296631742d66658c836fd969e9a345e65ba0316b1a9820c5acfa'],['icon-512.png','e09faedb97509740f9fc8b50633bde39aa441bf436079650f9ca265c6bca65df']]){const original=fs.readFileSync('assets/pwa/'+name);assert.equal(hash(original),expectedHash,'AT145 installed icon mismatch '+name);for(const dest of [name,'release/'+name])assert.deepEqual(fs.readFileSync(dest),original,'Generated icon drift '+dest);}

@@ -122,8 +122,8 @@ html[data-da-theme="gold"] :is(#rebirthView .hero,#rebirthView .card,#fusionView
  border-image-repeat:stretch!important;
 }
 
-/* Fusion only: solid gold ingot/plaque face and recessed original logo stamp.
-   Reuse exact canonical PNG as a luminance relief; the header asset is untouched.
+/* Fusion only: solid gold ingot/plaque face and recessed AT145 master emblem stamp.
+   Reuse the same immutable AT145 master PNG as the header, with the existing luminance relief.
    No geometry, recipe, rarity foreground or approved Hero/other-tab changes. */
 html[data-da-theme="gold"] #fusionView .fusionCard.da-standard-recipe{
  background:linear-gradient(118deg,#FFE7A315 0%,transparent 34%,#FFE7A325 49%,transparent 65%),linear-gradient(165deg,#F4CC71 0%,#D99A35 23%,#C68A2E 54%,#E6B551 79%,#AF6818 100%)!important;
@@ -145,7 +145,7 @@ html[data-da-theme="gold"] #fusionView .da-standard-recipe .ingredient{
 }
 html[data-da-theme="gold"] #fusionView .da-standard-recipe .ingredient::before{background:#8B4A10!important;box-shadow:none!important}
 html[data-da-theme="gold"] #fusionView .da-recipe-art{
- --gold-logo-stamp:url("@@DA_ASSET_4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe_png@@");
+ --gold-logo-stamp:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@");
 }
 html[data-da-theme="gold"] #fusionView .da-recipe-art::before,
 html[data-da-theme="gold"] #fusionView .da-recipe-art::after{

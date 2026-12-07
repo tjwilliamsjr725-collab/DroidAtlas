@@ -59,8 +59,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     await img.decode();const holder=img.parentElement,header=img.closest('header'),a=img.getBoundingClientRect(),b=holder.getBoundingClientRect(),h=header.getBoundingClientRect(),s=getComputedStyle(img),p=getComputedStyle(holder);
     return {data:img.src.split(',')[1],natural:[img.naturalWidth,img.naturalHeight],img:[a.x,a.y,a.width,a.height],holder:[b.x,b.y,b.width,b.height],header:[h.left,h.top,h.right,h.bottom],fit:s.objectFit,transform:s.transform,overflow:p.overflow,clip:s.clipPath,mask:s.maskImage,holderClip:p.clipPath,holderMask:p.maskImage,filter:s.filter,holderFilter:p.filter};
    });
-   assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo.data,'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe','Canonical logo asset '+theme);
-   assert.deepEqual(logo.natural,[176,176]);assert.deepEqual(logo.holder.slice(2),[48,48]);assert.deepEqual(logo.img,logo.holder,'Logo must fit exactly in shared holder '+theme+' '+width);
+   assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo.data,'base64')).digest('hex'),'28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6','Canonical logo asset '+theme);
+   assert.deepEqual(logo.natural,[290,290]);assert.deepEqual(logo.holder.slice(2),[48,48]);assert.deepEqual(logo.img,logo.holder,'Logo must fit exactly in shared holder '+theme+' '+width);
    assert.equal(logo.fit,'contain');assert.equal(logo.transform,'none');assert.equal(logo.overflow,'visible');
    for(const key of ['clip','mask','holderClip','holderMask','filter','holderFilter'])assert.equal(logo[key],'none',theme+' logo '+key);
    assert.ok(logo.img[0]>=logo.header[0]&&logo.img[1]>=logo.header[1]&&logo.img[0]+logo.img[2]<=logo.header[2]&&logo.img[1]+logo.img[3]<=logo.header[3],'Header must contain complete logo '+theme+' '+width);
@@ -279,7 +279,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        assert.ok(plaque.jewel.includes('Brilliant-cut'),'Original cut jewel');
        assert.equal(plaque.jewel,plaques[0].jewel,'Same jewel artwork across recipes');
        const logo=plaque.logo.match(/base64,([A-Za-z0-9+/=]+)/);assert.ok(logo,'Laser etched canonical insignia');
-       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6');
        assert.equal(plaque.mode,'luminance');assert.equal(plaque.etchOpacity,'1');assert.ok(plaque.etchSize.includes('58%')&&plaque.etchSize.includes('54px'),'Larger mobile-readable engraving');assert.ok(plaque.etchFace.includes('rgb(3, 20, 47)'),'Deep sapphire engraved contrast');assert.equal(plaque.etchLayer,'2','Engraving remains above the refractive sweep');assert.equal(plaque.motion,'none');assert.equal(plaque.cardMotion,'none');assert.equal(plaque.pointer,'none');assert.ok(plaque.ingredient.includes('gradient'));
       }
       await page.emulateMedia({reducedMotion:'no-preference'});
@@ -306,7 +306,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       for(const card of plaques){
        const logo=card.stamp.match(/base64,([A-Za-z0-9+/=]+)/);
        assert.ok(logo,'Canonical logo stamp in each Fusion artwork slot');
-       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'4e1272e3af8a573c7a277b33bf9f8641dc6839f3b30fe93bac8034fd96c3cdfe');
+       assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6');
        assert.equal(card.mode,'luminance');assert.notEqual(card.dark,card.light);assert.equal(card.pointer,'none');
        assert.equal(card.face,plaques[0].face);assert.equal(card.title,'rgb(48, 32, 14)');assert.equal(card.ingredient,'rgb(48, 32, 14)');
       }
