@@ -381,13 +381,20 @@ html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard :is(.dxVariant:
  outline:2px solid #ffe1a1;outline-offset:1px;
 }
 
-/* Approved global server deliveries, behind all live cards. One fixed viewport
+/* One reusable Atlas server and tray, with four independently clipped payloads.
+   Both layers share the original 500x352 canvas and crossing animation.
+   Approved global server deliveries, behind all live cards. One fixed viewport
    layer; image moves within it, so the layer cannot cause horizontal overflow.
    3 seconds crossing, 5 seconds off-screen, 4 alternating deliveries / 32s. */
 html[data-da-theme="cupids-cantina"]::after{
  --da-cantina-server-w:min(clamp(150px,34vw,310px),48vh);
+ --da-cantina-base:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22352%22%20viewBox%3D%220%200%20500%20352%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Cpath%20clip-rule%3D%22evenodd%22%20d%3D%22M0%200H500V352H0Z%20M257%2078H433V180H404V193L413%20199L408%20205L394%20208H354L348%20203L350%20198L368%20192V180H319V190L330%20197L332%20203L321%20208H282L274%20203L276%20198L292%20191V180H257Z%22%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%22p%22%3E%3Cpath%20d%3D%22M257%2078H433V180H404V193L413%20199L408%20205L394%20208H354L348%20203L350%20198L368%20192V180H319V190L330%20197L332%20203L321%20208H282L274%20203L276%20198L292%20191V180H257Z%22%2F%3E%3C%2FclipPath%3E%3ClinearGradient%20id%3D%22t%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23601811%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23a52c1c%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23df7a40%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url(%23b)%22%3E%3Cimage%20width%3D%22500%22%20height%3D%22352%22%20preserveAspectRatio%3D%22none%22%20href%3D%22@@DA_ASSET_e338144e796afd5fbb2ea779c5b967b1810917864f7d2d50cb6b8564fdc372c4_webp@@%22%2F%3E%3C%2Fg%3E%3Cg%20clip-path%3D%22url(%23p)%22%3E%3Cpath%20fill%3D%22url(%23t)%22%20d%3D%22M266%20187Q350%20179%20423%20188L425%20201Q350%20218%20267%20202Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --da-cantina-drinks:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22352%22%20viewBox%3D%220%200%20500%20352%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22p%22%3E%3Cpath%20d%3D%22M257%2078H433V180H404V193L413%20199L408%20205L394%20208H354L348%20203L350%20198L368%20192V180H319V190L330%20197L332%20203L321%20208H282L274%20203L276%20198L292%20191V180H257Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url(%23p)%22%3E%3Cimage%20width%3D%22500%22%20height%3D%22352%22%20preserveAspectRatio%3D%22none%22%20href%3D%22@@DA_ASSET_e338144e796afd5fbb2ea779c5b967b1810917864f7d2d50cb6b8564fdc372c4_webp@@%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --da-cantina-flowers:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22352%22%20viewBox%3D%220%200%20500%20352%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22p%22%3E%3Cpath%20d%3D%22M2%200H263V142L234%20166L211%20187L204%20207L197%20225L182%20245L143%20251L109%20249L78%20237L52%20223L47%20207L25%20184L7%20149Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(244%2022)%20scale(.72)%22%3E%3Cg%20clip-path%3D%22url(%23p)%22%3E%3Cimage%20width%3D%22496%22%20height%3D%22353%22%20preserveAspectRatio%3D%22none%22%20href%3D%22@@DA_ASSET_03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595_webp@@%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --da-cantina-dessert:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22352%22%20viewBox%3D%220%200%20500%20352%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22p%22%3E%3Cpath%20d%3D%22M233%20205L247%20190L249%20145L261%20132L281%20123L321%20122L337%20128L348%20112L373%20105L405%20105L428%20124L444%20139L452%20164L451%20187L462%20199L469%20217L457%20231L433%20241L281%20241L250%20232L228%20220Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(65%2017)%20scale(.78)%22%3E%3Cg%20clip-path%3D%22url(%23p)%22%3E%3Cimage%20width%3D%22500%22%20height%3D%22353%22%20preserveAspectRatio%3D%22none%22%20href%3D%22@@DA_ASSET_bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4_webp@@%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+ --da-cantina-ring:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22352%22%20viewBox%3D%220%200%20500%20352%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22p%22%3E%3Cpath%20d%3D%22M7%20175L16%20155L60%20133L105%20112L110%2076L124%2056L174%2047L196%2054L207%20107L233%20112L269%20132L285%20150L294%20176L290%20201L274%20221L238%20236L184%20243L109%20249L67%20249L58%20240L17%20225L4%20211L4%20192Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20transform%3D%22translate(240%2035)%20scale(.69)%22%3E%3Cg%20clip-path%3D%22url(%23p)%22%3E%3Cimage%20width%3D%22500%22%20height%3D%22355%22%20preserveAspectRatio%3D%22none%22%20href%3D%22@@DA_ASSET_016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be_webp@@%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:url("@@DA_ASSET_e338144e796afd5fbb2ea779c5b967b1810917864f7d2d50cb6b8564fdc372c4_webp@@");
+ background-image:var(--da-cantina-drinks),var(--da-cantina-base);
  background-size:var(--da-cantina-server-w) auto;
  background-repeat:no-repeat;background-position:calc(0px - var(--da-cantina-server-w)) bottom;
  animation:da-cantina-server-cross 32s linear infinite,da-cantina-server-delivery 32s steps(1,end) infinite;
@@ -400,10 +407,10 @@ html[data-da-theme="cupids-cantina"]::after{
  84.375%,100%{background-position-x:calc(0px - var(--da-cantina-server-w))}
 }
 @keyframes da-cantina-server-delivery{
- 0%,100%{background-image:url("@@DA_ASSET_e338144e796afd5fbb2ea779c5b967b1810917864f7d2d50cb6b8564fdc372c4_webp@@")}
- 25%{background-image:url("@@DA_ASSET_03753c4d8ac882e68e35c3ca2fe5f86b3b9d925c9f09f21704aae26ef79ae595_webp@@")}
- 50%{background-image:url("@@DA_ASSET_bf2e1528b14fa8fef37551c638a19753bc623d26185cdd96dea3270a6070aad4_webp@@")}
- 75%{background-image:url("@@DA_ASSET_016bb368f3a450cb0d913f656e6413656ffed63954fbd627de17f4cf278a22be_webp@@")}
+ 0%,100%{background-image:var(--da-cantina-drinks),var(--da-cantina-base)}
+ 25%{background-image:var(--da-cantina-flowers),var(--da-cantina-base)}
+ 50%{background-image:var(--da-cantina-dessert),var(--da-cantina-base)}
+ 75%{background-image:var(--da-cantina-ring),var(--da-cantina-base)}
 }
 @media(prefers-reduced-motion:reduce){
  html[data-da-theme="cupids-cantina"]::after{content:none!important;animation:none!important}
