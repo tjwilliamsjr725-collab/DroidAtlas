@@ -107,3 +107,8 @@ All card borders/frames must be independent reusable UI objects or transparent f
 | Fusion | Forge hero; rarity filter below hero; recipe cards; ingredient pills | title card; filter/dropdown; subordinate cards; ingredient bubbles |
 | Droidex | Armory hero; search/filter card (search, class, rarity, type, Missing only); droid cards; variant buttons | title; search card/filter; collection cards; plaques |
 | All tabs | independent frame; crest/medallion; interior material/artwork; live content | border/boarder; logo; texture/background; text |
+
+
+### Canonical mascot reference (mandatory, owner-directed December 6, 2026)
+
+Before any new Atlas depiction, retrieve [AT145 canonical reference](branding/AT145_CANON.md) and the actual reference image. Use the approved geometry, not a previous theme render; costume and lighting may change, identity may not. If source artwork cannot be supplied to the generation workflow, stop rather than invent a substitute. Compare all new art against canonical head/upper body and the separate logo standard before review. Scene approval never redefines Atlas. Preserve the explicit unapproved lower-body boundary.
