@@ -100,7 +100,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      }
     }
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
-    if(theme==='default'&&tab==='droidex'){
+    if(['default','red','yellow','blue','worker-green','battle-orange','astromech-purple'].includes(theme)&&tab==='droidex'){
      const art=await page.locator('#droidexView .dxTools').evaluate(e=>{const a=getComputedStyle(e,'::after'),r=e.getBoundingClientRect(),col=e.querySelector('.da-dx-filter-row').getBoundingClientRect();return {content:a.content,border:a.borderTopColor,background:a.backgroundImage,bgColor:a.backgroundColor,pointer:a.pointerEvents,left:parseFloat(a.left),right:parseFloat(a.right),top:parseFloat(a.top),bottom:parseFloat(a.bottom),height:r.height,column:col.width};});
      assert.equal(art.content,'""','Reusable art field still exists');assert.equal(art.border,'rgba(0, 0, 0, 0)');assert.equal(art.background,'none');assert.equal(art.bgColor,'rgba(0, 0, 0, 0)');assert.equal(art.pointer,'none');assert.deepEqual([art.left,art.right,art.top,art.bottom],[192,10,56,10]);assert.ok(art.height>=195&&Math.abs(art.column-170)<1,'Preserve shared filter geometry');
     }

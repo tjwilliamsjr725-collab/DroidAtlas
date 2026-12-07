@@ -158,3 +158,9 @@ html[data-da-paint] #info :is(.da-info-tab[aria-selected="true"],#exportCollecti
 }
 html[data-da-paint] #info select option{background:var(--wp-panel-dark);color:var(--wp-text)}
 html[data-da-paint] #info :is(button,select,a,summary):focus-visible{outline:2px solid var(--wp-dust);outline-offset:2px}
+
+/* Owner-approved empty art field: preserve shared pseudo-element and geometry,
+   hide only placeholder paint on the six basic Workshop Paint themes. */
+html[data-da-paint] #droidexView .dxTools:has(.da-dx-filter-row)::after{
+ border-color:transparent;background:none;
+}
