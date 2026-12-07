@@ -198,7 +198,8 @@ html[data-da-theme="diamond"] #droidexView .dxTools #dxMissingOnly{accent-color:
 html[data-da-theme="diamond"] #droidexView .dxTools :is(#dxSearch,.da-dx-filter-select,#dxMissingOnly):focus-visible{outline:2px solid var(--diamond-highlight);outline-offset:2px}
 html[data-da-theme="diamond"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
  border:0!important;border-radius:0!important;
- background:url("@@DA_ASSET_e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc_webp@@") center/contain no-repeat!important;
+ background:url("@@DA_ASSET_32d9c41ae775d268dd5cca1a5c5295ed7986bffddc5b94aae5abde9dbfd489b5_webp@@") center/contain no-repeat!important;
+ mix-blend-mode:screen;
  pointer-events:none!important;z-index:0;
 }
 @media(max-width:300px){html[data-da-theme="diamond"] #droidexView .dxTools:has(.da-dx-filter-row)::after{content:none!important;display:none!important}}
