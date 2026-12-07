@@ -1,10 +1,33 @@
-# AT145 Atlas — submitted reference registry
+# AT145 Atlas — reference registry
 
-Owner-submitted set, December 6, 2026 (EST). 14 images, validated as WebP. This manifest registers the exact submitted byte identities. **Binary upload pending**: the WebP files are not yet committed. Intended destination: `docs/branding/` beside this registry. No runtime or deployment changes.
+**Status: complete — 14/14 original PNG reference files present and verified, December 6, 2026 (EST).** The owner re-submitted 14 reference images to ChatGPT (stored as WebP uploads); the repository now contains the corresponding original PNG reference set. Each repository Git blob SHA and file size matches the locally retrieved original PNG exactly. The WebP copies are separate provenance records, not the committed PNG bytes. No runtime or deployment changes.
 
-The existing [AT145 canon](AT145_CANON.md) and [canonical PNG](AT145_Atlas_Canonical_Head.png) remain authoritative; the submitted WebP head is a supplementary copy, not a replacement. Main figure and turnaround views do not approve any lower-body design. Thematic variants are costume/material references only. The approved complete logo and ring-only chest rules remain unchanged. Retrieve and compare the canonical artwork before depicting Atlas; stop if unavailable.
+The [AT145 canon](AT145_CANON.md) and [canonical PNG](AT145_Atlas_Canonical_Head.png) remain authoritative. Main figure and turnaround views do not approve any lower-body design. Thematic variants are costume/material references only. The approved complete logo and ring-only chest rules remain unchanged. Retrieve and compare the canonical artwork before depicting Atlas; stop if unavailable.
 
-| Filename (pending binary upload) | SHA-256 |
+## Verified repository files
+
+| Reference | Bytes | Git blob SHA-1 | Original PNG SHA-256 |
+| --- | ---: | --- | --- |
+| [AT145_Atlas_Back_View.png](AT145_Atlas_Back_View.png) | 85522 | `d1da1554766c470a914afb41e2579e0ecb2c8101` | `a77419880c2a34713ab1b78f932cdaa375bfc29c344976a1eb98b291f0ccbd03` |
+| [AT145_Atlas_Canonical_Head.png](AT145_Atlas_Canonical_Head.png) | 271973 | `089ee0d942238c9beacd97b2365cee7179d59ecc` | `3e1169da40b328ef18598ea5d162c514c8f8974e4e1284e64e8c1a277eed7a21` |
+| [AT145_Atlas_Default_Torso.png](AT145_Atlas_Default_Torso.png) | 840280 | `738908640f446c1880ad30dea7b17a5b554a94c2` | `6e4ffb55fe68d3ce9396aaefcff21659ef69ab78b5854825c04c7e187dac211d` |
+| [AT145_Atlas_Front_View.png](AT145_Atlas_Front_View.png) | 86828 | `6b7d579b245639c886a3fab7342f7171820a3855` | `b663c31bc533df7740321ff5b709479b24dd4cebad5a82756ec60751f78565c8` |
+| [AT145_Atlas_Head_Detail.png](AT145_Atlas_Head_Detail.png) | 207273 | `6a82edb1c17bcb096e457bba145037667b77141a` | `f558716a55d74b5cb99f81dd37354d80b54c4bbfde89d13659ce874cd4b0d5c0` |
+| [AT145_Atlas_Logo_Mark.png](AT145_Atlas_Logo_Mark.png) | 210481 | `5a6fcfc19966c7938dab92bb830e3c2bb6d45c44` | `6ef68de15c0aa335d335c1a9f7e94fe03aabe2a8158187bc7db2b57ba8e7b5b4` |
+| [AT145_Atlas_Main_Figure.png](AT145_Atlas_Main_Figure.png) | 1275524 | `64058136fdf0561e16f993903a87c50067fc913f` | `75ef4e2dd8d5ec08358137070e949f3f7feb3436ed13e6d14025093b0224458f` |
+| [AT145_Atlas_Side_View.png](AT145_Atlas_Side_View.png) | 80333 | `c26bd120c60f392619bdbc820700b8288fcbea1a` | `bd8f4a82b7a8eb3993a82b31305674038bda50aa6bffd6d1d4f83dcfd5bf04d5` |
+| [AT145_Atlas_Theme_Christmas.png](AT145_Atlas_Theme_Christmas.png) | 91021 | `3e5488db587beb0e97481fa652e9e319d6a06462` | `2c586fae4cdd333f92b2409b1cec5ef4513fc874cb090fa6c36c8a595b1ba897` |
+| [AT145_Atlas_Theme_Desert.png](AT145_Atlas_Theme_Desert.png) | 89256 | `e27d8d8d34cfcface3bd6b47ab056744c3de25b5` | `e58f5cf62c751f01351fe81fc08a4cccf3088e2d888d8c397126695ee18a5416` |
+| [AT145_Atlas_Theme_Fur_Collar.png](AT145_Atlas_Theme_Fur_Collar.png) | 91498 | `411e8ad862d1c49042ddde24aa1cb0e1742abc1d` | `03ecb06417dd692f3f470d1689cd96dbd3b8c733f2d171a8f507fcd42628468c` |
+| [AT145_Atlas_Theme_Rainbow.png](AT145_Atlas_Theme_Rainbow.png) | 91011 | `94c423f96e0bf20d158791d84c65d098bcb0a613` | `f6adb7faebb627287b5df19de6ce03a9200edc890d5df8c8d8fa59305e5039f7` |
+| [AT145_Atlas_Theme_Valentine.png](AT145_Atlas_Theme_Valentine.png) | 90297 | `9602458d52309c5a5f3665dc1e66b8bc1dcd6d4b` | `373dd0e9bfe1e462e96af3e801164e7ffabd63cc460ac3d5b4fce954a6030090` |
+| [AT145_Atlas_Theme_Workshop.png](AT145_Atlas_Theme_Workshop.png) | 89828 | `001ce1335633c3dff0e70cd530e7881beb277d43` | `59315679df120d4b78d0dbf2b8f8634af07dfc0f22212a0e86c182a4f289937c` |
+
+## Owner re-upload provenance (WebP copies in ChatGPT Library)
+
+These checksums identify the separately stored owner-submitted copies, not the repository PNG files.
+
+| Filename | SHA-256 |
 | --- | --- |
 | AT145_Atlas_Back_View.webp | `226456b81bec692b2477ae5ecb1f4e71abbe08aa94d6cdd45de77e70468ff528` |
 | AT145_Atlas_Canonical_Head.webp | `221f6bc8d2f2fee92cfa4068b1a00be30f3bbb4c0765b6d4cd60d7e3301cdd86` |
@@ -21,4 +44,4 @@ The existing [AT145 canon](AT145_CANON.md) and [canonical PNG](AT145_Atlas_Canon
 | AT145_Atlas_Theme_Valentine.webp | `ce20797936b44254c145061df74862ce2896099168cd1a55bfc2c107b62e880a` |
 | AT145_Atlas_Theme_Workshop.webp | `e611b12bf2a533c9d3900384ac91f1be1e2a3170af731e5f90531780eba39e90` |
 
-After the binary upload, verify every file against its SHA-256 before marking the set complete. Do not merge or deploy without owner approval.
+No merge or deployment authorized by this reference registration.
