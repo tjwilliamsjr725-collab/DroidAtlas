@@ -107,3 +107,8 @@ Owner requested larger, cleaner engraved master emblem after reviewing the share
 ## AT145 Gold branding coin — December 6, 2026 EST
 
 Refined Fusion stamp approved and locked at `3d8bc3e603ecefc0896e83ee861ecd855bcf76f3` (validation passed). Owner approved new antique gold coin art and one-for-one swap. Use only the approved transparent artwork in the exact existing 420x396 asset envelope, with unchanged center/contain placement, filter controls, borders and narrow-screen fallback. New asset `assets/embedded/f26d5460a3a1df65f3d9c59b64f763f06d14cb07245622a92cb38c224d88847f.webp`. No additional changes. Integrated visual approval pending; no production promotion.
+
+
+## Gold AT145 branding — LOCKED December 6, 2026 EST
+
+Owner explicitly approved the integrated coin replacement and directed Gold lock-in. Accepted application commit `fae9b1285cad95b4e522ce1bf6f36f5796fb49b9`; [accepted Dev](https://vercel.com/vdax/droidatlas-preview/FapY2iJUokbBUtXJLMKkKmXbKn9o) succeeded and [exact-commit validation 47745283844](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47745283844) passed. Lock Gold's canonical header, existing approved Rebirth and Hero artwork, 28 refined recessed AT145 Fusion stamps, one-for-one approved engraved coin in the original Droidex artwork slot, original materials, borders, layout, controls and data. No further discretionary Gold changes. Default and six Workshop Paint colors remain locked. Next material theme is Diamond per existing appearance order; review independently. This is visual/technical acceptance on development only; production promotion is not authorized.
