@@ -261,7 +261,7 @@ html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe 
 html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .rarity{border-radius:4px!important;box-shadow:0 0 0 1px #c49b54,inset 0 0 0 1px #ffffff22!important;text-shadow:none!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-ingredient-row .ingredient{color:#ffffff!important;background:linear-gradient(180deg,#802943,#64192f)!important;border:1px solid #b88b53!important;border-radius:4px!important;box-shadow:inset 0 0 0 1px #f8de9c30!important;font-weight:750!important;text-shadow:none!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .ingredient::before,html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .ingredient::after{content:none!important;display:none!important}
-html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-recipe-art{background-image:url("@@DA_ASSET_8161ed7a8d757edcd3bfc30c80c84b2a04b54d38c85945a13713c3a6a22e1a60_webp@@")!important;background-repeat:no-repeat!important;background-position:center 40%!important;background-size:contain!important;box-sizing:border-box;min-height:96px}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-recipe-art{background-image:url("@@DA_ASSET_2e8a29ff7ec615627089aa9ebefbab0d853473822b0bf3737f8b2163052ca285_svg+xml@@#svgView(viewBox(76,56,155,150))")!important;background-repeat:no-repeat!important;background-position:center 40%!important;background-size:contain!important;box-sizing:border-box;min-height:96px}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe .da-recipe-art > *{display:none!important}
 @media(max-width:340px){
  html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe{padding:38px 20px 26px!important;background-size:62px auto,62px auto,100% 100%,auto!important}
@@ -273,27 +273,27 @@ html[data-da-theme="cupids-cantina"] #fusionView .fusionCard.da-standard-recipe 
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(1 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art,
-html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(8 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a62e491e22840c9bd489d5e407fb53ed3db0c67724612fdd60080892461aed2b_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(8 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_92c9edc220ddb93640c2479b2e54dcb40cbbdbe927e79ff0d306a12fb6ea1ce1_svg+xml@@#svgView(viewBox(253,77,184,131))")!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(1 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(5 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
-html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(9 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_28338ab7b49278076a39418e8563ef5661ae052eefc0f2ce14e6b0c85c9245df_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(9 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_7fc77fb91451b8f42c7e76f51c12856d8d0036edbcefffdf68fc01d781dfda27_svg+xml@@")!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(2 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
-html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(10 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_69350aadf0b9035949a465b8218e5dad2411b3d5aed9c40212ac96052eabdbf8_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(10 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_0e850febbada11afee7daeb8a1114d3e51e99c17f24eefa50cc2346296abe107_svg+xml@@#svgView(viewBox(249,99,187,109))")!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(2 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
-html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_741aa29caa93f48a172021ab0c81ba1786def8db9338e6037268263e350cb7b5_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a446abd6a4810af2d924aa5a87b1da89a05ecd5e6eddfa7dc00d936d517aa68b_svg+xml@@")!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(2 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
-html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a994ba6ea24c723f3da3ca417ef5cd4feb22fe5a59950b918fc3230cbc06d4dc_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_0865b955af9a665a5507049d8f4017fd1613a19a05b37ba56d3dfae856b58f34_svg+xml@@")!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(1 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(3 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(5 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_93a181f615f4a5d702dd64d6d56230a8e171753dc2ee3338e1a8127c1133564f_webp@@")!important}
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(3 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(2 of .fusionCard) .da-recipe-art,
 html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(4 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(4 of .fusionCard) .da-recipe-art,
-html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_a4f9950ba04f736b53a1bab735a844eea49913e600e160ff9acacb461fdfa1c4_webp@@")!important}
+html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fusionGroup) .fusionCard.da-standard-recipe:nth-child(6 of .fusionCard) .da-recipe-art{background-image:url("@@DA_ASSET_6472e099075428e0214a95653028e3e183413b3216c1686064c0e8fe3bc680a8_svg+xml@@#svgView(viewBox(73,20,160,180))")!important}
 
 /* Phase 2c — Droidex Hero: artwork adapts to the existing card.
    No geometry, typography, alignment, padding or content overrides.
@@ -382,6 +382,8 @@ html[data-da-theme="cupids-cantina"] #droidexView .dxCard.dxCard :is(.dxVariant:
 }
 
 /* Approved directional Atlas servers and independent tray payloads.
+   Fusion recipe cards reuse the exact same prop assets with SVG viewBox fragments;
+   only presentation scale/crop differs from the tray composition.
    Both layers share a 500x360 canvas. No mirroring or old server body is rendered.
    Preserve 3-second crossing, 5-second rest, four deliveries per 32s. */
 html[data-da-theme="cupids-cantina"]::after{
@@ -391,7 +393,7 @@ html[data-da-theme="cupids-cantina"]::after{
  --da-cantina-drinks:url("@@DA_ASSET_92c9edc220ddb93640c2479b2e54dcb40cbbdbe927e79ff0d306a12fb6ea1ce1_svg+xml@@");
  --da-cantina-flowers:url("@@DA_ASSET_2e8a29ff7ec615627089aa9ebefbab0d853473822b0bf3737f8b2163052ca285_svg+xml@@");
  --da-cantina-dessert:url("@@DA_ASSET_0e850febbada11afee7daeb8a1114d3e51e99c17f24eefa50cc2346296abe107_svg+xml@@");
- --da-cantina-ring:url("@@DA_ASSET_b25523694f139101a9a783c8a98c287dd09027ed279e536fcd57a52453309bc6_svg+xml@@");
+ --da-cantina-ring:url("@@DA_ASSET_6472e099075428e0214a95653028e3e183413b3216c1686064c0e8fe3bc680a8_svg+xml@@");
  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
  background-image:var(--da-cantina-drinks),var(--da-cantina-right);
  background-size:var(--da-cantina-server-w) auto;
