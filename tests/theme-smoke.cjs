@@ -203,7 +203,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        const img=new Image();img.src='data:image/webp;base64,'+match[1];await img.decode();
        return {bytes:match[1],natural:[img.naturalWidth,img.naturalHeight],visible:a.display==='block'&&a.opacity==='1'&&rect.width>0&&rect.height>0,mask:b.maskImage,phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
       })));
-      for(const art of allArt){assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.bytes,'base64')).digest('hex'),'a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6');assert.deepEqual(art.natural,[320,320]);assert.ok(art.visible);assert.ok(art.mask.includes(art.bytes));assert.equal(art.phase,'25%');assert.equal(art.animation,'none');assert.equal(art.blend,'color');}
+      for(const art of allArt){assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(art.bytes,'base64')).digest('hex'),'46f4195d836fcb5784f153fd3aef095122265436a6274d716faf8eaf8ef482c3');assert.deepEqual(art.natural,[320,320]);assert.ok(art.visible);assert.ok(art.mask.includes(art.bytes));assert.equal(art.phase,'25%');assert.equal(art.animation,'none');assert.equal(art.blend,'color');}
       recipeMotion=()=>medallions.first().evaluate(e=>getComputedStyle(e,'::after').backgroundPosition);
       if(width===393){
        const slot=medallions.first(),withMedallion=await slot.screenshot({animations:'disabled'});
@@ -219,9 +219,10 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const layers=await filter.evaluate(async e=>{
        const a=getComputedStyle(e,'::before'),b=getComputedStyle(e,'::after');
        const decode=async value=>{const url=value.match(/url\("?(data:[^")]+)"?\)/)?.[1];if(!url)throw Error('Missing filter artwork or mask');const img=new Image();img.src=url;await img.decode();return [img.naturalWidth,img.naturalHeight];};
-       return {art:await decode(a.backgroundImage),mask:await decode(b.maskImage),fit:a.backgroundSize,maskFit:b.maskSize,insets:[a.top,a.right,a.bottom,a.left,b.top,b.right,b.bottom,b.left],pointer:[a.pointerEvents,b.pointerEvents],shown:a.display==='block'&&b.display==='block',phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
+       return {art:await decode(a.backgroundImage),mask:await decode(b.maskImage),artBytes:a.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/)?.[1],maskBytes:b.maskImage.match(/base64,([A-Za-z0-9+/=]+)/)?.[1],fit:a.backgroundSize,maskFit:b.maskSize,insets:[a.top,a.right,a.bottom,a.left,b.top,b.right,b.bottom,b.left],pointer:[a.pointerEvents,b.pointerEvents],shown:a.display==='block'&&b.display==='block',phase:b.getPropertyValue('--da-rainbow-phase').trim(),animation:b.animationName,blend:b.mixBlendMode};
       });
-      assert.deepEqual(layers.art,layers.mask,'Full filter artwork and mask align');assert.equal(layers.fit,'cover');assert.equal(layers.maskFit,'cover');
+      assert.deepEqual(layers.art,[1200,600]);assert.deepEqual(layers.art,layers.mask,'Full filter artwork and mask align');
+      for(const [bytes,hash] of [[layers.artBytes,'7112997fca73fa371c90c4743a8f0213ce67a02556ea551f2b2dbdddc41ce399'],[layers.maskBytes,'7718a724c64aa64c1c33e61be2aa97db5cd1dbf3a1d9c21a84c84dde4f65e6c9']]){assert.ok(bytes,'Exact uploaded Rainbow filter asset');assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(bytes,'base64')).digest('hex'),hash);}assert.equal(layers.fit,'cover');assert.equal(layers.maskFit,'cover');
       assert.ok(layers.insets.every(v=>v==='3px')&&layers.shown,'Full-card art and mask cover the card interior');
       assert.deepEqual(layers.pointer,['none','none']);assert.equal(layers.phase,'25%');assert.equal(layers.animation,'none');assert.equal(layers.blend,'color');
       filterMotion=()=>filter.evaluate(e=>getComputedStyle(e,'::after').backgroundPosition);

@@ -98,7 +98,7 @@ html[data-da-theme="rainbow"] #fusionView .da-standard-recipe .ingredient{
  color:#F4F5FF!important;border-color:#9695BD!important;box-shadow:inset 0 2px 3px #08071399,inset 0 -1px 0 #F0F4FF25!important;
 }
 html[data-da-theme="rainbow"] #fusionView .da-standard-recipe .da-recipe-art{
- --rainbow-medallion:url("@@DA_ASSET_a83bca76d88272eb4d15ea16c24f74f6285c332b3ca6c0b77de9e1a09dda90b6_webp@@");
+ --rainbow-medallion:url("@@DA_ASSET_46f4195d836fcb5784f153fd3aef095122265436a6274d716faf8eaf8ef482c3_webp@@");
  isolation:isolate;position:relative;display:grid;place-items:center;overflow:hidden;
  background:none!important;
 }
@@ -153,15 +153,15 @@ html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::afte
  opacity:1;animation:none!important;transform:none!important;
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::before{
- background:url("@@DA_ASSET_cdf93016cb5057e4e3f2790b75dc8d0b02e8fb24b17b08b468b59f01b2200fc6_webp@@") center/cover no-repeat!important;
+ background:url("@@DA_ASSET_7112997fca73fa371c90c4743a8f0213ce67a02556ea551f2b2dbdddc41ce399_webp@@") center/cover no-repeat!important;
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
  background:var(--rainbow-spectrum)!important;
  background-size:200% 100%!important;
  background-position:var(--da-rainbow-phase) 50%!important;
  background-repeat:no-repeat!important;
- -webkit-mask:url("@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@") center/cover no-repeat;
- mask:url("@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@") center/cover no-repeat;
+ -webkit-mask:url("@@DA_ASSET_7718a724c64aa64c1c33e61be2aa97db5cd1dbf3a1d9c21a84c84dde4f65e6c9_png@@") center/cover no-repeat;
+ mask:url("@@DA_ASSET_7718a724c64aa64c1c33e61be2aa97db5cd1dbf3a1d9c21a84c84dde4f65e6c9_png@@") center/cover no-repeat;
  mix-blend-mode:color;opacity:.9;
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)>*{position:relative;z-index:1}
