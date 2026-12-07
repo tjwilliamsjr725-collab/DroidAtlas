@@ -76,7 +76,7 @@ html[data-da-theme="cupids-cantina"] #info{
  --info-control-shadow:inset 0 2px 5px #170e0ecc,inset 0 -1px 1px #c5a17d40;
  --info-active-shadow:inset 0 0 0 2px #493027,inset 0 2px 5px #1b101188,inset 0 0 13px #e986a535,0 0 7px #ffb56350;
  --info-option:#382726;--info-content:#28191be0;
- background:linear-gradient(90deg,#281c1c35,#281c1c80),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@") 78% center/cover no-repeat,#281c1c!important;
+ background:linear-gradient(90deg,#281c1c35,#281c1c80),url("@@DA_ASSET_568105f263546e96b4169c74a77a353eead3c12cf3693ca71f8e0db777680b53_webp@@") 78% center/cover no-repeat,#281c1c!important;
  border-color:var(--info-line)!important;color:var(--info-text)!important;
  box-shadow:inset 0 0 0 3px #392923,inset 0 0 0 4px #b88b5380,0 10px 32px #180e0db3!important;
 }
