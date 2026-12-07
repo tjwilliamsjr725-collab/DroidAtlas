@@ -34,3 +34,8 @@ const approvedThemes=['default','red','yellow','blue','worker-green','battle-ora
 const themeSelect=generated.match(/<select id="da-theme-choice"[^>]*>([\s\S]*?)<\/select>/);assert.ok(themeSelect,'Appearance selector missing');assert.deepEqual([...themeSelect[1].matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]),approvedThemes,'Approved theme inventory changed');
 for(const id of ['da-diamond-material','da-rainbow-material','da-beskar-forge'])assert.ok(blocks.some(b=>b.id===id),'Approved theme source missing '+id);
 assert.equal((generated.match(/id="da-fusion-rarity"/g)||[]).length,1,'Approved shared Fusion filter missing or duplicated');
+
+/* Visible default income must come from canonical records, not a duplicate list. */
+const incomeRows=[...generated.matchAll(/<div class="fusionIncome" data-credits-per-second="([^"]+)" data-income-status="([^"]+)"><span class="fusionIncomeLabel">([^<]+)<\/span><span class="fusionIncomeValue">([^<]+)<\/span><\/div>/g)];
+assert.equal(incomeRows.length,recipes.length,'One default income line per recipe');
+for(let i=0;i<recipes.length;i++){const expected=data.fusionIncome[recipes[i].name];assert.equal(Number(incomeRows[i][1]),expected.defaultCreditsPerSecond);assert.equal(incomeRows[i][2],expected.status);assert.equal(incomeRows[i][3],expected.status==='verified-ingame'?'Default (IGV)':'Default (reported)');assert.equal(incomeRows[i][4],new Intl.NumberFormat('en-US',{maximumFractionDigits:20}).format(expected.defaultCreditsPerSecond)+' credits/s');}

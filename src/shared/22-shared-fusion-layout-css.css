@@ -74,3 +74,21 @@ html[data-da-theme="cupids-cantina"] #fusionView .da-fusion-rarity-card{
  --fr-shadow:inset 0 0 0 2px #f4d394,inset 0 0 0 4px #771b37,inset 0 0 0 5px #d3aa55,0 4px 10px #180d0c9c;
  --fr-label:#641c32;--fr-control-line:#cda56c;--fr-control:#321722;--fr-option:#321722;--fr-text:#fff4e2;--fr-focus:#641c32;
 }
+
+/* Shared default-income line: exact canonical value, separate provenance from recipe IGV.
+   Full second header row avoids name/rarity collisions. High-contrast solid surface
+   keeps numbers readable on textured and animated skins; no artwork or frame changes. */
+#fusionView .da-standard-recipe .fusionIncome{
+ grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;
+ min-width:0;box-sizing:border-box;padding:5px 8px;border-radius:4px;
+ background:#162331;color:#f5f8fc;line-height:1.25;text-shadow:none;
+}
+#fusionView .da-standard-recipe .fusionIncomeLabel{font-size:13px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+#fusionView .da-standard-recipe .fusionIncomeValue{font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;min-width:0;overflow-wrap:anywhere;text-align:right}
+html[data-da-theme="gold"] #fusionView .da-standard-recipe .fusionIncome{background:#402a13;color:#fff1d3}
+html[data-da-theme="diamond"] #fusionView .da-standard-recipe .fusionIncome{background:#0a203b;color:#e8faff}
+html[data-da-theme="rainbow"] #fusionView .da-standard-recipe .fusionIncome{background:#18172c;color:#f4f5ff}
+html[data-da-theme="beskar"] #fusionView .da-standard-recipe .fusionIncome{background:#23272c;color:#f2f5f7}
+html[data-da-theme="christmas-command"] #fusionView .da-standard-recipe .fusionIncome{background:#102f3e;color:#f6ead2}
+html[data-da-theme="cupids-cantina"] #fusionView .da-standard-recipe .fusionIncome{background:#64192f;color:#fff4e2}
+@media(max-width:360px){#fusionView .da-standard-recipe .fusionIncome{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}#fusionView .da-standard-recipe .fusionIncomeValue{text-align:left}}
