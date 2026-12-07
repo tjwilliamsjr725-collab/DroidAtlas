@@ -4,7 +4,7 @@ html[data-da-theme="cupids-cantina"]{background:#281c1c!important;}
 html[data-da-theme="cupids-cantina"]::before{
  content:"";position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
  background:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),#281c1c;
- background-image:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
+ background-image:linear-gradient(90deg,rgba(40,28,28,.08),rgba(40,28,28,.24) 50%,rgba(40,28,28,.08)),url("@@DA_ASSET_568105f263546e96b4169c74a77a353eead3c12cf3693ca71f8e0db777680b53_webp@@");
  background-size:cover,cover;background-position:center center,center center;background-repeat:no-repeat;
 }
 html[data-da-theme="cupids-cantina"] body,
@@ -26,7 +26,7 @@ html[data-da-theme="cupids-cantina"] #app::after{content:none!important;}
 @media(max-aspect-ratio:3/4){
  html[data-da-theme="cupids-cantina"]::before{
   background-position:center center,78% center;
-  background-image:linear-gradient(90deg,rgba(40,28,28,.18),rgba(40,28,28,.26) 50%,rgba(40,28,28,.16)),url("@@DA_ASSET_c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c_webp@@");
+  background-image:linear-gradient(90deg,rgba(40,28,28,.18),rgba(40,28,28,.26) 50%,rgba(40,28,28,.16)),url("@@DA_ASSET_568105f263546e96b4169c74a77a353eead3c12cf3693ca71f8e0db777680b53_webp@@");
  }
 }
 
@@ -300,7 +300,7 @@ html[data-da-theme="cupids-cantina"] #fusionView .fusionGroup:nth-child(5 of .fu
    Wide booth-perspective table setting and dancing couple, text-free art. */
 html[data-da-theme="cupids-cantina"] #droidexView .dxIntro{
  background-color:#281c1c!important;
- background-image:linear-gradient(90deg,rgba(25,12,12,.87) 0%,rgba(25,12,12,.78) 28%,rgba(25,12,12,.38) 50%,rgba(25,12,12,.04) 82%),url("@@DA_ASSET_7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03_webp@@")!important;
+ background-image:linear-gradient(90deg,rgba(25,12,12,.87) 0%,rgba(25,12,12,.78) 28%,rgba(25,12,12,.38) 50%,rgba(25,12,12,.04) 82%),url("@@DA_ASSET_3f01a702455d0cf5f768ec95ba31088bc57b121ae81fa2271580405c465cb416_webp@@")!important;
  background-size:100% 100%,cover!important;
  background-position:center,74% center!important;
  background-repeat:no-repeat!important;
@@ -316,7 +316,7 @@ html[data-da-theme="cupids-cantina"] #droidexView .dxIntro #dxCount{color:#ffe2a
    Preserve shared geometry and controls; shade only the live control column. */
 html[data-da-theme="cupids-cantina"] #droidexView .dxTools:has(.da-dx-filter-row){
  background-color:#281c1c!important;
- background-image:linear-gradient(90deg,rgba(24,12,13,.88) 0,rgba(24,12,13,.86) 175px,rgba(24,12,13,0) 235px),url("@@DA_ASSET_9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a_webp@@")!important;
+ background-image:linear-gradient(90deg,rgba(24,12,13,.88) 0,rgba(24,12,13,.86) 175px,rgba(24,12,13,0) 235px),url("@@DA_ASSET_6e47642f2390df3a86e857a1bd0ec2a22fcf1bf4aa0cd803ff92274964d372ee_webp@@")!important;
  background-size:100% 100%,cover!important;
  background-position:center,50% 43%!important;
  background-repeat:no-repeat!important;

@@ -11,7 +11,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  const paintPalettes={"red":"#D23435","yellow":"#E3B52F","blue":"#8D9DE8","worker-green":"#38665F","astromech-purple":"#CC54D9","battle-orange":"#F57F48"};
  for(const id of Object.keys(paintPalettes))assert.ok(all.includes(id),'Workshop Paint registered: '+id);
  const themes=only?[only]:all;
- const cantinaAssetHash='c7d3c723ef7d0054ba4594da13e2a6965c835747a9b1ffdcc4cd1d85c6cfff9c';
+ const cantinaAssetHash='568105f263546e96b4169c74a77a353eead3c12cf3693ca71f8e0db777680b53';
  for(const theme of themes){
   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(theme);await page.locator('#closeInfo').click();
   assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
@@ -372,7 +372,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
 
      const bg=await page.evaluate(async()=>{const style=getComputedStyle(document.documentElement,'::before'),match=style.backgroundImage.match(/url\("?(data:image\/webp;base64,[A-Za-z0-9+/=]+)"?\)/);if(!match)throw Error('Missing Cantina art');const image=new Image();image.src=match[1];await image.decode();return {data:match[1].split(',')[1],width:image.naturalWidth,height:image.naturalHeight,position:style.position,pointerEvents:style.pointerEvents,backgroundPosition:style.backgroundPosition,body:getComputedStyle(document.body).backgroundColor};});
      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(bg.data,'base64')).digest('hex'),cantinaAssetHash);
-     assert.deepEqual([bg.width,bg.height],[1672,941]);assert.equal(bg.position,'fixed');assert.equal(bg.pointerEvents,'none');assert.equal(bg.body,'rgba(0, 0, 0, 0)');
+     assert.deepEqual([bg.width,bg.height],[1774,887]);assert.equal(bg.position,'fixed');assert.equal(bg.pointerEvents,'none');assert.equal(bg.body,'rgba(0, 0, 0, 0)');
      if(width===320||width===393)assert.ok(bg.backgroundPosition.includes('78%'),'Portrait crop must retain the bar side');
      if(tab==='droidex'){
       const hero=page.locator('#droidexView .dxIntro');await hero.scrollIntoViewIfNeeded();
@@ -391,8 +391,8 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
        return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,pseudoBefore,contained,clickable,title:title.textContent,count:count.textContent,summary:summary.textContent,styled,baseline};
       });
-      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'7e1f65c9d64c2f66415721050ba31c3ecd5d12a5302fbc81c32d7f575f52ec03');
-      assert.deepEqual(lounge.dimensions,[1100,352]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('74%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
+      assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(lounge.data,'base64')).digest('hex'),'3f01a702455d0cf5f768ec95ba31088bc57b121ae81fa2271580405c465cb416');
+      assert.deepEqual(lounge.dimensions,[1100,371]);assert.ok(lounge.size.includes('cover'));assert.ok(lounge.position.includes('74%'));assert.deepEqual(lounge.styled,lounge.baseline,'Droidex Hero artwork must not change pre-art geometry '+width);
       assert.ok(lounge.contained,'Live Droidex labels and verification must fit '+width);assert.ok(lounge.clickable,'Droidex verification remains clickable '+width);assert.equal(lounge.title,'Droidex');assert.match(lounge.count,/^\d+\s*\/\s*\d+$/);assert.ok(lounge.summary.includes('exact variants acquired'));
       const filter=page.locator('#droidexView .dxTools');await filter.scrollIntoViewIfNeeded();
       const filterArt=await filter.evaluate(async el=>{
@@ -407,9 +407,9 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        let baseline;try{for(const rule of [...rules].reverse())sheet.deleteRule(rule.i);baseline=geometry();}finally{for(const rule of rules)sheet.insertRule(rule.css,rule.i);}
        return {data:match[1].split(',')[1],dimensions:[im.naturalWidth,im.naturalHeight],size,position,placeholder,styled,baseline,contained};
       });
-      const filterBytes=Buffer.from(filterArt.data,'base64');assert.equal(filterBytes.length,119136);
-      assert.equal(require('node:crypto').createHash('sha256').update(filterBytes).digest('hex'),'9099e60870b050e1ff3033165328e4708b2730d1a4b30ddc834e91b2cad5330a');
-      assert.deepEqual(filterArt.dimensions,[900,604]);assert.ok(filterArt.size.includes('cover'));assert.ok(filterArt.position.includes('43%'));assert.equal(filterArt.placeholder,'none');
+      const filterBytes=Buffer.from(filterArt.data,'base64');assert.equal(filterBytes.length,188250);
+      assert.equal(require('node:crypto').createHash('sha256').update(filterBytes).digest('hex'),'6e47642f2390df3a86e857a1bd0ec2a22fcf1bf4aa0cd803ff92274964d372ee');
+      assert.deepEqual(filterArt.dimensions,[900,602]);assert.ok(filterArt.size.includes('cover'));assert.ok(filterArt.position.includes('43%'));assert.equal(filterArt.placeholder,'none');
       assert.deepEqual(filterArt.styled,filterArt.baseline,'Filter art must not change geometry '+width);assert.ok(filterArt.contained,'Filter controls must remain contained '+width);
       const search=filter.locator('#dxSearch'),selects=filter.locator('.da-dx-filter-select'),missing=filter.locator('.dxMissing input');
       assert.equal(await selects.count(),3);assert.equal(await missing.count(),1);
