@@ -21,3 +21,9 @@ html[data-da-theme="christmas-command"] #droidexView .dxTools:has(.da-dx-filter-
 #droidexView .dxTools:has(.da-dx-filter-row)::after{content:"";position:absolute;left:192px;right:10px;top:56px;bottom:10px;border:1px dashed #9fb0c32e;border-radius:8px;background:linear-gradient(180deg,#ffffff08,#ffffff03);pointer-events:none}
 @media(max-width:300px){#droidexView .dxTools:has(.da-dx-filter-row)::after{content:none}}
 
+
+/* Default intentionally leaves the reusable art field visually blank.
+   Preserve the shared pseudo-element, dimensions and theme-specific overrides. */
+html[data-da-theme="default"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
+ border-color:transparent;background:none;
+}

@@ -41,3 +41,8 @@ Owner scope: every runtime appearance of the old brand/logo or inconsistent Atla
 4. Full exact-commit integrity/browser/storage/migration checks; screenshots at 320, 393 and 1024 px, all 14 themes and three tabs. Inspect all visual surfaces and contrast, frame/crest proportions, no clipping, old-logo removal, live controls, game data, acquisition history and reduced-motion. Reconcile preview and installed icon behavior. Owner approval before final staging and authorized production push.
 
 **Status: OPEN.** Phase 1 is a source correction, not a visual approval or completed migration. Remaining assets require targeted correction and visual review. No game data, theme inventory, card layout, or storage changes intended.
+
+
+## Default visual review — December 6, 2026 EST
+
+Owner approved the Default branding preview at `a211b31863124aa7ee5dcd2456fbf908321fa8cc`, with one requested cleanup: remove the visible empty Droidex filter artwork box while retaining future theme production flexibility. Default-only transparent border and no background on the shared art pseudo-element; preserve the field geometry, filter controls, theme overrides and card height. No new artwork or other non-branding change authorized. Added browser assertions for invisible paint and retained geometry. Default final visual confirmation pending; no production promotion.
