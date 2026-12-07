@@ -146,18 +146,20 @@ html[data-da-theme="gold"] #fusionView .da-standard-recipe .ingredient{
 html[data-da-theme="gold"] #fusionView .da-standard-recipe .ingredient::before{background:#8B4A10!important;box-shadow:none!important}
 html[data-da-theme="gold"] #fusionView .da-recipe-art{
  --gold-logo-stamp:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@");
+ /* Borrow 16px of existing bottom padding for the stamp only; no reflow or overlap with live text. */
+ overflow:visible;
 }
 html[data-da-theme="gold"] #fusionView .da-recipe-art::before,
 html[data-da-theme="gold"] #fusionView .da-recipe-art::after{
- content:"";position:absolute;inset:0;margin:auto;width:min(100%,96px);height:min(100%,96px);pointer-events:none;
+ content:"";position:absolute;inset:0 auto auto 0;margin:0;width:100%;height:calc(100% + 16px);pointer-events:none;
  mask-image:var(--gold-logo-stamp);mask-mode:luminance;mask-repeat:no-repeat;
  mask-size:contain;mask-position:center;
 }
 html[data-da-theme="gold"] #fusionView .da-recipe-art::before{
- background:#FFE7A3;transform:translate(0,1.4px);
+ background:#FBE4A2;transform:translate(0,.8px);
 }
 html[data-da-theme="gold"] #fusionView .da-recipe-art::after{
- background:#63350D;transform:translate(0,-.5px);
+ background:#603A16;transform:translate(0,-.4px);
 }
 @media(max-width:340px){
  html[data-da-theme="gold"] #fusionView .da-recipe-art::before,

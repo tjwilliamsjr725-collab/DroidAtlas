@@ -304,7 +304,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      if(tab==='fusion'){
       const plaques=await page.locator('#fusionView .da-standard-recipe').evaluateAll(es=>es.map(e=>{
        const art=e.querySelector('.da-recipe-art'),s=getComputedStyle(e),stamp=getComputedStyle(art,'::after'),edge=getComputedStyle(art,'::before'),r=e.getBoundingClientRect();
-       return {face:s.backgroundImage,stamp:stamp.maskImage,mode:stamp.maskMode,dark:stamp.backgroundColor,light:edge.backgroundColor,pointer:stamp.pointerEvents,rect:[r.width,r.height],title:getComputedStyle(e.querySelector('.fusionResult')).color,ingredient:getComputedStyle(e.querySelector('.ingredient')).color};
+       const a=art.getBoundingClientRect(),w=parseFloat(stamp.width),h=parseFloat(stamp.height);return {face:s.backgroundImage,stamp:stamp.maskImage,mode:stamp.maskMode,dark:stamp.backgroundColor,light:edge.backgroundColor,pointer:stamp.pointerEvents,rect:[r.width,r.height],title:getComputedStyle(e.querySelector('.fusionResult')).color,ingredient:getComputedStyle(e.querySelector('.ingredient')).color,artWidth:a.width,artHeight:a.height,stampWidth:w,stampHeight:h,maskSize:stamp.maskSize,edgeMask:edge.maskImage,edgeWidth:parseFloat(edge.width),edgeHeight:parseFloat(edge.height),within:a.left>=r.left&&a.right<=r.right&&a.bottom+17<=r.bottom,clear:a.left>=e.querySelector('.da-ingredient-row').getBoundingClientRect().right-1&&a.top>=e.querySelector('.fusionTop').getBoundingClientRect().bottom-1};
       }));
       assert.equal(plaques.length,recipes.length);
       for(const card of plaques){
@@ -312,6 +312,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        assert.ok(logo,'Canonical logo stamp in each Fusion artwork slot');
        assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(logo[1],'base64')).digest('hex'),'28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6');
        assert.equal(card.mode,'luminance');assert.notEqual(card.dark,card.light);assert.equal(card.pointer,'none');
+       assert.equal(card.maskSize,'contain');assert.equal(card.edgeMask,card.stamp);assert.ok(Math.abs(card.stampWidth-card.artWidth)<1&&Math.abs(card.stampHeight-card.artHeight-16)<1&&Math.abs(card.edgeWidth-card.stampWidth)<1&&Math.abs(card.edgeHeight-card.stampHeight)<1,'Full-size paired stamp relief');assert.ok(card.within&&card.clear,'Stamp stays within Gold plaque and clear of live content '+width);
        assert.equal(card.face,plaques[0].face);assert.equal(card.title,'rgb(48, 32, 14)');assert.equal(card.ingredient,'rgb(48, 32, 14)');
       }
      }

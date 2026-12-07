@@ -97,3 +97,8 @@ Owner rejected the first flat graphic coin, requested no DOUBLOON wording, suppl
 ## Final Gold acceptance and production authorization — December 3, 2026, 11:36 EST
 
 Owner approved the final engraved coin filter art and directed lock-in and production release. All Gold design components are accepted: global premium material, restrained reflection and reduced-motion handling, Rebirth Planner, Fusion, Droidex, shared polished corner frames, Information menu and ordered Appearance selector. Final candidate fa7b511b00844069b9e6beebe9d812e07bd103c1 passed full regression 47151421882 (integrity, browser, storage, migration and aggregate gate); Vercel succeeded. No further artistic changes. Stage exact validated generated files on feature/workshop-paint-gold through the established full validation workflow with stage_generated enabled; validate PR and merge only after gates pass. Prior main/rollback: 5deca1855bcb246ad799128622a5b4c2e96428c3. Production unchanged until release gates pass; verify hosting and full post-merge checks, obtain owner live acceptance, then close AAR.
+
+
+## AT145 Gold Fusion stamp refinement — December 6, 2026 EST
+
+Owner requested larger, cleaner engraved master emblem after reviewing the shared branding migration. Preserve exact master geometry and recessed gold-bar appearance; full art-slot width and 16px existing bottom padding used for stamp only, proportion-preserving contain, tighter opposing highlight/shadow offsets. No change to card dimensions, frame, hero, ingredient layout, rarity or income data, sorting, coin or other themes. Dev visual approval pending; no production promotion.
