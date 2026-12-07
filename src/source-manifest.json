@@ -1094,6 +1094,10 @@
     "@@DA_ASSET_afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a_png@@": {
       "path": "assets/embedded/afc2932b7e6944de37f40ec18a76a860fae57c75ef20cf3fd01fb2742ddecd4a.png",
       "mime": "image/png"
+    },
+    "@@DA_ASSET_07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b_png@@": {
+      "path": "assets/embedded/07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b.png",
+      "mime": "image/png"
     }
   }
 }

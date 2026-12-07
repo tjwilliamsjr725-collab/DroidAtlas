@@ -107,6 +107,11 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      assert.ok(bounds.every(b=>b.within),'Beskar cards fit actual Fusion view '+width+' '+JSON.stringify(bounds.filter(b=>!b.within)));
     }
     if(theme==='beskar'){
+     if(tab==='droidex'){
+      const hero=await page.locator('#droidexView .dxIntro').evaluate(async e=>{const hashable=s=>s.match(/base64,([A-Za-z0-9+/=]+)/)?.[1];const s=getComputedStyle(e),before=getComputedStyle(e,'::before'),after=getComputedStyle(e,'::after'),r=e.getBoundingClientRect(),chip=e.querySelector('.dxSummary .da-verify-chip');const img=new Image();img.src='data:image/png;base64,'+hashable(s.backgroundImage);await img.decode();return {art:hashable(s.backgroundImage),frame:hashable(before.backgroundImage),crest:hashable(after.backgroundImage),decoded:img.naturalWidth>0&&img.naturalHeight>0,within:[...e.querySelectorAll('.dxKicker,.dxTitle,.dxSummary,.dxSummary .da-verify-chip')].every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left-1&&b.right<=r.right+1&&b.top>=r.top-1&&b.bottom<=r.bottom+1}),crestWidth:parseFloat(after.width),crestHeight:parseFloat(after.height),framePointer:before.pointerEvents,crestPointer:after.pointerEvents,chipState:chip?.dataset.verifyState};});
+      const digest=b=>require('node:crypto').createHash('sha256').update(Buffer.from(b,'base64')).digest('hex');
+      assert.equal(digest(hero.art),'07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b');assert.equal(digest(hero.frame),'0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898');assert.equal(digest(hero.crest),'759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e');assert.ok(hero.decoded&&hero.within,'Droidex hero text and chip fit '+width);assert.ok(Math.abs(hero.crestWidth/hero.crestHeight-184/150)<.05,'Crest proportions');assert.equal(hero.framePointer,'none');assert.equal(hero.crestPointer,'none');assert.equal(hero.chipState,'community-preview');
+     }
      const cape=await page.evaluate(async()=>{
       const root=document.documentElement,s=getComputedStyle(root,'::before'),top=getComputedStyle(root,'::after'),m=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);
       if(!m)throw Error('Missing approved Beskar cape');
