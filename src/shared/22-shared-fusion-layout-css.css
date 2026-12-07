@@ -92,3 +92,7 @@ html[data-da-theme="beskar"] #fusionView .da-standard-recipe .fusionIncome{backg
 html[data-da-theme="christmas-command"] #fusionView .da-standard-recipe .fusionIncome{background:#102f3e;color:#f6ead2}
 html[data-da-theme="cupids-cantina"] #fusionView .da-standard-recipe .fusionIncome{background:#64192f;color:#fff4e2}
 @media(max-width:360px){#fusionView .da-standard-recipe .fusionIncome{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}#fusionView .da-standard-recipe .fusionIncomeValue{text-align:left}}
+
+/* Reuse the established verification identifier beside Default; no new status palette. */
+#fusionView .da-standard-recipe .fusionIncomeLabel{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+#fusionView .da-standard-recipe .fusionIncomeLabel .da-verify-chip{flex:0 0 auto;font-size:11px;min-height:24px;padding:3px 7px}

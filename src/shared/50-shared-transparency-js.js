@@ -117,6 +117,8 @@
  }
  by('infoBtn').onclick=()=>{syncSelected();switchTab('general');dlg.showModal();};
  const fusionCount=document.querySelector('#fusionView .fusionCount');fusionCount.append(' ',statusBtn('All 28 recipes','verified-ingame','fusion',true));
+ // Use the same canonical verification chip and click-through as other data fields.
+ for(const row of document.querySelectorAll('#fusionView .fusionIncome'))row.querySelector('.fusionIncomeLabel').append(statusBtn('Default income',row.dataset.incomeStatus,'fusion',true));
  const dxSummary=document.querySelector('#droidexView .dxSummary');dxSummary.append(' ',statusBtn('Roster and variant eligibility','community-preview','droidex',true));
  document.addEventListener('click',event=>{const button=event.target.closest?.('button.da-verify-chip[data-verify-section]');if(button)openData(button.dataset.verifySection);});
  syncSelected();
