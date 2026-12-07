@@ -73,3 +73,13 @@ Owner approved refined Gold Fusion stamp at `3d8bc3e603ecefc0896e83ee861ecd855bc
 ## Gold AT145 branding — LOCKED December 6, 2026 EST
 
 Owner explicitly approved the integrated coin replacement and directed Gold lock-in. Accepted application commit `fae9b1285cad95b4e522ce1bf6f36f5796fb49b9`; [accepted Dev](https://vercel.com/vdax/droidatlas-preview/FapY2iJUokbBUtXJLMKkKmXbKn9o) succeeded and [exact-commit validation 47745283844](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47745283844) passed. Lock Gold's canonical header, existing approved Rebirth and Hero artwork, 28 refined recessed AT145 Fusion stamps, one-for-one approved engraved coin in the original Droidex artwork slot, original materials, borders, layout, controls and data. No further discretionary Gold changes. Default and six Workshop Paint colors remain locked. Next material theme is Diamond per existing appearance order; review independently. This is visual/technical acceptance on development only; production promotion is not authorized.
+
+
+## Diamond resume checkpoint — December 6, 2026 EST
+
+Owner requested saving the Diamond discrepancies and resuming tomorrow (December 7 EST). No Diamond modifications authorized tonight. Source inspection of `themes/workshop-paint/66-da-diamond-material.css` confirms:
+
+1. Fusion: all 28 recipe cards already use the exact AT145 master emblem as a luminance mask. Current laser etch is capped at `min(58%,54px)` and positioned center 43%. Review enlargement and clarity within the actual diamond face, preserving crystal silhouette, facets, existing dark recessed engraving, 18-second staggered refraction and reduced-motion handling, card geometry and live data. Present Dev for owner approval before moving on.
+2. Droidex filter: existing approved crystal compass `assets/embedded/e5a52b2d8a685b9a6f004d64284251f57f974a2bac212604a602de686b36d2dc.webp` visibly contains the legacy astromech. Retrieve exact source and render proposed AT145 replacement for artwork approval, then one-for-one asset swap retaining transparent envelope, centered contain placement, crystal facets, blue highlights, compass proportions, filter controls and original geometry. No app integration before artwork approval.
+
+Header already uses AT145; no other Diamond branding discrepancies identified in source audit. Preserve all non-branding designs, materials, effects and functionality. Default, six basic paints and Gold are locked (8/14). Resume Diamond Fusion first; no production promotion.
