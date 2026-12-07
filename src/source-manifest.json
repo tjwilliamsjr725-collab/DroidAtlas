@@ -1098,6 +1098,10 @@
     "@@DA_ASSET_07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b_png@@": {
       "path": "assets/embedded/07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b.png",
       "mime": "image/png"
+    },
+    "@@DA_ASSET_f61b29656b416b8656bd20c74b84f1167a9a7428f41291a566ba163d69925e66_webp@@": {
+      "path": "assets/embedded/f61b29656b416b8656bd20c74b84f1167a9a7428f41291a566ba163d69925e66.webp",
+      "mime": "image/webp"
     }
   }
 }
