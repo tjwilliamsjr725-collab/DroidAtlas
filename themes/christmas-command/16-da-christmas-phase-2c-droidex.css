@@ -42,3 +42,17 @@ html[data-da-theme="christmas-command"] #droidexView .dxTools > :not(.da-dx-hear
 @keyframes da-dx-fire-dance{0%,100%{transform:scale(1,.94) skewX(-2deg);opacity:.58;filter:brightness(1.02)}25%{transform:scale(.96,1.07) skewX(3deg);opacity:.9;filter:brightness(1.18)}56%{transform:scale(1.04,.98) skewX(-3deg);opacity:.72;filter:brightness(1.08)}79%{transform:scale(.98,1.04) skewX(1deg);opacity:.95;filter:brightness(1.2)}}
 @keyframes da-dx-lantern-glow{0%{opacity:.22}35%{opacity:.58}67%{opacity:.34}100%{opacity:.76}}
 @media(prefers-reduced-motion:reduce){.da-dx-hearth-fire,.da-dx-hearth-glow{animation:none!important;opacity:.35;}}
+
+/* Christmas full-card environmental placement — owner-approved exception. */
+html[data-da-theme="christmas-command"] #droidexView .dxTools{
+ --hearth-art:url("@@DA_ASSET_844601000f63825da9d85495b4cf19a7c02b3855e8f71845dcd81f6e883bfdf2_webp@@");
+ --hearth-top:42px;
+ background:linear-gradient(90deg,rgba(12,20,22,.96) 0%,rgba(12,20,22,.72) 27%,rgba(12,20,22,.32) 43%,transparent 68%),var(--hearth-art) right bottom/auto calc(100% - var(--hearth-top)) no-repeat,radial-gradient(ellipse at 83% 90%,#79502b 0%,#3d2a1f 38%,#111a1d 82%)!important;
+}
+/* Match the painted scene exactly; this layer is only the localized animation canvas. */
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{
+ top:var(--hearth-top);right:0;bottom:0;height:auto;width:auto;max-width:100%;aspect-ratio:200/151;
+ background:none;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-filter-field,
+html[data-da-theme="christmas-command"] #droidexView .dxTools .dxMissing{ text-shadow:0 1px 3px #080d10,0 0 4px #080d10; }

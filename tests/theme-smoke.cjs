@@ -100,6 +100,18 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      }
     }
     if(tab==='droidex'){await page.locator('#dxSearch').fill('');assert.equal(await page.locator('.dxCard').count(),data.roster.length);await page.locator('#dxSearch').fill('Mouse');const mouse=page.locator('.dxVariant[data-droid="Mouse"][data-variant="Gold"]');assert.ok(await mouse.isVisible());const before=await mouse.getAttribute('aria-pressed');await mouse.click();assert.notEqual(await mouse.getAttribute('aria-pressed'),before);await mouse.click();assert.equal(await mouse.getAttribute('aria-pressed'),before);}
+    if(theme==='christmas-command'&&tab==='droidex'){
+     const card=page.locator('#droidexView .dxTools');await card.scrollIntoViewIfNeeded();
+     const scene=await card.evaluate(el=>{
+      const h=el.querySelector('.da-dx-hearth'),controls=[el.querySelector('#dxSearch'),...el.querySelectorAll('.da-dx-filter-select'),el.querySelector('.dxMissing input')],snap=()=>[el,...controls].map(n=>{const r=n.getBoundingClientRect(),s=getComputedStyle(n);return [r.x,r.y,r.width,r.height,s.padding,s.borderRadius]});
+      const sheet=document.getElementById('da-christmas-phase-2c-droidex'),css=sheet.textContent,marker=css.indexOf('/* Christmas full-card environmental placement'),s=getComputedStyle(el),r=el.getBoundingClientRect(),a=h.getBoundingClientRect(),after=snap(),art=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/)?.[1],pointer=getComputedStyle(h).pointerEvents,visible=controls.every(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.height>0&&b.left>=r.left&&b.right<=r.right&&n.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2));});
+      let before;try{sheet.textContent=css.slice(0,marker);before=snap();}finally{sheet.textContent=css;}
+      return {after,before,restored:snap(),art,pointer,visible,inside:a.left>=r.left-1&&a.right<=r.right+1&&a.bottom<=r.bottom+1&&a.top>=r.top,edge:Math.abs(a.right-r.right)<3&&Math.abs(a.bottom-r.bottom)<3,ratio:a.width/a.height,sceneWidth:a.width,sceneHeight:a.height};
+     });
+     assert.deepEqual(scene.after,scene.before,'Christmas filter and live control geometry unchanged '+width);assert.deepEqual(scene.restored,scene.after,'Restore full exact source '+width);
+     assert.ok(scene.art&&scene.inside&&scene.edge&&scene.visible&&scene.pointer==='none'&&Math.abs(scene.ratio-200/151)<.02,'Christmas scene and control alignment '+width+' '+JSON.stringify({...scene,art:undefined}));
+     assert.equal(require('node:crypto').createHash('sha256').update(Buffer.from(scene.art,'base64')).digest('hex'),'844601000f63825da9d85495b4cf19a7c02b3855e8f71845dcd81f6e883bfdf2');
+    }
     if(['default','red','yellow','blue','worker-green','battle-orange','astromech-purple'].includes(theme)&&tab==='droidex'){
      const art=await page.locator('#droidexView .dxTools').evaluate(e=>{const a=getComputedStyle(e,'::after'),r=e.getBoundingClientRect(),col=e.querySelector('.da-dx-filter-row').getBoundingClientRect();return {content:a.content,border:a.borderTopColor,background:a.backgroundImage,bgColor:a.backgroundColor,pointer:a.pointerEvents,left:parseFloat(a.left),right:parseFloat(a.right),top:parseFloat(a.top),bottom:parseFloat(a.bottom),height:r.height,column:col.width};});
      assert.equal(art.content,'""','Reusable art field still exists');assert.equal(art.border,'rgba(0, 0, 0, 0)');assert.equal(art.background,'none');assert.equal(art.bgColor,'rgba(0, 0, 0, 0)');assert.equal(art.pointer,'none');assert.deepEqual([art.left,art.right,art.top,art.bottom],[192,10,56,10]);assert.ok(art.height>=195&&Math.abs(art.column-170)<1,'Preserve shared filter geometry');
