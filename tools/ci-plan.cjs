@@ -9,10 +9,10 @@ function classify(paths,{production=false,manual='auto',stage=false}={}){
  if(!app.length&&changed.length){level='documentation';reason='Markdown documentation only';}
  else if(!app.length){level='full';reason='No reliable changed-path evidence';}
  else if(production){level='full';reason='Production application change';}
- else if(app.every(p=>seasonal(p))&&new Set(app.map(p=>seasonal(p)[1])).size===1&&seasonal(app[0])[1]!=='default'){
+ else if(app.every(p=>seasonal(p))&&new Set(app.map(p=>seasonal(p)[1])).size===1&&!['default','workshop-paint'].includes(seasonal(app[0])[1])){
   level='focused';theme=seasonal(app[0])[1];reason='One seasonal theme; no shared source, assets or data changed';
  }else if(app.every(p=>seasonal(p)||shared(p))){
-  level='integrated';reason='Shared or multiple theme modules changed';
+  level='integrated';reason='Shared, Workshop Paint family, default or multiple theme modules changed';
  }else{level='full';reason='Core, data, assets/manifest, build, tests, workflow, generated output or unknown path';}
  if(stage||manual==='equivalence'){level='full';reason=stage?'Explicit staging requires full validation':'Requested exact reference equivalence';}
  else if(manual!=='auto'){if(!['integrated','full'].includes(manual))throw Error('Invalid manual scope');if(ranks[manual]>ranks[level]){level=manual;reason='Manual escalation: '+manual;}}
