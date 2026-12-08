@@ -416,3 +416,17 @@ html[data-da-theme="cupids-cantina"]::after{
 @media(prefers-reduced-motion:reduce){
  html[data-da-theme="cupids-cantina"]::after{content:none!important;animation:none!important}
 }
+
+/* Control completeness correction — reuse the approved active cycle finish.
+   Preserve the original nav button dimensions, radius and disabled opacity. */
+html[data-da-theme="cupids-cantina"] #rebirthView .nav :is(#prevBtn,#nextBtn){
+ color:#fff0d3!important;border-color:#ffb563!important;
+ background:radial-gradient(ellipse at 50% 90%,#e986a543,transparent 82%),linear-gradient(180deg,#844353,#702d43 60%,#452630)!important;
+ box-shadow:inset 0 0 0 2px #493027,inset 0 0 12px #e986a532,0 0 8px #ffb56344!important;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView .nav :is(#prevBtn,#nextBtn):focus-visible{
+ outline:2px solid #ffe5bc;outline-offset:2px;
+}
+html[data-da-theme="cupids-cantina"] #rebirthView .nav :is(#prevBtn,#nextBtn):active:not(:disabled){
+ border-color:#ffe5bc!important;box-shadow:inset 0 2px 5px #21171899!important;
+}

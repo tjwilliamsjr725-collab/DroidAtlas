@@ -68,3 +68,8 @@ Eight replacement recipe illustrations were owner-approved in isolated DEV after
 ## December 7 — final approved Cupid artwork integration
 
 Owner approved the replacement global background, Droidex Hero and Droidex filter artwork individually. The three exact uploaded Git blobs were verified on the cumulative development branch and are now registered under their content hashes. The revised global background is 1774×887, Hero 1100×371, filter 900×602. Preserve the approved new compositions, existing CSS positioning, overlays, card geometry, live controls, eight recipe motifs, server direction/timing and payloads. The owner explicitly directed keeping the existing Fusion recipe corner cherubs and crossbows; this is a locked intentional exception, not a remaining implementation task or legal clearance. No edits to other themes or game data. Combined exact-commit validation and owner review pending; no production promotion. Next artwork review: Christmas fireplace Atlas head, then Beskar outstanding checks.
+
+
+## December 7 — RBP navigation correction pending owner review
+
+The Previous/Next buttons lacked Cupid-specific styling. Reuse the exact approved active cycle burgundy gradient, amber-gold edge, cream text and glow. Preserve original geometry, native disabled opacity, focus/press behavior and all approved imagery (including directional Atlas, tray contents and Fusion recipe illustrations). Added all-theme computed-style isolation and runtime navigation assertions; see [integration continuity AAR](INTEGRATION_CONTINUITY_AAR.md). Exact-commit validation and owner preview approval pending; Cupid remains unlocked for this correction. No production promotion.

@@ -166,3 +166,18 @@ html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)::afte
 }
 html[data-da-theme="rainbow"] #droidexView .dxTools:has(.da-dx-filter-row)>*{position:relative;z-index:1}
 html[data-da-theme="rainbow"] #droidexView .dxTools :is(.da-dx-filter-field,.dxMissing){color:#F4F5FF!important;text-shadow:0 1px 3px #080713,0 0 5px #080713}
+
+/* Control completeness correction — same 3px inward rim, original geometry.
+   Native selects cannot reliably use pseudo-elements; expose the existing
+   shared spectrum beneath the recessed control face instead. */
+html[data-da-theme="rainbow"] #rebirthView #rebirthSelect,
+html[data-da-theme="rainbow"] #fusionView #da-fusion-rarity{
+ background:var(--rainbow-control) center/calc(100% - 6px) calc(100% - 6px) no-repeat,var(--rainbow-gloss),var(--rainbow-light),var(--rainbow-spectrum)!important;
+ background-size:calc(100% - 6px) calc(100% - 6px),100% 100%,100% 100%,200% 100%!important;
+ background-position:center,0 0,0 0,var(--da-rainbow-phase) 50%!important;background-repeat:no-repeat!important;
+}
+html[data-da-theme="rainbow"] #fusionView .da-fusion-rarity-card{
+ background:var(--rainbow-scrim) center/calc(100% - 6px) calc(100% - 6px) no-repeat,var(--rainbow-gloss),var(--rainbow-light),var(--rainbow-spectrum)!important;
+ background-size:calc(100% - 6px) calc(100% - 6px),100% 100%,100% 100%,200% 100%!important;
+ background-position:center,0 0,0 0,var(--da-rainbow-phase) 50%!important;background-repeat:no-repeat!important;
+}
