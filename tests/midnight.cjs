@@ -253,7 +253,9 @@ assert.equal(await page.locator('#droidexView .dxCard').count(),114);assert.equa
    const dxStyle=await page.locator('.dxIntro').evaluate(e=>getComputedStyle(e).backgroundImage);
    const filterArt=await page.locator('.dxTools').evaluate(e=>{const c=getComputedStyle(e);return {image:c.backgroundImage,after:getComputedStyle(e,'::after').content,search:getComputedStyle(e.querySelector('#dxSearch')).backgroundImage}});
    if(theme==='midnight-celebration'){assert.match(filterArt.image,/data:image\/webp;base64,/,'Full gala artwork missing from card background');assert.equal(filterArt.after,'none');assert.match(filterArt.search,/rgba\(/,'Search field must reveal background artwork');}
-   else assert.doesNotMatch(filterArt.image,/data:image\/webp;base64,/,'Gala art leaked into '+theme);
+   const filterHashes=[...filterArt.image.matchAll(/data:image\/webp;base64,([A-Za-z0-9+/=]+)/g)].map(m=>require('node:crypto').createHash('sha256').update(Buffer.from(m[1],'base64')).digest('hex'));
+   if(theme==='midnight-celebration')assert.deepEqual(filterHashes,['b1b41098c38e3fd4b211773cf1e956d831e1469f0f169d5f4d015bc7918f5687'],'Exact approved gala filter artwork');
+   else {assert.ok(!filterHashes.includes('b1b41098c38e3fd4b211773cf1e956d831e1469f0f169d5f4d015bc7918f5687'),'Gala art leaked into '+theme);assert.deepEqual(filterHashes,theme==='christmas-command'?['79c4679befcad87af26fc6b6ffdf39f1b91aa34744a7394d476f62cb1dd21c9f']:[],'Theme-specific filter artwork identity '+theme);}
    if(theme==='midnight-celebration'){
      const galaUrl=filterArt.image.match(/url\("?(data:image\/webp;base64,[^")]+)"?\)/)[1];
      const decoded=await page.evaluate(async src=>{const img=new Image();img.src=src;await img.decode();return [img.naturalWidth,img.naturalHeight]},galaUrl);

@@ -31,7 +31,7 @@ html[data-da-theme="christmas-command"] #droidexView .dxIntro > :not(.da-dx-roof
 
 /* Approved hearth artwork with isolated, independently animated fire and lanterns. */
 .da-dx-hearth{display:none!important;}
-html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{--hearth-art:url("@@DA_ASSET_844601000f63825da9d85495b4cf19a7c02b3855e8f71845dcd81f6e883bfdf2_webp@@");display:block!important;position:absolute;right:7px;bottom:7px;width:min(calc(100% - 192px),186px);aspect-ratio:200/151;pointer-events:none;z-index:0;background:var(--hearth-art) center/100% 100% no-repeat;overflow:hidden;isolation:isolate;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{--hearth-art:url("@@DA_ASSET_79c4679befcad87af26fc6b6ffdf39f1b91aa34744a7394d476f62cb1dd21c9f_webp@@");display:block!important;position:absolute;right:7px;bottom:7px;width:min(calc(100% - 192px),186px);aspect-ratio:200/151;pointer-events:none;z-index:0;background:var(--hearth-art) center/100% 100% no-repeat;overflow:hidden;isolation:isolate;}
 html[data-da-theme="christmas-command"] #droidexView .dxTools > :not(.da-dx-hearth){position:relative;z-index:1;}
 .da-dx-hearth-fire{position:absolute;inset:0;background:var(--hearth-art) center/100% 100% no-repeat;clip-path:polygon(51% 48%,58% 47%,64% 58%,66% 69%,63% 74%,48% 74%,48% 63%);transform-origin:57% 74%;animation:da-dx-fire-dance 1.37s ease-in-out infinite;}
 .da-dx-hearth-glow{position:absolute;width:22%;height:30%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,209,108,.5),rgba(255,152,42,.2) 38%,transparent 72%);mix-blend-mode:screen;animation:da-dx-lantern-glow var(--glow-time,2.8s) ease-in-out var(--glow-delay,0s) infinite alternate;}
@@ -43,16 +43,42 @@ html[data-da-theme="christmas-command"] #droidexView .dxTools > :not(.da-dx-hear
 @keyframes da-dx-lantern-glow{0%{opacity:.22}35%{opacity:.58}67%{opacity:.34}100%{opacity:.76}}
 @media(prefers-reduced-motion:reduce){.da-dx-hearth-fire,.da-dx-hearth-glow{animation:none!important;opacity:.35;}}
 
-/* Christmas full-card environmental placement — owner-approved exception. */
+/* Christmas full-card environmental placement — owner-approved exception.
+   The complete approved 2:1 room is covered proportionally, anchored at top right
+   to keep Atlas visible. Narrow cards crop the left room; wider cards crop the floor. */
 html[data-da-theme="christmas-command"] #droidexView .dxTools{
- --hearth-art:url("@@DA_ASSET_844601000f63825da9d85495b4cf19a7c02b3855e8f71845dcd81f6e883bfdf2_webp@@");
- --hearth-top:42px;
- background:linear-gradient(90deg,rgba(12,20,22,.96) 0%,rgba(12,20,22,.72) 27%,rgba(12,20,22,.32) 43%,transparent 68%),var(--hearth-art) right bottom/auto calc(100% - var(--hearth-top)) no-repeat,radial-gradient(ellipse at 83% 90%,#79502b 0%,#3d2a1f 38%,#111a1d 82%)!important;
+ --hearth-art:url("@@DA_ASSET_79c4679befcad87af26fc6b6ffdf39f1b91aa34744a7394d476f62cb1dd21c9f_webp@@");
+ background:linear-gradient(90deg,rgba(12,15,20,.66) 0%,rgba(12,15,20,.48) 30%,rgba(12,15,20,.13) 56%,transparent 72%),var(--hearth-art) right top/cover no-repeat!important;
 }
-/* Match the painted scene exactly; this layer is only the localized animation canvas. */
+/* Match the card padding-box and cover transform. Container units refer to this
+   absolutely positioned, non-interactive canvas, not the live card layout. */
 html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{
- top:var(--hearth-top);right:0;bottom:0;height:auto;width:auto;max-width:100%;aspect-ratio:200/151;
- background:none;
+ --room-w:max(100cqw,200cqh);
+ --room-h:max(50cqw,100cqh);
+ inset:0;width:auto;height:auto;max-width:none;aspect-ratio:auto;
+ background:none;container-type:size;overflow:hidden;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth-fire{
+ inset:auto;right:0;top:0;width:var(--room-w);height:var(--room-h);
+ clip-path:polygon(73% 43%,76% 40%,79% 44%,82% 49%,83% 57%,81% 63%,71% 63%,70% 57%,71% 50%);
+ transform-origin:77% 62%;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth-glow{
+ left:auto;right:calc(var(--room-w) * var(--room-from-right));top:calc(var(--room-h) * var(--room-y));
+ width:calc(var(--room-w) * .10);height:calc(var(--room-h) * .25);
+ transform:translate(50%,-50%);
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth-glow.firelight{
+ --room-from-right:.23;--room-y:.55;width:calc(var(--room-w) * .20);height:calc(var(--room-h) * .40);
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth-glow.mantle-left{--room-from-right:.35;--room-y:.17;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth-glow.mantle-right{--room-from-right:.08;--room-y:.17;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth-glow.floor-lantern{--room-from-right:.40;--room-y:.67;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools #dxSearch{
+ background:linear-gradient(180deg,rgba(12,24,24,.82),rgba(12,24,24,.72))!important;color:#fff3db!important;
+}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-filter-select{
+ background:linear-gradient(160deg,rgba(16,49,39,.91),rgba(9,32,27,.86))!important;color:#fff3db!important;
 }
 html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-filter-field,
-html[data-da-theme="christmas-command"] #droidexView .dxTools .dxMissing{ text-shadow:0 1px 3px #080d10,0 0 4px #080d10; }
+html[data-da-theme="christmas-command"] #droidexView .dxTools .dxMissing{ color:#fff3db;text-shadow:0 1px 3px #080d10,0 0 4px #080d10; }
