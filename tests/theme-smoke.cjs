@@ -176,14 +176,16 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const fields=['backgroundImage','backgroundSize','backgroundPosition','borderTopColor','borderTopWidth','borderRadius','boxShadow','color','opacity','padding','fontSize','animationName'];
       const snapshot=()=>controls.map(q=>{const e=document.querySelector(q),s=getComputedStyle(e),r=e.getBoundingClientRect();return {q,style:Object.fromEntries(fields.map(k=>[k,s[k]])),size:[r.width,r.height],visible:r.width>0&&r.height>0,fit:r.left>=-1&&r.right<=innerWidth+1};});
       const selectors=['da-rainbow-material','da-cupids-cantina-background'];
-      const removed=[];
-      const after=snapshot();
-      // Remove only the newly appended correction rules; compare original geometry
-      // and prove zero computed-style drift for other themes or untargeted controls.
-      for(const id of selectors){const sheet=document.getElementById(id).sheet,count=id==='da-rainbow-material'?2:3;for(let i=sheet.cssRules.length-1;i>=sheet.cssRules.length-count && removed.filter(x=>x.id===id).length<count;i--){const rule=sheet.cssRules[i],s=rule.selectorText||'';if(!s.includes(id==='da-rainbow-material'?'#da-fusion-rarity':'#prevBtn')&&!s.includes(id==='da-rainbow-material'?'.da-fusion-rarity-card':'#nextBtn'))throw Error('Unexpected final correction rule '+s);removed.push({sheet,i,css:rule.cssText,id});sheet.deleteRule(i);}}
-      let before;try{before=snapshot();}finally{for(const x of removed.reverse())x.sheet.insertRule(x.css,x.i);}
-      return {after,before,removed:removed.map(x=>x.id)};
+      const originals=selectors.map(id=>{const node=document.getElementById(id),css=node.textContent,marker=css.indexOf('/* Control completeness correction');if(marker<0)throw Error('Missing correction boundary '+id);return {id,node,css,baseline:css.slice(0,marker),count:node.sheet.cssRules.length};});
+      const after=snapshot(),removed=[];
+      // Preserve original CSS source exactly: CSSOM serialization of a var()
+      // shorthand plus layered longhands can change the restored background.
+      let before;try{for(const x of originals){x.node.textContent=x.baseline;for(let n=x.node.sheet.cssRules.length;n<x.count;n++)removed.push(x.id);}before=snapshot();}
+      finally{for(const x of originals)x.node.textContent=x.css;}
+      const restored=snapshot();
+      return {after,before,restored,removed};
      },{controls,theme});
+     assert.deepEqual(audit.restored,audit.after,'Exact stylesheet restoration must preserve computed styles and geometry '+theme+' '+tab+' '+width);
      assert.equal(audit.removed.filter(x=>x==='da-rainbow-material').length,2,'Both Rainbow correction rules isolated');
      assert.equal(audit.removed.filter(x=>x==='da-cupids-cantina-background').length,3,'All Cupid correction rules isolated');
      for(const [i,n] of audit.after.entries()){
