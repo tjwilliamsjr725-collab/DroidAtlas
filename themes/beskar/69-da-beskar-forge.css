@@ -18,12 +18,12 @@ html[data-da-theme="beskar"] #fusionView .fusionIntro::before{
  content:""!important;display:block!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;margin:0!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
+ background:url("@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@") center / 100% 100% no-repeat!important;
 }
 html[data-da-theme="beskar"] #fusionView .fusionIntro::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
  width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
- transform:translateX(-50%)!important;pointer-events:none;z-index:0;
+ transform:translateX(-50%)!important;pointer-events:none;z-index:2;
  opacity:1!important;box-shadow:none!important;
  background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
@@ -54,12 +54,12 @@ html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe::before{
  content:""!important;display:block!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;margin:0!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;border:none!important;border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
+ background:url("@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@") center / 100% 100% no-repeat!important;
 }
 html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
  width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
- margin:0!important;transform:translateX(-50%)!important;pointer-events:none;z-index:0;
+ margin:0!important;transform:translateX(-50%)!important;pointer-events:none;z-index:2;
  opacity:1!important;box-shadow:none!important;border:none!important;
  background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
@@ -86,40 +86,17 @@ html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card:not([hidden]){padding:23px 14px 7px;}
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat;
+ background:url("@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@") center / 100% 100% no-repeat;
 }
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{
  content:"";position:absolute;top:0;left:50%;width:min(15.016%,34.75px);aspect-ratio:1671/941;
- transform:translateX(-50%);pointer-events:none;z-index:0;
+ transform:translateX(-50%);pointer-events:none;z-index:2;
  background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat;
 }
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > *{position:relative;z-index:1}
 
-/* Compact filter seam correction. Original 1774x887 perimeter has a 184px
-   central opening at x=795..979. Match that opening to the existing 24px
-   proportional crest, rather than stretching the opening with the card width.
-   Retain the original top-rail height and gap; the new proportional crest spans the seam. */
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{--bk-filter-cap:24px;--bk-filter-rail-h:19.5652174px}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
- clip-path:inset(var(--bk-filter-rail-h) 0 0 0);
- background-position:center bottom,center bottom;
- background-size:100% calc((100% - var(--bk-filter-rail-h)) * 1.203527815),0 0;
-}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{width:34.75px;z-index:1}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail[hidden]{
- display:block!important;position:absolute;inset:0 0 auto;height:var(--bk-filter-rail-h);
- pointer-events:none;z-index:0;overflow:hidden;
- background:var(--bk-metal) center / var(--bk-filter-cap) 100% no-repeat;
-}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::before,
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::after{
- content:"";position:absolute;top:0;bottom:0;
- width:calc((100% - var(--bk-filter-cap)) / 2);
- background-image:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@");
- background-size:223.144654% 591.333333%;background-repeat:no-repeat;
-}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::before{left:0;background-position:left top}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail::after{right:0;background-position:right top}
+/* Compact filter uses the same complete perimeter; no sliced rail or gap patch. */
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{width:34.75px;z-index:2}
 
 /* Responsive containment: at 320px the hero's 2:1 aspect ratio plus 168px
    minimum height can transfer a minimum width larger than its parent.

@@ -1003,10 +1003,6 @@
       "path": "assets/embedded/728c1e800cd7af182f330f5f060cb21a401bb747d37ec6631724b43472d267f5.webp",
       "mime": "image/webp"
     },
-    "@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@": {
-      "path": "assets/embedded/0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898.webp",
-      "mime": "image/webp"
-    },
     "@@DA_ASSET_e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107_webp@@": {
       "path": "assets/embedded/e98e234ff7594d54315d05ef993c0a7dc452053b61abea594fc3256225911107.webp",
       "mime": "image/webp"
@@ -1106,6 +1102,10 @@
     "@@DA_ASSET_3fb71b1cd98bd99ab54f68fd9b81448eb86053003ecfbfcd36ec82d6238df0c7_webp@@": {
       "path": "assets/embedded/3fb71b1cd98bd99ab54f68fd9b81448eb86053003ecfbfcd36ec82d6238df0c7.webp",
       "mime": "image/webp"
+    },
+    "@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@": {
+      "path": "assets/embedded/6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290.png",
+      "mime": "image/png"
     }
   }
 }

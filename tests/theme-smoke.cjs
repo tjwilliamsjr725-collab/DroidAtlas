@@ -126,37 +126,49 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      // Every Beskar card uses the exact owner-approved forward-facing crest and independent perimeter.
      const crestSelectors={rebirth:['#rebirthView .hero','#rebirthView .req > .card'],fusion:['#fusionView .fusionIntro','#fusionView .fusionCard.da-standard-recipe','#fusionView .da-fusion-rarity-card'],droidex:['#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard']}[tab];
      for(const selector of crestSelectors){
-      const layers=await page.locator(selector).evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>{const s=getComputedStyle(e,'::after');return {images:[...s.backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].map(m=>m[1]),size:s.backgroundSize,pointer:s.pointerEvents,ratio:parseFloat(s.width)/parseFloat(s.height),frame:getComputedStyle(e,'::before').backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/)?.[1]};}));
+      const layers=await page.locator(selector).evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>{const s=getComputedStyle(e,'::after');return {images:[...s.backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].map(m=>m[1]),size:s.backgroundSize,pointer:s.pointerEvents,ratio:parseFloat(s.width)/parseFloat(s.height),frame:getComputedStyle(e,'::before').backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/)?.[1],frameCount:[...getComputedStyle(e,'::before').backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].length,frameZ:Number(getComputedStyle(e,'::before').zIndex),crestZ:Number(s.zIndex)};}));
       assert.ok(layers.length>0,'Visible Beskar crest '+selector);
       const hashes=layers.map(x=>x.images.map(b=>require('node:crypto').createHash('sha256').update(Buffer.from(b,'base64')).digest('hex')));
       assert.ok(hashes.every(h=>h.length===1&&h[0]==='5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d'),'Exact approved forward-facing crest '+selector);
-      assert.ok(layers.every(x=>x.pointer==='none'&&x.size.includes('contain')&&Math.abs(x.ratio-1671/941)<.07&&require('node:crypto').createHash('sha256').update(Buffer.from(x.frame,'base64')).digest('hex')==='0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898'),'Non-interactive proportional emblem '+selector);
-      // Pixel regression: a high-contrast sentinel behind the frame must never
-      // show through its old rectangular cap opening, including the compact rail.
+      assert.ok(layers.every(x=>x.pointer==='none'&&x.size.includes('contain')&&x.frameCount===1&&x.crestZ>x.frameZ&&Math.abs(x.ratio-1671/941)<.07&&require('node:crypto').createHash('sha256').update(Buffer.from(x.frame,'base64')).digest('hex')==='6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290'),'Non-interactive proportional emblem '+selector);
+      // Verify the actual frame's alpha independently of the crest or any CSS mask.
+      const frameAlpha=await page.evaluate(async b=>{
+       const im=new Image();im.src='data:image/png;base64,'+b;await im.decode();
+       const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+       const ctx=cv.getContext('2d');ctx.drawImage(im,0,0);
+       const rail=ctx.getImageData(795,56,184,42).data;let min=255;
+       for(let i=3;i<rail.length;i+=4)min=Math.min(min,rail[i]);
+       const center=ctx.getImageData(887,443,1,1).data[3],corner=ctx.getImageData(0,0,1,1).data[3];
+       return {size:[cv.width,cv.height],min,center,corner};
+      },layers[0].frame);
+      assert.deepEqual(frameAlpha.size,[1774,887]);
+      assert.ok(frameAlpha.min>=240&&frameAlpha.center===0&&frameAlpha.corner===0,'Solid repaired rail with transparent card interior '+selector+' '+JSON.stringify(frameAlpha));
+      // Hide the crest while testing the rail: no overlay can conceal a bad frame.
       const sample=page.locator(selector).first();
       const original=await sample.evaluate(e=>{const old=e.getAttribute('style');e.style.setProperty('background','#ff00ff','important');return old;});
-      const seamStyle=await page.addStyleTag({content:'html[data-da-theme="beskar"] .bk-seam-probe > :not(.bk-filter-top-rail){visibility:hidden!important}'});
-      let seamShot;
+      const seamStyle=await page.addStyleTag({content:'html[data-da-theme="beskar"] .bk-seam-probe > *,html[data-da-theme="beskar"] .bk-seam-probe::after{visibility:hidden!important}'});
+      let seamShot,box;
       try{
        await sample.evaluate(e=>e.classList.add('bk-seam-probe'));
+       box=await sample.evaluate(e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return {w:r.width,h:r.height,l:parseFloat(s.borderLeftWidth),r:parseFloat(s.borderRightWidth),t:parseFloat(s.borderTopWidth),b:parseFloat(s.borderBottomWidth)}});
        seamShot=await sample.screenshot({animations:'disabled'});
       }finally{
        await sample.evaluate((e,old)=>{e.classList.remove('bk-seam-probe');if(old===null)e.removeAttribute('style');else e.setAttribute('style',old);},original);
        await seamStyle.evaluate(e=>e.remove());
       }
-      const seam=await page.evaluate(async ({png,compact})=>{
+      const seam=await page.evaluate(async ({png,box})=>{
        const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();
        const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
        const ctx=cv.getContext('2d');ctx.drawImage(im,0,0);
-       const w=cv.width,h=cv.height,scale=devicePixelRatio;
-       const x0=Math.ceil(w/2-(compact?10*scale:w*.049)),x1=Math.floor(w/2+(compact?10*scale:w*.049));
-       const y0=Math.max(2,Math.ceil(compact?3*scale:h*.068)),y1=Math.min(h-1,Math.floor(compact?17*scale:h*.106));
-       if(x1<=x0||y1<=y0)return {leaks:0,samples:0};
+       const sx=cv.width/box.w,sy=cv.height/box.h,w=box.w-box.l-box.r,h=box.h-box.t-box.b;
+       const x0=Math.ceil((box.l+w*.452)*sx),x1=Math.floor((box.l+w*.548)*sx);
+       const y0=Math.ceil((box.t+h*.070)*sy),y1=Math.max(y0+1,Math.floor((box.t+h*.100)*sy));
+       if(x1<=x0||y1>cv.height)return {leaks:0,samples:0};
        const pix=ctx.getImageData(x0,y0,x1-x0,y1-y0).data;let leaks=0;
        for(let i=0;i<pix.length;i+=4)if(pix[i]>220&&pix[i+1]<35&&pix[i+2]>220)leaks++;
        return {leaks,samples:pix.length/4};
-      },{png:seamShot.toString('base64'),compact:selector.includes('da-fusion-rarity-card')});
-      assert.ok(seam.samples>0&&seam.leaks===0,'No exposed crest cutout '+selector+' '+width+' '+JSON.stringify(seam));
+      },{png:seamShot.toString('base64'),box});
+      assert.ok(seam.samples>0&&seam.leaks===0,'Rendered frame rail has no cutout '+selector+' '+width+' '+JSON.stringify(seam));
      }
      if(tab==='rebirth'){
       const h=await page.locator('#rebirthView .hero').evaluate(e=>{const s=getComputedStyle(e);return {images:[...s.backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].map(m=>m[1]),size:s.backgroundSize}});
@@ -177,13 +189,13 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        });return {face,frame,crest,results};
       });
       assert.equal(cards.results.length,data.roster.length);
-      assert.equal(digest(cards.face),'ca96053bc49529fee338d083dbf5bf917011aa2eb2334da4014d9b67ee77c528');assert.equal(digest(cards.frame),'0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898');assert.equal(digest(cards.crest),'5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d');
+      assert.equal(digest(cards.face),'ca96053bc49529fee338d083dbf5bf917011aa2eb2334da4014d9b67ee77c528');assert.equal(digest(cards.frame),'6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290');assert.equal(digest(cards.crest),'5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d');
       assert.ok(cards.results.every(x=>x.art&&x.pointer&&x.clear&&x.fit&&Math.abs(x.ratio-1671/941)<.05),'Beskar roster card layers/crest/controls '+width+' '+JSON.stringify(cards.results.filter(x=>!x.art||!x.pointer||!x.clear||!x.fit||Math.abs(x.ratio-1671/941)>=.05)));
       await page.locator('#dxSearch').fill(previousSearch);
 
       const searchCard=await page.locator('#droidexView .dxTools').evaluate(async e=>{const b=s=>s.match(/base64,([A-Za-z0-9+/=]+)/)?.[1],s=getComputedStyle(e),frame=getComputedStyle(e,'::before'),crest=getComputedStyle(e,'::after'),r=e.getBoundingClientRect(),img=new Image();img.src='data:image/webp;base64,'+b(s.backgroundImage);await img.decode();return {art:b(s.backgroundImage),frame:b(frame.backgroundImage),crest:b(crest.backgroundImage),size:[img.naturalWidth,img.naturalHeight],fit:s.backgroundSize,position:s.backgroundPosition,framePointer:frame.pointerEvents,crestPointer:crest.pointerEvents,crestRatio:parseFloat(crest.width)/parseFloat(crest.height),controls:[...e.querySelectorAll('#dxSearch,.da-dx-filter-select,#dxMissingOnly')].map(n=>{const v=n.getBoundingClientRect();return v.width>0&&v.height>0&&v.left>=r.left-1&&v.right<=r.right+1&&v.top>=r.top-1&&v.bottom<=r.bottom+1;})};});
-      assert.equal(digest(searchCard.art),'f61b29656b416b8656bd20c74b84f1167a9a7428f41291a566ba163d69925e66');assert.deepEqual(searchCard.size,[1774,887]);assert.equal(digest(searchCard.frame),'0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898');assert.equal(digest(searchCard.crest),'5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d');assert.ok(searchCard.fit.includes('cover')&&searchCard.position.includes('100% 100%'));assert.equal(searchCard.framePointer,'none');assert.equal(searchCard.crestPointer,'none');assert.ok(Math.abs(searchCard.crestRatio-1671/941)<.05);assert.equal(searchCard.controls.length,5);assert.ok(searchCard.controls.every(Boolean),'All search/filter controls fit '+width);
-      assert.equal(digest(hero.art),'07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b');assert.equal(digest(hero.frame),'0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898');assert.equal(digest(hero.crest),'5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d');assert.ok(hero.decoded&&hero.within,'Droidex hero text and chip fit '+width);assert.ok(Math.abs(hero.crestWidth/hero.crestHeight-1671/941)<.05,'Crest proportions');assert.equal(hero.framePointer,'none');assert.equal(hero.crestPointer,'none');assert.equal(hero.chipState,'community-preview');
+      assert.equal(digest(searchCard.art),'f61b29656b416b8656bd20c74b84f1167a9a7428f41291a566ba163d69925e66');assert.deepEqual(searchCard.size,[1774,887]);assert.equal(digest(searchCard.frame),'6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290');assert.equal(digest(searchCard.crest),'5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d');assert.ok(searchCard.fit.includes('cover')&&searchCard.position.includes('100% 100%'));assert.equal(searchCard.framePointer,'none');assert.equal(searchCard.crestPointer,'none');assert.ok(Math.abs(searchCard.crestRatio-1671/941)<.05);assert.equal(searchCard.controls.length,5);assert.ok(searchCard.controls.every(Boolean),'All search/filter controls fit '+width);
+      assert.equal(digest(hero.art),'07eccade7144dd0e4231227e66458a6495eaeaa767aa431c03330443be99767b');assert.equal(digest(hero.frame),'6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290');assert.equal(digest(hero.crest),'5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d');assert.ok(hero.decoded&&hero.within,'Droidex hero text and chip fit '+width);assert.ok(Math.abs(hero.crestWidth/hero.crestHeight-1671/941)<.05,'Crest proportions');assert.equal(hero.framePointer,'none');assert.equal(hero.crestPointer,'none');assert.equal(hero.chipState,'community-preview');
      }
      const cape=await page.evaluate(async()=>{
       const root=document.documentElement,s=getComputedStyle(root,'::before'),top=getComputedStyle(root,'::after'),m=s.backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/);

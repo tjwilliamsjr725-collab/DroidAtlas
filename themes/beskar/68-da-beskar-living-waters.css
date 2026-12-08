@@ -20,12 +20,12 @@ html[data-da-theme="beskar"] #rebirthView .hero::before{
  content:""!important;display:block!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;border:none!important;border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
+ background:url("@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@") center / 100% 100% no-repeat!important;
 }
 html[data-da-theme="beskar"] #rebirthView .hero::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
  width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
- margin:0!important;transform:translateX(-50%)!important;pointer-events:none;z-index:0;
+ margin:0!important;transform:translateX(-50%)!important;pointer-events:none;z-index:2;
  opacity:1!important;box-shadow:none!important;border:none!important;
  background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
@@ -83,12 +83,12 @@ html[data-da-theme="beskar"] #rebirthView .req > .card::before{
  width:auto!important;height:auto!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;
  border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
+ background:url("@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@") center / 100% 100% no-repeat!important;
 }
 html[data-da-theme="beskar"] #rebirthView .req > .card::after{
  content:""!important;position:absolute!important;inset:0 auto auto 50%!important;
  width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
- transform:translateX(-50%)!important;pointer-events:none;z-index:0;
+ transform:translateX(-50%)!important;pointer-events:none;z-index:2;
  opacity:1!important;box-shadow:none!important;
  background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
