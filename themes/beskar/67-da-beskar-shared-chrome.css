@@ -60,6 +60,10 @@ html[data-da-theme="beskar"] #info .da-info-panel a{color:#d7dce2!important}
 html[data-da-theme="beskar"] #info :is(.da-theme-setting,.da-verify-section,.da-verify-selected,details){border-color:#747e89!important}
 html[data-da-theme="beskar"] :is(.tabs .tabBtn,.commandHeader #infoBtn,#info button,#info select,#info a,#info summary):focus-visible{outline:2px solid var(--bk-focus);outline-offset:2px}
 
+/* Crest seam: the approved perimeter contains a rectangular cap opening.
+   Paint only that opening with the existing plate behind the exact frame;
+   the forward-facing crest remains a separate proportional overlay. */
+ 
 /* Beskar Phase 5b — exact approved Armory diagnostics scene.
    Full-card artwork, separate frame/crest, live search and filter controls. */
 html[data-da-theme="beskar"] #droidexView .dxTools:has(.da-dx-filter-row){
@@ -74,7 +78,7 @@ html[data-da-theme="beskar"] #droidexView .dxTools:has(.da-dx-filter-row)::befor
  content:""!important;display:block!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;margin:0!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;border:none!important;border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat!important;
+ background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
 }
 html[data-da-theme="beskar"] #droidexView .dxTools:has(.da-dx-filter-row)::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
@@ -112,7 +116,7 @@ html[data-da-theme="beskar"] #droidexView .dxIntro::before{
  content:""!important;display:block!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;margin:0!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;border:none!important;border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat!important;
+ background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
 }
 html[data-da-theme="beskar"] #droidexView .dxIntro::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
@@ -142,7 +146,7 @@ html[data-da-theme="beskar"] #droidexView .dxCard::before{
  content:""!important;display:block!important;position:absolute!important;inset:0!important;
  width:auto!important;height:auto!important;margin:0!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;transform:none!important;border:none!important;border-radius:inherit;
- background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat!important;
+ background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat,var(--bk-metal) center 4.5% / 10.8% 8.5% no-repeat!important;
 }
 html[data-da-theme="beskar"] #droidexView .dxCard::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;

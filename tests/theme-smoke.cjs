@@ -131,6 +131,32 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const hashes=layers.map(x=>x.images.map(b=>require('node:crypto').createHash('sha256').update(Buffer.from(b,'base64')).digest('hex')));
       assert.ok(hashes.every(h=>h.length===1&&h[0]==='5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d'),'Exact approved forward-facing crest '+selector);
       assert.ok(layers.every(x=>x.pointer==='none'&&x.size.includes('contain')&&Math.abs(x.ratio-1671/941)<.07&&require('node:crypto').createHash('sha256').update(Buffer.from(x.frame,'base64')).digest('hex')==='0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898'),'Non-interactive proportional emblem '+selector);
+      // Pixel regression: a high-contrast sentinel behind the frame must never
+      // show through its old rectangular cap opening, including the compact rail.
+      const sample=page.locator(selector).first();
+      const original=await sample.evaluate(e=>{const old=e.getAttribute('style');e.style.setProperty('background','#ff00ff','important');return old;});
+      const seamStyle=await page.addStyleTag({content:'html[data-da-theme="beskar"] .bk-seam-probe > :not(.bk-filter-top-rail){visibility:hidden!important}'});
+      let seamShot;
+      try{
+       await sample.evaluate(e=>e.classList.add('bk-seam-probe'));
+       seamShot=await sample.screenshot({animations:'disabled'});
+      }finally{
+       await sample.evaluate((e,old)=>{e.classList.remove('bk-seam-probe');if(old===null)e.removeAttribute('style');else e.setAttribute('style',old);},original);
+       await seamStyle.evaluate(e=>e.remove());
+      }
+      const seam=await page.evaluate(async ({png,compact})=>{
+       const im=new Image();im.src='data:image/png;base64,'+png;await im.decode();
+       const cv=document.createElement('canvas');cv.width=im.naturalWidth;cv.height=im.naturalHeight;
+       const ctx=cv.getContext('2d');ctx.drawImage(im,0,0);
+       const w=cv.width,h=cv.height,scale=devicePixelRatio;
+       const x0=Math.ceil(w/2-(compact?10*scale:w*.049)),x1=Math.floor(w/2+(compact?10*scale:w*.049));
+       const y0=Math.max(2,Math.ceil(compact?3*scale:h*.068)),y1=Math.min(h-1,Math.floor(compact?17*scale:h*.106));
+       if(x1<=x0||y1<=y0)return {leaks:0,samples:0};
+       const pix=ctx.getImageData(x0,y0,x1-x0,y1-y0).data;let leaks=0;
+       for(let i=0;i<pix.length;i+=4)if(pix[i]>220&&pix[i+1]<35&&pix[i+2]>220)leaks++;
+       return {leaks,samples:pix.length/4};
+      },{png:seamShot.toString('base64'),compact:selector.includes('da-fusion-rarity-card')});
+      assert.ok(seam.samples>0&&seam.leaks===0,'No exposed crest cutout '+selector+' '+width+' '+JSON.stringify(seam));
      }
      if(tab==='rebirth'){
       const h=await page.locator('#rebirthView .hero').evaluate(e=>{const s=getComputedStyle(e);return {images:[...s.backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].map(m=>m[1]),size:s.backgroundSize}});
