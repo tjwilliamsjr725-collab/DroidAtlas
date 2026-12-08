@@ -201,3 +201,8 @@ Retrieved canonical head, approved complete branding board, exact master and act
 ## December 7 — Beskar card crest visual approval and lock
 
 Owner explicitly confirmed that the crests look correct across all cards on the deployed development candidate `5e4776b5791c598227e1993445fda56e529c003c`. Exact-commit [validation 47974440573](https://github.com/tjwilliamsjr725-collab/DroidAtlas/actions/runs/47974440573) and [Vercel deployment](https://vercel.com/vdax/droidatlas-preview/DEhVPusj7ToKJu7VnBdVLVsY7Tto) succeeded. Lock the canonical master overlay, proportional card caps, independent frame and plate geometry across all three tabs. This approval is scoped to card crests; the separately placed RBP hero emblem is not explicitly confirmed by this statement. Remaining localized artwork corrections are the two Living Waters pillar marks and the Droidex filter hologram/pennants. Retrieve actual approved reference and source artwork before editing. No runtime changes, no new artwork approval, no production promotion in this checkpoint.
+
+
+## December 7 — Beskar RBP hero emblem approval
+
+Owner confirmed the separately placed RBP Hero emblem was included in the visual review and is approved. Lock the exact canonical overlay and its placement along with previously approved card crests. Owner explicitly confirmed both Living Waters pillar engravings still require correction. Next: replace only those two marks using the approved Atlas emblem, retaining stone material, perspective, lighting and existing approved scene. Droidex filter hologram and pennants remain outstanding. No runtime change or production promotion in this checkpoint.
