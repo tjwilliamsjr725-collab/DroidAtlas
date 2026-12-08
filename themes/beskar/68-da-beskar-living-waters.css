@@ -8,16 +8,28 @@ html[data-da-theme="beskar"] #rebirthView .hero{
  border:1px solid #a6afb5!important;border-radius:5px!important;
  padding:clamp(12px,3vw,22px)!important;
  background-color:#0b1419!important;
- /* Local canonical AT145 crest: exact master emblem, proportional width at existing source-art anchor. */
- background-image:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@"),url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
- background-size:7.32807215% auto,100% 100%!important;
- background-position:50% 1.57687254%,center!important;background-repeat:no-repeat!important;
+ /* Approved frameless Living Waters scene; independent perimeter and new crest below. */
+ background-image:url("@@DA_ASSET_3fb71b1cd98bd99ab54f68fd9b81448eb86053003ecfbfcd36ec82d6238df0c7_webp@@")!important;
+ background-size:cover!important;
+ background-position:center!important;background-repeat:no-repeat!important;
  background-origin:border-box!important;background-clip:border-box!important;
  box-shadow:0 0 0 1px #252b30,0 3px 12px #000b!important;
 }
-/* Preserve the painted metal perimeter at original luminance. Only live text receives local shadow. */
-html[data-da-theme="beskar"] #rebirthView .hero::before,
-html[data-da-theme="beskar"] #rebirthView .hero::after{content:none!important}
+/* Independent approved perimeter and forward-facing crest, non-interactive. */
+html[data-da-theme="beskar"] #rebirthView .hero::before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ width:auto!important;height:auto!important;pointer-events:none;z-index:0;
+ opacity:1!important;box-shadow:none!important;transform:none!important;border:none!important;border-radius:inherit;
+ background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat!important;
+}
+html[data-da-theme="beskar"] #rebirthView .hero::after{
+ content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
+ width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
+ margin:0!important;transform:translateX(-50%)!important;pointer-events:none;z-index:0;
+ opacity:1!important;box-shadow:none!important;border:none!important;
+ background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
+}
+html[data-da-theme="beskar"] #rebirthView .hero > *{position:relative;z-index:1}
 html[data-da-theme="beskar"] #rebirthView .hero h2{color:#f2f5f7!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
 html[data-da-theme="beskar"] #rebirthView .hero .credits{color:#d9f2f5!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
 html[data-da-theme="beskar"] #rebirthView .hero .sub{color:#e0e8eb!important;text-shadow:0 1px 2px #000,0 0 5px #000,0 0 9px #000}
@@ -75,10 +87,10 @@ html[data-da-theme="beskar"] #rebirthView .req > .card::before{
 }
 html[data-da-theme="beskar"] #rebirthView .req > .card::after{
  content:""!important;position:absolute!important;inset:0 auto auto 50%!important;
- width:10.3729425%!important;height:auto!important;aspect-ratio:184/150;
+ width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
  transform:translateX(-50%)!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;
- background:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@") center / 80% auto no-repeat,radial-gradient(ellipse at 50% 49%,#10171b 0%,#10171b 34%,transparent 35%) center / 100% 100% no-repeat,url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat!important;
+ background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
 html[data-da-theme="beskar"] #rebirthView .req > .card > *{position:relative;z-index:1}
 html[data-da-theme="beskar"] #rebirthView .req > .card .droid{

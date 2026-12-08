@@ -22,10 +22,10 @@ html[data-da-theme="beskar"] #fusionView .fusionIntro::before{
 }
 html[data-da-theme="beskar"] #fusionView .fusionIntro::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
- width:10.3729425%!important;height:auto!important;aspect-ratio:184/150;
+ width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
  transform:translateX(-50%)!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;
- background:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@") center / 80% auto no-repeat,radial-gradient(ellipse at 50% 49%,#10171b 0%,#10171b 34%,transparent 35%) center / 100% 100% no-repeat,url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat!important;
+ background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
 html[data-da-theme="beskar"] #fusionView .fusionIntro > *{
  position:relative;z-index:1;max-width:48%;min-width:0;overflow-wrap:anywhere;
@@ -58,10 +58,10 @@ html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe::before{
 }
 html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe::after{
  content:""!important;display:block!important;position:absolute!important;inset:0 auto auto 50%!important;
- width:10.3729425%!important;height:auto!important;aspect-ratio:184/150;
+ width:15.016%!important;height:auto!important;aspect-ratio:1671/941;
  margin:0!important;transform:translateX(-50%)!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;border:none!important;
- background:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@") center / 80% auto no-repeat,radial-gradient(ellipse at 50% 49%,#10171b 0%,#10171b 34%,transparent 35%) center / 100% 100% no-repeat,url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat!important;
+ background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat!important;
 }
 html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe > *{position:relative;z-index:1}
 
@@ -89,23 +89,23 @@ html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
  background:url("@@DA_ASSET_0f17f12191e9b12eb40033c249720ee4df9f874f0af00a1d2eab2bc56ed56898_webp@@") center / 100% 100% no-repeat;
 }
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{
- content:"";position:absolute;top:0;left:50%;width:min(10.3729425%,24px);aspect-ratio:184/150;
+ content:"";position:absolute;top:0;left:50%;width:min(15.016%,34.75px);aspect-ratio:1671/941;
  transform:translateX(-50%);pointer-events:none;z-index:0;
- background:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@") center / 80% auto no-repeat,radial-gradient(ellipse at 50% 49%,#10171b 0%,#10171b 34%,transparent 35%) center / 100% 100% no-repeat,url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat;
+ background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat;
 }
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > *{position:relative;z-index:1}
 
 /* Compact filter seam correction. Original 1774x887 perimeter has a 184px
    central opening at x=795..979. Match that opening to the existing 24px
    proportional crest, rather than stretching the opening with the card width.
-   Upper 150 source pixels map to the 184:150 crest's rendered height. */
+   Retain the original top-rail height and gap; the new proportional crest spans the seam. */
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{--bk-filter-cap:24px;--bk-filter-rail-h:19.5652174px}
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
  clip-path:inset(var(--bk-filter-rail-h) 0 0 0);
  background-position:center bottom;
  background-size:100% calc((100% - var(--bk-filter-rail-h)) * 1.203527815);
 }
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{width:var(--bk-filter-cap);z-index:1}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{width:34.75px;z-index:1}
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > .bk-filter-top-rail[hidden]{
  display:block!important;position:absolute;inset:0 0 auto;height:var(--bk-filter-rail-h);
  pointer-events:none;z-index:0;overflow:hidden;
