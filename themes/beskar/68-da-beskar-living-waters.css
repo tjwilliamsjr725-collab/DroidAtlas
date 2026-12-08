@@ -8,9 +8,9 @@ html[data-da-theme="beskar"] #rebirthView .hero{
  border:1px solid #a6afb5!important;border-radius:5px!important;
  padding:clamp(12px,3vw,22px)!important;
  background-color:#0b1419!important;
- /* Local AT145 crest overlay: exact source-art coordinates (822,12), 130x126 of 1774x887. */
- background-image:url("@@DA_ASSET_b56e1be3a5716c0672b78729913b5262c9aa70651b781137abbe61a5ea33ec1b_png@@"),url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
- background-size:7.32807215% 14.20518602%,100% 100%!important;
+ /* Local canonical AT145 crest: exact master emblem, proportional width at existing source-art anchor. */
+ background-image:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@"),url("@@DA_ASSET_98e31e40d34b31745ce0cf1b7f4b4d9c3ec48bb54fcb998c237845f157461b4c_webp@@")!important;
+ background-size:7.32807215% auto,100% 100%!important;
  background-position:50% 1.57687254%,center!important;background-repeat:no-repeat!important;
  background-origin:border-box!important;background-clip:border-box!important;
  box-shadow:0 0 0 1px #252b30,0 3px 12px #000b!important;
@@ -78,7 +78,7 @@ html[data-da-theme="beskar"] #rebirthView .req > .card::after{
  width:10.3729425%!important;height:auto!important;aspect-ratio:184/150;
  transform:translateX(-50%)!important;pointer-events:none;z-index:0;
  opacity:1!important;box-shadow:none!important;
- background:url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat!important;
+ background:url("@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@") center / 80% auto no-repeat,radial-gradient(ellipse at 50% 49%,#10171b 0%,#10171b 34%,transparent 35%) center / 100% 100% no-repeat,url("@@DA_ASSET_759aaa3ad7f8dadcddaf501ef633768bacb0d98212f389e4350d11b6c77eff1e_webp@@") center / contain no-repeat!important;
 }
 html[data-da-theme="beskar"] #rebirthView .req > .card > *{position:relative;z-index:1}
 html[data-da-theme="beskar"] #rebirthView .req > .card .droid{
