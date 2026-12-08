@@ -31,14 +31,14 @@ html[data-da-theme="christmas-command"] #droidexView .dxIntro > :not(.da-dx-roof
 
 /* Approved hearth artwork with isolated, independently animated fire and lanterns. */
 .da-dx-hearth{display:none!important;}
-html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{--hearth-art:url("@@DA_ASSET_a5bacf9512fed506b38119b3908f327257ce4a2e31d3adce9be7a1f712791c1e_webp@@");display:block!important;position:absolute;right:7px;bottom:7px;width:min(calc(100% - 192px),186px);aspect-ratio:200/151;pointer-events:none;z-index:0;background:var(--hearth-art) center/100% 100% no-repeat;overflow:hidden;isolation:isolate;}
+html[data-da-theme="christmas-command"] #droidexView .dxTools .da-dx-hearth{--hearth-art:url("@@DA_ASSET_844601000f63825da9d85495b4cf19a7c02b3855e8f71845dcd81f6e883bfdf2_webp@@");display:block!important;position:absolute;right:7px;bottom:7px;width:min(calc(100% - 192px),186px);aspect-ratio:200/151;pointer-events:none;z-index:0;background:var(--hearth-art) center/100% 100% no-repeat;overflow:hidden;isolation:isolate;}
 html[data-da-theme="christmas-command"] #droidexView .dxTools > :not(.da-dx-hearth){position:relative;z-index:1;}
-.da-dx-hearth-fire{position:absolute;inset:0;background:var(--hearth-art) center/100% 100% no-repeat;clip-path:polygon(51% 47%,62% 45%,68% 64%,67% 72%,49% 72%,50% 56%);transform-origin:57% 73%;animation:da-dx-fire-dance 1.37s ease-in-out infinite;}
+.da-dx-hearth-fire{position:absolute;inset:0;background:var(--hearth-art) center/100% 100% no-repeat;clip-path:polygon(51% 48%,58% 47%,64% 58%,66% 69%,63% 74%,48% 74%,48% 63%);transform-origin:57% 74%;animation:da-dx-fire-dance 1.37s ease-in-out infinite;}
 .da-dx-hearth-glow{position:absolute;width:22%;height:30%;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(255,209,108,.5),rgba(255,152,42,.2) 38%,transparent 72%);mix-blend-mode:screen;animation:da-dx-lantern-glow var(--glow-time,2.8s) ease-in-out var(--glow-delay,0s) infinite alternate;}
-.da-dx-hearth-glow.firelight{left:57%;top:64%;width:40%;height:48%;--glow-time:1.1s;--glow-delay:-.4s;}
-.da-dx-hearth-glow.mantle-left{left:38.5%;top:21%;--glow-time:2.6s;}
-.da-dx-hearth-glow.mantle-right{left:81.4%;top:20%;--glow-time:3.1s;--glow-delay:-1.4s;}
-.da-dx-hearth-glow.floor-lantern{left:27%;top:77%;--glow-time:2.2s;--glow-delay:-.9s;}
+.da-dx-hearth-glow.firelight{left:57%;top:63%;width:40%;height:48%;--glow-time:1.1s;--glow-delay:-.4s;}
+.da-dx-hearth-glow.mantle-left{left:37%;top:18%;--glow-time:2.6s;}
+.da-dx-hearth-glow.mantle-right{left:80%;top:17%;--glow-time:3.1s;--glow-delay:-1.4s;}
+.da-dx-hearth-glow.floor-lantern{left:26%;top:75%;--glow-time:2.2s;--glow-delay:-.9s;}
 @keyframes da-dx-fire-dance{0%,100%{transform:scale(1,.94) skewX(-2deg);opacity:.58;filter:brightness(1.02)}25%{transform:scale(.96,1.07) skewX(3deg);opacity:.9;filter:brightness(1.18)}56%{transform:scale(1.04,.98) skewX(-3deg);opacity:.72;filter:brightness(1.08)}79%{transform:scale(.98,1.04) skewX(1deg);opacity:.95;filter:brightness(1.2)}}
 @keyframes da-dx-lantern-glow{0%{opacity:.22}35%{opacity:.58}67%{opacity:.34}100%{opacity:.76}}
 @media(prefers-reduced-motion:reduce){.da-dx-hearth-fire,.da-dx-hearth-glow{animation:none!important;opacity:.35;}}
