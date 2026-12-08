@@ -176,7 +176,8 @@ html[data-da-theme="rainbow"] #fusionView #da-fusion-rarity{
  background-size:calc(100% - 6px) calc(100% - 6px),100% 100%,100% 100%,200% 100%!important;
  background-position:center,0 0,0 0,var(--da-rainbow-phase) 50%!important;background-repeat:no-repeat!important;
 }
-html[data-da-theme="rainbow"] #fusionView .da-fusion-rarity-card{
+/* Match the earlier :is() card group specificity (which includes two classes). */
+html[data-da-theme="rainbow"] #fusionView .da-fusion-rarity-card:not([hidden]){
  background:var(--rainbow-scrim) center/calc(100% - 6px) calc(100% - 6px) no-repeat,var(--rainbow-gloss),var(--rainbow-light),var(--rainbow-spectrum)!important;
  background-size:calc(100% - 6px) calc(100% - 6px),100% 100%,100% 100%,200% 100%!important;
  background-position:center,0 0,0 0,var(--da-rainbow-phase) 50%!important;background-repeat:no-repeat!important;
