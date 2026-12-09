@@ -75,28 +75,21 @@ html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe .ingredi
 html[data-da-theme="beskar"] #fusionView .fusionCard.da-standard-recipe .ingredient::before{background:#bec5ce!important;box-shadow:none!important}
 html[data-da-theme="beskar"] #fusionView .fusionGroup h2{color:#e1e5e9!important;border-left-color:#9da7b1!important;text-shadow:0 1px 3px #000}
 
-/* Restored shared rarity filter: compact Beskar plate, independent perimeter and scaled proportional crest. */
+/* Compact Fusion rarity filter: owner-directed functional-button treatment.
+   No decorative perimeter, crest or silhouette mask. Retain live controls. */
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{
- --fr-line:#a6afb5;--fr-face:var(--bk-active) center / cover no-repeat;
- --fr-shadow:0 0 0 1px #252b30,0 3px 12px #000b;--fr-label:#f2f5f7;
+ --fr-line:var(--bk-highlight);--fr-face:var(--bk-active) center / cover no-repeat;
+ --fr-shadow:inset 0 1px 1px #f2f5f899,inset 0 -2px 3px #0009,0 2px 4px #0007;--fr-label:#f2f5f7;
  --fr-control-line:#9da7b1;--fr-control:var(--bk-shell) center / cover no-repeat;
  --fr-option:#23272c;--fr-text:#f2f5f7;--fr-focus:var(--bk-focus);
- position:relative;isolation:isolate;overflow:hidden;border-radius:5px!important;
+ position:relative;isolation:isolate;overflow:hidden;
+ border:1px solid var(--bk-highlight)!important;border-radius:5px!important;
+ border-image:none!important;mask-image:none!important;
 }
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card:not([hidden]){padding:23px 14px 7px;}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before{
- content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
- background:url("@@DA_ASSET_6434a28922cfea14044876264e48c90e08f5c9a9ecf30134a6bde07929707290_png@@") center / 100% 100% no-repeat;
-}
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{
- content:"";position:absolute;top:0;left:50%;width:min(15.016%,34.75px);aspect-ratio:1671/941;
- transform:translateX(-50%);pointer-events:none;z-index:2;
- background:url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@") center / contain no-repeat;
-}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card:not([hidden]){padding:7px 14px;}
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::before,
+html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{content:none!important;display:none!important}
 html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card > *{position:relative;z-index:1}
-
-/* Compact filter uses the same complete perimeter; no sliced rail or gap patch. */
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card::after{width:34.75px;z-index:2}
 
 /* Responsive containment: at 320px the hero's 2:1 aspect ratio plus 168px
    minimum height can transfer a minimum width larger than its parent.

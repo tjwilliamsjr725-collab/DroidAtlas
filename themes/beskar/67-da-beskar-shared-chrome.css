@@ -160,7 +160,7 @@ html[data-da-theme="beskar"] #droidexView .dxCard .dxFusionRecipe{text-shadow:0 
    outer gutters and chamfered corners. Mask the rectangular card surface
    to that measured outline; keep the separate crest fully visible.
    Layout, background crop, border-box dimensions and controls stay intact. */
-html[data-da-theme="beskar"] :is(#rebirthView .hero,#rebirthView .req > .card,#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe,#fusionView .da-fusion-rarity-card,#droidexView .dxIntro,#droidexView .dxTools:has(.da-dx-filter-row),#droidexView .dxCard){
+html[data-da-theme="beskar"] :is(#rebirthView .hero,#rebirthView .req > .card,#fusionView .fusionIntro,#fusionView .fusionCard.da-standard-recipe,#droidexView .dxIntro,#droidexView .dxTools:has(.da-dx-filter-row),#droidexView .dxCard){
  --bk-frame-outline:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1774 887' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M78 14H1697L1762 81V806L1697 873H77L12 805V81Z'/%3E%3C/svg%3E");
  mask-image:var(--bk-frame-outline),url("@@DA_ASSET_5a4c8ed465a0cc61503632200361b12ea4e8029e4aaf1b79224e11d37d78c91d_webp@@");
  mask-size:100% 100%,var(--bk-crest-mask-width,15.016%) auto;
@@ -170,4 +170,3 @@ html[data-da-theme="beskar"] :is(#rebirthView .hero,#rebirthView .req > .card,#f
  mask-clip:padding-box;
  mask-composite:add;
 }
-html[data-da-theme="beskar"] #fusionView .da-fusion-rarity-card{--bk-crest-mask-width:34.75px}

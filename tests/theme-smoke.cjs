@@ -93,8 +93,12 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
       const compact=await filter.evaluate(el=>{const r=el.getBoundingClientRect(),p=el.parentElement.getBoundingClientRect(),s=getComputedStyle(el),panel=getComputedStyle(el.parentElement),label=getComputedStyle(el.parentElement.querySelector('label'));return {height:r.height,panelHeight:p.height,fit:r.left>=p.left&&r.right<=p.right,face:panel.backgroundImage,border:panel.borderTopColor,frame:panel.borderImageSource,control:s.backgroundImage,color:s.color,label:label.color,focus:s.outlineColor};});
       assert.ok(compact.fit&&compact.height===34&&compact.panelHeight<=(theme==='beskar'?68:64),'Compact filter fits '+theme+' '+width+' '+JSON.stringify(compact));
       assert.notEqual(compact.face,'none','Theme card finish '+theme);
-      const expectedBorder={rainbow:'rgb(141, 137, 182)',default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',beskar:'rgb(166, 175, 181)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
+      const expectedBorder={rainbow:'rgb(141, 137, 182)',default:'rgb(47, 82, 117)',gold:'rgb(185, 132, 57)',beskar:'rgb(225, 229, 233)',diamond:'rgb(89, 158, 209)','christmas-command':'rgb(139, 98, 54)','midnight-celebration':'rgb(141, 156, 172)','cupids-cantina':'rgb(162, 119, 53)'};
       if(expectedBorder[theme])assert.equal(compact.border,expectedBorder[theme]);else assert.equal(compact.border,await filter.evaluate(e=>{const probe=document.createElement('span');probe.style.color='var(--wp-line)';e.parentElement.append(probe);const color=getComputedStyle(probe).color;probe.remove();return color;}),'Paint palette border');
+      if(theme==='beskar'){
+       const treatment=await filter.evaluate(el=>{const p=el.parentElement,s=getComputedStyle(p),a=getComputedStyle(p,'::before'),b=getComputedStyle(p,'::after'),c=getComputedStyle(el);return {mask:s.maskImage,frame:s.borderImageSource,border:s.borderTopWidth,before:a.content,after:b.content,controlBorder:c.borderTopWidth,controlFace:c.backgroundImage};});
+       assert.ok(treatment.mask==='none'&&treatment.frame==='none'&&treatment.before==='none'&&treatment.after==='none'&&parseFloat(treatment.border)>0&&parseFloat(treatment.controlBorder)>0&&treatment.controlFace!=='none','Beskar compact filter uses functional borders without decorative layers '+width);
+      }
       if(theme==='gold'||theme==='diamond')assert.equal(compact.frame,await page.locator('#fusionView .fusionCard').first().evaluate(e=>getComputedStyle(e).borderImageSource),'Exact approved premium frame');
       if(['christmas-command','cupids-cantina','midnight-celebration'].includes(theme))assert.ok(compact.face.includes('gradient')||compact.face.includes('base64'));
      }
@@ -124,7 +128,7 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
     }
     if(theme==='beskar'){
      // Every Beskar card uses the exact owner-approved forward-facing crest and independent perimeter.
-     const crestSelectors={rebirth:['#rebirthView .hero','#rebirthView .req > .card'],fusion:['#fusionView .fusionIntro','#fusionView .fusionCard.da-standard-recipe','#fusionView .da-fusion-rarity-card'],droidex:['#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard']}[tab];
+     const crestSelectors={rebirth:['#rebirthView .hero','#rebirthView .req > .card'],fusion:['#fusionView .fusionIntro','#fusionView .fusionCard.da-standard-recipe'],droidex:['#droidexView .dxIntro','#droidexView .dxTools','#droidexView .dxCard']}[tab];
      for(const selector of crestSelectors){
       const layers=await page.locator(selector).evaluateAll(es=>es.filter(e=>e.getClientRects().length).map(e=>{const s=getComputedStyle(e,'::after');return {images:[...s.backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].map(m=>m[1]),size:s.backgroundSize,pointer:s.pointerEvents,ratio:parseFloat(s.width)/parseFloat(s.height),frame:getComputedStyle(e,'::before').backgroundImage.match(/base64,([A-Za-z0-9+/=]+)/)?.[1],frameCount:[...getComputedStyle(e,'::before').backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].length,frameZ:Number(getComputedStyle(e,'::before').zIndex),crestZ:Number(s.zIndex)};}));
       assert.ok(layers.length>0,'Visible Beskar crest '+selector);
