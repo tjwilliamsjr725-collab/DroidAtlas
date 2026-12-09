@@ -67,7 +67,7 @@ html[data-da-theme="beskar"] #droidexView .dxTools:has(.da-dx-filter-row){
  position:relative!important;isolation:isolate;overflow:hidden;
  box-sizing:border-box;min-width:0;max-width:100%;
  border:1px solid #a6afb5!important;border-radius:5px!important;
- background:linear-gradient(90deg,#090d10b3 0%,#090d1073 38%,transparent 65%),url("@@DA_ASSET_f61b29656b416b8656bd20c74b84f1167a9a7428f41291a566ba163d69925e66_webp@@") right bottom / cover no-repeat,#0b1419!important;
+ background:linear-gradient(90deg,#090d10b3 0%,#090d1073 38%,transparent 65%),url("@@DA_ASSET_ff42f556a6f2e3d51e71a6c87762d3061859d55f614cd631d651097813422c42_webp@@") right bottom / cover no-repeat,#0b1419!important;
  background-origin:border-box!important;background-clip:border-box!important;
  box-shadow:0 0 0 1px #252b30,0 3px 12px #000b!important;
 }
