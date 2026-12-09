@@ -1031,6 +1031,10 @@
       "path": "assets/embedded/ff42f556a6f2e3d51e71a6c87762d3061859d55f614cd631d651097813422c42.webp",
       "mime": "image/webp"
     },
+    "@@DA_ASSET_274cb31f22782962aabfcf75acc252cbfd369a7ab6cefdbf06ebc900f89f2479_webp@@": {
+      "path": "assets/embedded/274cb31f22782962aabfcf75acc252cbfd369a7ab6cefdbf06ebc900f89f2479.webp",
+      "mime": "image/webp"
+    },
     "@@DA_ASSET_28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6_png@@": {
       "path": "assets/embedded/28469c979ef274f2c608a604f21f5edbda07d46df7dc65bc590001dac2a583e6.png",
       "mime": "image/png"
