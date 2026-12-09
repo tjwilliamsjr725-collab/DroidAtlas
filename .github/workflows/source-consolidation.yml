@@ -49,6 +49,7 @@ jobs:
   validate:
     needs: plan
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
@@ -80,8 +81,29 @@ jobs:
       - if: matrix.group != 'documentation' && matrix.group != 'integrity'
         run: |
           if ! command -v google-chrome >/dev/null; then npx playwright install --with-deps chrome; fi
-      - if: matrix.group != 'documentation'
+      - name: Focused preview-theme preflight
+        if: matrix.group == 'browser' && needs.plan.outputs.production != 'true'
+        timeout-minutes: 7
+        run: |
+          theme=$(node -p "require('./package.json').droidatlas?.previewTheme || ''")
+          if [ -n "$theme" ]; then
+            echo "Focused preflight: $theme"
+            DA_FOCUSED_THEME="$theme" npm run test:focused
+          fi
+      - name: Run planned regression group
+        if: matrix.group != 'documentation'
+        timeout-minutes: 24
         run: npm run test:$GROUP
+      - name: Upload partial browser evidence on failure
+        if: failure() && (matrix.group == 'browser' || matrix.group == 'focused')
+        uses: actions/upload-artifact@v4
+        with:
+          name: partial-browser-evidence-${{ matrix.group }}
+          path: |
+            midnight-preview/theme-smoke-progress.json
+            midnight-preview/*.png
+          if-no-files-found: warn
+          retention-days: 7
       - name: Verify checked-in deployment artifacts on production changes
         if: matrix.group == 'integrity' && needs.plan.outputs.production == 'true'
         run: git diff --exit-code -- index.html service-worker.js manifest.webmanifest icon-192.png icon-512.png release/

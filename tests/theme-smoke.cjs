@@ -1,7 +1,19 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url'),{chromium}=require('./playwright.cjs');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),data=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'))),recipes=JSON.parse(fs.readFileSync(path.join(root,'data/fusion-recipes.json')));
-(async()=>{const browser=await chromium.launch({headless:true,channel:'chrome'});try{
+// Watchdog covers browser-side evaluation promises as well as Playwright actions.
+const PHASE_TIMEOUT_MS=180_000;
+let phase=null,watchdog=null,heartbeat=null;
+const seconds=ms=>(ms/1000).toFixed(1)+'s';
+function clearPhase(){clearTimeout(watchdog);clearInterval(heartbeat);watchdog=null;heartbeat=null;}
+function startPhase(label){
+ clearPhase();phase={label,start:Date.now()};console.log('[browser] START '+label);
+ watchdog=setTimeout(()=>{console.error('[browser] TIMEOUT '+label+' after '+seconds(Date.now()-phase.start));process.exit(124);},PHASE_TIMEOUT_MS);
+ heartbeat=setInterval(()=>console.log('[browser] RUNNING '+label+' elapsed '+seconds(Date.now()-phase.start)),30_000);
+}
+function finishPhase(){if(phase)console.log('[browser] PASS '+phase.label+' ('+seconds(Date.now()-phase.start)+')');clearPhase();phase=null;}
+(async()=>{startPhase('browser startup');const browser=await chromium.launch({headless:true,channel:'chrome',timeout:45_000});try{
  const context=await browser.newContext({viewport:{width:393,height:852},reducedMotion:'reduce'}),page=await context.newPage(),errors=[],report=[],controlAudit=[];
+ page.setDefaultTimeout(30_000);page.setDefaultNavigationTimeout(45_000);
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.join(root,'index.html')).href);
  const all=await page.locator('#da-theme-choice option').evaluateAll(es=>es.map(e=>e.value));
@@ -12,12 +24,17 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
  for(const id of Object.keys(paintPalettes))assert.ok(all.includes(id),'Workshop Paint registered: '+id);
  const themes=only?[only]:all;
  const cantinaAssetHash='568105f263546e96b4169c74a77a353eead3c12cf3693ca71f8e0db777680b53';
+ finishPhase();
+ console.log('[browser] Scope: '+themes.join(', ')+'; '+(themes.length*9)+' theme/tab/viewport combinations');
  for(const theme of themes){
+  startPhase(theme+' / activate and reload');
   await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();await page.locator('#da-theme-choice').selectOption(theme);await page.locator('#closeInfo').click();
   assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   await page.reload();assert.equal(await page.locator('html').getAttribute('data-da-theme'),theme);
   // Global Information dialog is part of every skin, including Settings and Verification.
+  finishPhase();
   for(const menuWidth of [320,393,1024]){
+   startPhase(theme+' / Information / '+menuWidth+'px');
    await page.setViewportSize({width:menuWidth,height:852});
    await page.locator('#infoBtn').click();await page.locator('#da-info-tab-settings').click();
    assert.equal(await page.locator('#da-theme-choice').inputValue(),theme);
@@ -51,9 +68,11 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
    const chips=await page.locator('#info .da-verify-legend .da-verify-chip').evaluateAll(es=>es.map(e=>getComputedStyle(e).color));
    assert.deepEqual(chips,['rgb(140, 235, 185)','rgb(255, 218, 136)','rgb(255, 202, 133)'],'Semantic verification colors in dialog '+theme);
    await page.locator('#closeInfo').click();
+   finishPhase();
   }
 
   for(const width of [320,393,1024]){
+   startPhase(theme+' / header / '+width+'px');
    await page.setViewportSize({width,height:852});
    const logo=await page.locator('.commandInsigniaImage img').evaluate(async img=>{
     await img.decode();const holder=img.parentElement,header=img.closest('header'),a=img.getBoundingClientRect(),b=holder.getBoundingClientRect(),h=header.getBoundingClientRect(),s=getComputedStyle(img),p=getComputedStyle(holder);
@@ -65,7 +84,9 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
    for(const key of ['clip','mask','holderClip','holderMask','filter','holderFilter'])assert.equal(logo[key],'none',theme+' logo '+key);
    assert.ok(logo.img[0]>=logo.header[0]&&logo.img[1]>=logo.header[1]&&logo.img[0]+logo.img[2]<=logo.header[2]&&logo.img[1]+logo.img[3]<=logo.header[3],'Header must contain complete logo '+theme+' '+width);
    if(width===393)await page.locator('.commandInsigniaImage').screenshot({path:path.join(out,'brand-'+theme+'.png'),animations:'disabled'});
-   for(const tab of ['rebirth','fusion','droidex']){
+   finishPhase();
+    for(const tab of ['rebirth','fusion','droidex']){
+     startPhase('['+(report.length+1)+'/'+(themes.length*9)+'] '+theme+' / '+tab+' / '+width+'px');
     await page.locator('#'+tab+'Tab').click();
     if(tab==='rebirth'){assert.equal(await page.locator('#rebirthSelect option').count(),50);await page.locator('.cycle[data-cycle="4"]').click();await page.locator('#rebirthSelect').selectOption('50');assert.ok(await page.locator('#nextBtn').isDisabled());assert.equal(await page.locator('#answer .card').count(),3);assert.ok((await page.locator('#answer').innerText()).includes('Kyber Yellow+'));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'RB50 overflow '+theme+' '+width);await page.locator('#prevBtn').click();assert.equal(await page.locator('#rebirthSelect').inputValue(),'49');await page.locator('#rebirthSelect').selectOption('39');assert.equal(await page.locator('#answer .card').count(),3);assert.equal(await page.locator('#answer .status .da-verify-chip').count(),2);}
     if(tab==='fusion'){const actual=await page.locator('.fusionCard').evaluateAll(es=>es.map(e=>({name:e.querySelector('.fusionResult').textContent,rarity:e.querySelector('.rarity').textContent,ingredients:[...e.querySelectorAll('.ingredient')].map(n=>n.textContent)})));assert.deepEqual(actual,recipes);}
@@ -654,9 +675,13 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
      }
     }
     await page.evaluate(()=>window.scrollTo(0,0));if(width===393)await page.screenshot({path:path.join(out,'theme-'+theme+'-'+tab+'.png'),animations:'disabled'});
-    report.push({theme,tab,width,passed:true});
+    report.push({theme,tab,width,passed:true,elapsedMs:Date.now()-phase.start});
+    finishPhase();
+    fs.writeFileSync(path.join(out,'theme-smoke-progress.json'),JSON.stringify(report,null,2));
    }
   }
  }
+ startPhase('final browser assertions and evidence');
  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'control-treatment-audit.json'),JSON.stringify(controlAudit,null,2));fs.writeFileSync(path.join(out,'theme-smoke.json'),JSON.stringify(report,null,2));console.log('PASS: '+report.length+' theme/tab/viewport smoke checks');
-}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+ finishPhase();
+}finally{if(phase){console.error('[browser] Interrupted '+phase.label+' after '+seconds(Date.now()-phase.start));clearPhase();phase=null;}startPhase('browser cleanup');try{await browser.close();finishPhase();}finally{clearPhase();}}})().catch(e=>{clearPhase();console.error(e);process.exitCode=1});

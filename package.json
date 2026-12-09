@@ -7,7 +7,7 @@
     "test": "npm run build && npm run test:integrity && npm run test:browser && npm run test:storage && npm run test:migration",
     "test:integrity": "node tests/ci-plan.cjs && node tests/consolidated.cjs && node tests/source-audit.cjs",
     "test:focused": "node tests/theme-smoke.cjs",
-    "test:browser": "node tests/midnight.cjs && node tests/christmas.cjs && node tests/theme-smoke.cjs",
+    "test:browser": "node tests/browser-runner.cjs",
     "test:storage": "node tests/storage-safety.cjs",
     "test:migration": "node tests/midnight-release.cjs && node tests/release.cjs && node tests/consolidation-upgrade.cjs",
     "test:equivalence": "node tests/accepted-parity.cjs",
