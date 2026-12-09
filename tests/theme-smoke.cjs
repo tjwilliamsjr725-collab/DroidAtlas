@@ -166,9 +166,12 @@ const root=path.resolve(__dirname,'..'),out=path.join(root,'midnight-preview'),d
        if(x1<=x0||y1>cv.height)return {leaks:0,samples:0};
        const pix=ctx.getImageData(x0,y0,x1-x0,y1-y0).data;let leaks=0;
        for(let i=0;i<pix.length;i+=4)if(pix[i]>220&&pix[i+1]<35&&pix[i+2]>220)leaks++;
-       return {leaks,samples:pix.length/4};
+       const isSentinel=(x,y)=>{const p=ctx.getImageData(Math.min(cv.width-1,Math.max(0,Math.floor(x*cv.width))),Math.min(cv.height-1,Math.max(0,Math.floor(y*cv.height))),1,1).data;return p[0]>220&&p[1]<35&&p[2]>220;};
+       const outerLeaks=[[.02,.02],[.98,.02],[.02,.98],[.98,.98]].filter(([x,y])=>isSentinel(x,y)).length;
+       return {leaks,samples:pix.length/4,outerLeaks,interior:isSentinel(.5,.5)};
       },{png:seamShot.toString('base64'),box});
       assert.ok(seam.samples>0&&seam.leaks===0,'Rendered frame rail has no cutout '+selector+' '+width+' '+JSON.stringify(seam));
+      assert.ok(seam.outerLeaks===0&&seam.interior,'No rectangular background outside frame; interior stays opaque '+selector+' '+width+' '+JSON.stringify(seam));
      }
      if(tab==='rebirth'){
       const h=await page.locator('#rebirthView .hero').evaluate(e=>{const s=getComputedStyle(e);return {images:[...s.backgroundImage.matchAll(/base64,([A-Za-z0-9+/=]+)/g)].map(m=>m[1]),size:s.backgroundSize}});
