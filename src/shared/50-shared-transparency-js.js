@@ -67,7 +67,7 @@
  fusion.append(el('div','✓ 28 of 28 recipes verified in-game','da-verify-callout is-verified'));
  para(fusion,'All recipe combinations were confirmed accurate in-game on November 28, 2026. Default credits per second are separately cross-validated against published sources at their stated precision; not in-game verified. Fusion droids can now be upgraded and may result from random fusion. Previously, 17 were legacy recipes and 11 additions were community reported for v1.40. This confirmation covers recipe combinations; unrelated roster and variant eligibility claims remain separately tracked.');
  const recipeDetails=el('details'),recipeSummary=el('summary','View all verified recipe names');recipeDetails.append(recipeSummary);
- const recipeList=el('ul');for(const c of document.querySelectorAll('#fusionView .fusionResult')){
+ const recipeList=el('ul',undefined,'da-verified-recipes');for(const c of document.querySelectorAll('#fusionView .fusionResult')){
    const name=c.textContent,income=data.fusionIncome[name],item=el('li'),details=el('details');
    details.append(el('summary',name+' — '+(income?.defaultCreditsPerSecond??'Pending')+' credits/s ('+status(income?.status)+')'));
    if(income?.evidenceNote)para(details,income.evidenceNote);
