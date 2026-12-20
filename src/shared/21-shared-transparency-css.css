@@ -17,6 +17,8 @@
 .da-verify-chip{font:inherit;font-size:11px;font-weight:800;line-height:1.2;padding:4px 7px;border:1px solid currentColor;border-radius:999px;background:#0a1622;color:#e6edf4;white-space:nowrap;vertical-align:middle}
 button.da-verify-chip{cursor:pointer;min-height:24px}
 .da-verify-chip.is-verified,.da-verify-callout.is-verified{color:#8cebb9;background:#112f25}
+.da-verify-chip.is-official{color:#c9e8ff;background:#15374b}
+.da-verify-chip.is-cross{color:#a8d9ff;background:#18334c}
 .da-verify-chip.is-pending{color:#ffda88;background:#392a15}
 .da-verify-chip.is-unresolved,.da-verify-callout.is-unresolved{color:#ffca85;background:#462b17}
 .da-verify-callout{font-size:13px;font-weight:800;border-radius:8px;padding:9px;margin:8px 0}

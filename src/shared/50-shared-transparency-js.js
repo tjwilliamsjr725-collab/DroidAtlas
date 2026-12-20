@@ -42,26 +42,49 @@
  para(general,'Industrial Droid Command Terminal · Version 1.2.6');
  title(general,'Rebirth Planner');
  para(general,'Choose your Super Rebirth cycle and Rebirth level to see required droids, minimum variants, Credits and the reported last requirement in that cycle.');
- title(general,'Fusion Recipes');para(general,'Browse all 28 recipes, ordered from lowest to highest reported Default income. Equal incomes keep their previous order. Recipe combinations are IGV; income is community reported.');
+ title(general,'Fusion Recipes');para(general,'Browse all 28 recipes, ordered from lowest to highest reported Default income. Equal incomes keep their previous order. Recipe combinations are IGV; default income is separately cross-validated at published precision.');
  title(general,'Droidex');para(general,'Search, filter and record acquired droids and exact variants.');
  title(settings,'Appearance');settings.append(appearance);title(settings,'Collection backup');para(settings,'Export your saved collection and recovery backup.');settings.append(exportButton);
  const legend=el('div',undefined,'da-verify-legend');
- for(const [state,label] of [['verified-ingame','Verified in-game'],['community-preview','Pending verification'],['conflicting-community','Unresolved']]){
-   const item=el('span',symbol(state)+' '+label,'da-verify-chip '+(state==='verified-ingame'?'is-verified':state==='conflicting-community'?'is-unresolved':'is-pending'));legend.append(item);
+ for(const state of Object.keys(VERIFICATION_STATES)){
+   const item=el('span',symbol(state)+' '+status(state),'da-verify-chip '+verificationClass(state));legend.append(item);
  }
  verify.append(legend);
  para(verify,'Verification refers to game data, not your current inventory or historical acquisitions.');
+ const audit=data.verificationAudit;
+ if(audit){para(verify,'Review: '+audit.reviewedOn+'. '+audit.scope);para(verify,audit.sourceLimitation);}
+ function showEvidence(parent,evidence){
+   if(!evidence||!audit)return;
+   para(parent,evidence.note);
+   const list=el('ul');
+   for(const id of evidence.sourceIds){
+     const src=audit.sources[id];if(!src)continue;
+     const a=el('a',src.name);a.href=src.url;a.target='_blank';a.rel='noopener noreferrer';
+     const item=el('li');item.append(a,' — '+src.scope);list.append(item);
+   }parent.append(list);
+ }
  const fusion=el('section',undefined,'da-verify-section');fusion.id='da-verify-fusion';title(fusion,'Fusion Recipes');
  fusion.append(el('div','✓ 28 of 28 recipes verified in-game','da-verify-callout is-verified'));
- para(fusion,'All recipe combinations were confirmed accurate in-game on November 28, 2026. Default credits per second are separately community reported; Fusion droids can now be upgraded and may result from random fusion. Previously, 17 were legacy recipes and 11 additions were community reported for v1.40. This confirmation covers recipe combinations; unrelated roster and variant eligibility claims remain separately tracked.');
+ para(fusion,'All recipe combinations were confirmed accurate in-game on November 28, 2026. Default credits per second are separately cross-validated against published sources at their stated precision; not in-game verified. Fusion droids can now be upgraded and may result from random fusion. Previously, 17 were legacy recipes and 11 additions were community reported for v1.40. This confirmation covers recipe combinations; unrelated roster and variant eligibility claims remain separately tracked.');
  const recipeDetails=el('details'),recipeSummary=el('summary','View all verified recipe names');recipeDetails.append(recipeSummary);
- const recipeList=el('ul');for(const c of document.querySelectorAll('#fusionView .fusionResult'))recipeList.append(el('li',c.textContent+' — '+(data.fusionIncome[c.textContent]?.defaultCreditsPerSecond??'Pending')+' credits/s (community)'));recipeDetails.append(recipeList);fusion.append(recipeDetails);verify.append(fusion);
+ const recipeList=el('ul');for(const c of document.querySelectorAll('#fusionView .fusionResult')){
+   const name=c.textContent,income=data.fusionIncome[name],item=el('li'),details=el('details');
+   details.append(el('summary',name+' — '+(income?.defaultCreditsPerSecond??'Pending')+' credits/s ('+status(income?.status)+')'));
+   if(income?.evidenceNote)para(details,income.evidenceNote);
+   showEvidence(details,income?.audit);item.append(details);recipeList.append(item);
+ }recipeDetails.append(recipeList);fusion.append(recipeDetails);verify.append(fusion);
  const rb=el('section',undefined,'da-verify-section');rb.id='da-verify-rebirth';title(rb,'Rebirth Planner');
  const rows=Object.values(data.rebirths).flatMap(Object.values);
- const reqVerified=rows.filter(r=>r.requirementsStatus==='verified-ingame').length,creditVerified=rows.filter(r=>r.creditsStatus==='verified-ingame').length,unresolved=rows.filter(r=>r.creditsStatus==='conflicting-community').length;
- para(rb,'Row-level verification: '+reqVerified+' of '+rows.length+' requirements rows and '+creditVerified+' of '+rows.length+' credit rows have direct in-game verification. '+unresolved+' credit rows are unresolved; the other rows remain community reported. Player screenshots confirm Path 1 RB8–12, 14–17 and 22–26; Path 4 RB36–42. Path 4 RB41 credit gate was also confirmed directly by the project owner (25.00Qa).');
+ const tally=field=>Object.keys(VERIFICATION_STATES).map(s=>status(s)+': '+rows.filter(r=>r[field]===s).length).join(' · ');
+ para(rb,'Requirements ('+rows.length+'): '+tally('requirementsStatus')+'.');
+ para(rb,'Credits ('+rows.length+'): '+tally('creditsStatus')+'.');
+ para(rb,'Player screenshots confirm Path 1 RB8–12, 14–17 and 22–26; Path 4 RB36–42. Path 4 RB41 credit gate was also confirmed directly by the project owner (25.00Qa).');
  para(rb,'Earlier confirmation: credit values through RB27 were reported unchanged in-game. The individual rows are still marked pending in the structured dataset; the narrative and row-level records are retained separately until reconciled.');
- const pending=el('div','! RB36 exact credits remain unresolved for cycles 1, 2, 3, 5 and 6 (reported values: 1.19Qa / 1.2Qa). Cycle 4 is verified at 1.19Qa.','da-verify-callout is-unresolved');rb.append(pending);
+ if(audit?.queue?.length){
+   const pending=el('details',undefined,'da-verify-callout is-unresolved');pending.append(el('summary','! '+audit.queue.length+' targeted verification cases'));
+   for(const q of audit.queue)para(pending,'Path '+q.path+' · RB '+q.rebirth+' · '+q.field+': '+q.action);
+   rb.append(pending);
+ }
  const selectedInfo=el('div',undefined,'da-verify-selected');selectedInfo.id='da-selected-verification';rb.append(selectedInfo);
  const cycleLabel=el('label','Detailed records by cycle');cycleLabel.htmlFor='da-verify-cycle';
  const cycleSelect=el('select');cycleSelect.id='da-verify-cycle';for(const c of Object.keys(data.rebirths)){const o=el('option','Cycle '+c);o.value=c;cycleSelect.append(o);}
@@ -80,6 +103,8 @@
      if(r.source)para(detail,'Record source: '+r.source);
      if(r.evidenceNote)para(detail,r.evidenceNote);
      if(r.rewardEvidenceNote)para(detail,r.rewardEvidenceNote);
+     if(r.requirementsAudit){title(detail,'Requirement evidence');showEvidence(detail,r.requirementsAudit);}
+     if(r.creditsAudit){title(detail,'Credit evidence');showEvidence(detail,r.creditsAudit);}
      table.append(detail);
    }
  }
@@ -96,9 +121,11 @@
  const dx=el('section',undefined,'da-verify-section');dx.id='da-verify-droidex';title(dx,'Droidex');
  para(dx,'Roster: '+data.roster.length+' entries. Proto-Roller is Legendary. Scourge Prime is Iconic; its class is unknown. Roster completeness and per-droid Scourge eligibility still require in-game verification. B2EMO and B1 Mercenary are community-reported Iconic additions; verified Fusion combinations do not establish unrelated roster claims.');
  para(dx,'Check an entry only after acquiring that exact droid and exact variant. This records historical collection, not current inventory or Scourgedex turn-ins. Higher variants do not imply lower variants. Selling does not clear acquisition history. Scourge is not inferred as acquisition of other variants.');
- if(data.variantStatus)para(dx,data.variantStatus);verify.append(dx);
+ if(data.variantStatus)para(dx,data.variantStatus);
+ if(audit?.followUp)for(const item of audit.followUp)para(dx,item);
+ verify.append(dx);
  const sources=el('section',undefined,'da-verify-section');title(sources,'Sources and provenance');
- para(sources,'Data review 2026-12-04; game update v1.42; community tables and official changes separately sourced. Structured dataset: '+data.version+'.');
+ para(sources,'Data review '+(audit?.reviewedOn||'2026-12-04')+'; existing RB1–50 dataset. Community tables and official changes separately sourced. Structured dataset: '+data.version+'.');
  if(sourceLinks)sources.append(sourceLinks);
  const knownLinks=new Set([...sources.querySelectorAll('a')].map(a=>a.href));
  const sourceNames={official135:'Official Cycle 6 rework',official136:'Official Scourge rule',official137:'Official Scourge Prime',official140:'Official v1.40 Fusion update',community:'Reported rebirth tables',community140:'Community v1.40 Fusion report'};

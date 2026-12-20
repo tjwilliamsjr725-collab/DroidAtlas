@@ -25,12 +25,21 @@ select.onchange=()=>{rb=Number(select.value);localStorage.setItem('daRb',rb);ren
 prev.onclick=()=>{if(rb>1){rb--;localStorage.setItem('daRb',rb);render();}};
 next.onclick=()=>{if(rb<MAX_REBIRTH){rb++;localStorage.setItem('daRb',rb);render();}};
 
-function verificationStatus(state){return state==='verified-ingame'?'Verified in-game':state==='conflicting-community'?'Unresolved':'Pending verification';}
-function verificationSymbol(state){return state==='verified-ingame'?'✓':state==='conflicting-community'?'!':'◷';}
+const VERIFICATION_STATES=Object.freeze({
+ 'verified-ingame':{label:'Verified in-game (IGV)',symbol:'✓',style:'is-verified'},
+ 'verified-official':{label:'Officially verified (OV)',symbol:'◆',style:'is-official'},
+ 'cross-validated':{label:'Cross-validated (CV)',symbol:'≈',style:'is-cross'},
+ 'community-preview':{label:'Pending verification (PV)',symbol:'◷',style:'is-pending'},
+ 'conflicting-community':{label:'Data conflict (DC)',symbol:'!',style:'is-unresolved'}
+});
+function verificationDefinition(state){return VERIFICATION_STATES[state]||VERIFICATION_STATES['community-preview'];}
+function verificationStatus(state){return verificationDefinition(state).label;}
+function verificationSymbol(state){return verificationDefinition(state).symbol;}
+function verificationClass(state){return verificationDefinition(state).style;}
 function createVerificationButton(label,state,section,compact=false){
  const full=label+': '+verificationStatus(state)+' — open Data & Verification';
  const btn=document.createElement('button');btn.textContent=verificationSymbol(state)+(compact?'':' '+label);
- btn.className='da-verify-chip '+(state==='verified-ingame'?'is-verified':state==='conflicting-community'?'is-unresolved':'is-pending');
+ btn.className='da-verify-chip '+verificationClass(state);
  btn.type='button';btn.title=full;btn.setAttribute('aria-label',full);btn.dataset.verifyState=state;btn.dataset.verifySection=section;
  return btn;
 }

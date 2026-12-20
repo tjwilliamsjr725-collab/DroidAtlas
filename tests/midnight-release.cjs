@@ -21,7 +21,7 @@ const server=http.createServer((req,res)=>{
  await p.reload();assert.equal(await p.locator('.dxVariant').count(),1326);
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('droidatlas-droidex-v1'))),before);
  assert.equal(await p.locator('html').getAttribute('data-da-theme'),'christmas-command');
- const keys=await p.evaluate(()=>caches.keys());assert.ok(keys.includes('unrelated-app-cache'));assert.ok(keys.includes('droidatlas-1.2.6-game-v142-v1'));assert.ok(!keys.includes('droidatlas-1.2.6-christmas-command-v1'));
+ const keys=await p.evaluate(()=>caches.keys());assert.ok(keys.includes('unrelated-app-cache'));assert.ok(keys.includes('droidatlas-1.2.6-game-v142-validation-v2'));assert.ok(!keys.includes('droidatlas-1.2.6-christmas-command-v1'));
  await p.locator('#infoBtn').click();await p.locator('#da-info-tab-settings').click();await p.locator('#da-theme-choice').selectOption('midnight-celebration');await p.locator('#closeInfo').click();
  await p.locator('#droidexTab').click();await p.locator('#dxSearch').fill('Mouse');
  const mouse=p.locator('.dxCard').filter({has:p.locator('.dxVariant[data-droid="Mouse"]')});await mouse.locator('.dxKyberToggle').click();const yellow=mouse.locator('[data-variant="Kyber Yellow"]');assert.equal(await yellow.getAttribute('aria-pressed'),'false');await yellow.click();assert.equal(await yellow.getAttribute('aria-pressed'),'true');

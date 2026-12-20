@@ -195,7 +195,7 @@ const {chromium}=require('./playwright.cjs');
    assert.match(await page.locator('#answer .credits').innerText(),/Exact cost pending/);
    assert.equal(await page.locator('#answer .note,#answer .minimum').count(),0);
    await page.locator('#answer .da-verify-chip[data-verify-state="conflicting-community"]').click();
-   assert.match(await page.locator('#da-selected-verification').innerText(),/Cycle 1 · RB 36.*Unresolved/);
+   assert.match(await page.locator('#da-selected-verification').innerText(),/Cycle 1 · RB 36.*Data conflict/);
    assert.equal(await page.locator('#da-verify-rows .da-verify-row').count(),50);
    await page.locator('#da-verify-cycle').selectOption('4');assert.equal(await page.locator('#da-verify-rows .da-verify-row').count(),50);
    await page.locator('#da-verify-rows .da-verify-row').nth(35).locator('summary').click();

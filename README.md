@@ -6,7 +6,7 @@ Data update to the working production 1.2 app, preserving its layout and origina
 
 ## Changes
 
-- Six community-reported cycles through RB40, with required droids and minimum variants.
+- Six cycles through RB50 (300 records), with required droids, minimum variants and separate evidence status for requirements and credits.
 - Expanded roster and distinct Kyber collection states. Proto-Roller remains Legendary; Scourge Prime is Iconic with class unresolved.
 - “Reported last need” shows the final rebirth use in the selected cycle and its required variant, not the variant needed immediately. For Cycle 1 RB2, BDX Explorer and 2BB recur at RB36 as Kyber; Bal-Core has no later reported use in that cycle.
 - Exact historical Droidex tracking, search, filters, bulk controls and 28 Fusion recipes retained; all ingredient combinations owner-reported verified in-game. Selling does not clear history, and higher variants never imply acquisition of lower variants or present ownership.
@@ -17,7 +17,7 @@ Data update to the working production 1.2 app, preserving its layout and origina
 
 Official developer notes confirm the [Cycle 6 rework](https://communities.epicgames.com/thread/patch-notes-v1-35/R5TN), [Scourge rebirth exception](https://communities.epicgames.com/thread/patch-notes-v1-36-0/OAFy), and [Scourge Prime Iconic rarity](https://communities.epicgames.com/thread/v1-37-0-patch-notes/DsCl).
 
-All 240 requirement rows agree between [Droidex](https://droidex.dubtrackr.win/droid-tycoon-tools/rebirth-cycles/) and [Tycoon Tools](https://www.tycoon-tools.com/droid-tycoon/rebirth-requirements/), after name/order normalization, in the November 5, 2026 review. Agreement is community corroboration, not direct in-game certification. The app labels it accordingly.
+All 240 requirement rows agree between [Droidex](https://droidex.dubtrackr.win/droid-tycoon-tools/rebirth-cycles/) and [Tycoon Tools](https://www.tycoon-tools.com/droid-tycoon/rebirth-requirements/), after name/order normalization, in the November 5, 2026 review. Agreement is community corroboration, not direct in-game certification. The December 20 candidate adds field-level source provenance, five evidence labels, and a targeted conflict queue; see [Data Verification](docs/DATA_VERIFICATION.md).
 
 **RB36 exact credits remain unresolved for paths 1, 2, 3, 5 and 6:** sources report 1.19Qa versus 1.2Qa. Path 4 is directly verified at 1.19Qa. Current roster completeness, exact upgrade/activation costs, Kyber activation requirements, Scourge collection eligibility and Scourge Prime class still need direct in-game evidence. Do not use the last-need number as a guarantee that selling is safe for fusion, income, other cycles or Scourgedex turn-ins.
 
